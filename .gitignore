@@ -1,0 +1,15 @@
+# Clean-room rule (PRD K6/K16): reference captures and internal notes never enter git.
+/dalaman/
+/NEXT.md
+/PELAN-*.md
+/PASTE-*.md
+/CLAUDE.local.md
+/.autopilot/
+laporan/tangkapan-rujukan/
+laporan/sebelah/
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env
+.env.*
