@@ -24,6 +24,20 @@ test('the label pill stays fixed bottom-left after scrolling and never takes cli
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
+test('the label pill keeps its 12px inset on both edges at phone widths', async ({ page }) => {
+  const pill = page.getByTestId('label-pill');
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const box = await pill.boundingBox();
+    expect(box).not.toBeNull();
+    if (!box) return;
+    expect(box.x).toBeGreaterThanOrEqual(12);
+    expect(width - (box.x + box.width)).toBeGreaterThanOrEqual(12);
+  }
+});
+
 test('kit snapshots under the production CSP do not count as app console errors', async ({ page }, testInfo) => {
   await page.goto('/');
   await expect(page.getByTestId('app-shell')).toHaveAttribute('data-status', 'ready');
