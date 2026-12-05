@@ -1,0 +1,12 @@
+{
+  "allowedHosts": ["localhost", "127.0.0.1", "kembar.sasateguh.com"],
+  "allowedProtocols": ["http:", "https:"],
+  "defaultBase": "http://127.0.0.1:4173",
+  "outDir": "laporan/kita",
+  "browsers": {
+    "desktop": { "engine": "chromium" },
+    "mobile": { "engine": "webkit", "device": "iPhone 13" }
+  },
+  "settleMs": 300,
+  "items": {}
+}

@@ -48,6 +48,12 @@ Reusable tools for any clone target, in `alat/`:
   board. Scoring rule: [docs/decisions/0003-parity-kit.md](docs/decisions/0003-parity-kit.md).
 - `npm run shotlist` — turns the checklist into a named list of manual
   captures (Telegram text plus a Markdown table kept out of git).
+- `alat/gerbang/` — shared e2e fixture: console errors/warnings fail every
+  spec, axe per view (serious/critical fail), keyboard-only, reduced-motion,
+  reload and two-tab checks. `npm run laporan` writes `laporan/gerbang.json`
+  and `laporan/pariti.json`. Rules: [docs/decisions/0004-gate-kit.md](docs/decisions/0004-gate-kit.md).
+- `node alat/tangkap/cli.ts [base-url]` — screenshots of this clone per parity
+  item, viewport and state; any host outside its allowlist is refused.
 
 ## Parity report
 

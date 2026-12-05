@@ -14,3 +14,4 @@ playwright-report/
 .env
 .env.*
 node_modules/.tmp/
+laporan/kita/

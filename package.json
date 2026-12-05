@@ -14,7 +14,7 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "laporan": "node scripts/laporan.mjs",
+    "laporan": "node alat/gerbang/cli.ts",
     "pariti": "node alat/pariti/cli.ts",
     "shotlist": "node alat/shotlist/cli.ts"
   },

@@ -1,0 +1,19 @@
+{
+  "console": {
+    "failTypes": ["error", "warning"],
+    "pageErrors": true
+  },
+  "axe": {
+    "failImpacts": ["serious", "critical"],
+    "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]
+  },
+  "keyboard": { "maxTabs": 60 },
+  "reducedMotion": { "maxRunningMs": 1 },
+  "sync": { "timeoutMs": 5000 },
+  "annotations": { "console": "gerbang:console", "axe": "gerbang:axe" },
+  "report": {
+    "e2eJson": "test-results/e2e.json",
+    "outDir": "laporan",
+    "projects": ["chromium-1440", "webkit-iphone13"]
+  }
+}

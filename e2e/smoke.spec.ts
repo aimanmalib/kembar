@@ -1,15 +1,9 @@
-import { expect, test } from '@playwright/test';
+import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 
-test('app shell renders with the rehearsal title and a clean console', async ({ page }) => {
-  const problems: string[] = [];
-  page.on('console', (msg) => {
-    if (msg.type() === 'error' || msg.type() === 'warning') problems.push(`${msg.type()}: ${msg.text()}`);
-  });
-  page.on('pageerror', (err) => problems.push(`pageerror: ${err.message}`));
-
+test('app shell renders with the rehearsal title and a clean console', async ({ page }, testInfo) => {
   await page.goto('/');
   await expect(page.getByTestId('app-shell')).toBeAttached();
   await expect(page).toHaveTitle(/Clone Hackathon rehearsal$/);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-  expect(problems).toEqual([]);
+  await checkA11y(page, testInfo, 'app shell');
 });
