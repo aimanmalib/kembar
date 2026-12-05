@@ -1,0 +1,17 @@
+{
+  "oursDir": "laporan/kita",
+  "outDir": "laporan/sebelah",
+  "imageExtensions": ["png", "jpg", "jpeg", "webp"],
+  "referenceViewportByPrefix": { "D": "desktop", "M": "mobile" },
+  "gridPx": 8,
+  "defaultOpacity": 0.5,
+  "title": "Side by side",
+  "colors": {
+    "background": "#fffcf6",
+    "text": "#181818",
+    "border": "#e3e1db",
+    "accent": "#ff2f00",
+    "grid": "rgba(255, 47, 0, 0.35)",
+    "missing": "#8a857c"
+  }
+}
