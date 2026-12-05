@@ -5,6 +5,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync, chmodSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { insideRoot } from '../sebelah/guard.ts';
+import type { DryRunConfig } from './kering.ts';
 
 export interface BenihConfig {
   copy: string[];
@@ -15,6 +16,7 @@ export interface BenihConfig {
   labelTemplate: string;
   installCommand: string[];
   checkCommands: string[][];
+  dryRun: DryRunConfig;
 }
 
 export interface BenihOptions {

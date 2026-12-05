@@ -23,5 +23,13 @@
   "parityDoc": "pariti.json",
   "labelTemplate": "Clone Hackathon build · haX.baby · not affiliated with {sasaran}",
   "installCommand": ["npm", "ci", "--no-audit", "--no-fund", "--prefer-offline"],
-  "checkCommands": [["npm", "run", "build"], ["npm", "run", "typecheck"], ["npx", "vitest", "run", "--reporter=dot"]]
+  "checkCommands": [["npm", "run", "build"], ["npm", "run", "typecheck"], ["npx", "vitest", "run", "--reporter=dot"]],
+  "dryRun": {
+    "budgetMinutes": 20,
+    "e2eCommand": ["npx", "playwright", "test", "--reporter=dot"],
+    "e2ePort": 4183,
+    "imageBuilder": "~/bin/bina-imej.sh",
+    "imageTag": "kembar-benih-uji:kering",
+    "imageExclude": ["node_modules", "dist", "test-results", "playwright-report"]
+  }
 }

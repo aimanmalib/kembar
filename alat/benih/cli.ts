@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 // Generate the finale project (PRD §5 P0.4).
 //   node alat/benih/cli.ts <target> --nama kembar2 --tajuk Kembar2 --sasaran "<target product>" --domain kembar2.sasateguh.com [--kit-ref <tag>]
-//   node alat/benih/cli.ts --uji-kering   dry run: generate into a temp folder, npm ci, build, typecheck, unit tests, delete it.
+//   node alat/benih/cli.ts --uji-kering [--e2e] [--imej] [--keluar timing.json]
+//     dry run: generate into a temp folder, time npm ci, build, typecheck, unit tests (+ e2e, + Docker image
+//     through the host image builder), fail over the config budget, delete the folder and the image.
 
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runGit } from '../sebelah/guard.ts';
 import { planProject, validateOptions, writeProject } from './benih.ts';
 import type { BenihConfig, BenihOptions } from './benih.ts';
+import { formatSummary, planStages, runStages, summarise } from './kering.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..');
@@ -50,20 +53,19 @@ export const SAMPLE: BenihOptions = {
   nama: 'benih-uji', tajuk: 'Benih Uji', sasaran: 'Sample Target', domain: 'kembar2.sasateguh.com', kitRef: 'dry run',
 };
 
-function dryRun(): number {
+/** Dry run: generate, then time npm ci + build + typecheck + unit [+ e2e] [+ Docker image] against the budget. */
+function dryRun(args: string[]): number {
   const config = loadBenihConfig();
+  const out = flag(args, '--keluar');
+  const stages = planStages(config, { e2e: args.includes('--e2e'), image: args.includes('--imej'), home: homedir() });
   const dir = mkdtempSync(join(tmpdir(), 'kembar-benih-'));
-  const began = Date.now();
   try {
     const errors = generate(dir, SAMPLE);
     if (errors.length > 0) throw new Error(errors.join('; '));
-    const failure = checkProject(dir, [config.installCommand, ...config.checkCommands]);
-    if (failure) {
-      console.error(`benih: dry run failed: ${failure}`);
-      return 1;
-    }
-    console.log(`benih: dry run OK in ${Math.round((Date.now() - began) / 1000)} s (npm ci + build + typecheck + unit)`);
-    return 0;
+    const summary = summarise(runStages(dir, stages, (t) => console.error(t)), config.dryRun.budgetMinutes);
+    console.log(formatSummary(summary));
+    if (out) writeFileSync(out, `${JSON.stringify({ ...summary, measuredAt: new Date().toISOString() }, null, 2)}\n`);
+    return summary.ok ? 0 : 1;
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -71,7 +73,7 @@ function dryRun(): number {
 
 function main(argv: string[]): number {
   const args = [...argv];
-  if (args.includes('--uji-kering')) return dryRun();
+  if (args.includes('--uji-kering')) return dryRun(args);
   const options: BenihOptions = {
     nama: flag(args, '--nama') ?? '',
     tajuk: flag(args, '--tajuk') ?? '',
@@ -81,7 +83,7 @@ function main(argv: string[]): number {
   };
   const target = args[0];
   if (!target) {
-    console.error('usage: node alat/benih/cli.ts <target> --nama N --tajuk T --sasaran S --domain D [--kit-ref R] | --uji-kering');
+    console.error('usage: node alat/benih/cli.ts <target> --nama N --tajuk T --sasaran S --domain D [--kit-ref R] | --uji-kering [--e2e] [--imej] [--keluar F]');
     return 2;
   }
   try {
