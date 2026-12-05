@@ -1,0 +1,71 @@
+/* Shell chrome. Every value is a token from tokens.css (provisional block until P1a measures the target). */
+.header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shell-gap);
+  height: var(--shell-header-h);
+  padding: 0 var(--shell-pad);
+  background: var(--shell-bg);
+  color: var(--shell-fg);
+  border-bottom: 1px solid var(--shell-line);
+}
+
+.wordmark {
+  font: var(--shell-wordmark-font);
+  letter-spacing: var(--shell-wordmark-tracking);
+}
+
+.main {
+  min-height: calc(100dvh - var(--shell-header-h));
+  background: var(--shell-bg);
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: var(--shell-icon-hit);
+  height: var(--shell-icon-hit);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--shell-muted);
+  cursor: pointer;
+}
+
+.iconButton:hover {
+  background: var(--shell-hover);
+}
+
+.iconButton:focus-visible,
+.menuItem:focus-visible {
+  outline: 2px solid var(--shell-focus);
+  outline-offset: 2px;
+}
+
+.menu {
+  min-width: var(--shell-menu-w);
+  padding: var(--shell-menu-pad) 0;
+  background: var(--shell-bg);
+  color: var(--shell-fg);
+  border-radius: var(--shell-menu-radius);
+  box-shadow: var(--shell-menu-shadow);
+}
+
+.menuItem {
+  padding: var(--shell-menu-item-pad);
+  font: var(--shell-menu-font);
+  cursor: pointer;
+  outline: none;
+}
+
+.menuItem[data-highlighted] {
+  background: var(--shell-hover);
+}
+
+.menuItem[data-disabled] {
+  color: var(--shell-muted);
+  cursor: default;
+}

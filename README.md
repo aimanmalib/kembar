@@ -6,7 +6,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a
 rehearsal for **Clone Hackathon** (haX.baby). It tests a full clone workflow
 (observe, build, compare, gate, deploy) before the finale target is revealed.
 
-- Live: https://kembar.sasateguh.com (first deploy pending)
+- Live: https://kembar.sasateguh.com (rehearsal shell: label, demo seed, settings menu with Reset demo)
 - Rehearsal tags: `latihan-72j` and `latihan-akhir` (not cut yet)
 
 ## Quick start
@@ -72,7 +72,18 @@ Not generated yet. This table will be produced by `npm run laporan` from
 
 ## Known gaps and limitations
 
-Everything: this is the scaffold. Gaps are listed here as features land.
+The deployed build is the rehearsal shell only: it seeds the ten demo notes
+and three labels into IndexedDB (`src/data/seed.json`) and offers Reset demo,
+but the notes grid, drawer and editor are not built yet. Shell colours and
+sizes are provisional until they are measured from the reference captures.
+
+## Deploy
+
+`bash deploy/deploy.sh` builds `git archive HEAD` into an nginx image that
+holds only `dist/` (CSP `default-src 'self'`, `noindex`, SPA fallback), probes
+it without a network, swaps it in and checks the public URL.
+`--status` and `--undur` (roll back) are described in the script header and in
+[docs/decisions/0006-shell-seed-deploy.md](docs/decisions/0006-shell-seed-deploy.md).
 
 ## Stack
 

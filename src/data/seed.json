@@ -1,0 +1,20 @@
+{
+  "labels": ["Work", "Personal", "Health"],
+  "notes": [
+    { "title": "Groceries", "list": [["Milk", false], ["Eggs", true], ["Bread", false], ["Coffee", false]] },
+    { "title": "Trip to Penang", "text": "Book ferry. Pack charger. Try char kway teow at the hawker centre.", "pinned": true },
+    { "title": "Ideas", "text": "Weekend: fix bike, call grandma.", "labels": ["Personal"] },
+    { "title": "Reading list", "list": [["Atomic Habits", false], ["Deep Work", true]] },
+    {
+      "title": "Meeting notes",
+      "text": "Agenda: Q1 plan\nOwner: Sam\nBudget review on Friday\nShip v2 by March\nNext: hiring",
+      "labels": ["Work"],
+      "color": "yellow"
+    },
+    { "title": "Gym", "list": [["Squats", false], ["Push-ups", false], ["Run 3 km", false]], "labels": ["Health"], "color": "green" },
+    { "title": "Wi-Fi", "text": "Guest network: CafeGuest", "color": "blue" },
+    { "title": "Birthday", "text": "Buy cake for Sarah", "pinned": true, "reminder": { "inDays": 1, "time": "09:00" } },
+    { "title": "Quotes", "text": "Simple is better than complex.", "color": "purple" },
+    { "title": "Packing", "list": [["Passport", false], ["Adapter", false], ["Sunscreen", false]] }
+  ]
+}

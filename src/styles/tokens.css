@@ -1,7 +1,35 @@
 /*
- * Design tokens (PRD K4, K22). Intentionally empty in the scaffold.
- * Values are filled from measurements of the owner's manual reference
- * captures (docs/OBSERVATION.md) — never copied from the target's CSS (K6).
+ * Design tokens (PRD K4, K22). Target values are filled from measurements of
+ * the owner's manual reference captures (docs/OBSERVATION.md, P1a) — never
+ * copied from the target's CSS (K6).
+ *
+ * Provisional shell block (P0f): neutral values so the empty shell renders
+ * before P1a. Each --shell-* token is re-pointed at a measured value in P1a.
  */
 :root {
+  --shell-bg: #ffffff;
+  --shell-fg: #202124;
+  --shell-muted: #5f6368;
+  --shell-line: #e0e0e0;
+  --shell-hover: rgb(0 0 0 / 0.06);
+  --shell-focus: #1a73e8;
+  --shell-header-h: 64px;
+  --shell-pad: 16px;
+  --shell-gap: 16px;
+  --shell-icon-hit: 48px;
+  --shell-wordmark-font: 400 22px/1.2 system-ui, sans-serif;
+  --shell-wordmark-tracking: 0;
+  --shell-menu-w: 180px;
+  --shell-menu-pad: 6px;
+  --shell-menu-radius: 4px;
+  --shell-menu-shadow: 0 1px 2px 0 rgb(60 64 67 / 0.3), 0 2px 6px 2px rgb(60 64 67 / 0.15);
+  --shell-menu-item-pad: 10px 16px;
+  --shell-menu-font: 400 14px/1.4 system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--shell-bg);
+  color: var(--shell-fg);
 }

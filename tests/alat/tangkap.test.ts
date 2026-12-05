@@ -45,7 +45,8 @@ describe('host allowlist (clean room, K6)', () => {
     const res = spawnSync(process.execPath, ['alat/tangkap/cli.ts', 'https://example.com'], { encoding: 'utf8', env });
     expect(res.status).toBe(2);
     expect(res.stderr).toMatch(/refused/);
-  });
+    // A cold Node start that imports Playwright can pass 5 s while other suites build in parallel.
+  }, 30_000);
 });
 
 describe('planShots', () => {

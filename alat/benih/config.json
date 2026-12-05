@@ -9,6 +9,8 @@
     "LICENSE",
     "scripts/gerbang-ujian.sh",
     "alat/gerbang",
+    "alat/headers",
+    "src/label",
     "alat/pariti",
     "alat/shotlist",
     "alat/tangkap",
