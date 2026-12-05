@@ -39,6 +39,16 @@ screenshots are never committed. Details:
 [docs/decisions/0002-clean-room.md](docs/decisions/0002-clean-room.md).
 The observation log (`docs/OBSERVATION.md`) is added when observation starts.
 
+## Clone kit
+
+Reusable tools for any clone target, in `alat/`:
+
+- `npm run pariti -- validate|score|import|board` — parity checklist
+  (`alat/pariti/latihan.json`, 46 items), weighted score and a static HTML
+  board. Scoring rule: [docs/decisions/0003-parity-kit.md](docs/decisions/0003-parity-kit.md).
+- `npm run shotlist` — turns the checklist into a named list of manual
+  captures (Telegram text plus a Markdown table kept out of git).
+
 ## Parity report
 
 Not generated yet. This table will be produced by `npm run laporan` from

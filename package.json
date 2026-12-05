@@ -14,7 +14,9 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "laporan": "node scripts/laporan.mjs"
+    "laporan": "node scripts/laporan.mjs",
+    "pariti": "node alat/pariti/cli.ts",
+    "shotlist": "node alat/shotlist/cli.ts"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.4.2",

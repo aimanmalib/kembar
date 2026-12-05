@@ -1,0 +1,739 @@
+{
+  "versi": 1,
+  "sumber": "PRD §6.3 rehearsal parity list (Google Keep web)",
+  "items": [
+    {
+      "id": "V01",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Header: height, search bar, icons",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V02",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Side drawer closed and open, active pill",
+      "viewport": [
+        "desktop"
+      ],
+      "keadaan": [
+        "closed",
+        "open"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V03",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Composer closed and open",
+      "viewport": [
+        "desktop"
+      ],
+      "keadaan": [
+        "closed",
+        "open"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V04",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Note card: width, padding, radius, border or shadow, title and body, line clamping",
+      "viewport": [
+        "desktop"
+      ],
+      "keadaan": [
+        "default",
+        "hover"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V05",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Masonry grid: column count by width, gaps, PINNED and OTHERS sections",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V06",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "List view",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V07",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Editor modal with the \"Edited …\" footer",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V08",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Colour palette and note colours, light and dark",
+      "viewport": [
+        "desktop"
+      ],
+      "keadaan": [
+        "palette-open",
+        "colours-light",
+        "colours-dark"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V09",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Menus and popovers",
+      "viewport": [
+        "desktop"
+      ],
+      "keadaan": [
+        "more-menu",
+        "label-picker"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V10",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Dialogs: Edit labels, delete forever",
+      "viewport": [
+        "desktop"
+      ],
+      "keadaan": [
+        "edit-labels",
+        "delete-forever"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V11",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Search page and filter chips",
+      "viewport": [
+        "desktop"
+      ],
+      "keadaan": [
+        "empty",
+        "results"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V12",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Archive, Trash and label views with empty states",
+      "viewport": [
+        "desktop"
+      ],
+      "keadaan": [
+        "archive",
+        "archive-empty",
+        "trash",
+        "label-empty"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V13",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Dark theme",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V14",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "390 px: header, drawer, two columns, full-screen editor, composer",
+      "viewport": [
+        "mobile"
+      ],
+      "keadaan": [
+        "grid",
+        "drawer-open",
+        "editor",
+        "composer-open",
+        "search"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "V15",
+      "kategori": "V",
+      "berat": 1,
+      "keterangan": "Toast",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W01",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Create a note: click outside saves, empty note is discarded",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W02",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Checklist: add, tick, checked section, reorder by drag and keyboard",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W03",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Edit in the modal and the \"Edited\" time updates",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W04",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Pin and unpin",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W05",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Note colour",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W06",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Labels: create, rename, delete, add and remove (search and create from the picker), label view",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W07",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Text search, type/label/colour chips, no-results state",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W08",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Archive and unarchive",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W09",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Trash: restore, delete forever, empty trash (confirmed), 7-day date",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W10",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Undo and redo: Undo toast, Ctrl+Z and Ctrl+Shift+Z in the editor, operation log",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W11",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Multi-select and bulk actions",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W12",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Reminders: pick date and time, chip on the card, Reminders view",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W13",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Grid/list layout and theme persist",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W14",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Data persists after reload and syncs across two tabs",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "W15",
+      "kategori": "W",
+      "berat": 1,
+      "keterangan": "Make a copy; show and hide checkboxes",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "M01",
+      "kategori": "M",
+      "berat": 1,
+      "keterangan": "Card to modal FLIP open and close, cross-fade under reduced motion",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "M02",
+      "kategori": "M",
+      "berat": 1,
+      "keterangan": "Composer expand and collapse",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "M03",
+      "kategori": "M",
+      "berat": 1,
+      "keterangan": "Hover toolbar with an equivalent focus-visible state",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "M04",
+      "kategori": "M",
+      "berat": 1,
+      "keterangan": "Drawer: hover on desktop, slide on mobile",
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "M05",
+      "kategori": "M",
+      "berat": 1,
+      "keterangan": "Masonry reflow when adding, removing or pinning",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "M06",
+      "kategori": "M",
+      "berat": 1,
+      "keterangan": "Toast enter and exit",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "M07",
+      "kategori": "M",
+      "berat": 1,
+      "keterangan": "Keyboard shortcuts from the official Google Keep help page list",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "M08",
+      "kategori": "M",
+      "berat": 1,
+      "keterangan": "Modal focus trap and focus return; roving focus in the grid",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "M09",
+      "kategori": "M",
+      "berat": 1,
+      "keterangan": "Drag to reorder notes: indicator and keyboard alternative",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "M10",
+      "kategori": "M",
+      "berat": 1,
+      "keterangan": "Every transition respects reduced motion",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "C01",
+      "kategori": "C",
+      "berat": 1,
+      "keterangan": "Zero console errors and warnings across all e2e runs (Chromium and WebKit)",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "C02",
+      "kategori": "C",
+      "berat": 1,
+      "keterangan": "Zero serious or critical axe violations on every view",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "C03",
+      "kategori": "C",
+      "berat": 1,
+      "keterangan": "README covers the K15 sections",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "C04",
+      "kategori": "C",
+      "berat": 1,
+      "keterangan": "Small, meaningful commits",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "C05",
+      "kategori": "C",
+      "berat": 1,
+      "keterangan": "Loading skeleton while IndexedDB opens; error banner and memory mode when IndexedDB is unavailable",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    },
+    {
+      "id": "C06",
+      "kategori": "C",
+      "berat": 1,
+      "keterangan": "Unit tests for the store and operation log, and an e2e test for every W item",
+      "viewport": [
+        "desktop"
+      ],
+      "status": "todo",
+      "bukti": {
+        "e2e": [],
+        "kita": [],
+        "rujukan": []
+      }
+    }
+  ]
+}

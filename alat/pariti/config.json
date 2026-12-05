@@ -1,0 +1,27 @@
+{
+  "categories": {
+    "V": { "name": "Visual", "weight": 35 },
+    "W": { "name": "Workflow", "weight": 25 },
+    "M": { "name": "Motion and input", "weight": 25 },
+    "C": { "name": "Code quality", "weight": 15 }
+  },
+  "viewports": {
+    "desktop": { "width": 1440, "height": 900, "dpr": 1, "label": "Desktop 1440 x 900" },
+    "mobile": { "width": 390, "height": 844, "dpr": 3, "label": "Mobile 390 x 844" }
+  },
+  "statuses": ["todo", "pass", "fail"],
+  "defaultState": "default",
+  "board": {
+    "title": "Parity board",
+    "colors": {
+      "background": "#fffcf6",
+      "text": "#181818",
+      "border": "#e3e1db",
+      "accent": "#ff2f00",
+      "pass": "#1d7a46",
+      "fail": "#b42318",
+      "todo": "#5f5b53",
+      "uncounted": "#8a857c"
+    }
+  }
+}

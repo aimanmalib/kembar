@@ -1,0 +1,10 @@
+{
+  "prefix": "clone-keep",
+  "categories": ["V", "W", "M"],
+  "recordingCategories": ["M"],
+  "imageExtension": "png",
+  "recordingExtension": "mp4",
+  "maxShots": 40,
+  "telegramMaxChars": 3500,
+  "markdownOut": "dalaman/SENARAI-TANGKAP.md"
+}
