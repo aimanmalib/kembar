@@ -34,7 +34,9 @@ export function assertPrivate(root: string, target: string, what: string, git: G
   if (git(root, ['rev-parse', '--is-inside-work-tree']).status !== 0) {
     throw new Error(`sebelah: ${what} ${target} is inside ${root}, which is not a git work tree — keep it outside the repo (K6)`);
   }
-  if (rel === '.' || git(root, ['check-ignore', '-q', '--', rel]).status !== 0) {
+  // Ask about `rel/`: a directory-only pattern such as `laporan/sebelah/` does not
+  // match a folder that does not exist yet unless the path says it is a folder.
+  if (rel === '.' || git(root, ['check-ignore', '-q', '--', `${rel}/`]).status !== 0) {
     throw new Error(`sebelah: ${what} ${target} is inside the repo and not ignored by git — use a git-ignored folder such as dalaman/rujukan/ (K6)`);
   }
   if (git(root, ['ls-files', '--', rel]).stdout.trim() !== '') {

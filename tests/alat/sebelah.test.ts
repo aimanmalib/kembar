@@ -108,6 +108,17 @@ describe('reference folder guard (K6)', () => {
     expect(() => assertPrivate(root, join(root, 'dalaman/rujukan'), 'reference folder')).not.toThrow();
     expect(() => assertPrivate(root, join(root, 'publik'), 'reference folder')).toThrow(/not ignored/);
   });
+
+  it("accepts this repo's default output folders before they exist (directory-only .gitignore patterns)", () => {
+    const root = mk();
+    const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
+    spawnSync('git', ['-C', root, 'init', '-q'], { env });
+    writeFileSync(join(root, '.gitignore'), readFileSync('.gitignore', 'utf8'));
+    const video = JSON.parse(readFileSync('alat/video/config.json', 'utf8')) as { outDir: string };
+    for (const outDir of [config.outDir, video.outDir, config.oursDir]) {
+      expect(() => assertPrivate(root, join(root, outDir), 'output folder'), outDir).not.toThrow();
+    }
+  });
 });
 
 describe('sebelah CLI', () => {
