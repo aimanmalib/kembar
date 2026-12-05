@@ -1,4 +1,4 @@
-import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
+import { checkA11y, expect, expectReducedMotion, test } from '../alat/gerbang/fixture.ts';
 import label from '../src/data/label.json' with { type: 'json' };
 
 test('shell shows the K8 label, title suffix and noindex with a clean console under the production CSP', async ({ page }, testInfo) => {
@@ -22,4 +22,10 @@ test('the label pill stays fixed bottom-left after scrolling and never takes cli
   expect(box && vp && box.x < vp.width / 2 && box.y + box.height <= vp.height && box.y > vp.height / 2).toBe(true);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('kit snapshots under the production CSP do not count as app console errors', async ({ page }, testInfo) => {
+  await page.goto('/');
+  await expect(page.getByTestId('app-shell')).toHaveAttribute('data-status', 'ready');
+  await expectReducedMotion(page, testInfo, 'app shell');
 });

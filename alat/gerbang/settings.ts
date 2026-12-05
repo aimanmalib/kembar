@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 
 export interface GateConfig {
-  console: { failTypes: string[]; pageErrors: boolean };
+  console: { failTypes: string[]; pageErrors: boolean; toolScreenshotNoise: string };
   axe: { failImpacts: string[]; tags: string[] };
   keyboard: { maxTabs: number };
   reducedMotion: { maxRunningMs: number };

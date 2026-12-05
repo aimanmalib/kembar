@@ -26,7 +26,11 @@ observation slice starts.
 4. **Same headers in tests and production.** `alat/headers` reads the
    `add_header` lines of `deploy/headers.conf`; `vite preview` sends them, so
    every e2e run sees the production CSP and the console guard catches CSP
-   violations. The finale seed copies `alat/headers` too.
+   violations. The finale seed copies `alat/headers` too. WebKit's
+   Playwright screenshot injects its own `<style>`, which this CSP refuses
+   with one console error; `toolScreenshot` in `alat/gerbang/console.ts`
+   ignores that exact message (`gate.console.toolScreenshotNoise`) only while
+   a kit screenshot runs on that page.
 5. **Deploy.** `deploy/deploy.sh` builds `git archive HEAD` with
    `~/bin/bina-imej.sh`, probes the image without a network, swaps the
    container (`--cpus 0.5`, read-only root, labels `entri=2027-clone-hackathon`

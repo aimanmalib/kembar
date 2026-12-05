@@ -1,7 +1,8 @@
 {
   "console": {
     "failTypes": ["error", "warning"],
-    "pageErrors": true
+    "pageErrors": true,
+    "toolScreenshotNoise": "^Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' appears in neither the style-src directive nor the default-src directive of the Content Security Policy\\.$"
   },
   "axe": {
     "failImpacts": ["serious", "critical"],

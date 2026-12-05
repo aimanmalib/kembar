@@ -4,6 +4,7 @@
 
 import { expect } from '@playwright/test';
 import type { Page, TestInfo } from '@playwright/test';
+import { toolScreenshot } from './console.ts';
 import { gate } from './settings.ts';
 
 /** Presses Tab up to `max` times and returns a readable name for each focused element. */
@@ -49,7 +50,7 @@ export async function expectReducedMotion(page: Page, testInfo: TestInfo, name: 
       })
       .map((a) => (a as CSSAnimation).animationName ?? (a as CSSTransition).transitionProperty ?? 'animation');
   }, gate.reducedMotion.maxRunningMs);
-  await testInfo.attach(`reduced-motion-${name}`, { body: await page.screenshot(), contentType: 'image/png' });
+  await testInfo.attach(`reduced-motion-${name}`, { body: await toolScreenshot(page), contentType: 'image/png' });
   if (moving.length > 0) throw new Error(`reduced motion ${name}: still animating [${moving.join(', ')}]`);
 }
 

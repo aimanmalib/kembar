@@ -47,7 +47,7 @@ status() {
   echo "live     : $(label "$NAME" sasateguh.tag) ($(docker inspect -f '{{.State.Health.Status}}' "$NAME" 2>/dev/null || echo absent))"
   echo "current  : $(cat deploy/CURRENT_TAG 2>/dev/null || echo -)"
   echo "previous : $(cat deploy/PREVIOUS_TAG 2>/dev/null || echo -) (holder: $(label "$HOLDER" sasateguh.tag))"
-  echo "public   : $URL → $(curl -s -m 15 -o /dev/null -w '%{http_code}' "$URL" || echo 000)"
+  echo "public   : $URL → $(curl -s -m 15 -o /dev/null -w '%{http_code}' "$URL" || true)"
 }
 
 wait_healthy() {  # $1 = container
@@ -81,7 +81,7 @@ run_container() {  # $1 = tag
 verify_public() {
   local i code
   for i in $(seq "$PUBLIC_TRIES"); do
-    code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$URL" || echo 000)
+    code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$URL" || true)
     echo "  [$i] $URL → $code"
     [ "$code" = 200 ] && return 0
     sleep 10
