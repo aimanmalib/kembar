@@ -8,10 +8,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, devices, webkit } from '@playwright/test';
-import type { Browser, BrowserContext, Page } from '@playwright/test';
+import type { Browser, BrowserContext } from '@playwright/test';
 import { DEFAULT_DOC, loadConfig, loadDoc } from '../pariti/io.ts';
 import { assertAllowed, planShots } from './plan.ts';
-import type { CaptureConfig, Shot, Step } from './plan.ts';
+import type { CaptureConfig, Shot } from './plan.ts';
+import { blockForeignHosts, runStep } from './steps.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..');
@@ -21,12 +22,6 @@ function flag(args: string[], name: string): string | undefined {
   if (at === -1) return undefined;
   const [, value] = args.splice(at, 2);
   return value;
-}
-
-async function runStep(page: Page, step: Step): Promise<void> {
-  if ('klik' in step) await page.click(step.klik);
-  else if ('tekan' in step) await page.keyboard.press(step.tekan);
-  else await page.waitForSelector(step.tunggu);
 }
 
 async function main(argv: string[]): Promise<number> {
@@ -64,16 +59,7 @@ async function main(argv: string[]): Promise<number> {
         ? { ...devices[spec.device] }
         : { viewport: { width: size.width, height: size.height }, deviceScaleFactor: size.dpr };
       const context: BrowserContext = await browser.newContext(options);
-      await context.route('**/*', (route) => {
-        const url = route.request().url();
-        if (url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
-        try {
-          assertAllowed(url, config);
-          return route.continue();
-        } catch {
-          return route.abort('blockedbyclient');
-        }
-      });
+      await blockForeignHosts(context, config);
       for (const shot of shots.filter((s) => s.viewport === viewport)) {
         if (shot.skip) continue;
         const page = await context.newPage();

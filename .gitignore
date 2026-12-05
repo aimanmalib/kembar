@@ -15,3 +15,4 @@ playwright-report/
 .env.*
 node_modules/.tmp/
 laporan/kita/
+laporan/video/

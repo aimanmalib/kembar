@@ -1,0 +1,19 @@
+{
+  "outDir": "laporan/video",
+  "durationMin": 55,
+  "durationMax": 60,
+  "phases": {
+    "desktop": { "engine": "chromium", "viewport": { "width": 1920, "height": 1080 }, "deviceScaleFactor": 1 },
+    "mobile": { "engine": "webkit", "device": "iPhone 13", "viewport": { "width": 390, "height": 844 } }
+  },
+  "scenes": [
+    { "id": "buka", "phase": "desktop", "path": "/", "seconds": 6, "sari": "Kembar: a clean-room study of a notes app.", "steps": [] },
+    { "id": "grid", "phase": "desktop", "path": "/", "seconds": 8, "sari": "Pinned and other notes in a responsive masonry grid.", "steps": [] },
+    { "id": "cipta", "phase": "desktop", "path": "/", "seconds": 9, "sari": "Take a note, add a checklist, pick a colour.", "steps": [] },
+    { "id": "susun", "phase": "desktop", "path": "/", "seconds": 8, "sari": "Labels, search, archive and trash, with undo.", "steps": [] },
+    { "id": "papan", "phase": "desktop", "path": "/", "seconds": 7, "sari": "Every action works from the keyboard.", "steps": [] },
+    { "id": "telefon", "phase": "mobile", "path": "/", "seconds": 9, "sari": "The same notes at 390 pixels, two columns.", "steps": [] },
+    { "id": "simpan", "phase": "mobile", "path": "/", "seconds": 6, "sari": "Saved in the browser, synced across tabs.", "steps": [] },
+    { "id": "tutup", "phase": "mobile", "path": "/", "seconds": 5, "sari": "Kembar. Clone Hackathon rehearsal.", "steps": [] }
+  ]
+}
