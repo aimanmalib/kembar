@@ -34,7 +34,7 @@ function slug(value: string): string {
 
 export function buildShots(doc: ParityDoc, parity: ParityConfig, config: ShotlistConfig): Shot[] {
   const shots: Shot[] = [];
-  for (const item of doc.items) {
+  for (const item of doc.item) {
     if (!config.categories.includes(item.kategori)) continue;
     const recording = config.recordingCategories.includes(item.kategori);
     const ext = recording ? config.recordingExtension : config.imageExtension;

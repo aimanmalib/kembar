@@ -48,7 +48,7 @@ function main(argv: string[]): number {
         return 2;
       }
       const items = importText(readFileSync(file, 'utf8'), config, viewport ? { viewport: viewport.split(',') } : {});
-      console.log(JSON.stringify({ versi: 1, sumber: source ?? file, items }, null, 2));
+      console.log(JSON.stringify({ versi: 1, sumber: source ?? file, item: items }, null, 2));
       return items.length > 0 ? 0 : 1;
     }
     case 'board': {

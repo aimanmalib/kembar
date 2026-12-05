@@ -42,7 +42,7 @@ export function renderBoard(doc: ParityDoc, config: ParityConfig, generatedAt: s
     )
     .join('');
 
-  const rows = doc.items
+  const rows = doc.item
     .map((item) => {
       const state = itemState(item);
       return (

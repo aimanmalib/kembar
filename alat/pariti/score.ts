@@ -52,7 +52,7 @@ function round1(value: number): number {
 
 export function score(doc: ParityDoc, config: ParityConfig): ParityScore {
   const categories: CategoryScore[] = Object.entries(config.categories).map(([id, c]) => {
-    const items = doc.items.filter((i) => i.kategori === id);
+    const items = doc.item.filter((i) => i.kategori === id);
     const counted = items.filter(isCounted);
     const passed = counted.filter(isPassed);
     const countedWeight = counted.reduce((sum, i) => sum + i.berat, 0);
@@ -79,9 +79,9 @@ export function score(doc: ParityDoc, config: ParityConfig): ParityScore {
     categories,
     percent: measuredWeight > 0 ? round1((weighted / measuredWeight) * 100) : null,
     coverage: totalWeight > 0 ? round1((measuredWeight / totalWeight) * 100) : 0,
-    items: doc.items.length,
-    counted: doc.items.filter(isCounted).length,
-    passed: doc.items.filter(isPassed).length,
-    unproven: doc.items.filter((i) => i.status === 'pass' && !hasFullEvidence(i)).map((i) => i.id),
+    items: doc.item.length,
+    counted: doc.item.filter(isCounted).length,
+    passed: doc.item.filter(isPassed).length,
+    unproven: doc.item.filter((i) => i.status === 'pass' && !hasFullEvidence(i)).map((i) => i.id),
   };
 }

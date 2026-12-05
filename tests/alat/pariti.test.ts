@@ -23,7 +23,7 @@ function item(id: string, over: Partial<ParityItem> = {}): ParityItem {
 }
 
 const full = { e2e: ['spec > test'], kita: ['kita.png'], rujukan: ['D01'] };
-const doc = (items: ParityItem[]): ParityDoc => ({ versi: 1, sumber: 'test', items });
+const doc = (items: ParityItem[]): ParityDoc => ({ versi: 1, sumber: 'test', item: items });
 
 describe('category weights', () => {
   it('are 35/25/25/15 for V/W/M/C', () => {
@@ -115,7 +115,7 @@ describe('validate', () => {
 
   it('rejects non-objects and missing items', () => {
     expect(validate(null, config)).toEqual(['document is not an object']);
-    expect(validate({ versi: 1, sumber: 'x' }, config)).toContain('items must be an array');
+    expect(validate({ versi: 1, sumber: 'x' }, config)).toContain('item must be an array');
   });
 });
 
@@ -129,7 +129,7 @@ describe('latihan.json', () => {
   it('holds exactly the 46 PRD §6.3 items with IDs V01–V15, W01–W15, M01–M10, C01–C06', () => {
     const range = (p: string, n: number) => Array.from({ length: n }, (_, i) => `${p}${String(i + 1).padStart(2, '0')}`);
     const expected = [...range('V', 15), ...range('W', 15), ...range('M', 10), ...range('C', 6)];
-    expect(rehearsal?.items.map((i) => i.id)).toEqual(expected);
+    expect(rehearsal?.item.map((i) => i.id)).toEqual(expected);
   });
 });
 
@@ -168,10 +168,10 @@ describe('importText', () => {
 
   it('round-trips the rehearsal descriptions', () => {
     const { doc: rehearsal } = loadDoc(DEFAULT_DOC, config);
-    const text = (rehearsal?.items ?? []).map((i) => `${i.id}: ${i.keterangan}`).join('\n');
+    const text = (rehearsal?.item ?? []).map((i) => `${i.id}: ${i.keterangan}`).join('\n');
     const items = importText(text, config);
     expect(items).toHaveLength(46);
-    expect(items.map((i) => i.keterangan)).toEqual(rehearsal?.items.map((i) => i.keterangan.replace(/[.]+$/, '')));
+    expect(items.map((i) => i.keterangan)).toEqual(rehearsal?.item.map((i) => i.keterangan.replace(/[.]+$/, '')));
   });
 });
 

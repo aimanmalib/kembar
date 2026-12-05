@@ -50,7 +50,7 @@ export interface ParityItem {
 export interface ParityDoc {
   versi: number;
   sumber: string;
-  items: ParityItem[];
+  item: ParityItem[];
 }
 
 const ID_RE = /^([A-Z])(\d{2})$/;
@@ -66,11 +66,11 @@ export function validate(doc: unknown, config: ParityConfig): string[] {
   const d = doc as Partial<ParityDoc>;
   if (typeof d.versi !== 'number') errors.push('versi must be a number');
   if (typeof d.sumber !== 'string' || d.sumber.trim() === '') errors.push('sumber must be a non-empty string');
-  if (!Array.isArray(d.items)) return [...errors, 'items must be an array'];
+  if (!Array.isArray(d.item)) return [...errors, 'item must be an array'];
 
   const seen = new Set<string>();
-  d.items.forEach((raw, index) => {
-    const where = `items[${index}]`;
+  d.item.forEach((raw, index) => {
+    const where = `item[${index}]`;
     if (typeof raw !== 'object' || raw === null) {
       errors.push(`${where} is not an object`);
       return;

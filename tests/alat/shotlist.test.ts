@@ -23,7 +23,7 @@ function item(id: string, over: Partial<ParityItem> = {}): ParityItem {
     ...over,
   };
 }
-const doc = (items: ParityItem[]): ParityDoc => ({ versi: 1, sumber: 'test', items });
+const doc = (items: ParityItem[]): ParityDoc => ({ versi: 1, sumber: 'test', item: items });
 
 describe('buildShots', () => {
   it('makes one shot per viewport and state, with stable names', () => {
