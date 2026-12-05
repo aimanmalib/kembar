@@ -4,28 +4,31 @@
 #   bash deploy/deploy.sh --status   live tag, previous tag, holder, public status
 #   bash deploy/deploy.sh --undur    go back to the image in deploy/PREVIOUS_TAG
 #   bash deploy/deploy.sh --pegang   (re)create the stopped holder for the previous image
-# Host values come from dalaman/pasang/hos.env when present (git-ignored); the defaults below apply without it.
-# The rollback image is held by the stopped container kembar-pegang-undur and by the hourly host job
-# (~/ops/depot/pegang-undur.conf line `kembar kembar`). Only old kembar tags are ever removed.
+# Site values (name, host, entry labels) come from deploy/site.env; host overrides from dalaman/pasang/hos.env
+# when present (git-ignored). The rollback image is held by the stopped container <name>-pegang-undur and by
+# the hourly host job (~/ops/depot/pegang-undur.conf line `<name> <name>`). Only old tags of <name> are removed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # shellcheck disable=SC1091
+. deploy/site.env
+# shellcheck disable=SC1091
 [ -f dalaman/pasang/hos.env ] && . dalaman/pasang/hos.env
+: "${SITE_NAME:?deploy/site.env}" "${SITE_HOST:?deploy/site.env}" "${SITE_ENTRI:?deploy/site.env}" "${SITE_ENTRI_TAMAT:?deploy/site.env}"
 
-NAME=kembar
-HOLDER=kembar-pegang-undur
-HOST_NAME="${KEMBAR_HOST:-kembar.sasateguh.com}"
+NAME=$SITE_NAME
+HOLDER=$NAME-pegang-undur
+HOST_NAME=$SITE_HOST
 URL="https://$HOST_NAME/"
-ROUTE_SRC=deploy/kembar.traefik.yaml
-ROUTE_DST=coolify-proxy:/traefik/dynamic/kembar.yaml
+ROUTE_SRC=deploy/$NAME.traefik.yaml
+ROUTE_DST=coolify-proxy:/traefik/dynamic/$NAME.yaml
 MIN_FREE_GB="${MIN_FREE_GB:-20}"
-CPUS="${KEMBAR_CPUS:-0.5}"
-MEMORY="${KEMBAR_MEMORY:-64m}"
+CPUS="${SITE_CPUS:-0.5}"
+MEMORY="${SITE_MEMORY:-64m}"
 HEALTH_WAIT_S="${HEALTH_WAIT_S:-60}"
 PUBLIC_TRIES="${PUBLIC_TRIES:-6}"     # a fresh route needs >= 3 x 10 s before it counts as failed
 KEEP_TAGS="${KEEP_TAGS:-3}"
-LABELS=(--label sasateguh.projek=kembar --label entri=2027-clone-hackathon --label entri.tamat=kekal)
+LABELS=(--label "sasateguh.projek=$NAME" --label "entri=$SITE_ENTRI" --label "entri.tamat=$SITE_ENTRI_TAMAT")
 RUN_FS=(--read-only --tmpfs /var/cache/nginx:size=8m --tmpfs /var/run:size=1m --tmpfs /tmp:size=8m)
 
 fail() { echo "deploy FAILED: $*" >&2; exit 1; }
@@ -121,13 +124,13 @@ prune_old() {
 }
 
 deploy() {
-  if docker inspect "$NAME" >/dev/null 2>&1 && [ "$(label "$NAME" sasateguh.projek)" != kembar ]; then
+  if docker inspect "$NAME" >/dev/null 2>&1 && [ "$(label "$NAME" sasateguh.projek)" != "$NAME" ]; then
     fail "a container named $NAME exists and is not ours"
   fi
   local free tag live
   free=$(df -BG --output=avail / | tail -1 | tr -dc 0-9)
   [ "$free" -ge "$MIN_FREE_GB" ] || fail "only ${free} GB free on / (need $MIN_FREE_GB)"
-  [ -z "$(git status --porcelain -- src public index.html package.json package-lock.json deploy/Dockerfile deploy/nginx.conf deploy/headers.conf)" ] ||
+  [ -z "$(git status --porcelain -- src public index.html package.json package-lock.json deploy/Dockerfile deploy/nginx.conf deploy/headers.conf deploy/site.env)" ] ||
     echo "WARNING: uncommitted changes are NOT shipped (build uses git archive HEAD)" >&2
   tag="$(git rev-parse --short=12 HEAD)"
 

@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { labelFor, planProject, validateOptions, writeProject } from '../../alat/benih/benih.ts';
 import { checkProject, generate, loadBenihConfig, SAMPLE } from '../../alat/benih/cli.ts';
+import { parseSiteEnv, traefikRoute } from '../../alat/benih/deploy.ts';
 
 const ROOT = resolve('.');
 const config = loadBenihConfig();
@@ -60,6 +61,27 @@ describe('finale project plan', () => {
     expect(plan.has('alat/benih/cli.ts')).toBe(false);
     expect(JSON.parse(text('alat/pariti/config.json')).doc).toBe(config.parityDoc);
     expect(JSON.parse(text(`alat/pariti/${config.parityDoc}`)).item).toEqual([]);
+  });
+
+  it('ships a working deploy: site-agnostic deploy.sh, finale site.env and route (K5)', () => {
+    const kitSite = parseSiteEnv(readFileSync('deploy/site.env', 'utf8'));
+    // The kit's own route is the generator's output, so the finale route is the same shape.
+    expect(readFileSync(`deploy/${kitSite.SITE_NAME}.traefik.yaml`, 'utf8')).toBe(traefikRoute(kitSite.SITE_NAME, kitSite.SITE_HOST));
+    const deploy = plan.get('deploy/deploy.sh');
+    expect(deploy?.mode).toBe(0o755);
+    expect(deploy?.content).not.toContain(kitSite.SITE_NAME);
+    expect(deploy?.content).not.toContain(kitSite.SITE_HOST);
+    const site = parseSiteEnv(text('deploy/site.env'));
+    expect(site).toEqual({ ...kitSite, SITE_NAME: SAMPLE.nama, SITE_HOST: SAMPLE.domain });
+    const route = text(`deploy/${SAMPLE.nama}.traefik.yaml`);
+    expect(route).toContain(`rule: Host(\`${SAMPLE.domain}\`)`);
+    expect(route).toContain(`- url: http://${SAMPLE.nama}:80`);
+    expect(route).not.toContain(kitSite.SITE_HOST);
+    expect(text('.gitignore').split('\n')).toContain('deploy/CURRENT_TAG');
+  });
+
+  it('rejects a site.env with a missing value', () => {
+    expect(() => parseSiteEnv('SITE_NAME=x\nSITE_HOST=x.example.com\n')).toThrow(/SITE_ENTRI/);
   });
 
   it('allows captures of local hosts and the finale domain only (K6)', () => {

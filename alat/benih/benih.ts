@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { dirname, join, relative } from 'node:path';
 import { insideRoot } from '../sebelah/guard.ts';
 import type { DryRunConfig } from './kering.ts';
+import { parseSiteEnv, siteEnv, siteEnvHeader, traefikRoute } from './deploy.ts';
 
 export interface BenihConfig {
   copy: string[];
@@ -93,6 +94,11 @@ export function planProject(kitRoot: string, templateDir: string, o: BenihOption
   const tangkap = JSON.parse(readFileSync(join(kitRoot, 'alat/tangkap/config.json'), 'utf8')) as { allowedHosts: string[] };
   const local = tangkap.allowedHosts.filter((h) => h === 'localhost' || h === '127.0.0.1');
   add('alat/tangkap/config.json', json({ ...tangkap, allowedHosts: [...local, o.domain], items: {} }));
+
+  // Deploy: the kit's site-agnostic deploy.sh (config.copy) reads these; same entry labels as the kit.
+  const kitSite = readFileSync(join(kitRoot, 'deploy/site.env'), 'utf8');
+  add('deploy/site.env', siteEnv(siteEnvHeader(kitSite), { ...parseSiteEnv(kitSite), SITE_NAME: o.nama, SITE_HOST: o.domain }));
+  add(`deploy/${o.nama}.traefik.yaml`, traefikRoute(o.nama, o.domain));
 
   // package.json + lock: same dependency set as the kit, so `npm ci` installs the locked versions.
   const pkg = JSON.parse(readFileSync(join(kitRoot, 'package.json'), 'utf8')) as Record<string, unknown> & { scripts: Record<string, string> };

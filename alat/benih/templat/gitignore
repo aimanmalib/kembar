@@ -15,3 +15,8 @@ test-results/
 playwright-report/
 .env
 .env.*
+
+# Deploy state written by deploy/deploy.sh (host-only)
+deploy/CURRENT_TAG
+deploy/PREVIOUS_TAG
+deploy/FAILED_TAG

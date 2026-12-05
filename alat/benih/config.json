@@ -8,6 +8,7 @@
     "playwright.config.ts",
     "LICENSE",
     "scripts/gerbang-ujian.sh",
+    "deploy/deploy.sh",
     "alat/gerbang",
     "alat/headers",
     "src/label",
