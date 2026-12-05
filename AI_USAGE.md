@@ -1,0 +1,20 @@
+# AI usage
+
+This file lists the AI tools actually used to build this repository. It is
+updated when a new tool or model is used; it is not a template.
+
+| Tool | Model | Used for |
+|---|---|---|
+| Claude Code (Anthropic CLI agent) | Claude Opus 5.5 (`claude-opus-5-5`) | Planning, scaffolding, writing code, tests, docs and commits, run as an autopilot agent on the owner's server |
+
+How it is used:
+
+- The agent works in small slices from a written plan. Every slice must pass
+  type checking, unit tests and browser tests (Chromium and WebKit) before it
+  is committed.
+- The agent never opens the target product with an automated browser, never
+  downloads its files, and never reads other people's Keep clones. See
+  [docs/decisions/0002-clean-room.md](docs/decisions/0002-clean-room.md).
+- Reference screenshots are taken by hand by the owner and stay off git.
+
+The model list comes from the agent's session logs, not from memory.

@@ -2,4 +2,59 @@
 
 Clone Hackathon rehearsal · clean-room study of Google Keep · not affiliated with Google.
 
-Work in progress for **Clone Hackathon** (haX.baby). Setup guide, AI disclosure and parity report will appear here as the build lands.
+Kembar is a from-scratch rebuild of the Google Keep web app, made as a
+rehearsal for **Clone Hackathon** (haX.baby). It tests a full clone workflow
+(observe, build, compare, gate, deploy) before the finale target is revealed.
+
+- Live: https://kembar.sasateguh.com (first deploy pending)
+- Rehearsal tags: `latihan-72j` and `latihan-akhir` (not cut yet)
+
+## Quick start
+
+```sh
+npm ci && npm run dev
+```
+
+## Tests
+
+```sh
+npm run typecheck && npm test  # strict types + unit tests (Vitest)
+npm run test:e2e               # Chromium 1440 px + WebKit iPhone 13 (Playwright)
+```
+
+The full gate, `scripts/gerbang-ujian.sh`, runs all of the above plus a
+production build, and fails if no tests ran.
+
+## AI disclosure
+
+Built with Claude Code running Claude Opus 5.5. Full list and how it is used:
+[AI_USAGE.md](AI_USAGE.md).
+
+## Clean-room method
+
+No code, styles, fonts, icons or assets are taken from Google's servers, and
+no automated browser ever opens the target. Observation is limited to manual
+screenshots taken by the owner and public help pages read by hand. Those
+screenshots are never committed. Details:
+[docs/decisions/0002-clean-room.md](docs/decisions/0002-clean-room.md).
+The observation log (`docs/OBSERVATION.md`) is added when observation starts.
+
+## Parity report
+
+Not generated yet. This table will be produced by `npm run laporan` from
+`laporan/pariti.json`, never written by hand.
+
+## Known gaps and limitations
+
+Everything: this is the scaffold. Gaps are listed here as features land.
+
+## Stack
+
+Vite, React 19, TypeScript (strict), CSS Modules with design tokens, Radix UI
+primitives, Zustand, IndexedDB via `idb`, `motion`, React Router, Vitest and
+Playwright. Reasons: [docs/decisions/0001-stack.md](docs/decisions/0001-stack.md).
+
+## License
+
+MIT for our code. See [LICENSE](LICENSE). Google Keep is a trademark of
+Google LLC; this project is not affiliated with or endorsed by Google.

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Heavy gate (run on Depot CI after `npm ci`): typecheck -> unit -> build -> e2e.
+# Fails when any step fails, and when zero tests ran (no --passWithNoTests, no .only).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "== typecheck"; npm run typecheck
+echo "== unit"; npx vitest run --reporter=dot
+echo "== build"; npx vite build
+echo "== browsers"; npx playwright install --with-deps chromium webkit
+echo "== e2e"; CI=1 npx playwright test
+
+n=$(node -e 'const r=require("./test-results/e2e.json");let n=0;const w=s=>{for(const x of s.suites||[])w(x);for(const sp of s.specs||[])for(const t of sp.tests||[])n+=t.results.length?1:0};w(r);console.log(n)')
+[ "${n:-0}" -gt 0 ] || { echo "gerbang-ujian: 0 e2e tests ran"; exit 1; }
+echo "gerbang-ujian: OK ($n e2e test runs)"

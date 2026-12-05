@@ -1,0 +1,10 @@
+# PRD K5: only dist/ belongs in the image; reference captures never do.
+dalaman/
+node_modules/
+.git/
+laporan/
+test-results/
+playwright-report/
+.env
+.env.*
+*.md
