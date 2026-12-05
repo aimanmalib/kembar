@@ -1,0 +1,48 @@
+{
+  "versi": 1,
+  "dijana": "2026-12-05T17:29:54.369Z",
+  "C01": 0,
+  "C02": 0,
+  "e2e": {
+    "projects": {
+      "chromium-1440": {
+        "passed": 8,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "webkit-iphone13": {
+        "passed": 8,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    "passed": 16,
+    "total": 16,
+    "expectedFailures": 2,
+    "console": {
+      "errors": 0,
+      "warnings": 0,
+      "testsChecked": 14
+    },
+    "axe": {
+      "serious": 0,
+      "critical": 0,
+      "views": 4
+    }
+  },
+  "e2eSource": "test-results/e2e.json",
+  "komit": {
+    "count": 9,
+    "shallow": false,
+    "first": {
+      "sha": "aa9cb1487345e7d1f3c8415e85f7576670558f3c",
+      "date": "2026-12-02T19:01:56+00:00"
+    },
+    "last": {
+      "sha": "8020ee11c23c0a4073ffa44fa7e77f9e9aa1c325",
+      "date": "2026-12-05T17:29:26+00:00"
+    }
+  }
+}

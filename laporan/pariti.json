@@ -1,0 +1,57 @@
+{
+  "versi": 1,
+  "dijana": "2026-12-05T17:29:54.369Z",
+  "sumber": "alat/pariti/latihan.json",
+  "categories": [
+    {
+      "id": "V",
+      "name": "Visual",
+      "weight": 35,
+      "items": 15,
+      "counted": 0,
+      "passed": 0,
+      "countedWeight": 0,
+      "passedWeight": 0,
+      "ratio": null
+    },
+    {
+      "id": "W",
+      "name": "Workflow",
+      "weight": 25,
+      "items": 15,
+      "counted": 0,
+      "passed": 0,
+      "countedWeight": 0,
+      "passedWeight": 0,
+      "ratio": null
+    },
+    {
+      "id": "M",
+      "name": "Motion and input",
+      "weight": 25,
+      "items": 10,
+      "counted": 0,
+      "passed": 0,
+      "countedWeight": 0,
+      "passedWeight": 0,
+      "ratio": null
+    },
+    {
+      "id": "C",
+      "name": "Code quality",
+      "weight": 15,
+      "items": 6,
+      "counted": 0,
+      "passed": 0,
+      "countedWeight": 0,
+      "passedWeight": 0,
+      "ratio": null
+    }
+  ],
+  "percent": null,
+  "coverage": 0,
+  "items": 46,
+  "counted": 0,
+  "passed": 0,
+  "unproven": []
+}
