@@ -27,6 +27,10 @@ of the script inside the window was the weakest step of the runbook.
    unchanged and writes the finale `deploy/site.env` (finale name and domain,
    same entry labels) and `deploy/<name>.traefik.yaml`; the generated
    `.gitignore` excludes the host-only tag files.
+4. **Closing lock.** PRD §10 stops the finale project and locks deploys at
+   T+71:30, so nothing changes the site after the close. A host-only,
+   git-ignored file `deploy/KUNCI` makes `deploy.sh` refuse both a deploy and
+   a rollback (`--status` still works); removing the file is the undo.
 
 ## Consequences
 

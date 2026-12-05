@@ -1,4 +1,5 @@
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -78,6 +79,21 @@ describe('finale project plan', () => {
     expect(route).toContain(`- url: http://${SAMPLE.nama}:80`);
     expect(route).not.toContain(kitSite.SITE_HOST);
     expect(text('.gitignore').split('\n')).toContain('deploy/CURRENT_TAG');
+  });
+
+  it('refuses deploy and rollback while deploy/KUNCI exists (closing lock, PRD §10)', () => {
+    const dir = mk();
+    mkdirSync(join(dir, 'deploy'));
+    for (const f of ['deploy/deploy.sh', 'deploy/site.env']) writeFileSync(join(dir, f), text(f));
+    const run = (...args: string[]) => spawnSync('bash', [join(dir, 'deploy/deploy.sh'), ...args], { encoding: 'utf8', env: { PATH: process.env.PATH ?? '' } });
+    expect(run('--nope').status).toBe(2);
+    writeFileSync(join(dir, 'deploy/KUNCI'), 'closed at T+71:30');
+    for (const args of [[], ['--undur']]) {
+      const r = run(...args);
+      expect(r.status, args.join(' ')).toBe(1);
+      expect(r.stderr).toMatch(/deploys are locked .*closed at T\+71:30/);
+    }
+    expect(text('.gitignore').split('\n')).toContain('deploy/KUNCI');
   });
 
   it('rejects a site.env with a missing value', () => {

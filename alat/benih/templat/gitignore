@@ -20,3 +20,4 @@ playwright-report/
 deploy/CURRENT_TAG
 deploy/PREVIOUS_TAG
 deploy/FAILED_TAG
+deploy/KUNCI

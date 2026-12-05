@@ -4,6 +4,7 @@
 #   bash deploy/deploy.sh --status   live tag, previous tag, holder, public status
 #   bash deploy/deploy.sh --undur    go back to the image in deploy/PREVIOUS_TAG
 #   bash deploy/deploy.sh --pegang   (re)create the stopped holder for the previous image
+# A file deploy/KUNCI (host-only, git-ignored) locks deploy and rollback: after a contest closes nothing may change the site.
 # Site values (name, host, entry labels) come from deploy/site.env; host overrides from dalaman/pasang/hos.env
 # when present (git-ignored). The rollback image is held by the stopped container <name>-pegang-undur and by
 # the hourly host job (~/ops/depot/pegang-undur.conf line `<name> <name>`). Only old tags of <name> are removed.
@@ -155,10 +156,12 @@ deploy() {
   echo "deployed $NAME:$tag → $URL"
 }
 
+locked() { [ ! -e deploy/KUNCI ] || fail "deploys are locked (deploy/KUNCI: $(head -c 200 deploy/KUNCI))"; }
+
 case "${1:-}" in
-  "") deploy ;;
+  "") locked; deploy ;;
   --status) status ;;
-  --undur) undur ;;
+  --undur) locked; undur ;;
   --pegang) hold ;;
   *) echo "usage: bash deploy/deploy.sh [--status|--undur|--pegang]" >&2; exit 2 ;;
 esac
