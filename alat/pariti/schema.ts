@@ -16,6 +16,8 @@ export interface ViewportConfig {
 }
 
 export interface ParityConfig {
+  /** File name (next to config.json) of the default parity document. */
+  doc?: string;
   categories: Record<CategoryId, CategoryConfig>;
   viewports: Record<string, ViewportConfig>;
   statuses: string[];

@@ -1,0 +1,25 @@
+{
+  "copy": [
+    "tsconfig.json",
+    "tsconfig.app.json",
+    "tsconfig.node.json",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "LICENSE",
+    "scripts/gerbang-ujian.sh",
+    "alat/gerbang",
+    "alat/pariti",
+    "alat/shotlist",
+    "alat/tangkap",
+    "alat/sebelah",
+    "alat/video"
+  ],
+  "skip": ["alat/pariti/latihan.json"],
+  "renames": { "gitignore": ".gitignore" },
+  "dropScripts": ["benih"],
+  "parityDoc": "pariti.json",
+  "labelTemplate": "Clone Hackathon build · haX.baby · not affiliated with {sasaran}",
+  "installCommand": ["npm", "ci", "--no-audit", "--no-fund", "--prefer-offline"],
+  "checkCommands": [["npm", "run", "build"], ["npm", "run", "typecheck"], ["npx", "vitest", "run", "--reporter=dot"]]
+}

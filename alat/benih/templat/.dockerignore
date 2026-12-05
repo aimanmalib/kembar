@@ -1,0 +1,9 @@
+dalaman/
+node_modules/
+.git/
+laporan/
+dist/
+test-results/
+playwright-report/
+.env
+.env.*

@@ -1,4 +1,5 @@
 {
+  "doc": "latihan.json",
   "categories": {
     "V": { "name": "Visual", "weight": 35 },
     "W": { "name": "Workflow", "weight": 25 },

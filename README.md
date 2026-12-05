@@ -54,6 +54,16 @@ Reusable tools for any clone target, in `alat/`:
   and `laporan/pariti.json`. Rules: [docs/decisions/0004-gate-kit.md](docs/decisions/0004-gate-kit.md).
 - `node alat/tangkap/cli.ts [base-url]` — screenshots of this clone per parity
   item, viewport and state; any host outside its allowlist is refused.
+- `npm run sebelah -- <reference-folder>` — side-by-side page (ours, reference,
+  overlay with opacity slider and 8 px grid) in `laporan/sebelah/`. The
+  reference folder must be outside the repo or git-ignored; it is refused otherwise.
+- `npm run video -- [base-url] [--rancang]` — records the 55–60 s walkthrough
+  of this clone (desktop, then 390 px) plus `.srt`/`.vtt` captions and draft
+  narration JSON in `laporan/video/`.
+- `npm run benih -- <folder> --nama … --tajuk … --sasaran … --domain …` —
+  generates the finale project: same locked stack, this kit, nginx/Docker,
+  the finale label and a README skeleton. `--uji-kering` builds a throwaway
+  copy. Rules: [docs/decisions/0005-side-by-side-video-seed.md](docs/decisions/0005-side-by-side-video-seed.md).
 
 ## Parity report
 

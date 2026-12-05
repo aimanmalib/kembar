@@ -5,6 +5,7 @@
     "lib": ["ES2023", "DOM"],
     "types": ["node"],
     "skipLibCheck": true,
+    "resolveJsonModule": true,
     "module": "nodenext",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
@@ -17,5 +18,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "vitest.config.ts", "playwright.config.ts", "e2e", "alat", "tests/alat"]
+  "include": ["vite.config.ts", "vitest.config.ts", "playwright.config.ts", "e2e", "alat", "tests/alat"],
+  "exclude": ["alat/benih/templat"]
 }

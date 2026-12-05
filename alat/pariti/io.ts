@@ -9,7 +9,8 @@ import type { ParityConfig, ParityDoc } from './schema.ts';
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 export const DEFAULT_CONFIG = join(HERE, 'config.json');
-export const DEFAULT_DOC = join(HERE, 'latihan.json');
+/** Parity document named by config.json "doc" (the finale seed points it at its own file). */
+export const DEFAULT_DOC = join(HERE, loadConfig().doc ?? 'latihan.json');
 
 export function loadConfig(path: string = DEFAULT_CONFIG): ParityConfig {
   return JSON.parse(readFileSync(path, 'utf8')) as ParityConfig;

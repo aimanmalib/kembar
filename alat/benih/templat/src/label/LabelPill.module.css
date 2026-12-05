@@ -1,0 +1,17 @@
+/* Label pill colours are its own: tokens.css belongs to the measured target. */
+.pill {
+  --pill-bg: #181818;
+  --pill-fg: #fafafa;
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2147483647;
+  max-width: calc(100vw - 24px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--pill-fg);
+  font: 500 12px/1.4 system-ui, sans-serif;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}

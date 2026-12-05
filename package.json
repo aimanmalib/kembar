@@ -16,7 +16,10 @@
     "test:e2e": "playwright test",
     "laporan": "node alat/gerbang/cli.ts",
     "pariti": "node alat/pariti/cli.ts",
-    "shotlist": "node alat/shotlist/cli.ts"
+    "shotlist": "node alat/shotlist/cli.ts",
+    "sebelah": "node alat/sebelah/cli.ts",
+    "video": "node alat/video/cli.ts",
+    "benih": "node alat/benih/cli.ts"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.4.2",
