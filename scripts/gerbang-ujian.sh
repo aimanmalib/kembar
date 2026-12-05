@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Heavy gate (run on Depot CI after `npm ci`): typecheck -> unit -> build -> e2e.
-# Fails when any step fails, and when zero tests ran (no --passWithNoTests, no .only).
+# Fails when any step fails, and when zero e2e tests ran (empty suites never pass).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
