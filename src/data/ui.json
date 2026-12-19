@@ -1,0 +1,46 @@
+{
+  "notBuilt": "Not in this build",
+  "header": {
+    "mainMenu": "Main menu",
+    "search": "Search",
+    "refresh": "Refresh",
+    "listView": "List view",
+    "gridView": "Grid view"
+  },
+  "nav": {
+    "notes": "Notes",
+    "reminders": "Reminders",
+    "editLabels": "Edit labels",
+    "archive": "Archive",
+    "trash": "Trash"
+  },
+  "composer": {
+    "placeholder": "Take a note…",
+    "title": "Title",
+    "close": "Close",
+    "newList": "New list",
+    "newDrawing": "New note with drawing",
+    "newImage": "New note with image",
+    "pin": "Pin note",
+    "tools": [
+      ["add_alert", "Remind me"],
+      ["person_add", "Collaborator"],
+      ["palette", "Background options"],
+      ["image", "Add image"],
+      ["archive", "Archive"],
+      ["more_vert", "More"],
+      ["undo", "Undo"],
+      ["redo", "Redo"]
+    ]
+  },
+  "sections": { "pinned": "Pinned", "others": "Others" },
+  "checkedItems": { "one": "1 checked item", "many": "{n} checked items" },
+  "empty": {
+    "notes": "Notes that you add appear here",
+    "reminders": "Notes with upcoming reminders appear here",
+    "archive": "Your archived notes appear here",
+    "trash": "No notes in Trash",
+    "label": "No notes with this label yet"
+  },
+  "trashBanner": "Notes in Trash are deleted after 7 days."
+}

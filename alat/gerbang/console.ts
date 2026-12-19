@@ -10,10 +10,10 @@ const inToolScreenshot = new WeakSet<Page>();
 const toolNoise = new RegExp(gate.console.toolScreenshotNoise);
 
 /** Screenshot for kit checks: the browser tool's own CSP refusal is not counted as an app error. */
-export async function toolScreenshot(page: Page): Promise<Buffer> {
+export async function toolScreenshot(page: Page, path?: string): Promise<Buffer> {
   inToolScreenshot.add(page);
   try {
-    const shot = await page.screenshot();
+    const shot = await page.screenshot(path ? { path } : {});
     // Console events arrive asynchronously; let them land before the window closes.
     await page.evaluate(() => new Promise((done) => setTimeout(done, 50)));
     return shot;

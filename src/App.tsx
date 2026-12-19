@@ -1,21 +1,43 @@
-// Rehearsal shell (P0f): wordmark header, settings menu with "Reset demo" (K9),
-// the seeded notes loaded from IndexedDB, and the fixed K8 label. The Keep
-// surfaces (grid, drawer, composer) replace the empty <main> from P1b on.
-import { useEffect, useState } from 'react';
+// App frame: header, drawer and the routed views (H06 addresses: home,
+// reminders, archive, trash, label/<name>), plus the fixed K8 label pill.
+import { useCallback, useEffect, useState } from 'react';
+import { BrowserRouter, Route, Routes, useParams } from 'react-router';
 import label from './data/label.json';
 import { useNotes } from './store/useNotes.ts';
 import { withLabel } from './app/title.ts';
 import { LabelPill } from './label/LabelPill.tsx';
-import { SettingsMenu } from './app/SettingsMenu.tsx';
+import { Header } from './app/Header.tsx';
+import { Drawer } from './app/Drawer.tsx';
+import { useCompact } from './app/useCompact.ts';
+import { NotesPage } from './notes/NotesPage.tsx';
+import type { View } from './notes/views.ts';
+import type { Snapshot } from './store/model.ts';
 import styles from './app/Shell.module.css';
 
 export default function App() {
+  return (
+    <BrowserRouter>
+      <Frame />
+    </BrowserRouter>
+  );
+}
+
+function Frame() {
   const { snapshot, status, reset } = useNotes();
+  const compact = useCompact();
   const [resetting, setResetting] = useState(false);
+  const [drawer, setDrawer] = useState({ desktop: true, phone: false });
+  const [mode, setMode] = useState<'grid' | 'list'>('grid');
+  const open = compact ? drawer.phone : drawer.desktop;
+  const closePhone = useCallback(() => setDrawer((d) => ({ ...d, phone: false })), []);
 
   useEffect(() => {
     document.title = withLabel(label.appName, label.titleSuffix);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.compact = String(compact);
+  }, [compact]);
 
   async function onReset() {
     setResetting(true);
@@ -26,22 +48,53 @@ export default function App() {
     }
   }
 
+  const shown = compact ? 'grid' : mode;
+  const page = (view: View) => <Page view={view} snapshot={snapshot} mode={shown} compact={compact} />;
   return (
     <>
-      <header className={styles.header}>
-        <span className={styles.wordmark}>{label.appName}</span>
-        <SettingsMenu onResetDemo={onReset} busy={resetting} />
-      </header>
-      <main
-        id="app"
-        className={styles.main}
-        data-testid="app-shell"
-        data-status={status}
-        data-note-count={snapshot?.notes.length ?? 0}
-        data-label-count={snapshot?.labels.length ?? 0}
-        aria-busy={status === 'loading'}
+      <Header
+        compact={compact}
+        drawerOpen={open}
+        onMenu={() => setDrawer((d) => (compact ? { ...d, phone: !d.phone } : { ...d, desktop: !d.desktop }))}
+        layout={mode}
+        onToggleLayout={() => setMode((m) => (m === 'grid' ? 'list' : 'grid'))}
+        onResetDemo={onReset}
+        resetting={resetting}
       />
+      <div className={styles.body}>
+        <Drawer open={open} compact={compact} labels={snapshot?.labels ?? []} onClose={closePhone} />
+        <main
+          id="app"
+          className={styles.main}
+          data-testid="app-shell"
+          data-status={status}
+          data-note-count={snapshot?.notes.length ?? 0}
+          data-label-count={snapshot?.labels.length ?? 0}
+          aria-busy={status === 'loading'}
+        >
+          <Routes>
+            <Route index element={page({ kind: 'notes' })} />
+            <Route path="reminders" element={page({ kind: 'reminders' })} />
+            <Route path="archive" element={page({ kind: 'archive' })} />
+            <Route path="trash" element={page({ kind: 'trash' })} />
+            <Route path="label/:name" element={<LabelPage snapshot={snapshot} mode={shown} compact={compact} />} />
+            <Route path="*" element={page({ kind: 'notes' })} />
+          </Routes>
+        </main>
+      </div>
       <LabelPill />
     </>
   );
+}
+
+type PageProps = { view: View; snapshot: Snapshot | null; mode: 'grid' | 'list'; compact: boolean };
+
+function Page({ view, snapshot, mode, compact }: PageProps) {
+  if (!snapshot) return null;
+  return <NotesPage view={view} notes={snapshot.notes} labels={snapshot.labels} mode={mode} compact={compact} />;
+}
+
+function LabelPage({ snapshot, mode, compact }: Omit<PageProps, 'view'>) {
+  const { name = '' } = useParams();
+  return <Page view={{ kind: 'label', name }} snapshot={snapshot} mode={mode} compact={compact} />;
 }

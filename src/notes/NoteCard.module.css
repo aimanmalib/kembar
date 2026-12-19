@@ -1,0 +1,80 @@
+.card {
+  box-sizing: border-box;
+  padding: var(--k-card-pad);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-card-radius);
+  color: var(--k-fg);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.card[data-color]:not([data-color='default']) {
+  border-color: transparent;
+}
+
+.card:hover {
+  box-shadow: var(--k-shadow-hover);
+}
+
+.title {
+  margin: 0;
+  font: var(--k-card-title-font);
+}
+
+.text {
+  display: -webkit-box;
+  margin: 4px 0 0;
+  font: var(--k-card-body-font);
+  white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--k-card-body-lines);
+  line-clamp: var(--k-card-body-lines);
+  overflow: hidden;
+}
+
+.items {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--k-card-body-font);
+  color: var(--k-fg);
+}
+
+.item > svg {
+  flex: none;
+  color: var(--k-icon);
+}
+
+.checked {
+  margin: 4px 0 0;
+  font: var(--k-card-body-font);
+  color: var(--k-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: var(--k-chip-radius);
+  background: var(--k-chip-bg);
+  font: var(--k-chip-font);
+  color: var(--k-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,24 +1,13 @@
-/* Shell chrome. Every value is a token from tokens.css (provisional block until P1a measures the target). */
-.header {
-  position: sticky;
-  top: 0;
+/* Shell frame and the settings menu. Every value is a token from tokens.css. */
+.body {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--shell-gap);
-  height: var(--shell-header-h);
-  padding: 0 var(--shell-pad);
-  background: var(--shell-bg);
-  color: var(--shell-fg);
-  border-bottom: 1px solid var(--shell-line);
-}
-
-.wordmark {
-  font: var(--shell-wordmark-font);
-  letter-spacing: var(--shell-wordmark-tracking);
+  align-items: flex-start;
 }
 
 .main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
   min-height: calc(100dvh - var(--shell-header-h));
   background: var(--shell-bg);
 }

@@ -1,0 +1,59 @@
+.page {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  padding: var(--k-page-pad);
+}
+
+[data-compact='true'] .page {
+  padding: var(--k-page-pad-compact);
+}
+
+.section + .section {
+  margin-top: var(--k-section-gap);
+}
+
+.sectionTitle {
+  margin: 0 auto 8px;
+  padding-left: 16px;
+  font: var(--k-section-font);
+  letter-spacing: var(--k-section-tracking);
+  text-transform: uppercase;
+  color: var(--k-muted);
+}
+
+.banner {
+  margin: 0 auto var(--k-composer-gap);
+  text-align: center;
+  font: var(--k-nav-font);
+  font-style: italic;
+  color: var(--k-muted);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20vh;
+  color: var(--k-muted);
+  font: var(--k-empty-font);
+  text-align: center;
+}
+
+.empty > svg {
+  color: var(--k-line);
+}
+
+.empty > p {
+  margin: 0;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

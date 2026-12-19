@@ -1,0 +1,118 @@
+.drawer {
+  position: sticky;
+  top: var(--k-header-h);
+  align-self: flex-start;
+  flex: none;
+  width: var(--k-rail-w);
+  height: calc(100dvh - var(--k-header-h));
+  padding-top: 8px;
+  overflow: hidden auto;
+  background: var(--k-bg);
+}
+
+.drawer[data-open='true'] {
+  width: var(--k-drawer-w);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--k-nav-icon-gap);
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--k-nav-h);
+  padding: 0 var(--k-nav-pad) 0 var(--k-nav-pad);
+  margin: 0;
+  border: 0;
+  border-radius: var(--k-nav-radius);
+  background: transparent;
+  color: var(--k-icon);
+  font: var(--k-nav-font);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.item > svg {
+  flex: none;
+  margin-left: calc(var(--k-nav-pad));
+}
+
+.text {
+  color: var(--k-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item:hover {
+  background: var(--k-hover);
+}
+
+.item.active,
+.item.active:hover {
+  background: var(--k-active);
+  color: var(--k-fg);
+}
+
+.item[aria-disabled='true'] {
+  cursor: default;
+  opacity: var(--k-not-built-opacity);
+}
+
+.item[aria-disabled='true']:hover {
+  background: transparent;
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: -2px;
+}
+
+/* Collapsed rail: icons only, each in a round pill. */
+.drawer[data-open='false'] .item {
+  width: var(--k-icon-hit);
+  margin-left: calc((var(--k-rail-w) - var(--k-icon-hit)) / 2);
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.drawer[data-open='false'] .item > svg {
+  margin-left: 0;
+}
+
+.drawer[data-open='false'] .text {
+  display: none;
+}
+
+/* Phone: the drawer leaves the flow and overlays the page. */
+[data-compact='true'] .drawer {
+  position: fixed;
+  top: var(--k-header-h);
+  left: 0;
+  z-index: 5;
+  width: min(var(--k-drawer-w), 85vw);
+  box-shadow: var(--k-shadow-1);
+}
+
+[data-compact='true'] .drawer[data-open='false'] {
+  display: none;
+}
+
+[data-compact='true'] .drawer[data-open='true'] .item {
+  width: 100%;
+}
+
+.scrim {
+  position: fixed;
+  inset: var(--k-header-h) 0 0 0;
+  z-index: 4;
+  background: var(--k-scrim);
+}

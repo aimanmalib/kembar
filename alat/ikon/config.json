@@ -1,0 +1,12 @@
+{
+  "package": "@material-symbols/svg-400",
+  "style": "outlined",
+  "viewBox": "0 -960 960 960",
+  "out": "src/data/icons.json",
+  "names": [
+    "menu", "search", "refresh", "view_agenda", "grid_view", "settings", "close",
+    "lightbulb", "notifications", "label", "edit", "archive", "delete",
+    "check_box", "check_box_outline_blank", "alarm", "brush", "image", "keep", "keep_off", "more_vert", "palette",
+    "add_alert", "person_add", "undo", "redo", "check_circle"
+  ]
+}

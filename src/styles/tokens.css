@@ -2,34 +2,107 @@
  * Design tokens (PRD K4, K22). Target values are filled from measurements of
  * the owner's manual reference captures (docs/OBSERVATION.md, P1a) — never
  * copied from the target's CSS (K6).
- *
- * Provisional shell block (P0f): neutral values so the empty shell renders
- * before P1a. Each --shell-* token is re-pointed at a measured value in P1a.
  */
 :root {
-  --shell-bg: #ffffff;
-  --shell-fg: #202124;
-  --shell-muted: #5f6368;
-  --shell-line: #e0e0e0;
-  --shell-hover: rgb(0 0 0 / 0.06);
-  --shell-focus: #1a73e8;
-  --shell-header-h: 64px;
-  --shell-pad: 16px;
-  --shell-gap: 16px;
-  --shell-icon-hit: 48px;
-  --shell-wordmark-font: 400 22px/1.2 system-ui, sans-serif;
+  /*
+   * Rehearsal tokens (P1b). ESTIMATED, not measured: no reference capture has
+   * arrived (ADR 0009), so these follow the target's publicly known layout and
+   * are listed as estimates in README "Known gaps". A capture re-points them
+   * here without code changes.
+   */
+  --k-bg: #ffffff;
+  --k-fg: #202124;
+  --k-muted: #5f6368;
+  --k-icon: #5f6368;
+  --k-line: #e0e0e0;
+  --k-hover: rgb(95 99 104 / 0.157);
+  --k-focus: #1a73e8;
+  --k-active: #feefc3;
+  --k-search-bg: #f1f3f4;
+  --k-scrim: rgb(32 33 36 / 0.6);
+  --k-font: Roboto, Arial, sans-serif; /* K7: proprietary face not used; open substitute TBD by capture */
+  --k-font-body: Roboto, Arial, sans-serif;
+  --k-shadow-1: 0 1px 2px 0 rgb(60 64 67 / 0.3), 0 2px 6px 2px rgb(60 64 67 / 0.15);
+  --k-shadow-hover: 0 1px 2px 0 rgb(60 64 67 / 0.302), 0 1px 3px 1px rgb(60 64 67 / 0.149);
+  --k-not-built-opacity: 0.6;
+
+  --k-header-h: 64px;
+  --k-header-pad: 8px;
+  --k-icon-hit: 48px;
+  --k-icon-hit-small: 34px;
+  --k-wordmark: 400 22px/26px var(--k-font);
+  --k-search-max: 720px;
+  --k-search-h: 46px;
+  --k-search-radius: 8px;
+  --k-search-font: 400 16px/24px var(--k-font-body);
+
+  --k-drawer-w: 280px;
+  --k-rail-w: 80px;
+  --k-nav-h: 48px;
+  --k-nav-icon-gap: 32px;
+  --k-nav-pad: 12px;
+  --k-nav-font: 500 14px/20px var(--k-font);
+  --k-nav-radius: 0 25px 25px 0;
+
+  --k-page-pad: 32px 16px 64px;
+  --k-page-pad-compact: 16px 8px 64px;
+  --k-composer-w: 600px;
+  --k-composer-radius: 8px;
+  --k-composer-gap: 32px;
+  --k-composer-font: 500 16px/24px var(--k-font);
+  --k-composer-title-font: 500 16px/24px var(--k-font);
+
+  --k-card-radius: 8px;
+  --k-card-pad: 12px 16px;
+  --k-card-title-font: 500 16px/24px var(--k-font);
+  --k-card-body-font: 400 14px/20px var(--k-font-body);
+  --k-card-body-lines: 18;
+  --k-chip-font: 500 12px/16px var(--k-font-body);
+  --k-chip-radius: 12px;
+  --k-chip-bg: rgb(0 0 0 / 0.08);
+  --k-section-font: 500 11px/16px var(--k-font);
+  --k-section-tracking: 0.07em;
+  --k-section-gap: 32px;
+  --k-list-gap: 16px;
+  --k-empty-font: 400 22px/28px var(--k-font);
+
+  /* Note colours by name (seed.json "color"). */
+  --k-note-default: transparent;
+  --k-note-yellow: #fff8b8;
+  --k-note-green: #e2f6d3;
+  --k-note-blue: #d4e4ed;
+  --k-note-purple: #d3bfdb;
+  --k-note-red: #faafa8;
+  --k-note-orange: #f39f76;
+  --k-note-teal: #b4ddd3;
+  --k-note-pink: #f6e2dd;
+  --k-note-brown: #e9e3d4;
+  --k-note-gray: #efeff1;
+
+  /* Shell chrome (P0f) now points at the rehearsal tokens. */
+  --shell-bg: var(--k-bg);
+  --shell-fg: var(--k-fg);
+  --shell-muted: var(--k-muted);
+  --shell-line: var(--k-line);
+  --shell-hover: var(--k-hover);
+  --shell-focus: var(--k-focus);
+  --shell-header-h: var(--k-header-h);
+  --shell-pad: var(--k-header-pad);
+  --shell-gap: 4px;
+  --shell-icon-hit: var(--k-icon-hit);
+  --shell-wordmark-font: var(--k-wordmark);
   --shell-wordmark-tracking: 0;
   --shell-menu-w: 180px;
   --shell-menu-pad: 6px;
   --shell-menu-radius: 4px;
-  --shell-menu-shadow: 0 1px 2px 0 rgb(60 64 67 / 0.3), 0 2px 6px 2px rgb(60 64 67 / 0.15);
+  --shell-menu-shadow: var(--k-shadow-1);
   --shell-menu-item-pad: 10px 16px;
-  --shell-menu-font: 400 14px/1.4 system-ui, sans-serif;
+  --shell-menu-font: 400 14px/20px var(--k-font-body);
 }
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: var(--k-font-body);
   background: var(--shell-bg);
   color: var(--shell-fg);
 }

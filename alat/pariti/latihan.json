@@ -12,8 +12,12 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/layout.spec.ts › V01 V05: header and a masonry grid with PINNED and OTHERS sections"
+        ],
+        "kita": [
+          "V05-grid-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -31,8 +35,13 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/layout.spec.ts › V02: drawer open with the active pill, collapsed to a rail, and routed views"
+        ],
+        "kita": [
+          "V02-open-desktop.png",
+          "V02-closed-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -50,8 +59,13 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/layout.spec.ts › V03: the composer opens, keeps its draft, and closes with Close, Escape or a click outside"
+        ],
+        "kita": [
+          "V03-closed-desktop.png",
+          "V03-open-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -69,8 +83,13 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/layout.spec.ts › V04: a coloured card, a list card with its checked line, and label and reminder chips"
+        ],
+        "kita": [
+          "V05-grid-desktop.png",
+          "V04-hover-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -84,8 +103,13 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/layout.spec.ts › V01 V05: header and a masonry grid with PINNED and OTHERS sections",
+          "e2e/layout.spec.ts › V05: fewer columns at a narrower window, still no overlap"
+        ],
+        "kita": [
+          "V05-grid-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -99,8 +123,12 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/layout.spec.ts › V06: the view toggle switches to a single-column list and back"
+        ],
+        "kita": [
+          "V06-list-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -249,8 +277,14 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/layout.spec.ts › V14: two columns, overlay drawer, no horizontal overflow at 390 and 320 px"
+        ],
+        "kita": [
+          "V14-grid-mobile.png",
+          "V14-drawer-open-mobile.png",
+          "V14-composer-open-mobile.png"
+        ],
         "rujukan": []
       }
     },

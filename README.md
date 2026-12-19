@@ -73,10 +73,14 @@ Not generated yet. This table will be produced by `npm run laporan` from
 
 ## Known gaps and limitations
 
-The deployed build is the rehearsal shell only: it seeds the ten demo notes
-and three labels into IndexedDB (`src/data/seed.json`) and offers Reset demo,
-but the notes grid, drawer and editor are not built yet. Shell colours and
-sizes are provisional until they are measured from the reference captures.
+The deployed build has the Keep frame: header, drawer (open, rail, phone
+overlay), composer, note cards, a masonry grid with Pinned and Others, a list
+view, and the Notes, Reminders, label, Archive and Trash views over the seeded
+notes. Creating, editing, search, refresh and the composer tools are not built
+yet; those controls say "Not in this build" and do nothing. All sizes and
+colours are estimates, not measurements, and the proprietary typeface is
+replaced by Roboto/Arial from the visitor's system
+([ADR 0010](docs/decisions/0010-layout-frame-estimated-tokens.md)).
 
 The rehearsal started (T0 2026-12-19 20:49 UTC) without the planned manual
 captures: references are six public help pages, text only

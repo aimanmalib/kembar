@@ -1,0 +1,15 @@
+.grid {
+  width: 100%;
+}
+
+.stage {
+  position: relative;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-list-gap);
+  max-width: var(--k-composer-w);
+  margin: 0 auto;
+}
