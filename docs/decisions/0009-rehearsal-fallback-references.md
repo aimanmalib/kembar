@@ -18,8 +18,11 @@ arrived by 2026-12-19, and the decision to proceed was confirmed.
    on those pages are not downloaded or stored: the clean-room rule (ADR 0002)
    forbids keeping anything served by Google, and we take the narrow reading.
 3. The keyboard shortcut list (M07) is copied by hand into
-   `src/data/shortcuts.json` with the page URL and read date; a unit test checks
-   its shape. Repository code never fetches the page.
+   `src/data/shortcuts.json` with the reference ID (`"ref": "H01"`) and read
+   date. The page path lives only in `docs/OBSERVATION.md`, so `src/` carries
+   no Google URL and the clean-room grep stays empty. A unit test checks the
+   shape and that the ID is listed in the observation log. Repository code
+   never fetches the page.
 4. Parity evidence `bukti.rujukan` uses the H-IDs for behaviour items those
    pages describe. Visual and motion items keep empty references, so they are
    not counted until a capture exists.

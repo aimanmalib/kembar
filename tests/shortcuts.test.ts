@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import shortcutsJson from '../src/data/shortcuts.json';
-import { checkShortcuts, formatCombo, type ShortcutDoc } from '../src/data/shortcuts.ts';
+import { checkShortcuts, formatCombo, REF_ID, type ShortcutDoc } from '../src/data/shortcuts.ts';
+import observation from '../docs/OBSERVATION.md?raw';
 
 const doc = shortcutsJson as ShortcutDoc;
 
 function fixture(): ShortcutDoc {
   return {
-    source: { title: 'Help', url: 'https://example.com/help/1', read: '2026-12-19' },
+    source: { title: 'Help', ref: 'H01', read: '2026-12-19' },
     groups: [
       {
         name: 'App',
@@ -24,11 +25,14 @@ describe('shortcuts.json', () => {
     expect(() => checkShortcuts(doc)).not.toThrow();
   });
 
-  it('cites a help page on a Google host as its source, read on a real date', () => {
-    const url = new URL(doc.source.url);
-    expect(url.hostname.endsWith('.google.com')).toBe(true);
-    expect(url.pathname.startsWith('/keep/answer/')).toBe(true);
+  it('cites a help page by an H-ID listed in the observation log, read on a real date', () => {
+    expect(doc.source.ref).toMatch(REF_ID);
+    expect(observation).toMatch(new RegExp(`^\\| ${doc.source.ref} \\|`, 'm'));
     expect(Number.isNaN(Date.parse(doc.source.read))).toBe(false);
+  });
+
+  it('keeps URLs out of the data file (clean-room grep, ADR 0009)', () => {
+    expect(JSON.stringify(doc)).not.toMatch(/https?:|\.google\./i);
   });
 
   it('keeps every shortcut in a named group', () => {
@@ -65,10 +69,10 @@ describe('checkShortcuts', () => {
     expect(() => checkShortcuts(d)).toThrow(/unknown key PageDown/);
   });
 
-  it('rejects a non-https source and a bad read date', () => {
+  it('rejects a source that is not an H-ID and a bad read date', () => {
     const d = fixture();
-    d.source.url = 'http://example.com/help';
-    expect(() => checkShortcuts(d)).toThrow(/https/);
+    d.source.ref = 'https://example.com/help';
+    expect(() => checkShortcuts(d)).toThrow(/H01/);
     const e = fixture();
     e.source.read = '19 Dec';
     expect(() => checkShortcuts(e)).toThrow(/YYYY-MM-DD/);

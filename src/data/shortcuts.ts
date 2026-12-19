@@ -1,12 +1,13 @@
 // Keyboard shortcuts (PRD §6.3 M07): the list lives in shortcuts.json, copied by
-// hand from the official help page named in its `source`. This module checks
+// hand from the official help page cited by `source.ref` (an H-ID whose page
+// path is listed in docs/OBSERVATION.md; no URL lives in src). This module checks
 // the shape and renders key combos for a platform; it never fetches anything.
 
 export type Combo = string[];
 export type Shortcut = { id: string; action: string; keys: Combo[] };
 export type ShortcutGroup = { name: string; shortcuts: Shortcut[] };
 export type ShortcutDoc = {
-  source: { title: string; url: string; read: string; note?: string };
+  source: { title: string; ref: string; read: string; note?: string };
   groups: ShortcutGroup[];
 };
 
@@ -14,6 +15,8 @@ export type ShortcutDoc = {
 export const MODIFIERS = ['Mod', 'Shift', 'Alt'] as const;
 const NAMED_KEYS = new Set(['Enter', 'Escape']);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+/** Help-page reference IDs from docs/OBSERVATION.md, e.g. H01. */
+export const REF_ID = /^H\d{2}$/;
 
 function checkCombo(combo: Combo, where: string): void {
   if (combo.length === 0) throw new Error(`${where}: empty key combo`);
@@ -28,8 +31,7 @@ function checkCombo(combo: Combo, where: string): void {
 
 /** Throws with a readable reason when shortcuts.json drifts from the expected shape. */
 export function checkShortcuts(doc: ShortcutDoc): ShortcutDoc {
-  const url = new URL(doc.source.url);
-  if (url.protocol !== 'https:') throw new Error('shortcuts: source must be an https help page');
+  if (!REF_ID.test(doc.source.ref)) throw new Error('shortcuts: source.ref must be a help-page ID like H01');
   if (!DATE.test(doc.source.read)) throw new Error('shortcuts: source.read must be YYYY-MM-DD');
   const ids = new Set<string>();
   const combos = new Map<string, string>();
