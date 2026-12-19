@@ -1,0 +1,54 @@
+{
+  "source": {
+    "title": "Keyboard shortcuts for Google Keep (Computer) - Google Keep Help",
+    "url": "https://support.google.com/keep/answer/12862970?co=GENIE.Platform%3DDesktop&hl=en",
+    "read": "2026-12-19",
+    "note": "Read by hand in a work session (one load, robots allow /keep/answer). The PC and Mac tables are identical except Ctrl vs Command, so both are stored once with the modifier 'Mod'."
+  },
+  "groups": [
+    {
+      "name": "Navigation",
+      "shortcuts": [
+        { "id": "note-next", "action": "Navigate to next note", "keys": [["j"]] },
+        { "id": "note-prev", "action": "Navigate to previous note", "keys": [["k"]] },
+        { "id": "note-move-next", "action": "Move note to next position", "keys": [["Shift", "j"]] },
+        { "id": "note-move-prev", "action": "Move note to previous position", "keys": [["Shift", "k"]] },
+        { "id": "item-next", "action": "Navigate to next list item", "keys": [["n"]] },
+        { "id": "item-prev", "action": "Navigate to previous list item", "keys": [["p"]] },
+        { "id": "item-move-next", "action": "Move list item to next position", "keys": [["Shift", "n"]] },
+        { "id": "item-move-prev", "action": "Move list item to previous position", "keys": [["Shift", "p"]] }
+      ]
+    },
+    {
+      "name": "Application",
+      "shortcuts": [
+        { "id": "compose-note", "action": "Compose a new note", "keys": [["c"]] },
+        { "id": "compose-list", "action": "Compose a new list", "keys": [["l"]] },
+        { "id": "search", "action": "Search notes", "keys": [["/"]] },
+        { "id": "select-all", "action": "Select all notes", "keys": [["Mod", "a"]] },
+        { "id": "help", "action": "Open keyboard shortcut help", "keys": [["?"]] },
+        { "id": "feedback", "action": "Send feedback", "keys": [["@"]] }
+      ]
+    },
+    {
+      "name": "Actions",
+      "shortcuts": [
+        { "id": "archive", "action": "Archive note", "keys": [["e"]] },
+        { "id": "trash", "action": "Trash note", "keys": [["#"]] },
+        { "id": "pin", "action": "Pin or unpin notes", "keys": [["f"]] },
+        { "id": "select", "action": "Select note", "keys": [["x"]] },
+        { "id": "open", "action": "Open note", "keys": [["Enter"]] },
+        { "id": "toggle-view", "action": "Toggle between list and grid view", "keys": [["Mod", "g"]] }
+      ]
+    },
+    {
+      "name": "Editor",
+      "shortcuts": [
+        { "id": "finish-editing", "action": "Finish editing", "keys": [["Escape"], ["Mod", "Enter"]] },
+        { "id": "toggle-checkboxes", "action": "Toggle checkboxes", "keys": [["Mod", "Shift", "8"]] },
+        { "id": "indent", "action": "Indent list item", "keys": [["Mod", "]"]] },
+        { "id": "dedent", "action": "Dedent list item", "keys": [["Mod", "["]] }
+      ]
+    }
+  ]
+}

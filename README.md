@@ -37,7 +37,8 @@ no automated browser ever opens the target. Observation is limited to manual
 screenshots taken by the owner and public help pages read by hand. Those
 screenshots are never committed. Details:
 [docs/decisions/0002-clean-room.md](docs/decisions/0002-clean-room.md).
-The observation log (`docs/OBSERVATION.md`) is added when observation starts.
+Every source we looked at, with dates and what it was used for, is in
+[docs/OBSERVATION.md](docs/OBSERVATION.md).
 
 ## Clone kit
 
@@ -76,6 +77,12 @@ The deployed build is the rehearsal shell only: it seeds the ten demo notes
 and three labels into IndexedDB (`src/data/seed.json`) and offers Reset demo,
 but the notes grid, drawer and editor are not built yet. Shell colours and
 sizes are provisional until they are measured from the reference captures.
+
+The rehearsal started (T0 2026-12-19 20:49 UTC) without the planned manual
+captures: references are six public help pages, text only
+([ADR 0009](docs/decisions/0009-rehearsal-fallback-references.md)). Visual
+and motion items have no reference yet, so the parity score will cover
+documented behaviour only.
 
 ## Deploy
 
