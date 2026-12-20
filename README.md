@@ -94,8 +94,10 @@ system notifications); a note can be copied and its checkboxes shown or hidden
 ([ADR 0013](docs/decisions/0013-select-remind-copy.md)). Refresh, drawing,
 images, collaborators, place and repeating reminders, bulk labels and phone
 selection are not built; those controls say "Not in this build" and do
-nothing. The dark theme switch
-works, but its palette is a first estimate. All sizes and colours are
+nothing. The dark theme covers every view, with twelve note colours
+checked for 4.5:1 text contrast in both themes; on a phone the editor fills
+the screen with its toolbar at the bottom
+([ADR 0014](docs/decisions/0014-views-dark-phone-editor.md)). All sizes and colours are
 estimates, not measurements, and the proprietary typeface is replaced by
 Roboto/Arial from the visitor's system
 ([ADR 0010](docs/decisions/0010-layout-frame-estimated-tokens.md)).

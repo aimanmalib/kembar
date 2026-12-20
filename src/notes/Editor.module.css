@@ -50,9 +50,22 @@
     border-radius: 0;
   }
 
+  /* Title and body scroll; "Edited …" and the toolbar stay at the bottom. */
   .editor .sheet {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
     min-height: 100%;
     border-radius: 0;
+  }
+
+  .editor .body {
+    flex: 1 1 auto;
+    max-height: none;
+  }
+
+  .editor .edited {
+    margin-top: auto;
   }
 }
 

@@ -71,6 +71,7 @@
   --k-note-yellow: #fff8b8;
   --k-note-green: #e2f6d3;
   --k-note-blue: #d4e4ed;
+  --k-note-darkblue: #aeccdc;
   --k-note-purple: #d3bfdb;
   --k-note-red: #faafa8;
   --k-note-orange: #f39f76;
@@ -147,7 +148,7 @@
   --k-focus: #8ab4f8;
   --k-active: #41331c;
   --k-search-bg: #525355;
-  --k-chip-bg: rgb(255 255 255 / 0.1);
+  --k-chip-bg: rgb(255 255 255 / 0.06); /* 12 px chip text keeps 4.5:1 on the lightest dark note (yellow) */
   --k-skeleton: rgb(255 255 255 / 0.08);
   --k-banner-bg: #5c2b29;
   --k-banner-fg: #f6aea9;
@@ -158,6 +159,7 @@
   --k-note-yellow: #635d19;
   --k-note-green: #345920;
   --k-note-blue: #2d555e;
+  --k-note-darkblue: #284255;
   --k-note-purple: #42275e;
   --k-note-red: #5c2b29;
   --k-note-orange: #614a19;

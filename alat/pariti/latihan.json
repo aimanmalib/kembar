@@ -142,8 +142,13 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/views.spec.ts › V07: the editor modal shows title, body, toolbar and the \"Edited …\" footer"
+        ],
+        "kita": [
+          "V07-editor-desktop.png",
+          "V14-editor-light-mobile.png"
+        ],
         "rujukan": []
       }
     },
@@ -162,8 +167,13 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/views.spec.ts › V08 V13: every palette colour is readable in light and dark"
+        ],
+        "kita": [
+          "V08-palette-light-desktop.png",
+          "V08-palette-dark-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -181,8 +191,14 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/views.spec.ts › V09: More menu, label picker and settings menu open as popovers and close with Escape"
+        ],
+        "kita": [
+          "V09-more-desktop.png",
+          "V09-labels-desktop.png",
+          "V09-settings-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -200,8 +216,13 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/views.spec.ts › V10: Edit labels and Delete forever dialogs"
+        ],
+        "kita": [
+          "V10-edit-labels-desktop.png",
+          "V10-delete-forever-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -219,8 +240,13 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/views.spec.ts › V11: the search page shows type, label and colour chips, then results"
+        ],
+        "kita": [
+          "V11-search-chips-desktop.png",
+          "V11-search-results-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -240,8 +266,14 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/views.spec.ts › V12 V13: Reminders, Archive, Trash and a label view show their empty states in light and dark"
+        ],
+        "kita": [
+          "V12-archive-light-desktop.png",
+          "V12-trash-light-desktop.png",
+          "V12-label-light-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -255,8 +287,15 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/views.spec.ts › V08 V13: every palette colour is readable in light and dark",
+          "e2e/views.spec.ts › V12 V13: Reminders, Archive, Trash and a label view show their empty states in light and dark"
+        ],
+        "kita": [
+          "V13-notes-dark-desktop.png",
+          "V12-archive-dark-desktop.png",
+          "V14-editor-dark-mobile.png"
+        ],
         "rujukan": []
       }
     },
@@ -278,12 +317,16 @@
       "status": "todo",
       "bukti": {
         "e2e": [
-          "e2e/layout.spec.ts › V14: two columns, overlay drawer, no horizontal overflow at 390 and 320 px"
+          "e2e/layout.spec.ts › V14: two columns, overlay drawer, no horizontal overflow at 390 and 320 px",
+          "e2e/views.spec.ts › V14: the editor fills the screen; menus fit after scrolling; light and dark"
         ],
         "kita": [
           "V14-grid-mobile.png",
           "V14-drawer-open-mobile.png",
-          "V14-composer-open-mobile.png"
+          "V14-composer-open-mobile.png",
+          "V14-editor-light-mobile.png",
+          "V14-editor-dark-mobile.png",
+          "V14-more-light-mobile.png"
         ],
         "rujukan": []
       }
@@ -298,8 +341,12 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/views.spec.ts › V15: the snackbar appears bottom-left with Undo and goes away"
+        ],
+        "kita": [
+          "V15-toast-desktop.png"
+        ],
         "rujukan": []
       }
     },
