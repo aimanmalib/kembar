@@ -2,6 +2,7 @@
 // "N checked items" line, label and reminder chips. P1c adds the pin, the
 // action row (CardTools), ticking list items and opening the editor (W03).
 import type { CSSProperties, KeyboardEvent, MouseEvent, Ref } from 'react';
+import { Link } from 'react-router';
 import { actions } from '../store/useNotes.ts';
 import { NoteTools, PinButton } from './CardTools.tsx';
 import ui from '../data/ui.json';
@@ -20,14 +21,19 @@ type Props = {
 
 /** Clicks on the card's own controls do not open the editor. */
 const fromControl = (e: MouseEvent | KeyboardEvent) =>
-  e.target instanceof Element && e.target.closest('button, input, [role="dialog"]') !== null;
+  e.target instanceof Element && e.target.closest('button, input, a, [role="dialog"]') !== null;
 
 export function checkedLine(n: number): string {
   return n === 1 ? ui.checkedItems.one : ui.checkedItems.many.replace('{n}', String(n));
 }
 
 function reminderText(iso: string): string {
-  return new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  return new Date(iso).toLocaleString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
 }
 
 function tick(note: Note, itemId: string) {
@@ -38,13 +44,16 @@ function tick(note: Note, itemId: string) {
 
 export function NoteCard({ note, labels, style, ref, onOpen, onDeleteForever }: Props) {
   const inTrash = note.trashedAt !== null;
-  const names = note.labelIds.map((id) => labels.find((l) => l.id === id)?.name).filter(Boolean) as string[];
+  const onNote = note.labelIds.map((id) => labels.find((l) => l.id === id)).filter((l): l is Label => l !== undefined);
   const checked = note.body.kind === 'list' ? note.body.items.filter((i) => i.checked).length : 0;
   return (
     <article
       ref={ref}
       className={styles.card}
-      style={{ ...style, background: `var(--k-note-${note.color}, var(--k-note-default))` }}
+      style={{
+        ...style,
+        background: `var(--k-note-${note.color}, var(--k-note-default))`,
+      }}
       data-testid="note-card"
       data-note-id={note.id}
       data-color={note.color}
@@ -92,7 +101,7 @@ export function NoteCard({ note, labels, style, ref, onOpen, onDeleteForever }: 
           {checked > 0 && <p className={styles.checked}>{checkedLine(checked)}</p>}
         </>
       )}
-      {(names.length > 0 || note.reminder) && (
+      {(onNote.length > 0 || note.reminder) && (
         <div className={styles.chips} data-testid="chips">
           {note.reminder && (
             <span className={styles.chip}>
@@ -100,14 +109,27 @@ export function NoteCard({ note, labels, style, ref, onOpen, onDeleteForever }: 
               {reminderText(note.reminder)}
             </span>
           )}
-          {names.map((n) => (
-            <span key={n} className={styles.chip}>
-              {n}
+          {onNote.map((l) => (
+            <span key={l.id} className={`${styles.chip} ${styles.labelChip}`} data-testid="label-chip">
+              <Link to={`/label/${encodeURIComponent(l.name)}`} className={styles.chipLink} tabIndex={inTrash ? -1 : undefined}>
+                {l.name}
+              </Link>
+              {!inTrash && (
+                <button
+                  type="button"
+                  className={styles.chipRemove}
+                  aria-label={ui.card.removeLabel.replace('{name}', l.name)}
+                  title={ui.card.removeLabel.replace('{name}', l.name)}
+                  onClick={() => void actions().toggleLabel(note.id, l.id)}
+                >
+                  <Icon name="close" size={16} />
+                </button>
+              )}
             </span>
           ))}
         </div>
       )}
-      <NoteTools note={note} onDeleteForever={onDeleteForever} />
+      <NoteTools note={note} labels={labels} onDeleteForever={onDeleteForever} />
     </article>
   );
 }

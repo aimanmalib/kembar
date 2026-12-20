@@ -20,8 +20,9 @@ export function memoryStorage(initial: Snapshot = { notes: [], labels: [] }): No
       labels = [...data.labels];
       log.length = 0;
     },
-    async commit(entry, put, del) {
+    async commit(entry, put, del, next) {
       for (const n of put) notes.set(n.id, n);
+      if (next) labels = [...next];
       for (const id of del) notes.delete(id);
       log.push(entry);
     },

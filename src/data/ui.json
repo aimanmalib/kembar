@@ -5,14 +5,17 @@
     "search": "Search",
     "refresh": "Refresh",
     "listView": "List view",
-    "gridView": "Grid view"
+    "gridView": "Grid view",
+    "clearSearch": "Clear search",
+    "closeSearch": "Close search"
   },
   "nav": {
     "notes": "Notes",
     "reminders": "Reminders",
     "editLabels": "Edit labels",
     "archive": "Archive",
-    "trash": "Trash"
+    "trash": "Trash",
+    "search": "Search"
   },
   "composer": {
     "placeholder": "Take a note…",
@@ -70,7 +73,8 @@
     "reminders": "Notes with upcoming reminders appear here",
     "archive": "Your archived notes appear here",
     "trash": "No notes in Trash",
-    "label": "No notes with this label yet"
+    "label": "No notes with this label yet",
+    "search": "No matching results."
   },
   "trashBanner": "Notes in Trash are deleted after 7 days.",
   "settings": {
@@ -88,7 +92,11 @@
     "deleteForever": "Delete forever",
     "select": "Select note",
     "tick": "Tick item",
-    "untick": "Untick item"
+    "untick": "Untick item",
+    "more": "More",
+    "addLabel": "Add label",
+    "changeLabels": "Change labels",
+    "removeLabel": "Remove label {name}"
   },
   "colors": [
     [
@@ -144,7 +152,9 @@
     "removeItem": "Delete item",
     "moveItem": "Drag to reorder (Alt+Up or Alt+Down)",
     "checkedSection": "{n} Checked items",
-    "checkedSectionOne": "1 Checked item"
+    "checkedSectionOne": "1 Checked item",
+    "undo": "Undo",
+    "redo": "Redo"
   },
   "trash": {
     "empty": "Empty Trash",
@@ -158,5 +168,51 @@
   "status": {
     "loading": "Loading notes…",
     "memory": "Notes cannot be saved in this browser (storage is blocked, for example in private mode). Changes stay in this tab until you close or reload it."
+  },
+  "toast": {
+    "trashed": "Note trashed",
+    "archived": "Note archived",
+    "unarchived": "Note unarchived",
+    "restored": "Note restored",
+    "deleted": "Note deleted",
+    "labelDeleted": "Label deleted",
+    "undo": "Undo",
+    "close": "Dismiss"
+  },
+  "picker": {
+    "title": "Label note",
+    "placeholder": "Enter label name",
+    "create": "Create \"{name}\"",
+    "none": "No labels yet"
+  },
+  "labels": {
+    "title": "Edit labels",
+    "create": "Create new label",
+    "createButton": "Create label",
+    "cancelCreate": "Cancel",
+    "rename": "Rename label",
+    "delete": "Delete label",
+    "save": "Save label name",
+    "done": "Done",
+    "exists": "Label already exists",
+    "confirmDelete": "We'll delete this label and remove it from all of your notes. Your notes won't be deleted.",
+    "okDelete": "Delete"
+  },
+  "search": {
+    "types": "Types",
+    "labels": "Labels",
+    "colors": "Colors",
+    "type": {
+      "lists": "Lists",
+      "reminders": "Reminders"
+    },
+    "none": "No matching results.",
+    "results": "Search results",
+    "nothing": "Search your notes, or pick a type, label or colour."
+  },
+  "more": {
+    "copy": "Make a copy",
+    "checkboxes": "Show checkboxes",
+    "drawing": "Add drawing"
   }
 }

@@ -55,3 +55,28 @@
     border-radius: 0;
   }
 }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 16px 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 0 2px 0 10px;
+  border-radius: var(--k-chip-radius);
+  background: var(--k-chip-bg);
+  color: var(--k-fg);
+  font: var(--k-chip-font);
+  overflow-wrap: anywhere;
+}
+
+.chipRemove {
+  width: 24px;
+  height: 24px;
+}

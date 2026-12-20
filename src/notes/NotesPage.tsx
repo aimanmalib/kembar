@@ -9,10 +9,18 @@ import { NoteEditor } from './NoteEditor.tsx';
 import { Icon, type IconName } from '../ui/Icon.tsx';
 import { Composer } from './Composer.tsx';
 import { NoteGrid } from './NoteGrid.tsx';
+import { isActive } from './search.ts';
+import { ActiveFilter, SearchFacets } from './SearchFacets.tsx';
 import { notesFor, sectionsFor, type View } from './views.ts';
 import styles from './NotesPage.module.css';
 
-type Props = { view: View; notes: Note[]; labels: Label[]; mode: 'grid' | 'list'; compact: boolean };
+type Props = {
+  view: View;
+  notes: Note[];
+  labels: Label[];
+  mode: 'grid' | 'list';
+  compact: boolean;
+};
 
 const emptyIcon: Record<View['kind'], IconName> = {
   notes: 'lightbulb',
@@ -20,6 +28,7 @@ const emptyIcon: Record<View['kind'], IconName> = {
   archive: 'archive',
   trash: 'delete',
   label: 'label',
+  search: 'search',
 };
 
 export function NotesPage({ view, notes, labels, mode, compact }: Props) {
@@ -28,7 +37,14 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
   const composer = view.kind === 'notes' || view.kind === 'label' || view.kind === 'reminders';
   const [editing, setEditing] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<{ kind: 'empty' } | { kind: 'delete'; note: Note } | null>(null);
-  const grid = { labels, mode, compact, onOpen: setEditing, onDeleteForever: (note: Note) => setConfirm({ kind: 'delete', note }) };
+  const grid = {
+    labels,
+    mode,
+    compact,
+    onOpen: setEditing,
+    onDeleteForever: (note: Note) => setConfirm({ kind: 'delete', note }),
+  };
+  const facets = view.kind === 'search' && !isActive(view.query);
   return (
     <div className={styles.page} data-testid="notes-page" data-view={view.kind}>
       <h1 className={styles.visuallyHidden}>{heading(view)}</h1>
@@ -43,7 +59,10 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
         </div>
       )}
       {composer && <Composer />}
-      {shown.length === 0 ? (
+      {view.kind === 'search' && <ActiveFilter query={view.query} />}
+      {facets ? (
+        <SearchFacets notes={notes} labels={labels} />
+      ) : shown.length === 0 ? (
         <div className={styles.empty} data-testid="empty-state">
           <Icon name={emptyIcon[view.kind]} size={120} />
           <p>{ui.empty[view.kind]}</p>
@@ -85,5 +104,6 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
 }
 
 function heading(view: View): string {
+  if (view.kind === 'search') return ui.search.results;
   return view.kind === 'label' ? view.name : ui.nav[view.kind];
 }

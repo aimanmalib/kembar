@@ -128,4 +128,49 @@ describe('notes store', () => {
     expect((await storage.read()).notes).toHaveLength(seed.notes.length);
     expect(storage.log).toEqual([]);
   });
+
+  it('W10: undo and redo walk the history; a new change clears redo', async () => {
+    const { s, storage } = store();
+    await s.getState().init();
+    const id = (await s.getState().create({ title: 'Undo me', body: { kind: 'text', text: '' } }))!;
+    await s.getState().trash(id);
+    expect(await s.getState().undo()).toBe(true);
+    expect(s.getState().snapshot?.notes.find((n) => n.id === id)?.trashedAt).toBeNull();
+    expect(await s.getState().redo()).toBe(true);
+    expect(s.getState().snapshot?.notes.find((n) => n.id === id)?.trashedAt).not.toBeNull();
+    await s.getState().undo();
+    await s.getState().undo();
+    expect(s.getState().snapshot?.notes.some((n) => n.id === id)).toBe(false);
+    await s.getState().patch(s.getState().snapshot!.notes[0]!.id, { pinned: true });
+    expect(s.getState().history.redo).toEqual([]);
+    expect(await s.getState().redo()).toBe(false);
+    await s.getState().flushed();
+    // Undo and redo are ordinary operations in the stored log.
+    expect(storage.log.length).toBe(s.getState().log.length);
+    expect((await storage.read()).notes.some((n) => n.id === id)).toBe(false);
+  });
+
+  it('W06: labels are created once per name, stored, renamed, deleted off notes, and undoable', async () => {
+    const { s, storage } = store();
+    await s.getState().init();
+    const noteId = s.getState().snapshot!.notes[0]!.id;
+    const id = (await s.getState().createLabel('Trips'))!;
+    expect(await s.getState().createLabel('trips')).toBe(id);
+    await s.getState().toggleLabel(noteId, id);
+    expect(await s.getState().renameLabel(id, 'Travel')).toBe(true);
+    await s.getState().flushed();
+    let stored = await storage.read();
+    expect(stored.labels.find((l) => l.id === id)?.name).toBe('Travel');
+    expect(stored.notes.find((n) => n.id === noteId)?.labelIds).toContain(id);
+    await s.getState().deleteLabel(id);
+    await s.getState().flushed();
+    stored = await storage.read();
+    expect(stored.labels.some((l) => l.id === id)).toBe(false);
+    expect(stored.notes.find((n) => n.id === noteId)?.labelIds).not.toContain(id);
+    await s.getState().undo();
+    await s.getState().flushed();
+    stored = await storage.read();
+    expect(stored.labels.find((l) => l.id === id)?.name).toBe('Travel');
+    expect(stored.notes.find((n) => n.id === noteId)?.labelIds).toContain(id);
+  });
 });

@@ -2,5 +2,10 @@
   "trashDays": 7,
   "syncChannel": "kembar-sync",
   "prefsKey": "kembar-prefs",
-  "logLimit": 500
+  "logLimit": 500,
+  "labelMaxLength": 50,
+  "undoLimit": 50,
+  "toastMs": 6000,
+  "editorHistoryMs": 600,
+  "editorHistoryLimit": 100
 }

@@ -113,6 +113,20 @@
   --k-meta-font: 400 12px/16px var(--k-font-body);
   --k-editor-title-font: 400 22px/28px var(--k-font);
   --k-confirm-w: 432px;
+
+  /* P1d: snackbar, label picker, edit-labels dialog, search chips (estimated, ADR 0012). */
+  --k-toast-bg: #323232;
+  --k-toast-fg: #ffffff;
+  --k-toast-action: #fbbc04;
+  --k-toast-font: 400 14px/20px var(--k-font-body);
+  --k-toast-w: 344px;
+  --k-toast-offset: 56px;
+  --k-picker-w: 225px;
+  --k-labels-w: 300px;
+  --k-error-fg: #d93025;
+  --k-facet-tile: 120px;
+  --k-facet-font: 400 13px/16px var(--k-font-body);
+  --k-facet-heading-font: 500 14px/20px var(--k-font);
 }
 
 /* W13 dark theme: the switch persists now; V13 (P1e) measures the palette. */
@@ -131,6 +145,10 @@
   --k-skeleton: rgb(255 255 255 / 0.08);
   --k-banner-bg: #5c2b29;
   --k-banner-fg: #f6aea9;
+  --k-toast-bg: #e8eaed;
+  --k-toast-fg: #202124;
+  --k-toast-action: #8a5a00;
+  --k-error-fg: #f28b82;
   --k-note-yellow: #635d19;
   --k-note-green: #345920;
   --k-note-blue: #2d555e;

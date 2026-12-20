@@ -1,7 +1,7 @@
 // App frame: header, drawer and the routed views (H06 addresses: home,
 // reminders, archive, trash, label/<name>), plus the fixed K8 label pill.
 import { useCallback, useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useParams } from 'react-router';
+import { BrowserRouter, Route, Routes, useParams, useSearchParams } from 'react-router';
 import label from './data/label.json';
 import ui from './data/ui.json';
 import { actions, useNotes, useNotesInit } from './store/useNotes.ts';
@@ -15,6 +15,9 @@ import { Drawer } from './app/Drawer.tsx';
 import { useCompact } from './app/useCompact.ts';
 import { NotesPage } from './notes/NotesPage.tsx';
 import type { View } from './notes/views.ts';
+import { readQuery } from './notes/search.ts';
+import { Toast } from './ui/Toast.tsx';
+import { EditLabels } from './labels/EditLabels.tsx';
 import type { Snapshot } from './store/model.ts';
 import styles from './app/Shell.module.css';
 
@@ -35,6 +38,7 @@ function Frame() {
   useThemeAttribute(theme);
   const compact = useCompact();
   const [resetting, setResetting] = useState(false);
+  const [editLabels, setEditLabels] = useState(false);
   const [drawer, setDrawer] = useState({ desktop: true, phone: false });
   const open = compact ? drawer.phone : drawer.desktop;
   const closePhone = useCallback(() => setDrawer((d) => ({ ...d, phone: false })), []);
@@ -70,7 +74,16 @@ function Frame() {
         resetting={resetting}
       />
       <div className={styles.body}>
-        <Drawer open={open} compact={compact} labels={snapshot?.labels ?? []} onClose={closePhone} />
+        <Drawer
+          open={open}
+          compact={compact}
+          labels={snapshot?.labels ?? []}
+          onClose={closePhone}
+          onEditLabels={() => {
+            closePhone();
+            setEditLabels(true);
+          }}
+        />
         <main
           id="app"
           className={styles.main}
@@ -93,16 +106,24 @@ function Frame() {
             <Route path="archive" element={page({ kind: 'archive' })} />
             <Route path="trash" element={page({ kind: 'trash' })} />
             <Route path="label/:name" element={<LabelPage snapshot={snapshot} mode={shown} compact={compact} />} />
+            <Route path="search" element={<SearchPage snapshot={snapshot} mode={shown} compact={compact} />} />
             <Route path="*" element={page({ kind: 'notes' })} />
           </Routes>
         </main>
       </div>
+      {editLabels && snapshot && <EditLabels labels={snapshot.labels} onClose={() => setEditLabels(false)} />}
+      <Toast />
       <LabelPill />
     </>
   );
 }
 
-type PageProps = { view: View; snapshot: Snapshot | null; mode: 'grid' | 'list'; compact: boolean };
+type PageProps = {
+  view: View;
+  snapshot: Snapshot | null;
+  mode: 'grid' | 'list';
+  compact: boolean;
+};
 
 function Page({ view, snapshot, mode, compact }: PageProps) {
   if (!snapshot) return null;
@@ -112,4 +133,9 @@ function Page({ view, snapshot, mode, compact }: PageProps) {
 function LabelPage({ snapshot, mode, compact }: Omit<PageProps, 'view'>) {
   const { name = '' } = useParams();
   return <Page view={{ kind: 'label', name }} snapshot={snapshot} mode={mode} compact={compact} />;
+}
+
+function SearchPage({ snapshot, mode, compact }: Omit<PageProps, 'view'>) {
+  const [params] = useSearchParams();
+  return <Page view={{ kind: 'search', query: readQuery(params) }} snapshot={snapshot} mode={mode} compact={compact} />;
 }

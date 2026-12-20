@@ -1,6 +1,7 @@
 // V02 side drawer. Desktop: expanded (280 px) or a collapsed icon rail, both
 // with the active pill. Phone: an overlay over a scrim, closed by Escape, the
-// scrim, or picking a view. Hover-to-expand is M04 (P1f); Edit labels is P1d.
+// scrim, or picking a view. Hover-to-expand is M04 (P1f). Edit labels opens
+// the W06 dialog.
 import { useEffect } from 'react';
 import { NavLink } from 'react-router';
 import ui from '../data/ui.json';
@@ -8,11 +9,17 @@ import type { Label } from '../store/model.ts';
 import { Icon, type IconName } from '../ui/Icon.tsx';
 import styles from './Drawer.module.css';
 
-type Props = { open: boolean; compact: boolean; labels: Label[]; onClose: () => void };
+type Props = {
+  open: boolean;
+  compact: boolean;
+  labels: Label[];
+  onClose: () => void;
+  onEditLabels: () => void;
+};
 
 type Item = { to: string; icon: IconName; text: string; end?: boolean };
 
-export function Drawer({ open, compact, labels, onClose }: Props) {
+export function Drawer({ open, compact, labels, onClose, onEditLabels }: Props) {
   useEffect(() => {
     if (!compact || !open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -25,7 +32,11 @@ export function Drawer({ open, compact, labels, onClose }: Props) {
   const items: Item[] = [
     { to: '/', icon: 'lightbulb', text: ui.nav.notes, end: true },
     { to: '/reminders', icon: 'notifications', text: ui.nav.reminders },
-    ...labels.map((l): Item => ({ to: `/label/${encodeURIComponent(l.name)}`, icon: 'label', text: l.name })),
+    ...labels.map((l): Item => ({
+      to: `/label/${encodeURIComponent(l.name)}`,
+      icon: 'label',
+      text: l.name,
+    })),
   ];
   const tail: Item[] = [
     { to: '/archive', icon: 'archive', text: ui.nav.archive },
@@ -66,9 +77,10 @@ export function Drawer({ open, compact, labels, onClose }: Props) {
             <button
               type="button"
               className={styles.item}
-              aria-disabled="true"
-              title={`${ui.nav.editLabels} — ${ui.notBuilt}`}
+              title={open ? undefined : ui.nav.editLabels}
               tabIndex={hidden ? -1 : undefined}
+              onClick={onEditLabels}
+              data-testid="edit-labels"
             >
               <Icon name="edit" />
               <span className={styles.text}>{ui.nav.editLabels}</span>

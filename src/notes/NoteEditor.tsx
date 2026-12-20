@@ -1,13 +1,15 @@
 // W03 editor dialog: title and body (text or checklist) are edited as a draft
 // and saved when the dialog closes, which also moves the "Edited" time. Pin,
-// colour, archive and delete act at once, as on the card.
-import { useState } from 'react';
+// colour, archive and delete act at once, as on the card. W10: Undo and Redo
+// (buttons, Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y) step through the draft's history.
 import ui from '../data/ui.json';
 import type { Note, NoteBody } from '../store/model.ts';
 import { actions, useNotes } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { Modal } from '../ui/Modal.tsx';
-import { PinButton } from './CardTools.tsx';
+import { PinButton, toggleArchive, trashNote } from './CardTools.tsx';
+import { MoreMenu } from './MoreMenu.tsx';
+import { useHistory } from './useHistory.ts';
 import { ColorPicker } from './ColorPicker.tsx';
 import { editedLabel } from './edited.ts';
 import { ListEditor } from './ListEditor.tsx';
@@ -24,8 +26,15 @@ export function NoteEditor({ id, onClose }: Props) {
 }
 
 function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
-  const [title, setTitle] = useState(note.title);
-  const [body, setBody] = useState<NoteBody>(note.body);
+  const draft = useHistory<{ title: string; body: NoteBody }>({
+    title: note.title,
+    body: note.body,
+  });
+  const { title, body } = draft.value;
+  const setTitle = (t: string) => draft.set({ title: t, body });
+  const setBody = (b: NoteBody) => draft.set({ title, body: b });
+  const labels = useNotes((s) => s.snapshot?.labels ?? []);
+  const onNote = labels.filter((l) => note.labelIds.includes(l.id));
 
   const save = () => actions().patch(note.id, { title, body });
   const close = () => {
@@ -40,7 +49,19 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
 
   return (
     <Modal label={ui.editor.dialog} onClose={close} className={styles.editor} testId="note-editor">
-      <div className={styles.sheet} data-color={note.color} style={{ background: `var(--k-note-${note.color}, var(--k-bg))` }}>
+      <div
+        onKeyDown={(e) => {
+          if (!(e.ctrlKey || e.metaKey)) return;
+          const k = e.key.toLowerCase();
+          if (k === 'z' && !e.shiftKey) draft.undo();
+          else if ((k === 'z' && e.shiftKey) || k === 'y') draft.redo();
+          else return;
+          e.preventDefault();
+        }}
+        className={styles.sheet}
+        data-color={note.color}
+        style={{ background: `var(--k-note-${note.color}, var(--k-bg))` }}
+      >
         <div className={shared.titleRow}>
           <input
             className={`${shared.title} ${styles.title}`}
@@ -52,9 +73,30 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
           <PinButton note={note} />
         </div>
         {body.kind === 'text' ? (
-          <TextBody value={body.text} onChange={(text) => setBody({ kind: 'text', text })} className={`${shared.body} ${styles.body}`} autoFocus />
+          <TextBody
+            value={body.text}
+            onChange={(text) => setBody({ kind: 'text', text })}
+            className={`${shared.body} ${styles.body}`}
+            autoFocus
+          />
         ) : (
           <ListEditor items={body.items} onChange={(items) => setBody({ kind: 'list', items })} />
+        )}
+        {onNote.length > 0 && (
+          <div className={styles.chips}>
+            {onNote.map((l) => (
+              <span key={l.id} className={styles.chip} data-testid="editor-label">
+                {l.name}
+                <IconButton
+                  icon="close"
+                  label={ui.card.removeLabel.replace('{name}', l.name)}
+                  size="small"
+                  className={styles.chipRemove}
+                  onClick={() => void actions().toggleLabel(note.id, l.id)}
+                />
+              </span>
+            ))}
+          </div>
         )}
         <p className={styles.edited} data-testid="edited">
           {editedLabel(note.updatedAt, new Date())}
@@ -66,9 +108,25 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
               icon={note.archived ? 'unarchive' : 'archive'}
               label={note.archived ? ui.card.unarchive : ui.card.archive}
               size="small"
-              onClick={thenClose(() => actions().patch(note.id, { archived: !note.archived, pinned: false }))}
+              onClick={thenClose(() => toggleArchive(note))}
             />
-            <IconButton icon="delete" label={ui.card.trash} size="small" onClick={thenClose(() => actions().trash(note.id))} />
+            <MoreMenu note={note} labels={labels} onTrash={() => void thenClose(() => trashNote(note))()} portal={false} />
+            <IconButton
+              icon="undo"
+              label={ui.editor.undo}
+              size="small"
+              disabled={!draft.canUndo}
+              onClick={draft.undo}
+              data-testid="editor-undo"
+            />
+            <IconButton
+              icon="redo"
+              label={ui.editor.redo}
+              size="small"
+              disabled={!draft.canRedo}
+              onClick={draft.redo}
+              data-testid="editor-redo"
+            />
           </div>
           <button type="button" className={shared.close} onClick={close} data-testid="editor-close">
             {ui.editor.close}

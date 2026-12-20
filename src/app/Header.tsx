@@ -1,9 +1,11 @@
 // V01 header: main menu, wordmark (never the target's logo, K7), search bar,
-// refresh, grid/list toggle, settings. Search and refresh arrive in P1d.
+// refresh, grid/list toggle, settings. Search is W07; on a phone the search
+// icon opens the search page, where the box takes the wordmark's place.
+import { useLocation, useNavigate } from 'react-router';
 import label from '../data/label.json';
 import ui from '../data/ui.json';
-import { Icon } from '../ui/Icon.tsx';
 import { IconButton } from '../ui/IconButton.tsx';
+import { SearchBox } from './SearchBox.tsx';
 import { SettingsMenu } from './SettingsMenu.tsx';
 import styles from './Header.module.css';
 
@@ -19,6 +21,8 @@ type Props = {
 
 export function Header({ compact, drawerOpen, onMenu, layout, onToggleLayout, onResetDemo, resetting }: Props) {
   const toList = layout === 'grid';
+  const navigate = useNavigate();
+  const searching = useLocation().pathname === '/search';
   return (
     <header className={styles.header}>
       <div className={styles.start}>
@@ -30,26 +34,21 @@ export function Header({ compact, drawerOpen, onMenu, layout, onToggleLayout, on
           onClick={onMenu}
           data-testid="main-menu"
         />
-        <span className={styles.wordmark}>{label.appName}</span>
+        {!(compact && searching) && <span className={styles.wordmark}>{label.appName}</span>}
       </div>
       {compact ? (
-        <div className={styles.end}>
-          <IconButton icon="search" label={ui.header.search} notBuilt />
-          <SettingsMenu onResetDemo={onResetDemo} busy={resetting} />
-        </div>
+        <>
+          {searching && <SearchBox autoFocus />}
+          <div className={styles.end}>
+            {!searching && (
+              <IconButton icon="search" label={ui.header.search} onClick={() => navigate('/search')} data-testid="search-open" />
+            )}
+            <SettingsMenu onResetDemo={onResetDemo} busy={resetting} />
+          </div>
+        </>
       ) : (
         <>
-          <div className={styles.search} role="search" title={`${ui.header.search} — ${ui.notBuilt}`}>
-            <Icon name="search" />
-            <input
-              className={styles.searchInput}
-              type="search"
-              placeholder={ui.header.search}
-              aria-label={ui.header.search}
-              aria-disabled="true"
-              readOnly
-            />
-          </div>
+          <SearchBox />
           <div className={styles.end}>
             <IconButton icon="refresh" label={ui.header.refresh} notBuilt />
             <IconButton

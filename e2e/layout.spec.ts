@@ -120,7 +120,7 @@ test.describe('desktop', () => {
     await expect(page.getByText(ui.trashBanner)).toBeVisible();
     await drawer.getByRole('link', { name: ui.nav.reminders }).click();
     await expect(page.getByTestId('note-card')).toHaveCount(1);
-    await expect(drawer.getByRole('button', { name: ui.nav.editLabels })).toHaveAttribute('aria-disabled', 'true');
+    await expect(drawer.getByRole('button', { name: ui.nav.editLabels })).not.toHaveAttribute('aria-disabled');
     await page.goto('/label/Health');
     await expect(page.getByTestId('app-shell')).toHaveAttribute('data-status', 'ready');
     await expect(drawer.getByRole('link', { name: 'Health' })).toHaveAttribute('aria-current', 'page');

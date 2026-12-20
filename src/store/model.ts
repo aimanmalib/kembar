@@ -34,6 +34,6 @@ export interface SeedTarget {
 
 /** Full storage used by the store: seeding plus committing one logged operation. */
 export interface NoteStorage extends SeedTarget {
-  /** Writes `put` notes, removes `del` ids and appends `entry` to the log, in one transaction. */
-  commit(entry: LogEntry, put: Note[], del: string[]): Promise<void>;
+  /** Writes `put` notes, removes `del` ids, replaces the labels when given and appends `entry` to the log, in one transaction. */
+  commit(entry: LogEntry, put: Note[], del: string[], labels?: Label[]): Promise<void>;
 }

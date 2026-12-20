@@ -1,7 +1,7 @@
 // Operation log (PRD W10/W14): every change to the notes is one operation.
 // `apply` is pure and `invert` gives the undo of any operation, so the store,
 // the IndexedDB log and (in P1d) undo/redo all share one vocabulary.
-import type { Note, Snapshot } from './model.ts';
+import type { Label, Note, Snapshot } from './model.ts';
 
 export type NotePatch = Partial<Omit<Note, 'id' | 'createdAt'>>;
 
@@ -9,6 +9,8 @@ export type Op =
   | { type: 'create'; note: Note }
   | { type: 'update'; id: string; before: NotePatch; after: NotePatch }
   | { type: 'delete'; note: Note }
+  /** The whole label list before and after (create, rename, delete: W06). */
+  | { type: 'labels'; before: Label[]; after: Label[] }
   | { type: 'batch'; ops: Op[] };
 
 export type LogEntry = { at: string; op: Op };
@@ -20,11 +22,22 @@ function patchNotes(notes: Note[], id: string, patch: NotePatch): Note[] {
 export function apply(snapshot: Snapshot, op: Op): Snapshot {
   switch (op.type) {
     case 'create':
-      return { ...snapshot, notes: [op.note, ...snapshot.notes.filter((n) => n.id !== op.note.id)] };
+      return {
+        ...snapshot,
+        notes: [op.note, ...snapshot.notes.filter((n) => n.id !== op.note.id)],
+      };
     case 'update':
-      return { ...snapshot, notes: patchNotes(snapshot.notes, op.id, op.after) };
+      return {
+        ...snapshot,
+        notes: patchNotes(snapshot.notes, op.id, op.after),
+      };
     case 'delete':
-      return { ...snapshot, notes: snapshot.notes.filter((n) => n.id !== op.note.id) };
+      return {
+        ...snapshot,
+        notes: snapshot.notes.filter((n) => n.id !== op.note.id),
+      };
+    case 'labels':
+      return { ...snapshot, labels: op.after };
     case 'batch':
       return op.ops.reduce(apply, snapshot);
   }
@@ -38,17 +51,28 @@ export function invert(op: Op): Op {
       return { type: 'create', note: op.note };
     case 'update':
       return { type: 'update', id: op.id, before: op.after, after: op.before };
+    case 'labels':
+      return { type: 'labels', before: op.after, after: op.before };
     case 'batch':
       return { type: 'batch', ops: [...op.ops].reverse().map(invert) };
   }
 }
 
-/** Ids an operation writes, split into notes to put and notes to delete (applied in order). */
-export function touched(op: Op): { put: Set<string>; del: Set<string> } {
+/** Ids an operation writes, split into notes to put and notes to delete (applied in order), and whether it rewrites the labels. */
+export function touched(op: Op): {
+  put: Set<string>;
+  del: Set<string>;
+  labels: boolean;
+} {
   const put = new Set<string>();
   const del = new Set<string>();
+  let labels = false;
   const walk = (o: Op) => {
     if (o.type === 'batch') return o.ops.forEach(walk);
+    if (o.type === 'labels') {
+      labels = true;
+      return;
+    }
     const id = o.type === 'update' ? o.id : o.note.id;
     if (o.type === 'delete') {
       put.delete(id);
@@ -59,7 +83,7 @@ export function touched(op: Op): { put: Set<string>; del: Set<string> } {
     }
   };
   walk(op);
-  return { put, del };
+  return { put, del, labels };
 }
 
 /** An update op for `patch`, recording only the fields that change; null when nothing does. */

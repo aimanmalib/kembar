@@ -412,7 +412,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/labels-search.spec.ts › desktop › W06: create a label from the picker, rename and delete it in Edit labels, notes stay"
+        ],
         "kita": [],
         "rujukan": [
           "H04",
@@ -430,7 +432,10 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/labels-search.spec.ts › desktop › W07: search by text and by type, label and colour chips; no-results state",
+          "e2e/labels-search.spec.ts › phone › W07: the search icon opens search with the box in the header"
+        ],
         "kita": [],
         "rujukan": []
       }
@@ -487,7 +492,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/labels-search.spec.ts › desktop › W10: Undo snackbar after trash and archive; Ctrl+Z / Ctrl+Shift+Z in the editor"
+        ],
         "kita": [],
         "rujukan": []
       }

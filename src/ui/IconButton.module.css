@@ -22,12 +22,14 @@
   color: var(--k-fg);
 }
 
-.button[aria-disabled='true'] {
+.button[aria-disabled='true'],
+.button:disabled {
   cursor: default;
   opacity: var(--k-not-built-opacity);
 }
 
-.button[aria-disabled='true']:hover {
+.button[aria-disabled='true']:hover,
+.button:disabled:hover {
   background: transparent;
   color: var(--k-icon);
 }

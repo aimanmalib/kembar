@@ -61,11 +61,16 @@ export function idbStorage(db: KembarDb, logLimit: number = rules.logLimit): Not
       await Promise.all([...notes.map((n) => ns.put(n)), ...labels.map((l) => ls.put(l))]);
       await tx.done;
     },
-    async commit(entry, put, del) {
-      const tx = db.transaction(['notes', 'ops'], 'readwrite');
+    async commit(entry, put, del, labels) {
+      const tx = db.transaction(['notes', 'labels', 'ops'], 'readwrite');
       const ns = tx.objectStore('notes');
       const log = tx.objectStore('ops');
       const writes: Promise<unknown>[] = [...put.map((n) => ns.put(n)), ...del.map((id) => ns.delete(id)), log.add(entry)];
+      if (labels) {
+        const ls = tx.objectStore('labels');
+        await ls.clear();
+        writes.push(...labels.map((l) => ls.put(l)));
+      }
       // Keep the log bounded: drop the oldest entries beyond the limit.
       const count = await log.count();
       if (count >= logLimit) {

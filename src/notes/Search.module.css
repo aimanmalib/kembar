@@ -1,0 +1,123 @@
+.facets {
+  display: grid;
+  gap: 16px;
+  max-width: calc(var(--k-facet-tile) * 6 + 48px);
+  margin: 0 auto;
+}
+
+.group {
+  padding: 12px 16px 16px;
+  border-radius: var(--k-card-radius);
+  background: var(--k-bg);
+  box-shadow: var(--k-shadow-1);
+}
+
+.groupTitle {
+  margin: 0 0 12px;
+  font: var(--k-facet-heading-font);
+  color: var(--k-fg);
+}
+
+.tiles,
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: var(--k-facet-tile);
+  height: var(--k-facet-tile);
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--k-search-bg);
+  color: var(--k-icon);
+  font: var(--k-facet-font);
+  text-align: center;
+  text-decoration: none;
+}
+
+.tile span {
+  color: var(--k-fg);
+}
+
+.tileText {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.tile:hover {
+  box-shadow: var(--k-shadow-hover);
+}
+
+.tile:focus-visible,
+.swatch:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 2px;
+}
+
+.swatch {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--k-line);
+  border-radius: 50%;
+}
+
+.nothing {
+  margin: 48px auto;
+  max-width: 40ch;
+  color: var(--k-muted);
+  font: var(--k-card-body-font);
+  text-align: center;
+}
+
+.filter {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 12px;
+  border-radius: 16px;
+  background: var(--k-search-bg);
+  color: var(--k-fg);
+  font: var(--k-chip-font);
+}
+
+[data-compact='true'] .tile {
+  width: calc((100vw - 64px) / 3);
+  height: calc((100vw - 64px) / 3);
+  max-width: var(--k-facet-tile);
+  max-height: var(--k-facet-tile);
+}
+
+.filterClear {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--k-icon);
+}
+
+.filterClear:hover {
+  background: var(--k-hover);
+}
+
+.filterClear:focus-visible {
+  outline: 2px solid var(--k-focus);
+}

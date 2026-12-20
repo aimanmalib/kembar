@@ -2,10 +2,12 @@
 // delete forever). Shown on hover or keyboard focus; the editor dialog offers
 // the same actions, so phones (no hover) lose nothing.
 import ui from '../data/ui.json';
-import type { Note } from '../store/model.ts';
+import type { Label, Note } from '../store/model.ts';
+import { toastStore } from '../store/toast.ts';
 import { actions } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { ColorPicker } from './ColorPicker.tsx';
+import { MoreMenu } from './MoreMenu.tsx';
 import styles from './NoteCard.module.css';
 
 export function PinButton({ note, size = 'normal' }: { note: Note; size?: 'normal' | 'small' }) {
@@ -21,14 +23,39 @@ export function PinButton({ note, size = 'normal' }: { note: Note; size?: 'norma
   );
 }
 
-type ToolsProps = { note: Note; onDeleteForever: (note: Note) => void };
+const toast = (text: string) => toastStore.getState().show(text);
 
-export function NoteTools({ note, onDeleteForever }: ToolsProps) {
+/** Archive or unarchive, with an Undo snackbar (W08, W10). */
+export function toggleArchive(note: Note): Promise<void> {
+  toast(note.archived ? ui.toast.unarchived : ui.toast.archived);
+  return actions().patch(note.id, { archived: !note.archived, pinned: false });
+}
+
+export function trashNote(note: Note): Promise<void> {
+  toast(ui.toast.trashed);
+  return actions().trash(note.id);
+}
+
+type ToolsProps = {
+  note: Note;
+  labels: Label[];
+  onDeleteForever: (note: Note) => void;
+};
+
+export function NoteTools({ note, labels, onDeleteForever }: ToolsProps) {
   if (note.trashedAt !== null) {
     return (
       <div className={styles.tools} data-testid="card-tools">
         <IconButton icon="delete_forever" label={ui.card.deleteForever} size="small" onClick={() => onDeleteForever(note)} />
-        <IconButton icon="restore_from_trash" label={ui.card.restore} size="small" onClick={() => void actions().restore(note.id)} />
+        <IconButton
+          icon="restore_from_trash"
+          label={ui.card.restore}
+          size="small"
+          onClick={() => {
+            toast(ui.toast.restored);
+            void actions().restore(note.id);
+          }}
+        />
       </div>
     );
   }
@@ -39,9 +66,10 @@ export function NoteTools({ note, onDeleteForever }: ToolsProps) {
         icon={note.archived ? 'unarchive' : 'archive'}
         label={note.archived ? ui.card.unarchive : ui.card.archive}
         size="small"
-        onClick={() => void actions().patch(note.id, { archived: !note.archived, pinned: false })}
+        onClick={() => void toggleArchive(note)}
       />
-      <IconButton icon="delete" label={ui.card.trash} size="small" onClick={() => void actions().trash(note.id)} />
+      <IconButton icon="delete" label={ui.card.trash} size="small" onClick={() => void trashNote(note)} />
+      <MoreMenu note={note} labels={labels} onTrash={() => void trashNote(note)} />
     </div>
   );
 }

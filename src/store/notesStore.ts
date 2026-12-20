@@ -7,12 +7,18 @@ import { createStore } from 'zustand/vanilla';
 import rules from '../data/rules.json';
 import { materialize, type Seed } from '../data/seed.ts';
 import type { Note, NoteBody, NoteStorage, Snapshot } from './model.ts';
-import { apply, expiredTrash, isEmptyNote, touched, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
+import { createLabelOp, deleteLabelOp, findByName, renameLabelOp, toggleLabelOp } from './labels.ts';
+import { apply, expiredTrash, invert, isEmptyNote, touched, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
 import { loadOrSeed, resetDemo } from './seeding.ts';
 
 export type LoadStatus = 'loading' | 'ready' | 'memory';
 
-export type Draft = { title: string; body: NoteBody; pinned?: boolean; color?: string };
+export type Draft = {
+  title: string;
+  body: NoteBody;
+  pinned?: boolean;
+  color?: string;
+};
 
 /** The subset of BroadcastChannel the store uses. */
 export type SyncChannel = {
@@ -29,7 +35,11 @@ export type Deps = {
   seed: Seed;
   now?: () => Date;
   newId?: () => string;
+  newLabelId?: () => string;
 };
+
+/** Operations this tab can undo and redo (session only; the stored log is the record). */
+export type History = { undo: Op[]; redo: Op[] };
 
 export type NotesState = {
   snapshot: Snapshot | null;
@@ -37,14 +47,23 @@ export type NotesState = {
   log: LogEntry[];
   /** Writes queued but not yet in storage. */
   saving: number;
+  history: History;
   init(): Promise<void>;
-  dispatch(op: Op | null): Promise<void>;
+  /** Applies, stores and logs `op`; it joins the undo history unless `record` is false. */
+  dispatch(op: Op | null, record?: boolean): Promise<void>;
+  undo(): Promise<boolean>;
+  redo(): Promise<boolean>;
   create(draft: Draft): Promise<string | null>;
   patch(id: string, patch: NotePatch): Promise<void>;
   trash(id: string): Promise<void>;
   restore(id: string): Promise<void>;
   deleteForever(id: string): Promise<void>;
   emptyTrash(): Promise<void>;
+  /** Creates a label (or finds the one with that name, any case) and returns its id; null for an empty name. */
+  createLabel(name: string): Promise<string | null>;
+  renameLabel(id: string, name: string): Promise<boolean>;
+  deleteLabel(id: string): Promise<void>;
+  toggleLabel(noteId: string, labelId: string): Promise<void>;
   reset(): Promise<void>;
   refresh(): Promise<void>;
   /** Resolves once every queued write has reached storage. */
@@ -54,6 +73,7 @@ export type NotesState = {
 export function createNotesStore(deps: Deps) {
   const now = deps.now ?? (() => new Date());
   const newId = deps.newId ?? (() => `note-${crypto.randomUUID()}`);
+  const newLabelId = deps.newLabelId ?? (() => `label-${crypto.randomUUID()}`);
   const tab = Math.random().toString(36).slice(2);
   let storage: NoteStorage | null = null;
   let queue: Promise<void> = Promise.resolve();
@@ -64,11 +84,11 @@ export function createNotesStore(deps: Deps) {
     const find = (id: string) => get().snapshot?.notes.find((n) => n.id === id);
 
     const write = (entry: LogEntry, next: Snapshot) => {
-      const { put, del } = touched(entry.op);
+      const { put, del, labels } = touched(entry.op);
       const notes = next.notes.filter((n) => put.has(n.id));
       set({ saving: get().saving + 1 });
       queue = queue
-        .then(() => storage?.commit(entry, notes, [...del]))
+        .then(() => storage?.commit(entry, notes, [...del], labels ? next.labels : undefined))
         .then(announce, () => undefined)
         .finally(() => set({ saving: get().saving - 1 }));
       return queue;
@@ -79,6 +99,7 @@ export function createNotesStore(deps: Deps) {
       status: 'loading',
       log: [],
       saving: 0,
+      history: { undo: [], redo: [] },
 
       async init() {
         let status: LoadStatus = 'ready';
@@ -103,13 +124,41 @@ export function createNotesStore(deps: Deps) {
         });
       },
 
-      async dispatch(op) {
+      async dispatch(op, record = true) {
         const snapshot = get().snapshot;
         if (!op || !snapshot) return;
         const entry: LogEntry = { at: now().toISOString(), op };
         const next = apply(snapshot, op);
-        set({ snapshot: next, log: [...get().log, entry].slice(-rules.logLimit) });
+        const history = record
+          ? {
+              undo: [...get().history.undo, op].slice(-rules.undoLimit),
+              redo: [],
+            }
+          : get().history;
+        set({
+          snapshot: next,
+          log: [...get().log, entry].slice(-rules.logLimit),
+          history,
+        });
         await write(entry, next);
+      },
+
+      async undo() {
+        const { undo, redo } = get().history;
+        const op = undo.at(-1);
+        if (!op) return false;
+        set({ history: { undo: undo.slice(0, -1), redo: [...redo, op] } });
+        await get().dispatch(invert(op), false);
+        return true;
+      },
+
+      async redo() {
+        const { undo, redo } = get().history;
+        const op = redo.at(-1);
+        if (!op) return false;
+        set({ history: { undo: [...undo, op], redo: redo.slice(0, -1) } });
+        await get().dispatch(op, false);
+        return true;
       },
 
       async create(draft) {
@@ -165,9 +214,36 @@ export function createNotesStore(deps: Deps) {
         if (ops.length) await get().dispatch({ type: 'batch', ops });
       },
 
+      async createLabel(name) {
+        const labels = get().snapshot?.labels ?? [];
+        const existing = findByName(labels, name);
+        if (existing) return existing.id;
+        const id = newLabelId();
+        const op = createLabelOp(labels, name, id);
+        if (!op) return null;
+        await get().dispatch(op);
+        return id;
+      },
+
+      async renameLabel(id, name) {
+        const op = renameLabelOp(get().snapshot?.labels ?? [], id, name);
+        await get().dispatch(op);
+        return op !== null;
+      },
+
+      async deleteLabel(id) {
+        const snapshot = get().snapshot;
+        if (snapshot) await get().dispatch(deleteLabelOp(snapshot, id));
+      },
+
+      async toggleLabel(noteId, labelId) {
+        const note = find(noteId);
+        if (note) await get().dispatch(toggleLabelOp(note, labelId));
+      },
+
       async reset() {
         const data = storage ? await resetDemo(storage, deps.seed, now()) : materialize(deps.seed, now());
-        set({ snapshot: data, log: [] });
+        set({ snapshot: data, log: [], history: { undo: [], redo: [] } });
         announce();
       },
 

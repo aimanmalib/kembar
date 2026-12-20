@@ -82,9 +82,13 @@ trash, restore, delete forever and Empty Trash (Trash empties itself after 7
 days). Notes live in IndexedDB with an operation log, survive a reload and sync
 between tabs; layout and theme persist. Without IndexedDB (some private modes)
 the app runs from memory and says so
-([ADR 0011](docs/decisions/0011-store-operation-log.md)). Labels editing,
-search, undo/redo, multi-select, reminders and refresh are not built yet;
-those controls say "Not in this build" and do nothing. The dark theme switch
+([ADR 0011](docs/decisions/0011-store-operation-log.md)). Labels can be
+created, renamed and deleted (Edit labels) and added from a note's More menu;
+search finds notes by text, type, label or colour; trash and archive show an
+Undo snackbar, and the editor has Undo/Redo with Ctrl+Z and Ctrl+Shift+Z
+([ADR 0012](docs/decisions/0012-labels-search-undo.md)). Multi-select,
+reminders, make a copy, show checkboxes and refresh are not built yet; those
+controls say "Not in this build" and do nothing. The dark theme switch
 works, but its palette is a first estimate. All sizes and colours are
 estimates, not measurements, and the proprietary typeface is replaced by
 Roboto/Arial from the visitor's system

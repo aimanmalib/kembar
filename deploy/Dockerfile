@@ -10,4 +10,4 @@ FROM nginx:1-alpine
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY deploy/headers.conf /etc/nginx/snippets/headers.conf
 COPY --from=build /app/dist/ /usr/share/nginx/html/
-HEALTHCHECK --interval=10s --timeout=3s --start-period=3s --retries=3 CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1
+HEALTHCHECK --interval=120s --timeout=5s --start-period=30s --start-interval=2s --retries=3 CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1

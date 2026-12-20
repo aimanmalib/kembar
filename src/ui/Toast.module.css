@@ -1,0 +1,69 @@
+/* Bottom-left like the target's snackbar, raised above the K8 label pill. */
+.region {
+  position: fixed;
+  left: 16px;
+  bottom: var(--k-toast-offset);
+  z-index: 40;
+  max-width: calc(100vw - 32px);
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: var(--k-toast-w);
+  max-width: 100%;
+  min-height: 48px;
+  padding: 6px 8px 6px 16px;
+  border-radius: 4px;
+  background: var(--k-toast-bg);
+  color: var(--k-toast-fg);
+  font: var(--k-toast-font);
+  box-shadow: var(--k-dialog-shadow);
+  animation: rise 150ms ease-out;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.action {
+  flex: none;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--k-toast-action);
+  font: var(--k-button-font);
+  cursor: pointer;
+}
+
+.action:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--k-toast-action);
+  outline-offset: -2px;
+}
+
+.close {
+  flex: none;
+  color: inherit;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
