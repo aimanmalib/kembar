@@ -1,5 +1,7 @@
-// Stored record shapes (IndexedDB v1). P1c adds the operation log and
-// migrations on top; these fields are the ones the seed already needs.
+import type { LogEntry } from './ops.ts';
+
+// Stored record shapes. IndexedDB v1 holds notes and labels; v2 adds the
+// operation log (see db.ts for the migration).
 export type ListItem = { id: string; text: string; checked: boolean };
 
 export type NoteBody = { kind: 'text'; text: string } | { kind: 'list'; items: ListItem[] };
@@ -28,4 +30,10 @@ export interface SeedTarget {
   isEmpty(): Promise<boolean>;
   read(): Promise<Snapshot>;
   replaceAll(data: Snapshot): Promise<void>;
+}
+
+/** Full storage used by the store: seeding plus committing one logged operation. */
+export interface NoteStorage extends SeedTarget {
+  /** Writes `put` notes, removes `del` ids and appends `entry` to the log, in one transaction. */
+  commit(entry: LogEntry, put: Note[], del: string[]): Promise<void>;
 }

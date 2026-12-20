@@ -13,7 +13,14 @@ export type Sections = { pinned: Note[]; others: Note[] };
 
 const live = (n: Note) => n.trashedAt === null;
 
+/** Newest first; storage returns notes in key order, so order is decided here. */
+const newestFirst = (a: Note, b: Note) => b.createdAt.localeCompare(a.createdAt);
+
 export function notesFor(view: View, notes: Note[], labels: Label[]): Note[] {
+  return pick(view, notes, labels).sort(newestFirst);
+}
+
+function pick(view: View, notes: Note[], labels: Label[]): Note[] {
   switch (view.kind) {
     case 'notes':
       return notes.filter((n) => live(n) && !n.archived);

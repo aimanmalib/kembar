@@ -1,0 +1,29 @@
+// In-memory storage: memory mode when IndexedDB is unavailable (C05), and the
+// unit tests' stand-in. Same contract as the IndexedDB storage.
+import type { Note, NoteStorage, Snapshot } from './model.ts';
+import type { LogEntry } from './ops.ts';
+
+export function memoryStorage(initial: Snapshot = { notes: [], labels: [] }): NoteStorage & { log: LogEntry[] } {
+  let notes = new Map<string, Note>(initial.notes.map((n) => [n.id, n]));
+  let labels = [...initial.labels];
+  const log: LogEntry[] = [];
+  return {
+    log,
+    async isEmpty() {
+      return notes.size === 0 && labels.length === 0;
+    },
+    async read() {
+      return { notes: [...notes.values()], labels: [...labels] };
+    },
+    async replaceAll(data) {
+      notes = new Map(data.notes.map((n) => [n.id, n]));
+      labels = [...data.labels];
+      log.length = 0;
+    },
+    async commit(entry, put, del) {
+      for (const n of put) notes.set(n.id, n);
+      for (const id of del) notes.delete(id);
+      log.push(entry);
+    },
+  };
+}

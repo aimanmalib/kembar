@@ -1,0 +1,6 @@
+{
+  "trashDays": 7,
+  "syncChannel": "kembar-sync",
+  "prefsKey": "kembar-prefs",
+  "logLimit": 500
+}

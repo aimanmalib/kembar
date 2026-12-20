@@ -1,0 +1,130 @@
+import { describe, expect, it } from 'vitest';
+import type { Seed } from '../src/data/seed.ts';
+import { memoryStorage } from '../src/store/memory.ts';
+import { createNotesStore, type SyncChannel } from '../src/store/notesStore.ts';
+import { note } from './fixtures/notes.ts';
+
+// Frozen fixture seed (shape only; the real seed.json belongs to the owner).
+const seed: Seed = { labels: ['L'], notes: [{ title: 'First', text: 'one' }, { title: 'Second', list: [['a', false]] }] };
+const at = (iso: string) => () => new Date(iso);
+
+/** Two in-process channels wired to each other, like BroadcastChannel across tabs. */
+function channelPair(): [SyncChannel, SyncChannel] {
+  const listeners: [((e: { data: unknown }) => void)[], ((e: { data: unknown }) => void)[]] = [[], []];
+  const make = (me: 0 | 1): SyncChannel => ({
+    postMessage: (data) => listeners[me === 0 ? 1 : 0].forEach((fn) => fn({ data })),
+    addEventListener: (_t, fn) => void listeners[me].push(fn),
+    close: () => undefined,
+  });
+  return [make(0), make(1)];
+}
+
+function store(opts: { storage?: ReturnType<typeof memoryStorage>; channel?: SyncChannel; failOpen?: boolean; now?: string } = {}) {
+  const storage = opts.storage ?? memoryStorage();
+  let n = 0;
+  const s = createNotesStore({
+    open: async () => {
+      if (opts.failOpen) throw new Error('blocked');
+      return storage;
+    },
+    memory: () => memoryStorage(),
+    channel: opts.channel ?? null,
+    seed,
+    now: at(opts.now ?? '2026-02-01T10:00:00.000Z'),
+    newId: () => `new-${++n}`,
+  });
+  return { s, storage };
+}
+
+describe('notes store', () => {
+  it('seeds an empty storage once and reports ready', async () => {
+    const { s, storage } = store();
+    await s.getState().init();
+    expect(s.getState().status).toBe('ready');
+    expect((await storage.read()).notes).toHaveLength(seed.notes.length);
+  });
+
+  it('falls back to memory mode with the seed when storage cannot open (C05)', async () => {
+    const { s } = store({ failOpen: true });
+    await s.getState().init();
+    expect(s.getState().status).toBe('memory');
+    expect(s.getState().snapshot?.notes).toHaveLength(seed.notes.length);
+  });
+
+  it('W01: creates non-empty notes, discards empty drafts, and logs each operation', async () => {
+    const { s, storage } = store();
+    await s.getState().init();
+    expect(await s.getState().create({ title: '', body: { kind: 'text', text: '  ' } })).toBeNull();
+    const id = await s.getState().create({ title: 'Hello', body: { kind: 'text', text: 'world' }, pinned: true });
+    await s.getState().flushed();
+    expect(id).toBe('new-1');
+    const saved = (await storage.read()).notes.find((n) => n.id === id);
+    expect(saved).toMatchObject({ title: 'Hello', pinned: true, archived: false, trashedAt: null });
+    expect(storage.log.map((e) => e.op.type)).toEqual(['create']);
+  });
+
+  it('W03/W04/W05/W08: content edits move updatedAt, pin/colour/archive do not', async () => {
+    const storage = memoryStorage({ notes: [note('a')], labels: [] });
+    const { s } = store({ storage });
+    await s.getState().init();
+    await s.getState().patch('a', { pinned: true, color: 'red' });
+    await s.getState().patch('a', { archived: true, pinned: false });
+    let a = (await storage.read()).notes[0]!;
+    expect(a).toMatchObject({ pinned: false, color: 'red', archived: true, updatedAt: note('a').updatedAt });
+    await s.getState().patch('a', { title: 'Renamed' });
+    a = (await storage.read()).notes[0]!;
+    expect(a.title).toBe('Renamed');
+    expect(a.updatedAt).toBe('2026-02-01T10:00:00.000Z');
+    expect(storage.log).toHaveLength(3);
+  });
+
+  it('W09: trash unpins, restore returns, delete forever and empty trash remove from storage', async () => {
+    const storage = memoryStorage({ notes: [note('a', { pinned: true }), note('b'), note('c')], labels: [] });
+    const { s } = store({ storage });
+    await s.getState().init();
+    await s.getState().trash('a');
+    expect((await storage.read()).notes.find((n) => n.id === 'a')).toMatchObject({ pinned: false, trashedAt: '2026-02-01T10:00:00.000Z' });
+    await s.getState().restore('a');
+    expect((await storage.read()).notes.find((n) => n.id === 'a')?.trashedAt).toBeNull();
+    await s.getState().trash('a');
+    await s.getState().deleteForever('a');
+    await s.getState().trash('b');
+    await s.getState().trash('c');
+    await s.getState().emptyTrash();
+    expect((await storage.read()).notes).toEqual([]);
+  });
+
+  it('W09: notes in Trash for the configured days are deleted on load', async () => {
+    const storage = memoryStorage({
+      notes: [note('old', { trashedAt: '2026-01-20T00:00:00.000Z' }), note('new', { trashedAt: '2026-01-30T00:00:00.000Z' })],
+      labels: [],
+    });
+    const { s } = store({ storage });
+    await s.getState().init();
+    await s.getState().flushed();
+    expect((await storage.read()).notes.map((n) => n.id)).toEqual(['new']);
+  });
+
+  it('W14: a change in one tab reaches the other tab through the channel', async () => {
+    const storage = memoryStorage();
+    const [c1, c2] = channelPair();
+    const t1 = store({ storage, channel: c1 }).s;
+    const t2 = store({ storage, channel: c2 }).s;
+    await t1.getState().init();
+    await t2.getState().init();
+    const id = await t1.getState().create({ title: 'From tab 1', body: { kind: 'text', text: '' } });
+    await t1.getState().flushed();
+    await new Promise((r) => setTimeout(r, 0));
+    await t2.getState().flushed();
+    expect(t2.getState().snapshot?.notes.some((n) => n.id === id)).toBe(true);
+  });
+
+  it('Reset demo replaces everything with the seed and clears the log', async () => {
+    const { s, storage } = store();
+    await s.getState().init();
+    await s.getState().create({ title: 'Extra', body: { kind: 'text', text: '' } });
+    await s.getState().reset();
+    expect((await storage.read()).notes).toHaveLength(seed.notes.length);
+    expect(storage.log).toEqual([]);
+  });
+});
