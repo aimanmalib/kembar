@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test';
 import { checkA11y, expect, expectReducedMotion, test } from '../alat/gerbang/fixture.ts';
 import shortcuts from '../src/data/shortcuts.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, ready, settled } from './support/app.ts';
+import { addNote, card, ready, settled, still } from './support/app.ts';
 
 type Running = { target: string; props: string[]; name: string; duration: number };
 
@@ -101,6 +101,7 @@ test.describe('desktop', () => {
       }));
     await target.hover();
     await expect.poll(async () => (await look()).tools).toBe('1');
+    await still(page);
     const hovered = await look();
     await page.mouse.move(0, 0);
     await page.keyboard.press('j');
@@ -108,7 +109,7 @@ test.describe('desktop', () => {
     await page.keyboard.press('j');
     await expect(target).toBeFocused();
     await expect.poll(async () => (await look()).tools).toBe('1');
-    expect((await look()).shadow).toBe(hovered.shadow);
+    await expect.poll(async () => (await look()).shadow).toBe(hovered.shadow);
   });
 
   test('M04: resting the mouse on the collapsed rail expands it over the page', async ({ page }) => {
@@ -116,12 +117,14 @@ test.describe('desktop', () => {
     await page.getByTestId('main-menu').click();
     const drawer = page.getByTestId('drawer');
     await expect(drawer).toHaveAttribute('data-open', 'false');
+    await still(page);
     const mainX = () => page.getByTestId('notes-page').evaluate((el) => el.getBoundingClientRect().left);
     const before = await mainX();
     await drawer.hover();
     await expect(drawer).toHaveAttribute('data-peek', 'true');
     await expect.poll(() => drawer.evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(200);
     await expect(drawer.getByText(ui.nav.archive)).toBeVisible();
+    await still(page);
     expect(await mainX()).toBe(before);
     await page.mouse.move(900, 600);
     await expect(drawer).not.toHaveAttribute('data-peek', 'true');

@@ -93,14 +93,12 @@
 }
 
 /* M04 desktop: the rail expands over the page (the negative margin keeps its
-   place in the flow at rail width, so the notes do not move). */
-.drawer[data-open='false'] {
+   place in the flow at rail width, so the notes do not move). Only the
+   expansion is animated; the menu button's open/collapse stays immediate. */
+.drawer[data-peek] {
   transition:
     width var(--k-dur-drawer) var(--k-ease-out),
     margin-right var(--k-dur-drawer) var(--k-ease-out);
-}
-
-.drawer[data-peek] {
   z-index: 4;
   width: var(--k-drawer-w);
   margin-right: calc(var(--k-rail-w) - var(--k-drawer-w));

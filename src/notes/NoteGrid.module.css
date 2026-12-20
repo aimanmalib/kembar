@@ -15,8 +15,12 @@
 }
 
 /* M05: once laid out, cards glide to their new place when notes are added,
-   removed or pinned, but not when the window resizes. Reduced motion sets the duration to 0 (tokens.css). */
-.grid[data-settled='true']:not([data-resizing]) .stage > * {
+   removed or pinned (NoteGrid sets data-glide), not on a resize or font load. Reduced motion sets the duration to 0 (tokens.css). */
+.stage > * {
+  transition: box-shadow var(--k-dur-fade) linear;
+}
+
+.grid[data-glide] .stage > * {
   transition:
     transform var(--k-dur-reflow) var(--k-ease-out),
     box-shadow var(--k-dur-fade) linear;

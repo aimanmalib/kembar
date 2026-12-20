@@ -32,12 +32,17 @@ export function NoteGrid({ notes, labels, mode, compact, testId, onOpen, onDelet
   // far tell a newly added card (fades in) from one that moved.
   const [settled, setSettled] = useState(false);
   const seen = useRef(new Set<string>());
-  // A window resize moves every card at once: that jumps, it does not glide.
-  const lastWidth = useRef(0);
-  const resized = lastWidth.current !== width;
-  useEffect(() => {
-    lastWidth.current = width;
-  });
+  // Cards glide only for a short while after the notes themselves change
+  // (added, removed, pinned). A resize or a late font load moves cards too:
+  // those jump, so nothing is mid-flight when the page is measured or read.
+  const key = notes.map((n) => n.id).join(' ');
+  const lastKey = useRef(key);
+  const glideUntil = useRef(0);
+  if (lastKey.current !== key) {
+    lastKey.current = key;
+    glideUntil.current = performance.now() + GLIDE_WINDOW_MS;
+  }
+  const glide = settled && performance.now() < glideUntil.current;
 
   useLayoutEffect(() => {
     const el = box.current;
@@ -117,7 +122,7 @@ export function NoteGrid({ notes, labels, mode, compact, testId, onOpen, onDelet
       data-columns={grid.columns}
       data-laid-out={measured}
       data-settled={settled}
-      data-resizing={resized || undefined}
+      data-glide={glide || undefined}
       onKeyDown={onKeyDown}
     >
       <div className={styles.stage} style={{ height, visibility: measured ? 'visible' : 'hidden' }}>
@@ -136,6 +141,9 @@ export function NoteGrid({ notes, labels, mode, compact, testId, onOpen, onDelet
     </div>
   );
 }
+
+/** How long after a change of notes their cards may still be re-placed (heights measured). */
+const GLIDE_WINDOW_MS = layout.glideWindowMs;
 
 /** M05: a newly added card fades in where it lands (kept under reduced motion). */
 function fadeIn(el: HTMLElement | undefined) {

@@ -9,7 +9,7 @@ import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import rules from '../src/data/rules.json' with { type: 'json' };
 import seed from '../src/data/seed.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, ready } from './support/app.ts';
+import { addNote, card, ready, saved, still } from './support/app.ts';
 
 const firstTitle = seed.notes.find((n) => n.title)!.title;
 
@@ -69,6 +69,7 @@ test.describe('desktop', () => {
     const editor = page.getByTestId('note-editor');
     await expect(editor).toBeVisible();
     await expect(editor.getByTestId('edited')).toHaveText(/\S/);
+    await still(page);
     const box = (await editor.boundingBox())!;
     expect(Math.round(box.width)).toBeLessThanOrEqual(600);
     // The editor is centred over a scrim.
@@ -142,6 +143,7 @@ test.describe('desktop', () => {
     const doomed = card(page, 'Doomed note');
     await doomed.hover();
     await doomed.getByRole('button', { name: ui.card.trash }).click();
+    await saved(page);
     await page.goto('/trash');
     await card(page, 'Doomed note').hover();
     await card(page, 'Doomed note').getByRole('button', { name: ui.card.deleteForever }).click();
@@ -274,6 +276,7 @@ test.describe('phone', () => {
       await card(page, firstTitle).click();
       const editor = page.getByTestId('note-editor');
       await expect(editor).toBeVisible();
+      await still(page);
       const box = (await editor.boundingBox())!;
       const vw = page.viewportSize()!.width;
       expect(Math.round(box.width)).toBe(vw);

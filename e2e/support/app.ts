@@ -14,7 +14,7 @@ export async function settled(page: Page) {
   await still(page);
 }
 
-/** Waits until no card is gliding to a new place (M05 reflow) or fading in. */
+/** Waits until nothing is moving: cards gliding or fading in (M05), a dialog growing (M01), the drawer. */
 export async function still(page: Page) {
   // A layout change starts its transitions on the next frame.
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
@@ -22,8 +22,7 @@ export async function still(page: Page) {
     Promise.all(
       document
         .getAnimations()
-        .filter((a) => (a.effect as KeyframeEffect | null)?.target instanceof Element && a.playState === 'running')
-        .filter((a) => ((a.effect as KeyframeEffect).target as Element).closest('[data-testid="note-card"]'))
+        .filter((a) => a.playState === 'running' && Number.isFinite(Number(a.effect?.getComputedTiming().endTime)))
         .map((a) => a.finished.catch(() => undefined)),
     ),
   );

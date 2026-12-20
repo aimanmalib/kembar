@@ -4,7 +4,7 @@
 import { checkA11y, expect, expectSyncedAcrossTabs, openSecondTab, test } from '../alat/gerbang/fixture.ts';
 import seed from '../src/data/seed.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, noteCount, ready, reloadSaved, settled } from './support/app.ts';
+import { addNote, card, noteCount, ready, reloadSaved, settled, still } from './support/app.ts';
 
 test.describe('desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop header has the layout toggle');
@@ -122,6 +122,7 @@ test.describe('phone', () => {
     await first.click();
     const editor = page.getByTestId('note-editor');
     await expect(editor).toBeVisible();
+    await still(page);
     const box = await editor.boundingBox();
     const vp = page.viewportSize();
     expect(box?.width).toBeCloseTo(vp?.width ?? 0, 0);
