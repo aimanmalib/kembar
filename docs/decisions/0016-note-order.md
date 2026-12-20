@@ -40,6 +40,14 @@ store a chosen order in. The same slice adds the checklist shortcuts `n`, `p`,
    (keys typed into the item's text are text), `n` / `p` go to the next or
    previous item and `Shift+N` / `Shift+P` move it, using the same `moveItem`
    as `Alt+ArrowUp` / `Alt+ArrowDown`.
+7. **Focus after a move needs no code of ours.** Cards and checklist rows are
+   keyed by id, so a move is a DOM move of the same element, and React DOM
+   restores the element that held focus before the commit when it is still in
+   the document. Measured: with our own refocus step removed, the focused
+   checkbox stays focused after `Shift+N` / `Shift+P` in Chromium and WebKit
+   (iPhone 13), including when the moved row is the one React re-inserts. So
+   the refocus step was removed; `e2e/reorder.spec.ts` asserts focus on the
+   moved item right after each move, and goes red when focus is dropped.
 
 ## Not in this slice
 

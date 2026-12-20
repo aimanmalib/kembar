@@ -29,7 +29,6 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
   const [focus, setFocus] = useState<string | null>(null);
   const [dragging, setDragging] = useState<string | null>(null);
   const boxes = useRef(new Map<string, HTMLButtonElement>());
-  const [focusBox, setFocusBox] = useState<string | null>(null);
 
   useEffect(() => {
     if (autoFocus) adder.current?.focus();
@@ -45,12 +44,6 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
     setFocus(null);
   }, [focus, items]);
 
-  useEffect(() => {
-    if (!focusBox) return;
-    boxes.current.get(focusBox)?.focus();
-    setFocusBox(null);
-  }, [focusBox, items]);
-
   /** M07 item shortcuts; rows are in screen order (unchecked, then checked). */
   const onItemKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.defaultPrevented || isTyping(e.target)) return;
@@ -65,8 +58,9 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
       const to = rows[at + (shortcut === 'item-next' ? 1 : -1)];
       if (to) boxes.current.get(to.id)?.focus();
     } else if (!rows[at]?.checked) {
+      // The row keeps its key, so React DOM moves the focused checkbox and puts
+      // focus back on it after the commit (ADR 0016); e2e/reorder.spec.ts checks it.
       change(moveItem(items, id, shortcut === 'item-move-next' ? 1 : -1));
-      setFocusBox(id);
     }
   };
 

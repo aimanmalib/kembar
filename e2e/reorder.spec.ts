@@ -3,6 +3,7 @@
 // second tab. M07: n / p / Shift+N / Shift+P in a checklist.
 import type { Locator, Page } from '@playwright/test';
 import { checkA11y, expect, expectSyncedAcrossTabs, openSecondTab, test } from '../alat/gerbang/fixture.ts';
+import layout from '../src/data/layout.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
 import { addNote, card, ready, reloadSaved, settled, still } from './support/app.ts';
 
@@ -54,6 +55,30 @@ test.describe('pointer', () => {
 
     // A click without movement still opens the note.
     await card(page, 'Order A').click();
+    await expect(page.getByTestId('note-editor')).toBeVisible();
+  });
+
+  test('M09: a drag that comes back to its own card and drops there does not open the note', async ({ page }) => {
+    await threeNotes(page);
+    const b = card(page, 'Order B');
+    const box = (await b.boundingBox())!;
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height * 0.45;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    // Well past the threshold, so this is a drag, then back over the same card:
+    // press and release land on one card, which makes the browser send a click.
+    await page.mouse.move(x + layout.drag.thresholdPx + 40, y, { steps: 6 });
+    await expect(b).toHaveAttribute('data-dragging', 'true');
+    await page.mouse.move(x, y, { steps: 6 });
+    await page.mouse.up();
+    await expect(b).not.toHaveAttribute('data-dragging', 'true');
+    await still(page);
+    await expect(page.getByTestId('note-editor')).toHaveCount(0);
+    expect(await firstThree(page)).toEqual(['Order C', 'Order B', 'Order A']);
+
+    // The next plain click is not swallowed.
+    await b.click();
     await expect(page.getByTestId('note-editor')).toBeVisible();
   });
 
@@ -116,19 +141,40 @@ test('M07: n / p step through checklist items and Shift+N / Shift+P move one', a
   const rows = composer.getByTestId('list-item');
   const values = () => rows.locator('input').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value));
   await expect(rows).toHaveCount(3);
-  await rows.nth(0).getByRole('checkbox').focus();
+  const box = (i: number) => rows.nth(i).getByRole('checkbox');
+  /** The moved item's checkbox holds focus at once, before any further key. */
+  const focusedNow = (text: string) =>
+    page.evaluate((t) => {
+      const row = document.activeElement?.closest('[data-testid="list-item"]');
+      return document.activeElement?.getAttribute('role') === 'checkbox' && row?.querySelector('input')?.value === t;
+    }, text);
+
+  // Shift+N on the first item: the DOM moves that very row, which drops focus
+  // unless the editor puts it back.
+  await box(0).focus();
+  await page.keyboard.press('Shift+N');
+  await expect.poll(values).toEqual(['Two', 'One', 'Three']);
+  await expect.poll(() => focusedNow('One')).toBe(true);
+  await page.keyboard.press('Shift+P');
+  await expect.poll(values).toEqual(['One', 'Two', 'Three']);
+  await expect.poll(() => focusedNow('One')).toBe(true);
+
+  await box(0).focus();
   await page.keyboard.press('n');
-  await expect(rows.nth(1).getByRole('checkbox')).toBeFocused();
+  await expect(box(1)).toBeFocused();
   await page.keyboard.press('n');
-  await expect(rows.nth(2).getByRole('checkbox')).toBeFocused();
+  await expect(box(2)).toBeFocused();
   await page.keyboard.press('p');
-  await expect(rows.nth(1).getByRole('checkbox')).toBeFocused();
+  await expect(box(1)).toBeFocused();
   await page.keyboard.press('Shift+P');
   await expect.poll(values).toEqual(['Two', 'One', 'Three']);
-  await expect(rows.nth(0).getByRole('checkbox')).toBeFocused();
+  await expect(box(0)).toBeFocused();
   await page.keyboard.press('Shift+N');
+  await expect.poll(values).toEqual(['One', 'Two', 'Three']);
+  await expect.poll(() => focusedNow('Two')).toBe(true);
   await page.keyboard.press('Shift+N');
   await expect.poll(values).toEqual(['One', 'Three', 'Two']);
+  await expect.poll(() => focusedNow('Two')).toBe(true);
   // Nothing was typed into the items, and the keys did not tick anything.
   await expect(composer.getByTestId('checked-heading')).toHaveCount(0);
 });
