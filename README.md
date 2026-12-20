@@ -73,13 +73,21 @@ Not generated yet. This table will be produced by `npm run laporan` from
 
 ## Known gaps and limitations
 
-The deployed build has the Keep frame: header, drawer (open, rail, phone
-overlay), composer, note cards, a masonry grid with Pinned and Others, a list
-view, and the Notes, Reminders, label, Archive and Trash views over the seeded
-notes. Creating, editing, search, refresh and the composer tools are not built
-yet; those controls say "Not in this build" and do nothing. All sizes and
-colours are estimates, not measurements, and the proprietary typeface is
-replaced by Roboto/Arial from the visitor's system
+The current build has the Keep frame (header, drawer, composer, note cards, a
+masonry grid with Pinned and Others, list view, and the Notes, Reminders,
+label, Archive and Trash views) and the core workflows: create a note or a
+checklist (empty drafts are discarded), edit in a dialog with an "Edited"
+time, tick and reorder list items (drag or Alt+Up/Down), pin, colour, archive,
+trash, restore, delete forever and Empty Trash (Trash empties itself after 7
+days). Notes live in IndexedDB with an operation log, survive a reload and sync
+between tabs; layout and theme persist. Without IndexedDB (some private modes)
+the app runs from memory and says so
+([ADR 0011](docs/decisions/0011-store-operation-log.md)). Labels editing,
+search, undo/redo, multi-select, reminders and refresh are not built yet;
+those controls say "Not in this build" and do nothing. The dark theme switch
+works, but its palette is a first estimate. All sizes and colours are
+estimates, not measurements, and the proprietary typeface is replaced by
+Roboto/Arial from the visitor's system
 ([ADR 0010](docs/decisions/0010-layout-frame-estimated-tokens.md)).
 
 The rehearsal started (T0 2026-12-19 20:49 UTC) without the planned manual

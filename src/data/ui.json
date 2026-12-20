@@ -23,18 +23,48 @@
     "newImage": "New note with image",
     "pin": "Pin note",
     "tools": [
-      ["add_alert", "Remind me"],
-      ["person_add", "Collaborator"],
-      ["palette", "Background options"],
-      ["image", "Add image"],
-      ["archive", "Archive"],
-      ["more_vert", "More"],
-      ["undo", "Undo"],
-      ["redo", "Redo"]
+      [
+        "add_alert",
+        "Remind me"
+      ],
+      [
+        "person_add",
+        "Collaborator"
+      ],
+      [
+        "palette",
+        "Background options"
+      ],
+      [
+        "image",
+        "Add image"
+      ],
+      [
+        "archive",
+        "Archive"
+      ],
+      [
+        "more_vert",
+        "More"
+      ],
+      [
+        "undo",
+        "Undo"
+      ],
+      [
+        "redo",
+        "Redo"
+      ]
     ]
   },
-  "sections": { "pinned": "Pinned", "others": "Others" },
-  "checkedItems": { "one": "1 checked item", "many": "{n} checked items" },
+  "sections": {
+    "pinned": "Pinned",
+    "others": "Others"
+  },
+  "checkedItems": {
+    "one": "1 checked item",
+    "many": "{n} checked items"
+  },
   "empty": {
     "notes": "Notes that you add appear here",
     "reminders": "Notes with upcoming reminders appear here",
@@ -42,5 +72,91 @@
     "trash": "No notes in Trash",
     "label": "No notes with this label yet"
   },
-  "trashBanner": "Notes in Trash are deleted after 7 days."
+  "trashBanner": "Notes in Trash are deleted after 7 days.",
+  "settings": {
+    "darkOn": "Enable dark theme",
+    "darkOff": "Disable dark theme"
+  },
+  "card": {
+    "pin": "Pin note",
+    "unpin": "Unpin note",
+    "color": "Background options",
+    "archive": "Archive",
+    "unarchive": "Unarchive",
+    "trash": "Delete note",
+    "restore": "Restore",
+    "deleteForever": "Delete forever",
+    "select": "Select note",
+    "tick": "Tick item",
+    "untick": "Untick item"
+  },
+  "colors": [
+    [
+      "default",
+      "Default"
+    ],
+    [
+      "red",
+      "Red"
+    ],
+    [
+      "orange",
+      "Orange"
+    ],
+    [
+      "yellow",
+      "Yellow"
+    ],
+    [
+      "green",
+      "Green"
+    ],
+    [
+      "teal",
+      "Teal"
+    ],
+    [
+      "blue",
+      "Blue"
+    ],
+    [
+      "purple",
+      "Purple"
+    ],
+    [
+      "pink",
+      "Pink"
+    ],
+    [
+      "brown",
+      "Brown"
+    ],
+    [
+      "gray",
+      "Gray"
+    ]
+  ],
+  "editor": {
+    "edited": "Edited {time}",
+    "close": "Close",
+    "dialog": "Edit note",
+    "listItem": "List item",
+    "removeItem": "Delete item",
+    "moveItem": "Drag to reorder (Alt+Up or Alt+Down)",
+    "checkedSection": "{n} Checked items",
+    "checkedSectionOne": "1 Checked item"
+  },
+  "trash": {
+    "empty": "Empty Trash",
+    "confirm": "Empty Trash? All notes in Trash will be permanently deleted.",
+    "confirmDelete": "Delete note forever?",
+    "cancel": "Cancel",
+    "ok": "Empty Trash",
+    "okDelete": "Delete",
+    "deletedOn": "Deleted {date}"
+  },
+  "status": {
+    "loading": "Loading notes…",
+    "memory": "Notes cannot be saved in this browser (storage is blocked, for example in private mode). Changes stay in this tab until you close or reload it."
+  }
 }

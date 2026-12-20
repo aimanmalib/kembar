@@ -1,11 +1,16 @@
 // Settings menu. Non-modal so Radix does not inject a scroll-lock <style>
 // element, which the site's CSP (style-src via default-src 'self') would block.
 import * as Menu from '@radix-ui/react-dropdown-menu';
+import ui from '../data/ui.json';
+import { prefsStore } from '../store/prefs.ts';
+import { usePrefs } from '../store/usePrefs.ts';
 import styles from './Shell.module.css';
 
 type Props = { onResetDemo: () => void; busy: boolean };
 
 export function SettingsMenu({ onResetDemo, busy }: Props) {
+  const { theme } = usePrefs();
+  const dark = theme === 'dark';
   return (
     <Menu.Root modal={false}>
       <Menu.Trigger className={styles.iconButton} aria-label="Settings" data-testid="settings-trigger">
@@ -21,6 +26,13 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
         <Menu.Content className={styles.menu} align="end" sideOffset={4}>
           <Menu.Item className={styles.menuItem} disabled={busy} onSelect={onResetDemo} data-testid="reset-demo">
             Reset demo
+          </Menu.Item>
+          <Menu.Item
+            className={styles.menuItem}
+            onSelect={() => prefsStore.set({ theme: dark ? 'light' : 'dark' })}
+            data-testid="theme-toggle"
+          >
+            {dark ? ui.settings.darkOff : ui.settings.darkOn}
           </Menu.Item>
         </Menu.Content>
       </Menu.Portal>

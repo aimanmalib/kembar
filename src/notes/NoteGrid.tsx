@@ -8,9 +8,17 @@ import { gridFor, place, usedWidth } from './masonry.ts';
 import { NoteCard } from './NoteCard.tsx';
 import styles from './NoteGrid.module.css';
 
-type Props = { notes: Note[]; labels: Label[]; mode: 'grid' | 'list'; compact: boolean; testId: string };
+type Props = {
+  notes: Note[];
+  labels: Label[];
+  mode: 'grid' | 'list';
+  compact: boolean;
+  testId: string;
+  onOpen: (id: string) => void;
+  onDeleteForever: (note: Note) => void;
+};
 
-export function NoteGrid({ notes, labels, mode, compact, testId }: Props) {
+export function NoteGrid({ notes, labels, mode, compact, testId, onOpen, onDeleteForever }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const cards = useRef(new Map<string, HTMLElement>());
   const [width, setWidth] = useState(0);
@@ -38,7 +46,7 @@ export function NoteGrid({ notes, labels, mode, compact, testId }: Props) {
     return (
       <div className={styles.list} data-testid={testId} data-mode="list" data-laid-out="true">
         {notes.map((n) => (
-          <NoteCard key={n.id} note={n} labels={labels} />
+          <NoteCard key={n.id} note={n} labels={labels} onOpen={onOpen} onDeleteForever={onDeleteForever} />
         ))}
       </div>
     );
@@ -59,6 +67,8 @@ export function NoteGrid({ notes, labels, mode, compact, testId }: Props) {
             key={n.id}
             note={n}
             labels={labels}
+            onOpen={onOpen}
+            onDeleteForever={onDeleteForever}
             ref={(el) => {
               if (el) cards.current.set(n.id, el);
               else cards.current.delete(n.id);

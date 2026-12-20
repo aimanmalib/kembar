@@ -1,0 +1,38 @@
+.skeleton {
+  box-sizing: border-box;
+  padding: var(--k-page-pad);
+}
+
+.composer {
+  max-width: var(--k-composer-w);
+  height: var(--k-search-h);
+  margin: 0 auto var(--k-composer-gap);
+  border-radius: var(--k-composer-radius);
+  background: var(--k-skeleton);
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.card {
+  width: 240px;
+  border-radius: var(--k-card-radius);
+  background: var(--k-skeleton);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card,
+  .composer {
+    animation: pulse 1.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.5;
+  }
+}

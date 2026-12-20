@@ -57,3 +57,35 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.trashBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  margin: 0 auto var(--k-composer-gap);
+}
+
+.trashBar > .banner {
+  margin: 0;
+}
+
+.emptyTrash {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--k-focus);
+  font: var(--k-button-font);
+  cursor: pointer;
+}
+
+.emptyTrash:hover {
+  background: var(--k-hover);
+}
+
+.emptyTrash:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: -2px;
+}

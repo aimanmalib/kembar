@@ -7,5 +7,13 @@
   "compact": {
     "columns": 2,
     "gutter": 8
-  }
+  },
+  "skeletonHeights": [
+    120,
+    180,
+    96,
+    150,
+    210,
+    110
+  ]
 }

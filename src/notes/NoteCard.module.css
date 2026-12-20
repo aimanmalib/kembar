@@ -78,3 +78,84 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.card {
+  position: relative;
+  cursor: default;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 0;
+}
+
+.pin {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+.title {
+  padding-right: 28px;
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--k-icon);
+  cursor: pointer;
+}
+
+.tick:focus-visible {
+  outline: 2px solid var(--k-focus);
+}
+
+.tools {
+  display: flex;
+  gap: 4px;
+  margin: 4px -8px -8px;
+}
+
+/* Hover devices reveal pin and tools on hover or focus; touch shows neither
+   (the editor carries the same actions). */
+@media (hover: hover) {
+  .pin,
+  .tools {
+    opacity: 0;
+  }
+
+  .card:hover .pin,
+  .card:hover .tools,
+  .card:focus-within .pin,
+  .card:focus-within .tools,
+  .tools:has([data-state='open']) {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pin,
+    .tools {
+      transition: opacity var(--k-tool-fade);
+    }
+  }
+}
+
+@media (hover: none) {
+  .pin,
+  .tools {
+    display: none;
+  }
+
+  .title {
+    padding-right: 0;
+  }
+
+  .card[data-trashed='true'] .tools {
+    display: flex;
+  }
+}

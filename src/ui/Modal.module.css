@@ -1,0 +1,16 @@
+.dialog {
+  box-sizing: border-box;
+  width: min(var(--k-dialog-w), calc(100vw - 32px));
+  max-height: calc(100dvh - 64px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--k-dialog-radius);
+  background: var(--k-bg);
+  color: var(--k-fg);
+  box-shadow: var(--k-dialog-shadow);
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: var(--k-scrim);
+}

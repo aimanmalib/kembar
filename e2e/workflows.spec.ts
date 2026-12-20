@@ -1,0 +1,206 @@
+// P1c workflows on desktop: W01 create, W02 checklist, W03 editor, W04 pin,
+// W05 colour, W08 archive, W09 trash. Each test writes through the UI and reads
+// back after a reload, so it proves the IndexedDB write too.
+import type { TestInfo } from '@playwright/test';
+import { toolScreenshot } from '../alat/gerbang/console.ts';
+import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
+import ui from '../src/data/ui.json' with { type: 'json' };
+import type { Locator } from '@playwright/test';
+import { addNote, card, noteCount, putRawNote, rawNote, ready, settled } from './support/app.ts';
+
+test.skip(({ isMobile }) => isMobile, 'desktop workflows; the phone editor has its own test in storage.spec.ts');
+
+const values = (rows: Locator) => expect.poll(() => rows.locator('input').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value)));
+
+const shot = (page: import('@playwright/test').Page, _info: TestInfo, name: string) =>
+  toolScreenshot(page, `laporan/kita/${name}-desktop.png`);
+
+test('W01: closing the composer saves the note; an empty draft is discarded', async ({ page }) => {
+  await ready(page);
+  const before = await noteCount(page);
+  await page.getByTestId('composer-open').click();
+  await page.getByTestId('composer-close').click();
+  await expect(page.getByTestId('composer')).toHaveAttribute('data-open', 'false');
+  expect(await noteCount(page)).toBe(before);
+
+  await addNote(page, 'Close button note', 'saved by Close');
+  await page.getByTestId('composer-open').click();
+  await page.getByRole('textbox', { name: ui.composer.title }).fill('Outside click note');
+  await page.getByRole('heading', { name: ui.sections.others }).click();
+  await expect(card(page, 'Outside click note')).toHaveCount(1);
+  await page.getByTestId('composer-open').click();
+  await page.getByRole('textbox', { name: ui.composer.title }).fill('Escape note');
+  await page.keyboard.press('Escape');
+  await expect(card(page, 'Escape note')).toHaveCount(1);
+  expect(await noteCount(page)).toBe(before + 3);
+
+  await page.reload();
+  await settled(page);
+  for (const t of ['Close button note', 'Outside click note', 'Escape note']) await expect(card(page, t)).toHaveCount(1);
+  // Newest first: the last note saved leads the OTHERS grid.
+  await expect(page.getByTestId('others-grid').getByTestId('note-card').first()).toContainText('Escape note');
+});
+
+test('W02: a checklist adds, reorders by keyboard and drag, ticks into a checked section, and saves', async ({ page }, info) => {
+  await ready(page);
+  await page.getByTestId('composer-new-list').click();
+  const composer = page.getByTestId('composer');
+  await expect(composer).toHaveAttribute('data-kind', 'list');
+  await page.getByRole('textbox', { name: ui.composer.title }).fill('Weekend shop');
+  await composer.getByTestId('list-add').click();
+  await page.keyboard.type('Milk');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('Eggs');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('Bread');
+  const rows = composer.getByTestId('list-item');
+  await expect(rows).toHaveCount(3);
+  await page.keyboard.press('Alt+ArrowUp');
+  await values(rows).toEqual(['Milk', 'Bread', 'Eggs']);
+  await expect(rows.nth(1).locator('input')).toBeFocused();
+
+  await rows.nth(2).hover();
+  await rows.nth(2).getByTestId('drag-handle').dragTo(rows.nth(0), { targetPosition: { x: 40, y: 2 } });
+  await values(rows).toEqual(['Eggs', 'Milk', 'Bread']);
+
+  await rows.nth(1).getByRole('checkbox').click();
+  await expect(composer.getByTestId('checked-heading')).toHaveText(ui.editor.checkedSectionOne);
+  await values(rows).toEqual(['Eggs', 'Bread', 'Milk']);
+  await shot(page, info, 'W02-list-composer');
+  await page.getByTestId('composer-close').click();
+
+  const saved = card(page, 'Weekend shop');
+  await expect(saved.locator('li')).toHaveText(['Eggs', 'Bread']);
+  await expect(saved).toContainText(ui.checkedItems.one);
+  await saved.getByRole('checkbox', { name: `${ui.card.tick}: Eggs` }).click();
+  await expect(saved).toContainText(ui.checkedItems.many.replace('{n}', '2'));
+  await page.reload();
+  await settled(page);
+  await expect(card(page, 'Weekend shop').locator('li')).toHaveText(['Bread']);
+});
+
+test('W03: the editor opens from a card, saves edits on close and updates "Edited"', async ({ page }, info) => {
+  await ready(page);
+  await putRawNote(page, rawNote('old-edit', { title: 'Edit me', updatedAt: '2025-03-03T12:00:00.000Z', createdAt: '2025-03-03T12:00:00.000Z' }));
+  await page.reload();
+  await settled(page);
+  await card(page, 'Edit me').click();
+  const editor = page.getByTestId('note-editor');
+  await expect(editor).toBeVisible();
+  await expect(editor.getByTestId('edited')).toContainText('2025');
+  await checkA11y(page, info, 'editor dialog');
+  await shot(page, info, 'W03-editor');
+  await editor.getByRole('textbox', { name: ui.composer.title }).fill('Edited title');
+  await editor.getByRole('textbox', { name: ui.composer.placeholder }).fill('New body');
+  await page.keyboard.press('Escape');
+  await expect(editor).toHaveCount(0);
+  await expect(card(page, 'Edited title')).toContainText('New body');
+  await expect(card(page, 'Edited title')).toBeFocused();
+
+  await card(page, 'Edited title').click();
+  await expect(page.getByTestId('note-editor').getByTestId('edited')).not.toContainText('2025');
+  await page.getByTestId('editor-close').click();
+  await page.reload();
+  await settled(page);
+  await expect(card(page, 'Edited title')).toContainText('New body');
+
+  // Keyboard: Enter on a focused card opens it.
+  await card(page, 'Edited title').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('note-editor')).toBeVisible();
+});
+
+test('W04 W05: pin moves a note to PINNED and back; the colour palette recolours it', async ({ page }, info) => {
+  await ready(page);
+  const note = await addNote(page, 'Pin and paint');
+  await note.hover();
+  await note.getByRole('button', { name: ui.card.pin }).click();
+  await expect(page.getByTestId('pinned-grid').getByTestId('note-card').filter({ hasText: 'Pin and paint' })).toHaveCount(1);
+
+  await card(page, 'Pin and paint').hover();
+  await card(page, 'Pin and paint').getByRole('button', { name: ui.card.color }).click();
+  const panel = page.getByTestId('color-panel');
+  await expect(panel).toBeVisible();
+  await checkA11y(page, info, 'colour palette');
+  await shot(page, info, 'W05-palette');
+  await panel.getByRole('radio', { name: 'Teal' }).click();
+  await expect(card(page, 'Pin and paint')).toHaveAttribute('data-color', 'teal');
+  await page.keyboard.press('Escape');
+
+  await page.reload();
+  await settled(page);
+  const pinned = page.getByTestId('pinned-grid').getByTestId('note-card').filter({ hasText: 'Pin and paint' });
+  await expect(pinned).toHaveAttribute('data-color', 'teal');
+  await pinned.hover();
+  await pinned.getByRole('button', { name: ui.card.unpin }).click();
+  await expect(page.getByTestId('others-grid').getByTestId('note-card').filter({ hasText: 'Pin and paint' })).toHaveCount(1);
+
+  // Same actions from the editor.
+  await card(page, 'Pin and paint').click();
+  const editor = page.getByTestId('note-editor');
+  await editor.getByRole('button', { name: ui.card.pin }).click();
+  await editor.getByRole('button', { name: ui.card.color }).click();
+  await editor.getByRole('radio', { name: 'Yellow' }).click();
+  await page.getByTestId('editor-close').click();
+  await expect(page.getByTestId('pinned-grid').getByTestId('note-card').filter({ hasText: 'Pin and paint' })).toHaveAttribute('data-color', 'yellow');
+});
+
+test('W08: archive moves a note to Archive and unarchive brings it back', async ({ page }) => {
+  await ready(page);
+  const note = await addNote(page, 'Archive me');
+  await note.hover();
+  await note.getByRole('button', { name: ui.card.archive }).click();
+  await expect(card(page, 'Archive me')).toHaveCount(0);
+  await page.getByTestId('drawer').getByRole('link', { name: ui.nav.archive }).click();
+  await settled(page);
+  await expect(card(page, 'Archive me')).toHaveCount(1);
+  await page.reload();
+  await settled(page);
+  await card(page, 'Archive me').hover();
+  await card(page, 'Archive me').getByRole('button', { name: ui.card.unarchive }).click();
+  await expect(card(page, 'Archive me')).toHaveCount(0);
+  await page.getByTestId('drawer').getByRole('link', { name: ui.nav.notes }).click();
+  await expect(card(page, 'Archive me')).toHaveCount(1);
+});
+
+test('W09: trash, restore, delete forever and Empty Trash (confirmed); old trash is purged on load', async ({ page }, info) => {
+  await ready(page);
+  for (const t of ['Trash one', 'Trash two', 'Trash three']) {
+    const n = await addNote(page, t);
+    await n.hover();
+    await n.getByRole('button', { name: ui.card.trash }).click();
+    await expect(card(page, t)).toHaveCount(0);
+  }
+  await page.goto('/trash');
+  await settled(page);
+  await expect(page.getByTestId('note-card')).toHaveCount(3);
+  await card(page, 'Trash one').getByRole('button', { name: ui.card.restore }).click();
+  await expect(card(page, 'Trash one')).toHaveCount(0);
+
+  await card(page, 'Trash two').getByRole('button', { name: ui.card.deleteForever }).click();
+  const confirm = page.getByTestId('confirm-dialog');
+  await expect(confirm).toContainText(ui.trash.confirmDelete);
+  await confirm.getByRole('button', { name: ui.trash.cancel }).click();
+  await expect(card(page, 'Trash two')).toHaveCount(1);
+  await card(page, 'Trash two').getByRole('button', { name: ui.card.deleteForever }).click();
+  await page.getByTestId('confirm-ok').click();
+  await expect(card(page, 'Trash two')).toHaveCount(0);
+
+  await page.getByTestId('empty-trash').click();
+  await expect(page.getByTestId('confirm-dialog')).toContainText(ui.trash.confirm);
+  await checkA11y(page, info, 'empty trash dialog');
+  await shot(page, info, 'W09-empty-trash');
+  await page.getByTestId('confirm-ok').click();
+  await expect(page.getByTestId('empty-state')).toBeVisible();
+
+  const eightDays = new Date(Date.now() - 8 * 86_400_000).toISOString();
+  await putRawNote(page, rawNote('expired', { title: 'Expired', trashedAt: eightDays }));
+  await putRawNote(page, rawNote('fresh', { title: 'Fresh', trashedAt: new Date().toISOString() }));
+  await page.reload();
+  await settled(page);
+  await expect(card(page, 'Fresh')).toHaveCount(1);
+  await expect(card(page, 'Expired')).toHaveCount(0);
+  await page.goto('/');
+  await settled(page);
+  await expect(card(page, 'Trash one')).toHaveCount(1);
+});

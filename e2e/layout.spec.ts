@@ -79,7 +79,7 @@ test.describe('desktop', () => {
     await expect(card('Meeting notes')).toContainText('Work');
     await expect(card('Groceries')).toContainText(ui.checkedItems.one);
     await expect(card('Groceries')).not.toContainText('Eggs');
-    await expect(card('Birthday').locator('svg')).toHaveCount(1);
+    await expect(card('Birthday').getByTestId('chips').locator('svg')).toHaveCount(1);
     await card('Gym').hover();
     await shot(page, info, 'V04-hover');
   });
@@ -126,18 +126,17 @@ test.describe('desktop', () => {
     await expect(drawer.getByRole('link', { name: 'Health' })).toHaveAttribute('aria-current', 'page');
   });
 
-  test('V03: the composer opens, keeps its draft, and closes with Close, Escape or a click outside', async ({ page }, info) => {
+  test('V03: the composer opens, and closes with Close, Escape or a click outside', async ({ page }, info) => {
     await ready(page);
     const composer = page.getByTestId('composer');
     await page.getByTestId('composer-open').click();
     await expect(composer).toHaveAttribute('data-open', 'true');
     await expect(page.getByRole('textbox', { name: ui.composer.placeholder })).toBeFocused();
-    await page.keyboard.type('Draft line');
     await shot(page, info, 'V03-open');
     await checkA11y(page, info, 'composer open');
     await page.getByTestId('composer-close').click();
     await expect(composer).toHaveAttribute('data-open', 'false');
-    await expect(page.getByTestId('composer-open')).toHaveText('Draft line');
+    await expect(page.getByTestId('composer-open')).toHaveText(ui.composer.placeholder);
     await shot(page, info, 'V03-closed');
     await page.getByTestId('composer-open').click();
     await page.keyboard.press('Escape');

@@ -1,0 +1,39 @@
+.panel {
+  z-index: 30;
+  padding: 8px;
+  border-radius: var(--k-dialog-radius);
+  background: var(--k-bg);
+  box-shadow: var(--k-dialog-shadow);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(6, var(--k-swatch));
+  gap: 4px;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: var(--k-swatch);
+  height: var(--k-swatch);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  color: var(--k-fg);
+  cursor: pointer;
+}
+
+.swatch[data-color='default'] {
+  border-color: var(--k-line);
+}
+
+.swatch:hover,
+.swatch[aria-checked='true'] {
+  border-color: var(--k-fg);
+}
+
+.swatch:focus-visible {
+  outline: var(--k-swatch-ring);
+  outline-offset: 1px;
+}

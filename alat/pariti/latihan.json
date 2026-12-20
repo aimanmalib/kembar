@@ -60,7 +60,7 @@
       "status": "todo",
       "bukti": {
         "e2e": [
-          "e2e/layout.spec.ts › V03: the composer opens, keeps its draft, and closes with Close, Escape or a click outside"
+          "e2e/layout.spec.ts › V03: the composer opens, and closes with Close, Escape or a click outside"
         ],
         "kita": [
           "V03-closed-desktop.png",
@@ -313,7 +313,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/workflows.spec.ts › W01: closing the composer saves the note; an empty draft is discarded"
+        ],
         "kita": [],
         "rujukan": [
           "H02"
@@ -330,8 +332,12 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/workflows.spec.ts › W02: a checklist adds, reorders by keyboard and drag, ticks into a checked section, and saves"
+        ],
+        "kita": [
+          "W02-list-composer-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -345,8 +351,13 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/workflows.spec.ts › W03: the editor opens from a card, saves edits on close and updates \"Edited\"",
+          "e2e/storage.spec.ts › the editor opens full screen from a tap and saves on Close"
+        ],
+        "kita": [
+          "W03-editor-desktop.png"
+        ],
         "rujukan": []
       }
     },
@@ -360,7 +371,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/workflows.spec.ts › W04 W05: pin moves a note to PINNED and back; the colour palette recolours it"
+        ],
         "kita": [],
         "rujukan": [
           "H04",
@@ -378,8 +391,12 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/workflows.spec.ts › W04 W05: pin moves a note to PINNED and back; the colour palette recolours it"
+        ],
+        "kita": [
+          "W05-palette-desktop.png"
+        ],
         "rujukan": [
           "H04"
         ]
@@ -428,7 +445,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/workflows.spec.ts › W08: archive moves a note to Archive and unarchive brings it back"
+        ],
         "kita": [],
         "rujukan": [
           "H03",
@@ -446,8 +465,12 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
-        "kita": [],
+        "e2e": [
+          "e2e/workflows.spec.ts › W09: trash, restore, delete forever and Empty Trash (confirmed); old trash is purged on load"
+        ],
+        "kita": [
+          "W09-empty-trash-desktop.png"
+        ],
         "rujukan": [
           "H03",
           "H06"
@@ -515,7 +538,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/storage.spec.ts › W13: grid/list layout and the dark theme persist after a reload"
+        ],
         "kita": [],
         "rujukan": [
           "H01"
@@ -532,7 +557,10 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/storage.spec.ts › W14: notes persist after a reload and sync to a second tab",
+          "e2e/storage.spec.ts › IndexedDB v1 data survives the upgrade to v2 and is not reseeded"
+        ],
         "kita": [],
         "rujukan": []
       }
@@ -777,7 +805,10 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/storage.spec.ts › C05: memory mode shows a banner and still works when IndexedDB is unavailable",
+          "e2e/storage.spec.ts › C05: a loading skeleton shows while the database is still opening"
+        ],
         "kita": [],
         "rujukan": []
       }

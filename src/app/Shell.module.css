@@ -6,6 +6,7 @@
 
 .main {
   display: flex;
+  flex-direction: column;
   flex: 1;
   min-width: 0;
   min-height: calc(100dvh - var(--shell-header-h));
@@ -57,4 +58,13 @@
 .menuItem[data-disabled] {
   color: var(--shell-muted);
   cursor: default;
+}
+
+.storageBanner {
+  margin: 16px 16px 0;
+  padding: 12px 16px;
+  border-radius: var(--k-search-radius);
+  background: var(--k-banner-bg);
+  color: var(--k-banner-fg);
+  font: var(--shell-menu-font);
 }

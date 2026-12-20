@@ -3,7 +3,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useParams } from 'react-router';
 import label from './data/label.json';
-import { useNotes } from './store/useNotes.ts';
+import ui from './data/ui.json';
+import { actions, useNotes, useNotesInit } from './store/useNotes.ts';
+import { prefsStore } from './store/prefs.ts';
+import { usePrefs, useThemeAttribute } from './store/usePrefs.ts';
+import { LoadingSkeleton } from './notes/LoadingSkeleton.tsx';
 import { withLabel } from './app/title.ts';
 import { LabelPill } from './label/LabelPill.tsx';
 import { Header } from './app/Header.tsx';
@@ -23,11 +27,14 @@ export default function App() {
 }
 
 function Frame() {
-  const { snapshot, status, reset } = useNotes();
+  useNotesInit();
+  const snapshot = useNotes((s) => s.snapshot);
+  const status = useNotes((s) => s.status);
+  const { layout: mode, theme } = usePrefs();
+  useThemeAttribute(theme);
   const compact = useCompact();
   const [resetting, setResetting] = useState(false);
   const [drawer, setDrawer] = useState({ desktop: true, phone: false });
-  const [mode, setMode] = useState<'grid' | 'list'>('grid');
   const open = compact ? drawer.phone : drawer.desktop;
   const closePhone = useCallback(() => setDrawer((d) => ({ ...d, phone: false })), []);
 
@@ -42,7 +49,7 @@ function Frame() {
   async function onReset() {
     setResetting(true);
     try {
-      await reset();
+      await actions().reset();
     } finally {
       setResetting(false);
     }
@@ -57,7 +64,7 @@ function Frame() {
         drawerOpen={open}
         onMenu={() => setDrawer((d) => (compact ? { ...d, phone: !d.phone } : { ...d, desktop: !d.desktop }))}
         layout={mode}
-        onToggleLayout={() => setMode((m) => (m === 'grid' ? 'list' : 'grid'))}
+        onToggleLayout={() => prefsStore.set({ layout: mode === 'grid' ? 'list' : 'grid' })}
         onResetDemo={onReset}
         resetting={resetting}
       />
@@ -72,6 +79,12 @@ function Frame() {
           data-label-count={snapshot?.labels.length ?? 0}
           aria-busy={status === 'loading'}
         >
+          {status === 'memory' && (
+            <p className={styles.storageBanner} role="alert" data-testid="memory-banner">
+              {ui.status.memory}
+            </p>
+          )}
+          {status === 'loading' && <LoadingSkeleton />}
           <Routes>
             <Route index element={page({ kind: 'notes' })} />
             <Route path="reminders" element={page({ kind: 'reminders' })} />
