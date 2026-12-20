@@ -20,7 +20,7 @@ export function pinTarget(notes: Note[]): boolean {
  * A copy of `note`: same title, body, colour and labels; new ids for the note
  * and its list items; not pinned, no reminder, in Notes (not archived).
  */
-export function copyNote(note: Note, id: string, at: string, itemId: () => string): Note {
+export function copyNote(note: Note, id: string, at: string, itemId: () => string, order: number): Note {
   const body: NoteBody =
     note.body.kind === 'list' ? { kind: 'list', items: note.body.items.map((i) => ({ ...i, id: itemId() })) } : { ...note.body };
   return {
@@ -32,6 +32,7 @@ export function copyNote(note: Note, id: string, at: string, itemId: () => strin
     archived: false,
     trashedAt: null,
     reminder: null,
+    order,
     createdAt: at,
     updatedAt: at,
   };

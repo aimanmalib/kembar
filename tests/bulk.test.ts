@@ -34,7 +34,7 @@ describe('bulk op builders (W11, W15)', () => {
       reminder: '2026-03-01T08:00:00.000Z',
       body: { kind: 'list', items: [{ id: 'i1', text: 'x', checked: true }] },
     });
-    const c = copyNote(src, 'copy', '2026-02-01T00:00:00.000Z', counter('item'));
+    const c = copyNote(src, 'copy', '2026-02-01T00:00:00.000Z', counter('item'), 7);
     expect(c).toMatchObject({ id: 'copy', title: 'a', color: 'teal', labelIds: ['l1'], pinned: false, archived: false, reminder: null });
     expect(c.body).toEqual({ kind: 'list', items: [{ id: 'item-1', text: 'x', checked: true }] });
     expect(c.labelIds).not.toBe(src.labelIds);

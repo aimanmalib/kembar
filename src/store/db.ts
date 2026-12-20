@@ -1,13 +1,15 @@
 // IndexedDB through `idb`. v1 = notes + labels keyed by id; v2 adds the
-// operation log (`ops`, auto-increment). Upgrades are additive and step by
-// version, so a v1 database keeps its notes and labels when it opens as v2.
+// operation log (`ops`, auto-increment); v3 writes an `order` into every note
+// (M09). Upgrades step by version, so a v1 or v2 database keeps its notes and
+// labels when it opens as v3.
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import rules from '../data/rules.json';
 import type { Label, Note, NoteStorage, Snapshot } from './model.ts';
 import type { LogEntry } from './ops.ts';
+import { withOrder } from './order.ts';
 
 export const DB_NAME = 'kembar';
-export const DB_VERSION = 2;
+export const DB_VERSION = 3;
 
 interface KembarDB extends DBSchema {
   notes: { key: string; value: Note };
@@ -19,12 +21,20 @@ export type KembarDb = IDBPDatabase<KembarDB>;
 
 export function openKembarDb(name = DB_NAME, onBlocked?: () => void): Promise<KembarDb> {
   return openDB<KembarDB>(name, DB_VERSION, {
-    upgrade(db, oldVersion) {
+    async upgrade(db, oldVersion, _newVersion, tx) {
       if (oldVersion < 1) {
         db.createObjectStore('notes', { keyPath: 'id' });
         db.createObjectStore('labels', { keyPath: 'id' });
       }
       if (oldVersion < 2) db.createObjectStore('ops', { autoIncrement: true });
+      if (oldVersion >= 1 && oldVersion < 3) {
+        // Older notes take their creation time as order: the grid looks the same.
+        let cursor = await tx.objectStore('notes').openCursor();
+        while (cursor) {
+          if (typeof cursor.value.order !== 'number') await cursor.update(withOrder(cursor.value));
+          cursor = await cursor.continue();
+        }
+      }
     },
     blocked: onBlocked,
     // Another tab is upgrading: let it, rather than holding it blocked.
@@ -51,7 +61,8 @@ export function idbStorage(db: KembarDb, logLimit: number = rules.logLimit): Not
     },
     async read(): Promise<Snapshot> {
       const [notes, labels] = await Promise.all([db.getAll('notes'), db.getAll('labels')]);
-      return { notes, labels };
+      // A record put by an older tab (still on v2 code) may have no order yet.
+      return { notes: notes.map(withOrder), labels };
     },
     async replaceAll({ notes, labels }) {
       const tx = db.transaction(['notes', 'labels', 'ops'], 'readwrite');

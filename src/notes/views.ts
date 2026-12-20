@@ -1,6 +1,7 @@
 // Which notes each view shows (routes from H06: home, reminders, archive,
 // trash, label/<name>). Pure: the router passes the view, the store the notes.
 import type { Label, Note } from '../store/model.ts';
+import { byPosition } from '../store/order.ts';
 import { search, type Query } from './search.ts';
 
 export type View =
@@ -15,11 +16,10 @@ export type Sections = { pinned: Note[]; others: Note[] };
 
 const live = (n: Note) => n.trashedAt === null;
 
-/** Newest first; storage returns notes in key order, so order is decided here. */
-const newestFirst = (a: Note, b: Note) => b.createdAt.localeCompare(a.createdAt);
 
 export function notesFor(view: View, notes: Note[], labels: Label[]): Note[] {
-  return pick(view, notes, labels).sort(newestFirst);
+  // Storage returns notes in key order, so the display order is decided here.
+  return pick(view, notes, labels).sort(byPosition);
 }
 
 function pick(view: View, notes: Note[], labels: Label[]): Note[] {

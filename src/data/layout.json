@@ -16,5 +16,8 @@
     210,
     110
   ],
-  "glideWindowMs": 300
+  "glideWindowMs": 300,
+  "drag": {
+    "thresholdPx": 6
+  }
 }

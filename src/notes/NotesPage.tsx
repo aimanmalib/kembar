@@ -44,6 +44,14 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
     onOpen: setEditing,
     onDeleteForever: (note: Note) => setConfirm({ kind: 'delete', note }),
   };
+  // M09: cards move within their own section; Trash keeps its order.
+  const movable = view.kind !== 'trash';
+  const moveIn = (section: Note[]) => (from: number, to: number) =>
+    void actions().move(
+      section.map((n) => n.id),
+      from,
+      to,
+    );
   const facets = view.kind === 'search' && !isActive(view.query);
   return (
     <div className={styles.page} data-testid="notes-page" data-view={view.kind}>
@@ -74,7 +82,7 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
               <h2 id="pinned-h" className={styles.sectionTitle}>
                 {ui.sections.pinned}
               </h2>
-              <NoteGrid notes={pinned} {...grid} testId="pinned-grid" />
+              <NoteGrid notes={pinned} {...grid} onMove={movable ? moveIn(pinned) : undefined} testId="pinned-grid" />
             </section>
           )}
           <section className={styles.section} aria-labelledby={pinned.length > 0 ? 'others-h' : undefined}>
@@ -83,7 +91,7 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
                 {ui.sections.others}
               </h2>
             )}
-            <NoteGrid notes={others} {...grid} testId="others-grid" />
+            <NoteGrid notes={others} {...grid} onMove={movable ? moveIn(others) : undefined} testId="others-grid" />
           </section>
         </>
       )}

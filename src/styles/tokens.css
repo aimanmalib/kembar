@@ -24,6 +24,8 @@
   --k-font-body: Roboto, Arial, sans-serif;
   --k-shadow-1: 0 1px 2px 0 rgb(60 64 67 / 0.3), 0 2px 6px 2px rgb(60 64 67 / 0.15);
   --k-shadow-hover: 0 1px 2px 0 rgb(60 64 67 / 0.302), 0 1px 3px 1px rgb(60 64 67 / 0.149);
+  /* M09: a card picked up by the pointer (estimated, ADR 0016). */
+  --k-shadow-drag: 0 4px 8px 3px rgb(60 64 67 / 0.15), 0 1px 3px rgb(60 64 67 / 0.3);
   --k-not-built-opacity: 0.6;
 
   --k-header-h: 64px;

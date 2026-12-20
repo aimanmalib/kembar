@@ -11,6 +11,7 @@ import { copyNote, patchManyOp, pinTarget, toggledBody } from './bulk.ts';
 import { createLabelOp, deleteLabelOp, findByName, renameLabelOp, toggleLabelOp } from './labels.ts';
 import { apply, expiredTrash, invert, isEmptyNote, touched, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
 import { loadOrSeed, resetDemo } from './seeding.ts';
+import { moveOp, topOrder } from './order.ts';
 
 export type LoadStatus = 'loading' | 'ready' | 'memory';
 
@@ -77,6 +78,8 @@ export type NotesState = {
   copyMany(ids: string[]): Promise<string[]>;
   /** W15 Show (`list`) or hide (`text`) checkboxes. */
   setBodyKind(id: string, kind: NoteBody['kind']): Promise<void>;
+  /** M09: moves the note at `from` to `to` within `section` (note ids in display order); one undo step. */
+  move(section: string[], from: number, to: number): Promise<void>;
   reset(): Promise<void>;
   refresh(): Promise<void>;
   /** Resolves once every queued write has reached storage. */
@@ -189,6 +192,7 @@ export function createNotesStore(deps: Deps) {
           color: draft.color ?? 'default',
           labelIds: [],
           reminder: null,
+          order: topOrder(get().snapshot?.notes ?? [], at),
           createdAt: at,
           updatedAt: at,
         };
@@ -277,7 +281,9 @@ export function createNotesStore(deps: Deps) {
 
       async copyMany(ids) {
         const at = now().toISOString();
-        const copies = findAll(ids).map((n) => copyNote(n, newId(), at, newItemId));
+        // Copies land on top, in the order given (the first one highest).
+        const top = topOrder(get().snapshot?.notes ?? [], at);
+        const copies = findAll(ids).map((n, i, all) => copyNote(n, newId(), at, newItemId, top + all.length - 1 - i));
         if (copies.length === 0) return [];
         const ops: Op[] = copies.map((note) => ({ type: 'create', note }));
         await get().dispatch(ops.length === 1 ? ops[0]! : { type: 'batch', ops });
@@ -288,6 +294,12 @@ export function createNotesStore(deps: Deps) {
         const note = find(id);
         const body = note && toggledBody(note.body, kind, newItemId);
         if (body) await get().patch(id, { body });
+      },
+
+      async move(section, from, to) {
+        const notes = findAll(section);
+        if (notes.length !== section.length) return;
+        await get().dispatch(moveOp(notes, from, to));
       },
 
       async reset() {

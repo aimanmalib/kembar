@@ -1,8 +1,12 @@
 // W02 checklist editor (composer and editor dialog): add, tick, edit, delete,
 // a "N Checked items" section, and reorder by dragging the handle or with
-// Alt+ArrowUp / Alt+ArrowDown in an item.
-import { useEffect, useRef, useState } from 'react';
+// Alt+ArrowUp / Alt+ArrowDown in an item. M07: with an item's checkbox focused,
+// n / p go to the next / previous item and Shift+N / Shift+P move it.
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import ui from '../data/ui.json';
+import doc from '../data/shortcuts.json';
+import { checkShortcuts, type ShortcutDoc } from '../data/shortcuts.ts';
+import { comboOf, index, isTyping } from '../keys/match.ts';
 import type { ListItem } from '../store/model.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { IconButton } from '../ui/IconButton.tsx';
@@ -10,6 +14,8 @@ import { checked, insertAfter, moveItem, reorder, setItem, unchecked } from './l
 import styles from './ListEditor.module.css';
 
 type Props = { items: ListItem[]; onChange: (items: ListItem[]) => void; autoFocus?: boolean };
+
+const byCombo = index(checkShortcuts(doc as ShortcutDoc));
 
 const newItem = (text = ''): ListItem => ({ id: `item-${crypto.randomUUID()}`, text, checked: false });
 
@@ -22,6 +28,8 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
   const adder = useRef<HTMLInputElement>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const [dragging, setDragging] = useState<string | null>(null);
+  const boxes = useRef(new Map<string, HTMLButtonElement>());
+  const [focusBox, setFocusBox] = useState<string | null>(null);
 
   useEffect(() => {
     if (autoFocus) adder.current?.focus();
@@ -37,6 +45,31 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
     setFocus(null);
   }, [focus, items]);
 
+  useEffect(() => {
+    if (!focusBox) return;
+    boxes.current.get(focusBox)?.focus();
+    setFocusBox(null);
+  }, [focusBox, items]);
+
+  /** M07 item shortcuts; rows are in screen order (unchecked, then checked). */
+  const onItemKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.defaultPrevented || isTyping(e.target)) return;
+    const id = (e.target as Element).closest<HTMLElement>('[data-item-id]')?.dataset.itemId;
+    const shortcut = id ? byCombo.get(comboOf(e))?.id : undefined;
+    if (!id || !shortcut?.startsWith('item-')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const rows = [...unchecked(items), ...checked(items)];
+    const at = rows.findIndex((i) => i.id === id);
+    if (shortcut === 'item-next' || shortcut === 'item-prev') {
+      const to = rows[at + (shortcut === 'item-next' ? 1 : -1)];
+      if (to) boxes.current.get(to.id)?.focus();
+    } else if (!rows[at]?.checked) {
+      change(moveItem(items, id, shortcut === 'item-move-next' ? 1 : -1));
+      setFocusBox(id);
+    }
+  };
+
   const change = (next: ListItem[], focusId?: string) => {
     onChange(next);
     if (focusId) setFocus(focusId);
@@ -47,6 +80,7 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
       key={item.id}
       className={styles.row}
       data-testid="list-item"
+      data-item-id={item.id}
       data-checked={item.checked}
       data-dragging={dragging === item.id || undefined}
       onDragOver={(e) => {
@@ -83,6 +117,11 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
       <button
         type="button"
         role="checkbox"
+        ref={(el) => {
+          if (el) boxes.current.set(item.id, el);
+          else boxes.current.delete(item.id);
+        }}
+        aria-keyshortcuts={item.checked ? 'n p' : 'n p Shift+N Shift+P'}
         aria-checked={item.checked}
         aria-label={`${item.checked ? ui.card.untick : ui.card.tick}: ${item.text}`}
         className={styles.box}
@@ -131,7 +170,7 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
 
   const done = checked(items);
   return (
-    <div className={styles.list} data-testid="list-editor">
+    <div className={styles.list} data-testid="list-editor" onKeyDown={onItemKey}>
       <ul className={styles.rows}>{unchecked(items).map(row)}</ul>
       <div className={styles.adder}>
         <Icon name="add" size={18} />

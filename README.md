@@ -97,7 +97,11 @@ selection are not built; those controls say "Not in this build" and do
 nothing. The dark theme covers every view, with twelve note colours
 checked for 4.5:1 text contrast in both themes; on a phone the editor fills
 the screen with its toolbar at the bottom
-([ADR 0014](docs/decisions/0014-views-dark-phone-editor.md)). All sizes and colours are
+([ADR 0014](docs/decisions/0014-views-dark-phone-editor.md)). Notes can be
+dragged into a new order with a mouse (not by touch) or moved with Shift+J /
+Shift+K; the order is stored and syncs. In a checklist, n / p and Shift+N /
+Shift+P step through and move items; indent and dedent are not built
+([ADR 0016](docs/decisions/0016-note-order.md)). All sizes and colours are
 estimates, not measurements, and the proprietary typeface is replaced by
 Roboto/Arial from the visitor's system
 ([ADR 0010](docs/decisions/0010-layout-frame-estimated-tokens.md)).

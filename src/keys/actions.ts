@@ -39,6 +39,29 @@ function step(by: 1 | -1): boolean {
   return true;
 }
 
+/**
+ * M09 keyboard alternative to dragging: Shift+J / Shift+K move the focused
+ * note one place within its own section (Pinned or Others); focus stays on it.
+ */
+function moveFocused(by: 1 | -1): boolean {
+  const card = focusedCard();
+  const id = card?.dataset.noteId;
+  const section = card?.parentElement?.closest<HTMLElement>('[data-mode]');
+  if (!id || !section || card.dataset.trashed === 'true') return false;
+  const ids = [...section.querySelectorAll<HTMLElement>(CARD)].map((c) => c.dataset.noteId ?? '');
+  const from = ids.indexOf(id);
+  const to = from + by;
+  if (to < 0 || to >= ids.length) return true; // already at the end: nothing to do, but the key is ours
+  void actions().move(ids, from, to);
+  // React may re-insert the card to its new place, which drops focus.
+  requestAnimationFrame(() => {
+    const again = document.querySelector<HTMLElement>(`#app ${CARD}[data-note-id="${CSS.escape(id)}"]`);
+    if (again && document.activeElement !== again) again.focus();
+    again?.scrollIntoView({ block: 'nearest' });
+  });
+  return true;
+}
+
 function press(testId: string): boolean {
   const el = document.querySelector<HTMLElement>(`[data-testid="${testId}"]`);
   if (!el || el.getAttribute('aria-disabled') === 'true') return false;
@@ -68,6 +91,8 @@ function onNote(act: (n: Note) => unknown): boolean {
 export const GLOBAL: Record<string, () => boolean> = {
   'note-next': () => step(1),
   'note-prev': () => step(-1),
+  'note-move-next': () => moveFocused(1),
+  'note-move-prev': () => moveFocused(-1),
   'compose-note': () => press('composer-open'),
   'compose-list': () => press('composer-new-list'),
   search: () => {
@@ -103,6 +128,6 @@ export const GLOBAL: Record<string, () => boolean> = {
 };
 
 /** Shortcuts handled inside a component rather than globally. */
-export const LOCAL = ['open', 'finish-editing', 'toggle-checkboxes'] as const;
+export const LOCAL = ['open', 'finish-editing', 'toggle-checkboxes', 'item-next', 'item-prev', 'item-move-next', 'item-move-prev'] as const;
 
 export const BUILT = new Set<string>([...Object.keys(GLOBAL), ...LOCAL]);

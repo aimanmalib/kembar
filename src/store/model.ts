@@ -1,7 +1,7 @@
 import type { LogEntry } from './ops.ts';
 
 // Stored record shapes. IndexedDB v1 holds notes and labels; v2 adds the
-// operation log (see db.ts for the migration).
+// operation log; v3 gives every note an `order` (see db.ts for the migrations).
 export type ListItem = { id: string; text: string; checked: boolean };
 
 export type NoteBody = { kind: 'text'; text: string } | { kind: 'list'; items: ListItem[] };
@@ -17,6 +17,8 @@ export type Note = {
   color: string;
   labelIds: string[];
   reminder: string | null;
+  /** Position (M09): higher shows first; see order.ts. */
+  order: number;
   createdAt: string;
   updatedAt: string;
 };

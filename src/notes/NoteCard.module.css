@@ -88,6 +88,13 @@
   cursor: default;
 }
 
+.card[data-dragging] {
+  z-index: 1;
+  cursor: grabbing;
+  box-shadow: var(--k-shadow-drag);
+  transition: none;
+}
+
 .card:focus-visible {
   outline: 2px solid var(--k-focus);
   outline-offset: 0;

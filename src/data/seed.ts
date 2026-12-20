@@ -62,6 +62,7 @@ export function materialize(seed: Seed, now: Date): { notes: Note[]; labels: Lab
       color: n.color ?? 'default',
       labelIds: (n.labels ?? []).map((name) => idOf.get(name) as string),
       reminder: n.reminder ? reminderAt(now, n.reminder.inDays, n.reminder.time) : null,
+      order: t - i * 60_000,
       createdAt: stamp,
       updatedAt: stamp,
     };

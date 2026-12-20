@@ -757,7 +757,9 @@
         "e2e": [
           "e2e/motion-keys.spec.ts › desktop › M07: navigation, compose, search, view and help shortcuts",
           "e2e/motion-keys.spec.ts › desktop › M07: note actions act on the focused card",
-          "e2e/motion-keys.spec.ts › desktop › M07: editor shortcut Mod+Shift+8 turns checkboxes on and off"
+          "e2e/motion-keys.spec.ts › desktop › M07: editor shortcut Mod+Shift+8 turns checkboxes on and off",
+          "e2e/reorder.spec.ts › M07: n / p step through checklist items and Shift+N / Shift+P move one",
+          "e2e/reorder.spec.ts › M07: the shortcut help no longer marks note and item moves as not built"
         ],
         "kita": [],
         "rujukan": [
@@ -795,9 +797,15 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/reorder.spec.ts › pointer › M09: dragging a card reorders the grid, without opening the note, and the order is kept",
+          "e2e/reorder.spec.ts › pointer › M09: Escape cancels a drag and list view reorders too",
+          "e2e/reorder.spec.ts › M09: Shift+J and Shift+K move the focused note one place within its section"
+        ],
         "kita": [],
-        "rujukan": []
+        "rujukan": [
+          "H01"
+        ]
       }
     },
     {

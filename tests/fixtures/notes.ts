@@ -11,6 +11,7 @@ export const note = (id: string, over: Partial<Note> = {}): Note => ({
   color: 'default',
   labelIds: [],
   reminder: null,
+  order: 0,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
   ...over,

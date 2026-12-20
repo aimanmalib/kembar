@@ -20,8 +20,19 @@
   transition: box-shadow var(--k-dur-fade) linear;
 }
 
+.grid[data-dragging],
+.list[data-dragging] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 .grid[data-glide] .stage > * {
   transition:
     transform var(--k-dur-reflow) var(--k-ease-out),
     box-shadow var(--k-dur-fade) linear;
+}
+
+/* M09: the dragged card follows the pointer without lag. */
+.grid[data-glide] .stage > [data-dragging] {
+  transition: box-shadow var(--k-dur-fade) linear;
 }

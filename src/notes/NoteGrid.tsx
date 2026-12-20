@@ -8,6 +8,7 @@ import { gridFor, place, usedWidth } from './masonry.ts';
 import { NoteCard } from './NoteCard.tsx';
 import { durationMs } from '../ui/motion.ts';
 import { ARROWS, neighbour, type Arrow } from './roving.ts';
+import { arrayMove, useCardDrag } from './useCardDrag.ts';
 import styles from './NoteGrid.module.css';
 
 type Props = {
@@ -18,9 +19,15 @@ type Props = {
   testId: string;
   onOpen: (id: string) => void;
   onDeleteForever: (note: Note) => void;
+  /** M09: moves the card at `from` to `to`; without it cards cannot be dragged. */
+  onMove?: (from: number, to: number) => void;
 };
 
-export function NoteGrid({ notes, labels, mode, compact, testId, onOpen, onDeleteForever }: Props) {
+export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, onDeleteForever, onMove }: Props) {
+  const ids = given.map((n) => n.id);
+  const { drag, onPointerDown, onClickCapture } = useCardDrag(ids, onMove !== undefined, (from, to) => onMove?.(from, to));
+  // While dragging, the other cards show the order the drop would give.
+  const notes = drag ? arrayMove(given, drag.from, drag.to) : given;
   const box = useRef<HTMLDivElement>(null);
   const cards = useRef(new Map<string, HTMLElement>());
   const [width, setWidth] = useState(0);
@@ -35,7 +42,8 @@ export function NoteGrid({ notes, labels, mode, compact, testId, onOpen, onDelet
   // Cards glide only for a short while after the notes themselves change
   // (added, removed, pinned). A resize or a late font load moves cards too:
   // those jump, so nothing is mid-flight when the page is measured or read.
-  const key = notes.map((n) => n.id).join(' ');
+  // A drop changes the key too, so the dropped card glides into its place.
+  const key = notes.map((n) => n.id).join(' ') + (drag ? ' drag' : '');
   const lastKey = useRef(key);
   const glideUntil = useRef(0);
   if (lastKey.current !== key) {
@@ -62,12 +70,35 @@ export function NoteGrid({ notes, labels, mode, compact, testId, onOpen, onDelet
     return () => ro.disconnect();
   }, [notes, mode]);
 
+  // M09 list view: the dragged card stays under the pointer while the list reorders around it.
+  const listStart = useRef<{ id: string; top: number } | null>(null);
+  useLayoutEffect(() => {
+    if (mode !== 'list' || !drag) {
+      listStart.current = null;
+      return;
+    }
+    const el = cards.current.get(drag.id);
+    if (!el) return;
+    if (listStart.current?.id !== drag.id) listStart.current = { id: drag.id, top: el.offsetTop };
+    el.style.transform = `translate(${drag.dx}px, ${drag.dy + listStart.current.top - el.offsetTop}px)`;
+    return () => {
+      el.style.transform = '';
+    };
+  });
+
   const grid = gridFor(width, layout, compact);
   const measured = mode === 'list' || (width > 0 && notes.every((n) => heights[n.id] !== undefined));
   const { at, height } = place(
     notes.map((n) => heights[n.id] ?? 0),
     grid,
   );
+  // The dragged card starts from its place in the order before the drag.
+  const origin = drag
+    ? place(
+        given.map((n) => heights[n.id] ?? 0),
+        grid,
+      ).at[drag.from]
+    : undefined;
 
   useEffect(() => {
     if (!measured) return;
@@ -95,6 +126,7 @@ export function NoteGrid({ notes, labels, mode, compact, testId, onOpen, onDelet
     onOpen,
     onDeleteForever,
     tabbable: n.id === active,
+    dragging: drag?.id === n.id,
     onFocus: () => setCurrent(n.id),
     ref: (el: HTMLElement | null) => {
       if (el) cards.current.set(n.id, el);
@@ -104,7 +136,16 @@ export function NoteGrid({ notes, labels, mode, compact, testId, onOpen, onDelet
 
   if (mode === 'list') {
     return (
-      <div className={styles.list} data-testid={testId} data-mode="list" data-laid-out="true" onKeyDown={onKeyDown}>
+      <div
+        className={styles.list}
+        data-testid={testId}
+        data-mode="list"
+        data-laid-out="true"
+        data-dragging={drag ? true : undefined}
+        onKeyDown={onKeyDown}
+        onPointerDown={onPointerDown}
+        onClickCapture={onClickCapture}
+      >
         {notes.map((n) => (
           <NoteCard key={n.id} {...card(n)} />
         ))}
@@ -123,20 +164,24 @@ export function NoteGrid({ notes, labels, mode, compact, testId, onOpen, onDelet
       data-laid-out={measured}
       data-settled={settled}
       data-glide={glide || undefined}
+      data-dragging={drag ? true : undefined}
       onKeyDown={onKeyDown}
+      onPointerDown={onPointerDown}
+      onClickCapture={onClickCapture}
     >
       <div className={styles.stage} style={{ height, visibility: measured ? 'visible' : 'hidden' }}>
-        {notes.map((n, i) => (
-          <NoteCard
-            key={n.id}
-            {...card(n)}
-            style={{
-              position: 'absolute',
-              width: grid.cardWidth,
-              transform: `translate(${offset + (at[i]?.x ?? 0)}px, ${at[i]?.y ?? 0}px)`,
-            }}
-          />
-        ))}
+        {notes.map((n, i) => {
+          const followed = drag?.id === n.id && origin;
+          const x = followed ? origin.x + drag.dx : (at[i]?.x ?? 0);
+          const y = followed ? origin.y + drag.dy : (at[i]?.y ?? 0);
+          return (
+            <NoteCard
+              key={n.id}
+              {...card(n)}
+              style={{ position: 'absolute', width: grid.cardWidth, transform: `translate(${offset + x}px, ${y}px)` }}
+            />
+          );
+        })}
       </div>
     </div>
   );
