@@ -57,6 +57,7 @@ describe('notes store', () => {
     expect(await s.getState().create({ title: '', body: { kind: 'text', text: '  ' } })).toBeNull();
     const id = await s.getState().create({ title: 'Hello', body: { kind: 'text', text: 'world' }, pinned: true });
     await s.getState().flushed();
+    expect(s.getState().saving).toBe(0);
     expect(id).toBe('new-1');
     const saved = (await storage.read()).notes.find((n) => n.id === id);
     expect(saved).toMatchObject({ title: 'Hello', pinned: true, archived: false, trashedAt: null });

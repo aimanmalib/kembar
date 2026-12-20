@@ -30,6 +30,7 @@ function Frame() {
   useNotesInit();
   const snapshot = useNotes((s) => s.snapshot);
   const status = useNotes((s) => s.status);
+  const saving = useNotes((s) => s.saving > 0);
   const { layout: mode, theme } = usePrefs();
   useThemeAttribute(theme);
   const compact = useCompact();
@@ -77,6 +78,7 @@ function Frame() {
           data-status={status}
           data-note-count={snapshot?.notes.length ?? 0}
           data-label-count={snapshot?.labels.length ?? 0}
+          data-saving={saving}
           aria-busy={status === 'loading'}
         >
           {status === 'memory' && (

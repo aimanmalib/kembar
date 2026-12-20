@@ -35,6 +35,8 @@ export type NotesState = {
   snapshot: Snapshot | null;
   status: LoadStatus;
   log: LogEntry[];
+  /** Writes queued but not yet in storage. */
+  saving: number;
   init(): Promise<void>;
   dispatch(op: Op | null): Promise<void>;
   create(draft: Draft): Promise<string | null>;
@@ -64,9 +66,11 @@ export function createNotesStore(deps: Deps) {
     const write = (entry: LogEntry, next: Snapshot) => {
       const { put, del } = touched(entry.op);
       const notes = next.notes.filter((n) => put.has(n.id));
+      set({ saving: get().saving + 1 });
       queue = queue
         .then(() => storage?.commit(entry, notes, [...del]))
-        .then(announce, () => undefined);
+        .then(announce, () => undefined)
+        .finally(() => set({ saving: get().saving - 1 }));
       return queue;
     };
 
@@ -74,6 +78,7 @@ export function createNotesStore(deps: Deps) {
       snapshot: null,
       status: 'loading',
       log: [],
+      saving: 0,
 
       async init() {
         let status: LoadStatus = 'ready';

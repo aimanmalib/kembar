@@ -13,6 +13,18 @@ export async function settled(page: Page) {
   for (const grid of await page.locator('[data-laid-out]').all()) await expect(grid).toHaveAttribute('data-laid-out', 'true');
 }
 
+/** Waits until every queued write has reached IndexedDB (call before a reload). */
+export async function saved(page: Page) {
+  await expect(page.getByTestId('app-shell')).toHaveAttribute('data-saving', 'false');
+}
+
+/** Reloads once the writes are stored, then waits for the app. */
+export async function reloadSaved(page: Page) {
+  await saved(page);
+  await page.reload();
+  await settled(page);
+}
+
 export const card = (page: Page, text: string) => page.getByTestId('note-card').filter({ hasText: text });
 
 export const noteCount = async (page: Page) => Number(await page.getByTestId('app-shell').getAttribute('data-note-count'));

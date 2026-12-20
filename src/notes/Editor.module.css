@@ -14,11 +14,6 @@
   overflow: auto;
 }
 
-.title:focus-visible,
-.body:focus-visible {
-  box-shadow: inset 0 -2px 0 var(--k-focus);
-}
-
 .edited {
   margin: 0;
   padding: 4px 16px;

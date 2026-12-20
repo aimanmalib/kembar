@@ -64,6 +64,10 @@
   margin-top: 12px;
 }
 
+.chip > svg {
+  flex: none;
+}
+
 .chip {
   display: inline-flex;
   align-items: center;

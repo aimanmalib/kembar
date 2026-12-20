@@ -4,7 +4,7 @@
 import { checkA11y, expect, expectSyncedAcrossTabs, openSecondTab, test } from '../alat/gerbang/fixture.ts';
 import seed from '../src/data/seed.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, noteCount, ready, settled } from './support/app.ts';
+import { addNote, card, noteCount, ready, reloadSaved, settled } from './support/app.ts';
 
 test.describe('desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop header has the layout toggle');
@@ -16,8 +16,7 @@ test.describe('desktop', () => {
     await page.getByTestId('settings-trigger').click();
     await page.getByTestId('theme-toggle').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await page.reload();
-    await settled(page);
+    await reloadSaved(page);
     await expect(page.getByTestId('others-grid')).toHaveAttribute('data-mode', 'list');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await page.getByTestId('settings-trigger').click();
@@ -31,8 +30,7 @@ test('W14: notes persist after a reload and sync to a second tab', async ({ page
   await settled(second);
   const has = async (p: import('@playwright/test').Page) => card(p, 'Synced note').count();
   await expectSyncedAcrossTabs(page, second, async (p) => void (await addNote(p, 'Synced note')), has, 1);
-  await page.reload();
-  await settled(page);
+  await reloadSaved(page);
   expect(await has(page)).toBe(1);
   await second.close();
 });
@@ -132,5 +130,13 @@ test.describe('phone', () => {
     await editor.getByRole('textbox', { name: ui.composer.title }).fill('Phone edit');
     await page.getByTestId('editor-close').click();
     await expect(card(page, 'Phone edit')).toHaveCount(1);
+  });
+
+  test('chip icons keep their size in narrow cards at 320 px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await ready(page);
+    const icons = page.getByTestId('chips').locator('svg');
+    expect(await icons.count()).toBeGreaterThan(0);
+    for (const w of await icons.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width))) expect(w).toBeGreaterThanOrEqual(15);
   });
 });

@@ -6,7 +6,7 @@ import { toolScreenshot } from '../alat/gerbang/console.ts';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import ui from '../src/data/ui.json' with { type: 'json' };
 import type { Locator } from '@playwright/test';
-import { addNote, card, noteCount, putRawNote, rawNote, ready, settled } from './support/app.ts';
+import { addNote, card, noteCount, putRawNote, rawNote, ready, reloadSaved, settled } from './support/app.ts';
 
 test.skip(({ isMobile }) => isMobile, 'desktop workflows; the phone editor has its own test in storage.spec.ts');
 
@@ -34,8 +34,7 @@ test('W01: closing the composer saves the note; an empty draft is discarded', as
   await expect(card(page, 'Escape note')).toHaveCount(1);
   expect(await noteCount(page)).toBe(before + 3);
 
-  await page.reload();
-  await settled(page);
+  await reloadSaved(page);
   for (const t of ['Close button note', 'Outside click note', 'Escape note']) await expect(card(page, t)).toHaveCount(1);
   // Newest first: the last note saved leads the OTHERS grid.
   await expect(page.getByTestId('others-grid').getByTestId('note-card').first()).toContainText('Escape note');
@@ -74,16 +73,14 @@ test('W02: a checklist adds, reorders by keyboard and drag, ticks into a checked
   await expect(saved).toContainText(ui.checkedItems.one);
   await saved.getByRole('checkbox', { name: `${ui.card.tick}: Eggs` }).click();
   await expect(saved).toContainText(ui.checkedItems.many.replace('{n}', '2'));
-  await page.reload();
-  await settled(page);
+  await reloadSaved(page);
   await expect(card(page, 'Weekend shop').locator('li')).toHaveText(['Bread']);
 });
 
 test('W03: the editor opens from a card, saves edits on close and updates "Edited"', async ({ page }, info) => {
   await ready(page);
   await putRawNote(page, rawNote('old-edit', { title: 'Edit me', updatedAt: '2025-03-03T12:00:00.000Z', createdAt: '2025-03-03T12:00:00.000Z' }));
-  await page.reload();
-  await settled(page);
+  await reloadSaved(page);
   await card(page, 'Edit me').click();
   const editor = page.getByTestId('note-editor');
   await expect(editor).toBeVisible();
@@ -100,8 +97,7 @@ test('W03: the editor opens from a card, saves edits on close and updates "Edite
   await card(page, 'Edited title').click();
   await expect(page.getByTestId('note-editor').getByTestId('edited')).not.toContainText('2025');
   await page.getByTestId('editor-close').click();
-  await page.reload();
-  await settled(page);
+  await reloadSaved(page);
   await expect(card(page, 'Edited title')).toContainText('New body');
 
   // Keyboard: Enter on a focused card opens it.
@@ -127,8 +123,7 @@ test('W04 W05: pin moves a note to PINNED and back; the colour palette recolours
   await expect(card(page, 'Pin and paint')).toHaveAttribute('data-color', 'teal');
   await page.keyboard.press('Escape');
 
-  await page.reload();
-  await settled(page);
+  await reloadSaved(page);
   const pinned = page.getByTestId('pinned-grid').getByTestId('note-card').filter({ hasText: 'Pin and paint' });
   await expect(pinned).toHaveAttribute('data-color', 'teal');
   await pinned.hover();
@@ -154,8 +149,7 @@ test('W08: archive moves a note to Archive and unarchive brings it back', async 
   await page.getByTestId('drawer').getByRole('link', { name: ui.nav.archive }).click();
   await settled(page);
   await expect(card(page, 'Archive me')).toHaveCount(1);
-  await page.reload();
-  await settled(page);
+  await reloadSaved(page);
   await card(page, 'Archive me').hover();
   await card(page, 'Archive me').getByRole('button', { name: ui.card.unarchive }).click();
   await expect(card(page, 'Archive me')).toHaveCount(0);
@@ -196,8 +190,7 @@ test('W09: trash, restore, delete forever and Empty Trash (confirmed); old trash
   const eightDays = new Date(Date.now() - 8 * 86_400_000).toISOString();
   await putRawNote(page, rawNote('expired', { title: 'Expired', trashedAt: eightDays }));
   await putRawNote(page, rawNote('fresh', { title: 'Fresh', trashedAt: new Date().toISOString() }));
-  await page.reload();
-  await settled(page);
+  await reloadSaved(page);
   await expect(card(page, 'Fresh')).toHaveCount(1);
   await expect(card(page, 'Expired')).toHaveCount(0);
   await page.goto('/');
