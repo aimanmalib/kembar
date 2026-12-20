@@ -21,6 +21,8 @@ import { EditLabels } from './labels/EditLabels.tsx';
 import { SelectionBar } from './notes/SelectionBar.tsx';
 import { selection } from './store/selection.ts';
 import type { Snapshot } from './store/model.ts';
+import { useShortcuts } from './keys/useShortcuts.ts';
+import { ShortcutHelp } from './keys/ShortcutHelp.tsx';
 import styles from './app/Shell.module.css';
 
 export default function App() {
@@ -33,6 +35,7 @@ export default function App() {
 
 function Frame() {
   useNotesInit();
+  useShortcuts();
   const snapshot = useNotes((s) => s.snapshot);
   const status = useNotes((s) => s.status);
   const saving = useNotes((s) => s.saving > 0);
@@ -119,6 +122,7 @@ function Frame() {
       </div>
       {editLabels && snapshot && <EditLabels labels={snapshot.labels} onClose={() => setEditLabels(false)} />}
       <SelectionBar />
+      <ShortcutHelp />
       <Toast />
       <LabelPill />
     </>

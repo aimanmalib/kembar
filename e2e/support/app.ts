@@ -11,6 +11,22 @@ export async function settled(page: Page) {
   await expect(page.getByTestId('app-shell')).toHaveAttribute('data-status', /ready|memory/);
   await expect(page.getByTestId('notes-page')).toBeVisible();
   for (const grid of await page.locator('[data-laid-out]').all()) await expect(grid).toHaveAttribute('data-laid-out', 'true');
+  await still(page);
+}
+
+/** Waits until no card is gliding to a new place (M05 reflow) or fading in. */
+export async function still(page: Page) {
+  // A layout change starts its transitions on the next frame.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => (a.effect as KeyframeEffect | null)?.target instanceof Element && a.playState === 'running')
+        .filter((a) => ((a.effect as KeyframeEffect).target as Element).closest('[data-testid="note-card"]'))
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
 }
 
 /** Waits until every queued write has reached IndexedDB (call before a reload). */

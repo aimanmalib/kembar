@@ -4,6 +4,7 @@ import * as Menu from '@radix-ui/react-dropdown-menu';
 import ui from '../data/ui.json';
 import { prefsStore } from '../store/prefs.ts';
 import { usePrefs } from '../store/usePrefs.ts';
+import { helpStore } from '../keys/actions.ts';
 import styles from './Shell.module.css';
 
 type Props = { onResetDemo: () => void; busy: boolean };
@@ -33,6 +34,9 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
             data-testid="theme-toggle"
           >
             {dark ? ui.settings.darkOff : ui.settings.darkOn}
+          </Menu.Item>
+          <Menu.Item className={styles.menuItem} onSelect={() => helpStore.getState().set(true)} data-testid="shortcuts-open">
+            {ui.settings.shortcuts}
           </Menu.Item>
         </Menu.Content>
       </Menu.Portal>

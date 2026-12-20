@@ -19,6 +19,9 @@ type Props = {
   labels: Label[];
   style?: CSSProperties;
   ref?: Ref<HTMLElement>;
+  /** M08: false = reachable by the arrow keys but not by Tab (roving focus). */
+  tabbable?: boolean;
+  onFocus?: () => void;
   onOpen: (id: string) => void;
   onDeleteForever: (note: Note) => void;
 };
@@ -37,7 +40,7 @@ function tick(note: Note, itemId: string) {
   void actions().patch(note.id, { body: { kind: 'list', items } });
 }
 
-export function NoteCard({ note, labels, style, ref, onOpen, onDeleteForever }: Props) {
+export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, onOpen, onDeleteForever }: Props) {
   const inTrash = note.trashedAt !== null;
   const onNote = note.labelIds.map((id) => labels.find((l) => l.id === id)).filter((l): l is Label => l !== undefined);
   const checked = note.body.kind === 'list' ? note.body.items.filter((i) => i.checked).length : 0;
@@ -58,7 +61,10 @@ export function NoteCard({ note, labels, style, ref, onOpen, onDeleteForever }: 
       data-pinned={note.pinned}
       data-trashed={inTrash}
       data-selected={selected}
-      tabIndex={inTrash ? undefined : 0}
+      tabIndex={inTrash ? undefined : tabbable ? 0 : -1}
+      onFocus={(e) => {
+        if (e.target === e.currentTarget) onFocus?.();
+      }}
       onClick={(e) => {
         if (fromControl(e)) return;
         if (selecting) selection().toggle(note.id);

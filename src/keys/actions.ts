@@ -1,0 +1,108 @@
+// M07: what each global shortcut does. The page is read from the DOM (cards in
+// order, the composer and header buttons by test id) so the shortcuts drive the
+// same controls a pointer would. Editor shortcuts live in NoteEditor.tsx.
+import { createStore } from 'zustand/vanilla';
+import type { Note } from '../store/model.ts';
+import { actions } from '../store/useNotes.ts';
+import { selection } from '../store/selection.ts';
+import { toggleArchive, trashNote } from '../notes/CardTools.tsx';
+
+/** Whether the shortcut help dialog is open (the "?" key or the settings menu). */
+export const helpStore = createStore<{ open: boolean; set(open: boolean): void }>()((set) => ({
+  open: false,
+  set: (open) => set({ open }),
+}));
+
+const CARD = '[data-testid="note-card"]';
+
+function cards(): HTMLElement[] {
+  return [...document.querySelectorAll<HTMLElement>(`#app ${CARD}`)];
+}
+
+function focusedCard(): HTMLElement | null {
+  const el = document.activeElement;
+  return el instanceof Element ? el.closest<HTMLElement>(`#app ${CARD}`) : null;
+}
+
+function focusedNote(): Note | null {
+  const id = focusedCard()?.dataset.noteId;
+  return actions().snapshot?.notes.find((n) => n.id === id && n.trashedAt === null) ?? null;
+}
+
+function step(by: 1 | -1): boolean {
+  const all = cards();
+  if (all.length === 0) return false;
+  const at = all.indexOf(focusedCard() as HTMLElement);
+  const next = at < 0 ? all[by > 0 ? 0 : all.length - 1] : all[Math.min(all.length - 1, Math.max(0, at + by))];
+  next?.focus();
+  next?.scrollIntoView({ block: 'nearest' });
+  return true;
+}
+
+function press(testId: string): boolean {
+  const el = document.querySelector<HTMLElement>(`[data-testid="${testId}"]`);
+  if (!el || el.getAttribute('aria-disabled') === 'true') return false;
+  el.click();
+  return true;
+}
+
+/** Act on the focused note and keep focus on the grid for the next key. */
+function onNote(act: (n: Note) => unknown): boolean {
+  const note = focusedNote();
+  if (!note) return false;
+  const all = cards();
+  const at = all.indexOf(focusedCard() as HTMLElement);
+  void act(note);
+  // Pinning moves the card to the other section and archive or trash remove
+  // it: focus follows the note, or else the card that takes its place.
+  requestAnimationFrame(() => {
+    if (focusedCard()) return;
+    const now = cards();
+    const same = now.find((c) => c.dataset.noteId === note.id);
+    (same ?? now[Math.min(at, now.length - 1)])?.focus();
+  });
+  return true;
+}
+
+/** Shortcut id → handler; returns false when it does not apply here. */
+export const GLOBAL: Record<string, () => boolean> = {
+  'note-next': () => step(1),
+  'note-prev': () => step(-1),
+  'compose-note': () => press('composer-open'),
+  'compose-list': () => press('composer-new-list'),
+  search: () => {
+    const input = document.querySelector<HTMLInputElement>('[data-testid="search-input"]');
+    if (input) {
+      input.focus();
+      return true;
+    }
+    return press('search-open');
+  },
+  'select-all': () => {
+    const ids = cards()
+      .map((c) => c.dataset.noteId)
+      .filter((id): id is string => id !== undefined);
+    if (ids.length === 0) return false;
+    selection().set(ids);
+    return true;
+  },
+  help: () => {
+    helpStore.getState().set(true);
+    return true;
+  },
+  archive: () => onNote(toggleArchive),
+  trash: () => onNote(trashNote),
+  pin: () => onNote((n) => actions().patch(n.id, { pinned: !n.pinned })),
+  select: () => {
+    const id = focusedCard()?.dataset.noteId;
+    if (!id) return false;
+    selection().toggle(id);
+    return true;
+  },
+  'toggle-view': () => press('layout-toggle'),
+};
+
+/** Shortcuts handled inside a component rather than globally. */
+export const LOCAL = ['open', 'finish-editing', 'toggle-checkboxes'] as const;
+
+export const BUILT = new Set<string>([...Object.keys(GLOBAL), ...LOCAL]);

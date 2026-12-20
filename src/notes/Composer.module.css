@@ -106,3 +106,27 @@
 .close:hover {
   background: var(--k-hover);
 }
+
+/* M02: the open composer unfolds from the "Take a note…" bar; closing is
+   immediate, as the new card's fade-in carries the result (M05). The fields
+   fade in under reduced motion too (only the movement is dropped). */
+.composer[data-open='true'] > * {
+  animation: k-unfold-fade var(--k-dur-fade) linear both;
+}
+
+.composer[data-open='true'] {
+  transform-origin: top center;
+  animation: k-unfold var(--k-dur-open) var(--k-ease-out);
+}
+
+@keyframes k-unfold {
+  from {
+    transform: scaleY(0.6);
+  }
+}
+
+@keyframes k-unfold-fade {
+  from {
+    opacity: 0;
+  }
+}

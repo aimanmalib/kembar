@@ -7,6 +7,7 @@ import type { Note, NoteBody } from '../store/model.ts';
 import { actions, useNotes } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { Modal } from '../ui/Modal.tsx';
+import { cardBox, useClosing } from '../ui/useClosing.ts';
 import { PinButton, toggleArchive, trashNote } from './CardTools.tsx';
 import { MoreMenu } from './MoreMenu.tsx';
 import { ReminderPicker } from './ReminderPicker.tsx';
@@ -41,24 +42,33 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
   const labels = useNotes((s) => s.snapshot?.labels ?? []);
   const onNote = labels.filter((l) => note.labelIds.includes(l.id));
 
+  const origin = cardBox(note.id);
+  const { dialogRef, close: shut } = useClosing(origin, onClose);
   const save = () => actions().patch(note.id, { title, body });
   const close = () => {
     void save();
-    onClose();
+    shut();
   };
   const thenClose = (act: () => Promise<void>) => async () => {
     await save();
-    onClose();
+    shut();
     await act();
+  };
+  const toggleChecks = () => {
+    const next = toggledBody(body, body.kind === 'text' ? 'list' : 'text', newItemId);
+    if (next) setBody(next);
   };
 
   return (
-    <Modal label={ui.editor.dialog} onClose={close} className={styles.editor} testId="note-editor">
+    <Modal label={ui.editor.dialog} onClose={close} className={styles.editor} testId="note-editor" origin={origin} dialogRef={dialogRef}>
       <div
         onKeyDown={(e) => {
           if (!(e.ctrlKey || e.metaKey)) return;
           const k = e.key.toLowerCase();
-          if (k === 'z' && !e.shiftKey) draft.undo();
+          // M07 editor shortcuts (shortcuts.json: finish-editing, toggle-checkboxes).
+          if (k === 'enter') close();
+          else if (e.shiftKey && (e.code === 'Digit8' || k === '*')) toggleChecks();
+          else if (k === 'z' && !e.shiftKey) draft.undo();
           else if ((k === 'z' && e.shiftKey) || k === 'y') draft.redo();
           else return;
           e.preventDefault();

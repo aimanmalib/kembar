@@ -13,3 +13,11 @@
   max-width: var(--k-composer-w);
   margin: 0 auto;
 }
+
+/* M05: once laid out, cards glide to their new place when notes are added,
+   removed or pinned, but not when the window resizes. Reduced motion sets the duration to 0 (tokens.css). */
+.grid[data-settled='true']:not([data-resizing]) .stage > * {
+  transition:
+    transform var(--k-dur-reflow) var(--k-ease-out),
+    box-shadow var(--k-dur-fade) linear;
+}

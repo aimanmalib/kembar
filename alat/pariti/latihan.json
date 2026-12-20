@@ -650,7 +650,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/motion-keys.spec.ts › desktop › M01 + M08: a card grows into the editor, shrinks back, and focus returns to it"
+        ],
         "kita": [],
         "rujukan": []
       }
@@ -665,7 +667,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/motion-keys.spec.ts › desktop › M02: the composer unfolds when opened"
+        ],
         "kita": [],
         "rujukan": []
       }
@@ -680,7 +684,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/motion-keys.spec.ts › desktop › M03: keyboard focus shows the card tools and lift that hover shows"
+        ],
         "kita": [],
         "rujukan": []
       }
@@ -696,7 +702,10 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/motion-keys.spec.ts › M04 phone: the drawer slides in",
+          "e2e/motion-keys.spec.ts › desktop › M04: resting the mouse on the collapsed rail expands it over the page"
+        ],
         "kita": [],
         "rujukan": []
       }
@@ -711,7 +720,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/motion-keys.spec.ts › desktop › M05: pinning a card makes the others glide to their new places"
+        ],
         "kita": [],
         "rujukan": []
       }
@@ -726,7 +737,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/motion-keys.spec.ts › desktop › M06: the toast leaves with an exit animation, then unmounts"
+        ],
         "kita": [],
         "rujukan": []
       }
@@ -741,7 +754,11 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/motion-keys.spec.ts › desktop › M07: navigation, compose, search, view and help shortcuts",
+          "e2e/motion-keys.spec.ts › desktop › M07: note actions act on the focused card",
+          "e2e/motion-keys.spec.ts › desktop › M07: editor shortcut Mod+Shift+8 turns checkboxes on and off"
+        ],
         "kita": [],
         "rujukan": [
           "H01"
@@ -758,7 +775,10 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/motion-keys.spec.ts › desktop › M01 + M08: a card grows into the editor, shrinks back, and focus returns to it",
+          "e2e/motion-keys.spec.ts › desktop › M08: one card per grid is in the Tab order; arrow keys move between cards"
+        ],
         "kita": [],
         "rujukan": [
           "H06"
@@ -790,7 +810,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/motion-keys.spec.ts › desktop › M10: under reduced motion the editor cross-fades and nothing moves at rest"
+        ],
         "kita": [],
         "rujukan": []
       }

@@ -79,7 +79,8 @@
   "trashBanner": "Notes in Trash are deleted after 7 days.",
   "settings": {
     "darkOn": "Enable dark theme",
-    "darkOff": "Disable dark theme"
+    "darkOff": "Disable dark theme",
+    "shortcuts": "Keyboard shortcuts"
   },
   "card": {
     "pin": "Pin note",
@@ -239,5 +240,10 @@
     "deleteForever": "Delete forever",
     "confirmDelete": "Delete {n} notes forever?",
     "toolbar": "Selected notes"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "close": "Close",
+    "notBuilt": "Not in this build"
   }
 }

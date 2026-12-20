@@ -76,7 +76,7 @@
 }
 
 /* Collapsed rail: icons only, each in a round pill. */
-.drawer[data-open='false'] .item {
+.drawer[data-open='false']:not([data-peek]) .item {
   width: var(--k-icon-hit);
   margin-left: calc((var(--k-rail-w) - var(--k-icon-hit)) / 2);
   padding: 0;
@@ -84,12 +84,27 @@
   border-radius: 50%;
 }
 
-.drawer[data-open='false'] .item > svg {
+.drawer[data-open='false']:not([data-peek]) .item > svg {
   margin-left: 0;
 }
 
-.drawer[data-open='false'] .text {
+.drawer[data-open='false']:not([data-peek]) .text {
   display: none;
+}
+
+/* M04 desktop: the rail expands over the page (the negative margin keeps its
+   place in the flow at rail width, so the notes do not move). */
+.drawer[data-open='false'] {
+  transition:
+    width var(--k-dur-drawer) var(--k-ease-out),
+    margin-right var(--k-dur-drawer) var(--k-ease-out);
+}
+
+.drawer[data-peek] {
+  z-index: 4;
+  width: var(--k-drawer-w);
+  margin-right: calc(var(--k-rail-w) - var(--k-drawer-w));
+  box-shadow: var(--k-shadow-1);
 }
 
 /* Phone: the drawer leaves the flow and overlays the page. */
@@ -115,4 +130,25 @@
   inset: var(--k-header-h) 0 0 0;
   z-index: 4;
   background: var(--k-scrim);
+}
+
+/* M04 phone: the drawer slides in from the left and the scrim fades in. */
+[data-compact='true'] .drawer[data-open='true'] {
+  animation: k-slide-in var(--k-dur-drawer) var(--k-ease-out);
+}
+
+@keyframes k-slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+.scrim {
+  animation: k-scrim-in var(--k-dur-fade) linear;
+}
+
+@keyframes k-scrim-in {
+  from {
+    opacity: 0;
+  }
 }

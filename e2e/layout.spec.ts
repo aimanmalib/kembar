@@ -7,6 +7,7 @@ import { toolScreenshot } from '../alat/gerbang/console.ts';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import seed from '../src/data/seed.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
+import { still } from './support/app.ts';
 
 const pinnedCount = seed.notes.filter((n) => 'pinned' in n && n.pinned).length;
 
@@ -28,6 +29,7 @@ async function noOverflow(page: Page) {
 
 /** No two cards in a grid overlap. */
 async function noOverlap(page: Page) {
+  await still(page);
   const boxes = await page.getByTestId('note-card').evaluateAll((els) =>
     els.map((e) => {
       const r = e.getBoundingClientRect();
@@ -88,7 +90,9 @@ test.describe('desktop', () => {
     await ready(page);
     await page.getByTestId('layout-toggle').click();
     await expect(page.getByTestId('others-grid')).toHaveAttribute('data-mode', 'list');
-    const xs = await page.getByTestId('note-card').evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().left))).size);
+    const xs = await page
+      .getByTestId('note-card')
+      .evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().left))).size);
     expect(xs).toBe(1);
     await expect(page.getByTestId('layout-toggle')).toHaveAccessibleName(ui.header.gridView);
     await shot(page, info, 'V06-list');

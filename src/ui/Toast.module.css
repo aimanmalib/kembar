@@ -21,7 +21,7 @@
   color: var(--k-toast-fg);
   font: var(--k-toast-font);
   box-shadow: var(--k-dialog-shadow);
-  animation: rise 150ms ease-out;
+  animation: rise var(--k-dur-toast-in) var(--k-ease-out);
 }
 
 .text {
@@ -62,8 +62,32 @@
   }
 }
 
+/* M06 exit: the toast sinks and fades before it unmounts (Toast.tsx). */
+.toast[data-leaving='true'] {
+  animation: sink var(--k-dur-toast-out) var(--k-ease-in) forwards;
+  pointer-events: none;
+}
+
+@keyframes sink {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Reduced motion: no movement, the toast still fades in and out (M10). */
 @media (prefers-reduced-motion: reduce) {
   .toast {
-    animation: none;
+    animation: fade var(--k-dur-fade) linear;
+  }
+
+  .toast[data-leaving='true'] {
+    animation: fade var(--k-dur-fade) linear reverse forwards;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
   }
 }

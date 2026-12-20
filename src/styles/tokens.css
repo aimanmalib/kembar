@@ -102,6 +102,21 @@
 
   /* P1c: card tools, editor dialog, skeleton, banner (estimated, ADR 0010). */
   --k-tool-fade: 218ms;
+
+  /* P1f motion (M01-M10, estimated like the rest, ADR 0015). Durations are read
+     by src/ui/motion.ts too, so CSS and the FLIP code share one source. Under
+     reduced motion the spatial ones drop to 0 and only cross-fades remain. */
+  --k-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --k-ease-in: cubic-bezier(0.3, 0, 1, 1);
+  --k-dur-open: 250ms;
+  --k-dur-close: 200ms;
+  --k-dur-reflow: 220ms;
+  --k-dur-drawer: 200ms;
+  --k-dur-toast-in: 150ms;
+  --k-dur-toast-out: 120ms;
+  --k-dur-fade: 150ms;
+  --k-drawer-hover-delay: 300ms;
+  --k-help-w: 720px;
   --k-swatch: 32px;
   --k-swatch-ring: 2px solid var(--k-focus);
   --k-dialog-w: 600px;
@@ -174,4 +189,16 @@ body {
   font-family: var(--k-font-body);
   background: var(--shell-bg);
   color: var(--shell-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --k-dur-open: 0ms;
+    --k-dur-close: 0ms;
+    --k-dur-reflow: 0ms;
+    --k-dur-drawer: 0ms;
+    --k-dur-toast-in: 0ms;
+    --k-dur-toast-out: 0ms;
+    --k-drawer-hover-delay: 0ms;
+  }
 }

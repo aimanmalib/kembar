@@ -91,6 +91,7 @@
 .card:focus-visible {
   outline: 2px solid var(--k-focus);
   outline-offset: 0;
+  box-shadow: var(--k-shadow-hover); /* M03: the same lift as hover */
 }
 
 .pin {
@@ -123,6 +124,12 @@
   display: flex;
   gap: 4px;
   margin: 4px -8px -8px;
+}
+
+/* A narrow window with a mouse: two thin columns cannot hold the tool row,
+   so it wraps instead of spilling past the card (seen at 320 px, P1f). */
+[data-compact='true'] .tools {
+  flex-wrap: wrap;
 }
 
 /* Hover devices reveal pin and tools on hover or focus; touch shows neither

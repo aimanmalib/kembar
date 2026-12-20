@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import rules from '../data/rules.json';
 import ui from '../data/ui.json';
-import { toastStore } from '../store/toast.ts';
+import { toastStore, type Toast as ToastData } from '../store/toast.ts';
+import { durationMs, reducedMotion } from './motion.ts';
 import { actions } from '../store/useNotes.ts';
 import { IconButton } from './IconButton.tsx';
 import styles from './Toast.module.css';
@@ -12,6 +13,19 @@ import styles from './Toast.module.css';
 export function Toast() {
   const toast = useStore(toastStore, (s) => s.toast);
   const [held, setHeld] = useState(false);
+  // M06: keep the last toast on screen while its exit animation runs.
+  const [last, setLast] = useState<ToastData | null>(toast);
+  if (toast && toast !== last) setLast(toast);
+  const leaving = !toast && last !== null;
+  const shown = toast ?? last;
+
+  useEffect(() => {
+    if (!leaving) return;
+    // Fallback for when animationend never fires (hidden tab, no animation).
+    const ms = durationMs(reducedMotion() ? '--k-dur-fade' : '--k-dur-toast-out') + 100;
+    const t = setTimeout(() => setLast(null), ms);
+    return () => clearTimeout(t);
+  }, [leaving]);
 
   useEffect(() => {
     if (!toast || held) return;
@@ -21,24 +35,29 @@ export function Toast() {
 
   return (
     <div className={styles.region} role="status" aria-live="polite">
-      {toast && (
+      {shown && (
         <div
-          key={toast.id}
+          key={shown.id}
           className={styles.toast}
           data-testid="toast"
+          data-leaving={leaving || undefined}
+          inert={leaving || undefined}
+          onAnimationEnd={() => {
+            if (leaving) setLast(null);
+          }}
           onFocus={() => setHeld(true)}
           onBlur={() => setHeld(false)}
           onPointerEnter={() => setHeld(true)}
           onPointerLeave={() => setHeld(false)}
         >
-          <span className={styles.text}>{toast.text}</span>
-          {toast.undo && (
+          <span className={styles.text}>{shown.text}</span>
+          {shown.undo && (
             <button
               type="button"
               className={styles.action}
               data-testid="toast-undo"
               onClick={() => {
-                toastStore.getState().hide(toast.id);
+                toastStore.getState().hide(shown.id);
                 setHeld(false);
                 void actions().undo();
               }}
@@ -52,7 +71,7 @@ export function Toast() {
             size="small"
             className={styles.close}
             onClick={() => {
-              toastStore.getState().hide(toast.id);
+              toastStore.getState().hide(shown.id);
               setHeld(false);
             }}
           />

@@ -1,12 +1,14 @@
 // V02 side drawer. Desktop: expanded (280 px) or a collapsed icon rail, both
 // with the active pill. Phone: an overlay over a scrim, closed by Escape, the
-// scrim, or picking a view. Hover-to-expand is M04 (P1f). Edit labels opens
+// scrim, or picking a view. M04: resting the mouse on the desktop rail expands it
+// over the page after a short delay (data-peek); the phone drawer slides in. Edit labels opens
 // the W06 dialog.
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NavLink } from 'react-router';
 import ui from '../data/ui.json';
 import type { Label } from '../store/model.ts';
 import { Icon, type IconName } from '../ui/Icon.tsx';
+import { durationMs } from '../ui/motion.ts';
 import styles from './Drawer.module.css';
 
 type Props = {
@@ -28,6 +30,12 @@ export function Drawer({ open, compact, labels, onClose, onEditLabels }: Props) 
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [compact, open, onClose]);
+
+  const [peek, setPeek] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const canPeek = !compact && !open;
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const peeking = canPeek && peek;
 
   const items: Item[] = [
     { to: '/', icon: 'lightbulb', text: ui.nav.notes, end: true },
@@ -66,10 +74,20 @@ export function Drawer({ open, compact, labels, onClose, onEditLabels }: Props) 
         id="drawer"
         className={styles.drawer}
         data-open={open}
+        data-peek={peeking || undefined}
         data-testid="drawer"
         aria-label={ui.header.mainMenu}
         aria-hidden={hidden || undefined}
         inert={hidden || undefined}
+        onPointerEnter={(e) => {
+          if (!canPeek || e.pointerType !== 'mouse') return;
+          clearTimeout(timer.current);
+          timer.current = setTimeout(() => setPeek(true), durationMs('--k-drawer-hover-delay'));
+        }}
+        onPointerLeave={() => {
+          clearTimeout(timer.current);
+          setPeek(false);
+        }}
       >
         <ul className={styles.list}>
           {items.map(link)}
