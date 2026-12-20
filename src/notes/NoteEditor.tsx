@@ -9,6 +9,9 @@ import { IconButton } from '../ui/IconButton.tsx';
 import { Modal } from '../ui/Modal.tsx';
 import { PinButton, toggleArchive, trashNote } from './CardTools.tsx';
 import { MoreMenu } from './MoreMenu.tsx';
+import { ReminderPicker } from './ReminderPicker.tsx';
+import { ReminderChip } from './ReminderChip.tsx';
+import { toggledBody } from '../store/bulk.ts';
 import { useHistory } from './useHistory.ts';
 import { ColorPicker } from './ColorPicker.tsx';
 import { editedLabel } from './edited.ts';
@@ -18,6 +21,8 @@ import shared from './Composer.module.css';
 import styles from './Editor.module.css';
 
 type Props = { id: string; onClose: () => void };
+
+const newItemId = () => `item-${crypto.randomUUID()}`;
 
 export function NoteEditor({ id, onClose }: Props) {
   const note = useNotes((s) => s.snapshot?.notes.find((n) => n.id === id));
@@ -82,8 +87,9 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
         ) : (
           <ListEditor items={body.items} onChange={(items) => setBody({ kind: 'list', items })} />
         )}
-        {onNote.length > 0 && (
+        {(onNote.length > 0 || note.reminder) && (
           <div className={styles.chips}>
+            {note.reminder && <ReminderChip noteId={note.id} at={note.reminder} className={styles.chip} portal={false} />}
             {onNote.map((l) => (
               <span key={l.id} className={styles.chip} data-testid="editor-label">
                 {l.name}
@@ -103,6 +109,7 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
         </p>
         <div className={shared.toolbar}>
           <div className={shared.tools}>
+            <ReminderPicker ids={[note.id]} current={note.reminder} portal={false} />
             <ColorPicker value={note.color} onChange={(color) => void actions().patch(note.id, { color })} portal={false} />
             <IconButton
               icon={note.archived ? 'unarchive' : 'archive'}
@@ -110,7 +117,18 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
               size="small"
               onClick={thenClose(() => toggleArchive(note))}
             />
-            <MoreMenu note={note} labels={labels} onTrash={() => void thenClose(() => trashNote(note))()} portal={false} />
+            <MoreMenu
+              note={note}
+              labels={labels}
+              onTrash={() => void thenClose(() => trashNote(note))()}
+              onCopy={() => void thenClose(async () => void (await actions().copyMany([note.id])))()}
+              bodyKind={body.kind}
+              onCheckboxes={(kind) => {
+                const next = toggledBody(body, kind, newItemId);
+                if (next) setBody(next);
+              }}
+              portal={false}
+            />
             <IconButton
               icon="undo"
               label={ui.editor.undo}

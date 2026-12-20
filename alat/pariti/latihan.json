@@ -509,7 +509,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/select-remind-copy.spec.ts › desktop › W11: select two notes, bulk colour, pin, archive with one Undo, Escape clears"
+        ],
         "kita": [],
         "rujukan": [
           "H01",
@@ -527,7 +529,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/select-remind-copy.spec.ts › desktop › W12: set a reminder from a preset and from date and time; chip, Reminders view, remove"
+        ],
         "kita": [],
         "rujukan": [
           "H05",
@@ -582,7 +586,9 @@
       ],
       "status": "todo",
       "bukti": {
-        "e2e": [],
+        "e2e": [
+          "e2e/select-remind-copy.spec.ts › desktop › W15: Make a copy from a card; show and hide checkboxes in the editor"
+        ],
         "kita": [],
         "rujukan": []
       }

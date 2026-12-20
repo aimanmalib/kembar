@@ -86,9 +86,15 @@ the app runs from memory and says so
 created, renamed and deleted (Edit labels) and added from a note's More menu;
 search finds notes by text, type, label or colour; trash and archive show an
 Undo snackbar, and the editor has Undo/Redo with Ctrl+Z and Ctrl+Shift+Z
-([ADR 0012](docs/decisions/0012-labels-search-undo.md)). Multi-select,
-reminders, make a copy, show checkboxes and refresh are not built yet; those
-controls say "Not in this build" and do nothing. The dark theme switch
+([ADR 0012](docs/decisions/0012-labels-search-undo.md)). On desktop, notes
+can be selected (check on the card corner) and pinned, coloured, reminded,
+archived, trashed or copied together as one Undo step; reminders come from
+presets or a date and time, show as a chip and fill the Reminders view (no
+system notifications); a note can be copied and its checkboxes shown or hidden
+([ADR 0013](docs/decisions/0013-select-remind-copy.md)). Refresh, drawing,
+images, collaborators, place and repeating reminders, bulk labels and phone
+selection are not built; those controls say "Not in this build" and do
+nothing. The dark theme switch
 works, but its palette is a first estimate. All sizes and colours are
 estimates, not measurements, and the proprietary typeface is replaced by
 Roboto/Arial from the visitor's system

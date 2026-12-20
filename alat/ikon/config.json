@@ -37,6 +37,7 @@
     "add",
     "drag_indicator",
     "check",
-    "format_color_reset"
+    "format_color_reset",
+    "arrow_back"
   ]
 }

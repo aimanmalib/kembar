@@ -127,6 +127,12 @@
   --k-facet-tile: 120px;
   --k-facet-font: 400 13px/16px var(--k-font-body);
   --k-facet-heading-font: 500 14px/20px var(--k-font);
+
+  /* P1d part 2: selection, reminder picker (estimated, ADR 0013). */
+  --k-reminder-w: 280px;
+  --k-select-ring: var(--k-fg);
+  --k-select-check: 22px;
+  --k-selbar-font: 400 22px/28px var(--k-font);
 }
 
 /* W13 dark theme: the switch persists now; V13 (P1e) measures the palette. */

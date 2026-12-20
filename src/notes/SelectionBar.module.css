@@ -1,0 +1,42 @@
+/* W11 selection bar: sits over the header (same height) while notes are selected. */
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: var(--k-header-h);
+  padding: 0 var(--k-header-pad);
+  background: var(--k-bg);
+  color: var(--k-fg);
+  box-shadow: var(--k-shadow-1);
+}
+
+.count {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font: var(--k-selbar-font);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 420px) {
+  .bar {
+    gap: 0;
+  }
+
+  .tools {
+    gap: 0;
+  }
+}

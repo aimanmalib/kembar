@@ -7,6 +7,7 @@ import { createStore } from 'zustand/vanilla';
 import rules from '../data/rules.json';
 import { materialize, type Seed } from '../data/seed.ts';
 import type { Note, NoteBody, NoteStorage, Snapshot } from './model.ts';
+import { copyNote, patchManyOp, pinTarget, toggledBody } from './bulk.ts';
 import { createLabelOp, deleteLabelOp, findByName, renameLabelOp, toggleLabelOp } from './labels.ts';
 import { apply, expiredTrash, invert, isEmptyNote, touched, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
 import { loadOrSeed, resetDemo } from './seeding.ts';
@@ -36,6 +37,7 @@ export type Deps = {
   now?: () => Date;
   newId?: () => string;
   newLabelId?: () => string;
+  newItemId?: () => string;
 };
 
 /** Operations this tab can undo and redo (session only; the stored log is the record). */
@@ -64,6 +66,17 @@ export type NotesState = {
   renameLabel(id: string, name: string): Promise<boolean>;
   deleteLabel(id: string): Promise<void>;
   toggleLabel(noteId: string, labelId: string): Promise<void>;
+  /** Sets or clears (null) a reminder on each note (W12). */
+  setReminder(ids: string[], at: string | null): Promise<void>;
+  /** W11 bulk actions: each is one operation, so one undo step. */
+  patchMany(ids: string[], patch: NotePatch): Promise<void>;
+  /** Pins every note when any is unpinned, otherwise unpins them all. */
+  togglePinMany(ids: string[]): Promise<void>;
+  trashMany(ids: string[]): Promise<void>;
+  /** W15 Make a copy: returns the new ids, in the order given. */
+  copyMany(ids: string[]): Promise<string[]>;
+  /** W15 Show (`list`) or hide (`text`) checkboxes. */
+  setBodyKind(id: string, kind: NoteBody['kind']): Promise<void>;
   reset(): Promise<void>;
   refresh(): Promise<void>;
   /** Resolves once every queued write has reached storage. */
@@ -74,6 +87,7 @@ export function createNotesStore(deps: Deps) {
   const now = deps.now ?? (() => new Date());
   const newId = deps.newId ?? (() => `note-${crypto.randomUUID()}`);
   const newLabelId = deps.newLabelId ?? (() => `label-${crypto.randomUUID()}`);
+  const newItemId = deps.newItemId ?? (() => `item-${crypto.randomUUID()}`);
   const tab = Math.random().toString(36).slice(2);
   let storage: NoteStorage | null = null;
   let queue: Promise<void> = Promise.resolve();
@@ -82,6 +96,7 @@ export function createNotesStore(deps: Deps) {
 
   return createStore<NotesState>()((set, get) => {
     const find = (id: string) => get().snapshot?.notes.find((n) => n.id === id);
+    const findAll = (ids: string[]) => ids.map(find).filter((n): n is Note => n !== undefined);
 
     const write = (entry: LogEntry, next: Snapshot) => {
       const { put, del, labels } = touched(entry.op);
@@ -239,6 +254,40 @@ export function createNotesStore(deps: Deps) {
       async toggleLabel(noteId, labelId) {
         const note = find(noteId);
         if (note) await get().dispatch(toggleLabelOp(note, labelId));
+      },
+
+      async setReminder(ids, at) {
+        await get().dispatch(patchManyOp(findAll(ids), () => ({ reminder: at })));
+      },
+
+      async patchMany(ids, patch) {
+        await get().dispatch(patchManyOp(findAll(ids), () => patch));
+      },
+
+      async togglePinMany(ids) {
+        const notes = findAll(ids);
+        const pinned = pinTarget(notes);
+        await get().dispatch(patchManyOp(notes, () => ({ pinned })));
+      },
+
+      async trashMany(ids) {
+        const at = now().toISOString();
+        await get().dispatch(patchManyOp(findAll(ids), () => ({ trashedAt: at, pinned: false })));
+      },
+
+      async copyMany(ids) {
+        const at = now().toISOString();
+        const copies = findAll(ids).map((n) => copyNote(n, newId(), at, newItemId));
+        if (copies.length === 0) return [];
+        const ops: Op[] = copies.map((note) => ({ type: 'create', note }));
+        await get().dispatch(ops.length === 1 ? ops[0]! : { type: 'batch', ops });
+        return copies.map((c) => c.id);
+      },
+
+      async setBodyKind(id, kind) {
+        const note = find(id);
+        const body = note && toggledBody(note.body, kind, newItemId);
+        if (body) await get().patch(id, { body });
       },
 
       async reset() {

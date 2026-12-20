@@ -1,0 +1,41 @@
+{
+  "presets": [
+    {
+      "id": "laterToday",
+      "label": "Later today",
+      "days": 0,
+      "hour": 20
+    },
+    {
+      "id": "tomorrow",
+      "label": "Tomorrow",
+      "days": 1,
+      "hour": 8
+    },
+    {
+      "id": "nextWeek",
+      "label": "Next week",
+      "weekday": 1,
+      "hour": 8
+    }
+  ],
+  "pickDefaultHour": 8,
+  "text": {
+    "remindMe": "Remind me",
+    "title": "Reminder:",
+    "pick": "Pick date & time",
+    "back": "Back",
+    "date": "Date",
+    "time": "Time",
+    "save": "Save",
+    "remove": "Remove reminder",
+    "edit": "Edit reminder",
+    "past": "Pick a time in the future",
+    "place": "Pick place",
+    "repeat": "Repeat",
+    "repeatNone": "Does not repeat",
+    "today": "Today, {time}",
+    "tomorrow": "Tomorrow, {time}",
+    "other": "{date}, {time}"
+  }
+}

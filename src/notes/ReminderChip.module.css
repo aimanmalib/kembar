@@ -1,0 +1,31 @@
+/* The chip's look comes from the card or editor chip class; this makes it a button. */
+button.button {
+  gap: 4px;
+  min-height: 24px;
+  padding: 3px 10px;
+  border: 0;
+  cursor: pointer;
+}
+
+button.button:disabled {
+  cursor: default;
+}
+
+button.button:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--k-line);
+}
+
+button.button:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: -2px;
+}
+
+button.button[data-past='true'] > span {
+  text-decoration: line-through;
+}
+
+button.button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

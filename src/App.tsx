@@ -1,7 +1,7 @@
 // App frame: header, drawer and the routed views (H06 addresses: home,
 // reminders, archive, trash, label/<name>), plus the fixed K8 label pill.
 import { useCallback, useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useParams, useSearchParams } from 'react-router';
+import { BrowserRouter, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router';
 import label from './data/label.json';
 import ui from './data/ui.json';
 import { actions, useNotes, useNotesInit } from './store/useNotes.ts';
@@ -18,6 +18,8 @@ import type { View } from './notes/views.ts';
 import { readQuery } from './notes/search.ts';
 import { Toast } from './ui/Toast.tsx';
 import { EditLabels } from './labels/EditLabels.tsx';
+import { SelectionBar } from './notes/SelectionBar.tsx';
+import { selection } from './store/selection.ts';
 import type { Snapshot } from './store/model.ts';
 import styles from './app/Shell.module.css';
 
@@ -50,6 +52,10 @@ function Frame() {
   useEffect(() => {
     document.documentElement.dataset.compact = String(compact);
   }, [compact]);
+
+  // W11: a selection belongs to one view.
+  const { pathname, search } = useLocation();
+  useEffect(() => selection().clear(), [pathname, search]);
 
   async function onReset() {
     setResetting(true);
@@ -112,6 +118,7 @@ function Frame() {
         </main>
       </div>
       {editLabels && snapshot && <EditLabels labels={snapshot.labels} onClose={() => setEditLabels(false)} />}
+      <SelectionBar />
       <Toast />
       <LabelPill />
     </>

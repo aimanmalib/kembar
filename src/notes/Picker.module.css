@@ -117,3 +117,105 @@
   color: var(--k-muted);
   font: var(--k-meta-font);
 }
+
+/* W12 reminder picker (estimated, ADR 0013). */
+.reminder {
+  width: var(--k-reminder-w);
+}
+
+.reminder > .heading {
+  padding: 4px 16px;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.meta {
+  flex: none;
+  color: var(--k-muted);
+  font: var(--k-meta-font);
+}
+
+.divided {
+  border-top: 1px solid var(--k-line);
+}
+
+.pickForm {
+  display: grid;
+  gap: 8px;
+  padding: 0 12px 8px;
+}
+
+.pickHead {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -8px;
+}
+
+.pickHead .heading {
+  padding: 0;
+}
+
+.formRow {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.formLabel {
+  color: var(--k-muted);
+  font: var(--k-meta-font);
+}
+
+.formInput,
+.formStatic {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid var(--k-line);
+  background: transparent;
+  color: var(--k-fg);
+  font: var(--k-card-body-font);
+}
+
+.formInput:focus-visible {
+  border-bottom-color: var(--k-focus);
+  box-shadow: inset 0 -1px 0 var(--k-focus);
+  outline: none;
+}
+
+.formStatic {
+  opacity: var(--k-not-built-opacity);
+}
+
+.error {
+  margin: 0;
+  color: var(--k-error-fg);
+  font: var(--k-meta-font);
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.save {
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--k-fg);
+  font: var(--k-button-font);
+  cursor: pointer;
+}
+
+.save:hover,
+.save:focus-visible {
+  background: var(--k-hover);
+  outline: none;
+}

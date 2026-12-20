@@ -96,7 +96,8 @@
     "more": "More",
     "addLabel": "Add label",
     "changeLabels": "Change labels",
-    "removeLabel": "Remove label {name}"
+    "removeLabel": "Remove label {name}",
+    "remind": "Remind me"
   },
   "colors": [
     [
@@ -177,7 +178,11 @@
     "deleted": "Note deleted",
     "labelDeleted": "Label deleted",
     "undo": "Undo",
-    "close": "Dismiss"
+    "close": "Dismiss",
+    "trashedMany": "{n} notes trashed",
+    "archivedMany": "{n} notes archived",
+    "unarchivedMany": "{n} notes unarchived",
+    "restoredMany": "{n} notes restored"
   },
   "picker": {
     "title": "Label note",
@@ -213,6 +218,22 @@
   "more": {
     "copy": "Make a copy",
     "checkboxes": "Show checkboxes",
-    "drawing": "Add drawing"
+    "drawing": "Add drawing",
+    "hideCheckboxes": "Hide checkboxes"
+  },
+  "selection": {
+    "count": "{n} selected",
+    "clear": "Clear selection",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "archive": "Archive",
+    "unarchive": "Unarchive",
+    "trash": "Delete notes",
+    "copy": "Make a copy",
+    "labels": "Change labels",
+    "restore": "Restore",
+    "deleteForever": "Delete forever",
+    "confirmDelete": "Delete {n} notes forever?",
+    "toolbar": "Selected notes"
   }
 }

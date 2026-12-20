@@ -213,3 +213,69 @@
 .chipRemove:focus-visible {
   outline: 2px solid var(--k-focus);
 }
+
+/* W11 selection: the check sits on the card's top-left corner, as the
+   reference's hover check does; a selected card gets a 2px ring. */
+.card {
+  overflow: visible;
+}
+
+.select {
+  position: absolute;
+  top: calc(var(--k-select-check) / -2);
+  left: calc(var(--k-select-check) / -2);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--k-select-check);
+  height: var(--k-select-check);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--k-bg);
+  color: var(--k-fg);
+  cursor: pointer;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--k-focus);
+}
+
+.card[data-selected='true'] {
+  border-color: var(--k-select-ring);
+  box-shadow: 0 0 0 1px var(--k-select-ring);
+}
+
+.card[data-selected='true'] .select {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .select {
+    opacity: 0;
+  }
+
+  .card:hover .select,
+  .card:focus-within .select {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .select {
+      transition: opacity var(--k-tool-fade);
+    }
+  }
+}
+
+/* Touch has no hover: the check shows once a selection has started, or on
+   the selected card; long-press is not built. */
+@media (hover: none) {
+  .select {
+    display: none;
+  }
+
+  :root[data-selecting='true'] .select,
+  .card[data-selected='true'] .select {
+    display: grid;
+  }
+}

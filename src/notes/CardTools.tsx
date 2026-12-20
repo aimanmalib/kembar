@@ -1,4 +1,4 @@
-// Card actions (W04 pin, W05 colour, W08 archive, W09 trash / restore /
+// Card actions (W12 remind me, W04 pin, W05 colour, W08 archive, W09 trash / restore /
 // delete forever). Shown on hover or keyboard focus; the editor dialog offers
 // the same actions, so phones (no hover) lose nothing.
 import ui from '../data/ui.json';
@@ -8,6 +8,7 @@ import { actions } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { ColorPicker } from './ColorPicker.tsx';
 import { MoreMenu } from './MoreMenu.tsx';
+import { ReminderPicker } from './ReminderPicker.tsx';
 import styles from './NoteCard.module.css';
 
 export function PinButton({ note, size = 'normal' }: { note: Note; size?: 'normal' | 'small' }) {
@@ -61,6 +62,7 @@ export function NoteTools({ note, labels, onDeleteForever }: ToolsProps) {
   }
   return (
     <div className={styles.tools} data-testid="card-tools">
+      <ReminderPicker ids={[note.id]} current={note.reminder} />
       <ColorPicker value={note.color} onChange={(color) => void actions().patch(note.id, { color })} />
       <IconButton
         icon={note.archived ? 'unarchive' : 'archive'}
