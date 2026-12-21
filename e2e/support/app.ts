@@ -16,8 +16,19 @@ export async function ready(page: Page, path = '/') {
 export async function settled(page: Page) {
   await expect(page.getByTestId('app-shell')).toHaveAttribute('data-status', /ready|memory/);
   await expect(page.getByTestId('notes-page')).toBeVisible();
-  for (const grid of await page.locator('[data-laid-out]').all()) await expect(grid).toHaveAttribute('data-laid-out', 'true');
+  await gridsLaidOut(page);
   await still(page);
+}
+
+/**
+ * Every grid on the page has been laid out. The grids are queried again on each
+ * poll: right after a route change the old view's grids are still listed, and a
+ * locator taken from that list would wait for an element that is gone.
+ */
+export async function gridsLaidOut(page: Page) {
+  await expect
+    .poll(() => page.locator('[data-laid-out]').evaluateAll((els) => els.every((e) => e.getAttribute('data-laid-out') === 'true')))
+    .toBe(true);
 }
 
 /** Waits until nothing is moving: cards gliding or fading in (M05), a dialog growing (M01), the drawer. */

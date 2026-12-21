@@ -6,7 +6,7 @@ import type { Page } from '@playwright/test';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import seed from '../src/data/seed.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { shot, still } from './support/app.ts';
+import { gridsLaidOut, shot, still } from './support/app.ts';
 
 const pinnedCount = seed.notes.filter((n) => 'pinned' in n && n.pinned).length;
 
@@ -14,7 +14,7 @@ async function ready(page: Page, path = '/') {
   await page.goto(path);
   await expect(page.getByTestId('app-shell')).toHaveAttribute('data-status', 'ready');
   await expect(page.getByTestId('notes-page')).toBeVisible();
-  for (const grid of await page.locator('[data-laid-out]').all()) await expect(grid).toHaveAttribute('data-laid-out', 'true');
+  await gridsLaidOut(page);
 }
 
 async function noOverflow(page: Page) {
