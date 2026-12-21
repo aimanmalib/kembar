@@ -30,7 +30,11 @@ See [docs/OBSERVATION.md](docs/OBSERVATION.md) (written at T+2).
 
 ## Parity report
 
-Generated from `laporan/` by `npm run laporan` (not run yet).
+Generated from `laporan/` by `npm run laporan`, never written by hand.
+
+<!-- pariti:mula (npm run laporan) -->
+Not run yet.
+<!-- pariti:tamat -->
 
 ## Known gaps
 

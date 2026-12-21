@@ -1,6 +1,12 @@
 // Shared e2e helpers for the workflow specs (P1c).
-import type { Page } from '@playwright/test';
+import type { Page, TestInfo } from '@playwright/test';
+import { toolScreenshot } from '../../alat/gerbang/console.ts';
 import { expect } from '../../alat/gerbang/fixture.ts';
+
+/** Capture of OUR clone (K6): laporan/kita/<name>-<desktop|mobile>.png, named in latihan.json bukti.kita. */
+export async function shot(page: Page, info: TestInfo, name: string) {
+  await toolScreenshot(page, `laporan/kita/${name}-${info.project.name.startsWith('webkit') ? 'mobile' : 'desktop'}.png`);
+}
 
 export async function ready(page: Page, path = '/') {
   await page.goto(path);

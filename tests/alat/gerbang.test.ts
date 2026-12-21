@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildGateReport, parseCommits, summarizeE2e } from '../../alat/gerbang/report.ts';
+import { buildGateReport, mergeReports, parseCommits, summarizeE2e } from '../../alat/gerbang/report.ts';
 import type { PwReport } from '../../alat/gerbang/report.ts';
 import { gate } from '../../alat/gerbang/settings.ts';
 
@@ -88,6 +88,14 @@ describe('summarizeE2e', () => {
   });
 });
 
+describe('mergeReports', () => {
+  it('adds up two reports run apart, one per project', () => {
+    const merged = summarizeE2e(mergeReports([report, report]), gate);
+    expect(merged.total).toBe(2 * summarizeE2e(report, gate).total);
+    expect(mergeReports([{}, report]).suites).toHaveLength(1);
+  });
+});
+
 describe('buildGateReport', () => {
   it('writes C01 and C02 as totals when an e2e report exists', () => {
     const r = buildGateReport({ now: 'now', e2e: report, e2eSource: 'x.json', commits: null, gate });
@@ -125,7 +133,9 @@ describe('npm run laporan (cli)', () => {
     const e2e = join(dir, 'e2e.json');
     writeFileSync(e2e, JSON.stringify(report));
     const out = join(dir, 'out');
-    const res = spawnSync(process.execPath, ['alat/gerbang/cli.ts', '--e2e', e2e, '--out', out], { encoding: 'utf8', env: cleanEnv() });
+    const readme = join(dir, 'README.md');
+    writeFileSync(readme, `# x\n${gate.report.readme.tableStart}\nold\n${gate.report.readme.tableEnd}\nrest\n`);
+    const res = spawnSync(process.execPath, ['alat/gerbang/cli.ts', '--e2e', e2e, '--out', out, '--readme', readme], { encoding: 'utf8', env: cleanEnv() });
     expect(res.status, res.stderr).toBe(0);
     const g = JSON.parse(readFileSync(join(out, 'gerbang.json'), 'utf8'));
     const p = JSON.parse(readFileSync(join(out, 'pariti.json'), 'utf8'));
@@ -133,12 +143,19 @@ describe('npm run laporan (cli)', () => {
     expect(g.C02).toBe(2);
     expect(p.items).toBeGreaterThan(0);
     expect(p.categories.map((c: { id: string }) => c.id)).toEqual(['V', 'W', 'M', 'C']);
+    // Status comes from the run: C01 is 3 here, so C01 fails; nothing named in the fake report passes.
+    expect(p.status.find((v: { id: string }) => v.id === 'C01').status).toBe('fail');
+    expect(p.status.find((v: { id: string }) => v.id === 'W01').status).toBe('todo');
+    const text = readFileSync(readme, 'utf8');
+    expect(text).toContain('| Category | Weight |');
+    expect(text).not.toContain('\nold\n');
+    expect(text.endsWith('rest\n')).toBe(true);
   });
 
   it('still writes both files with null C01/C02 when the e2e report is missing', () => {
     const dir = mkdtempSync(join(tmpdir(), 'kembar-laporan-'));
     temps.push(dir);
-    const res = spawnSync(process.execPath, ['alat/gerbang/cli.ts', '--e2e', join(dir, 'none.json'), '--out', dir], { encoding: 'utf8', env: cleanEnv() });
+    const res = spawnSync(process.execPath, ['alat/gerbang/cli.ts', '--e2e', join(dir, 'none.json'), '--out', dir, '--readme', join(dir, 'none.md')], { encoding: 'utf8', env: cleanEnv() });
     expect(res.status, res.stderr).toBe(0);
     expect(JSON.parse(readFileSync(join(dir, 'gerbang.json'), 'utf8')).C01).toBeNull();
     expect(JSON.parse(readFileSync(join(dir, 'pariti.json'), 'utf8')).versi).toBe(1);

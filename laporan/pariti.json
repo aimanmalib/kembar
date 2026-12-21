@@ -1,6 +1,6 @@
 {
   "versi": 1,
-  "dijana": "2026-12-05T17:29:54.369Z",
+  "dijana": "2026-12-21T07:31:24.756Z",
   "sumber": "alat/pariti/latihan.json",
   "categories": [
     {
@@ -19,39 +19,300 @@
       "name": "Workflow",
       "weight": 25,
       "items": 15,
-      "counted": 0,
-      "passed": 0,
-      "countedWeight": 0,
-      "passedWeight": 0,
-      "ratio": null
+      "counted": 9,
+      "passed": 9,
+      "countedWeight": 9,
+      "passedWeight": 9,
+      "ratio": 1
     },
     {
       "id": "M",
       "name": "Motion and input",
       "weight": 25,
       "items": 10,
-      "counted": 0,
-      "passed": 0,
-      "countedWeight": 0,
-      "passedWeight": 0,
-      "ratio": null
+      "counted": 3,
+      "passed": 3,
+      "countedWeight": 3,
+      "passedWeight": 3,
+      "ratio": 1
     },
     {
       "id": "C",
       "name": "Code quality",
       "weight": 15,
       "items": 6,
-      "counted": 0,
-      "passed": 0,
-      "countedWeight": 0,
-      "passedWeight": 0,
-      "ratio": null
+      "counted": 6,
+      "passed": 5,
+      "countedWeight": 6,
+      "passedWeight": 5,
+      "ratio": 0.8333333333333334
     }
   ],
-  "percent": null,
-  "coverage": 0,
+  "percent": 96.2,
+  "coverage": 65,
   "items": 46,
-  "counted": 0,
-  "passed": 0,
-  "unproven": []
+  "counted": 18,
+  "passed": 17,
+  "unproven": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08",
+    "V09",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "W02",
+    "W03",
+    "W07",
+    "W10",
+    "W14",
+    "W15",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M10"
+  ],
+  "status": [
+    {
+      "id": "V01",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V02",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V03",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V04",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V05",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V06",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V07",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V08",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V09",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V10",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V11",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V12",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V13",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V14",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "V15",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W01",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W02",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W03",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W04",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W05",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W06",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W07",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W08",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W09",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W10",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W11",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W12",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W13",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W14",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "W15",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "M01",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "M02",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "M03",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "M04",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "M05",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "M06",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "M07",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "M08",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "M09",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "M10",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "C01",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "C02",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "C03",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "C04",
+      "status": "todo",
+      "sebab": "no e2e test or gate measure named"
+    },
+    {
+      "id": "C05",
+      "status": "pass",
+      "sebab": ""
+    },
+    {
+      "id": "C06",
+      "status": "pass",
+      "sebab": ""
+    }
+  ]
 }

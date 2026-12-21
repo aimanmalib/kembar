@@ -1,6 +1,8 @@
 // Weighted parity score (PRD §6.3 footnote, K11).
 // An item is COUNTED only when it has a reference capture; an item PASSES only
 // when it is counted, marked pass, and has both an e2e test and our screenshot.
+// Categories checked against the spec (config bukti "spec", ADR 0018) count
+// every item and pass on status alone.
 // Category ratio = passed item weight / counted item weight. Overall percent =
 // category ratios weighted by category weight, over categories that have at
 // least one counted item. `coverage` reports how much category weight that is,
@@ -34,15 +36,18 @@ export interface ParityScore {
   unproven: string[];
 }
 
-export function isCounted(item: ParityItem): boolean {
-  return item.bukti.rujukan.length > 0;
+const isSpec = (item: ParityItem, config?: ParityConfig): boolean => config?.categories[item.kategori]?.bukti === 'spec';
+
+export function isCounted(item: ParityItem, config?: ParityConfig): boolean {
+  return isSpec(item, config) || item.bukti.rujukan.length > 0;
 }
 
 export function hasFullEvidence(item: ParityItem): boolean {
   return item.bukti.e2e.length > 0 && item.bukti.kita.length > 0 && item.bukti.rujukan.length > 0;
 }
 
-export function isPassed(item: ParityItem): boolean {
+export function isPassed(item: ParityItem, config?: ParityConfig): boolean {
+  if (isSpec(item, config)) return item.status === 'pass';
   return item.status === 'pass' && hasFullEvidence(item);
 }
 
@@ -53,8 +58,8 @@ function round1(value: number): number {
 export function score(doc: ParityDoc, config: ParityConfig): ParityScore {
   const categories: CategoryScore[] = Object.entries(config.categories).map(([id, c]) => {
     const items = doc.item.filter((i) => i.kategori === id);
-    const counted = items.filter(isCounted);
-    const passed = counted.filter(isPassed);
+    const counted = items.filter((i) => isCounted(i, config));
+    const passed = counted.filter((i) => isPassed(i, config));
     const countedWeight = counted.reduce((sum, i) => sum + i.berat, 0);
     const passedWeight = passed.reduce((sum, i) => sum + i.berat, 0);
     return {
@@ -80,8 +85,8 @@ export function score(doc: ParityDoc, config: ParityConfig): ParityScore {
     percent: measuredWeight > 0 ? round1((weighted / measuredWeight) * 100) : null,
     coverage: totalWeight > 0 ? round1((measuredWeight / totalWeight) * 100) : 0,
     items: doc.item.length,
-    counted: doc.item.filter(isCounted).length,
-    passed: doc.item.filter(isPassed).length,
-    unproven: doc.item.filter((i) => i.status === 'pass' && !hasFullEvidence(i)).map((i) => i.id),
+    counted: doc.item.filter((i) => isCounted(i, config)).length,
+    passed: doc.item.filter((i) => isPassed(i, config)).length,
+    unproven: doc.item.filter((i) => i.status === 'pass' && !isSpec(i, config) && !hasFullEvidence(i)).map((i) => i.id),
   };
 }

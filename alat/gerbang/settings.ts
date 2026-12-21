@@ -9,7 +9,19 @@ export interface GateConfig {
   reducedMotion: { maxRunningMs: number };
   sync: { timeoutMs: number };
   annotations: { console: string; axe: string };
-  report: { e2eJson: string; outDir: string; projects: string[] };
+  report: {
+    e2eJson: string;
+    outDir: string;
+    projects: string[];
+    /** Playwright testDir; prefixes test names as latihan.json writes them. */
+    testDir: string;
+    /** Our screenshots (bukti.kita names are relative to this). */
+    kitaDir: string;
+    /** C03: README K15 text and companion files; markers around the generated parity table. */
+    readme: { file: string; mustContain: string[]; files: string[]; tableStart: string; tableEnd: string };
+    /** C06: unit test files for the store and the operation log. */
+    unitTests: string[];
+  };
 }
 
 export const gate: GateConfig = JSON.parse(

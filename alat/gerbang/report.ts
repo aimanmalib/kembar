@@ -5,6 +5,8 @@
 import type { ParityConfig, ParityDoc } from '../pariti/schema.ts';
 import { score } from '../pariti/score.ts';
 import type { GateConfig } from './settings.ts';
+import { deriveStatuses } from './status.ts';
+import type { Evidence } from './status.ts';
 
 interface PwAnnotation {
   type: string;
@@ -21,7 +23,7 @@ interface PwTest {
   annotations?: PwAnnotation[];
   results: PwResult[];
 }
-interface PwSuite {
+export interface PwSuite {
   title?: string;
   specs?: { title: string; tests: PwTest[] }[];
   suites?: PwSuite[];
@@ -52,6 +54,11 @@ export interface CommitRange {
   shallow: boolean;
   first: { sha: string; date: string } | null;
   last: { sha: string; date: string } | null;
+}
+
+/** One report from several (e.g. one per browser project): suites are concatenated. */
+export function mergeReports(reports: PwReport[]): PwReport {
+  return { suites: reports.flatMap((r) => r.suites ?? []) };
 }
 
 function flatTests(report: PwReport): PwTest[] {
@@ -162,6 +169,8 @@ export function buildGateReport(input: {
   };
 }
 
-export function buildParityReport(input: { now: string; doc: ParityDoc; config: ParityConfig; source: string }) {
-  return { versi: 1, dijana: input.now, sumber: input.source, ...score(input.doc, input.config) };
+/** Parity report with every status derived from `evidence` (status.ts), not read from the checklist. */
+export function buildParityReport(input: { now: string; doc: ParityDoc; config: ParityConfig; source: string; evidence: Evidence }) {
+  const { doc, verdicts } = deriveStatuses(input.doc, input.evidence);
+  return { versi: 1, dijana: input.now, sumber: input.source, ...score(doc, input.config), status: verdicts };
 }

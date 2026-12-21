@@ -1,17 +1,21 @@
 #!/usr/bin/env node
 // `npm run laporan` (PRD K11). Usage:
-//   node alat/gerbang/cli.ts [--e2e test-results/e2e.json] [--out laporan] [--doc alat/pariti/latihan.json]
-// Writes <out>/gerbang.json and <out>/pariti.json. A missing e2e report is not
-// an error: C01/C02 are written as null so nobody reads them as zero.
+//   node alat/gerbang/cli.ts [--e2e test-results/e2e.json[,more.json]] [--out laporan] [--doc alat/pariti/latihan.json] [--readme README.md]
+// Writes <out>/gerbang.json and <out>/pariti.json, and the parity table between
+// the README markers. A missing e2e report is not an error: C01/C02 are written
+// as null so nobody reads them as zero, and no e2e-based item passes.
+// Item statuses come from evidence (status.ts), not from the checklist.
 
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_DOC, loadConfig, loadDoc } from '../pariti/io.ts';
-import { buildGateReport, buildParityReport, parseCommits } from './report.ts';
+import { between, readmeHolds, renderParityTable, replaceBetween } from './readme.ts';
+import { buildGateReport, buildParityReport, mergeReports, parseCommits } from './report.ts';
 import type { CommitRange, PwReport } from './report.ts';
 import { gate } from './settings.ts';
+import { e2eOutcomes, everyItemE2ePasses } from './status.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -34,9 +38,10 @@ function commits(): CommitRange | null {
 }
 
 function main(argv: string[]): number {
-  const e2ePath = resolve(ROOT, flag(argv, '--e2e', gate.report.e2eJson));
+  const e2ePath = flag(argv, '--e2e', gate.report.e2eJson);
   const outDir = resolve(ROOT, flag(argv, '--out', gate.report.outDir));
   const docPath = resolve(ROOT, flag(argv, '--doc', DEFAULT_DOC));
+  const readmePath = resolve(ROOT, flag(argv, '--readme', gate.report.readme.file));
   const now = new Date().toISOString();
 
   const config = loadConfig();
@@ -45,15 +50,43 @@ function main(argv: string[]): number {
     for (const e of errors) console.error(e);
     return 1;
   }
-  const e2e = existsSync(e2ePath) ? (JSON.parse(readFileSync(e2ePath, 'utf8')) as PwReport) : null;
-  if (!e2e) console.error(`laporan: no e2e report at ${relative(ROOT, e2ePath)}; C01/C02 written as null`);
+  // Several reports (one per browser project, run apart on a loaded host) are merged by suite.
+  const e2eFiles = e2ePath.split(',').map((f) => resolve(ROOT, f));
+  const e2e = e2eFiles.every((f) => existsSync(f)) ? mergeReports(e2eFiles.map((f) => JSON.parse(readFileSync(f, 'utf8')) as PwReport)) : null;
+  if (!e2e) console.error(`laporan: no e2e report at ${e2eFiles.map((f) => relative(ROOT, f)).join(', ')}; C01/C02 written as null`);
 
-  const gateReport = buildGateReport({ now, e2e, e2eSource: relative(ROOT, e2ePath), commits: commits(), gate });
-  const parity = buildParityReport({ now, doc, config, source: relative(ROOT, docPath) });
+  const gateReport = buildGateReport({ now, e2e, e2eSource: e2eFiles.map((f) => relative(ROOT, f)).join(','), commits: commits(), gate });
+  const outcomes = e2e ? e2eOutcomes(e2e, gate.report.testDir) : null;
+  const rm = gate.report.readme;
+  const readme = existsSync(readmePath) ? readFileSync(readmePath, 'utf8') : '';
+  const isZero = (v: number | null) => (v === null ? null : v === 0);
+  const measures: Record<string, boolean | null> = {
+    C01: isZero(gateReport.C01),
+    C02: isZero(gateReport.C02),
+    'readme-k15': readmeHolds(
+      readme,
+      rm.mustContain,
+      rm.files.map((f) => existsSync(join(ROOT, f))),
+    ),
+    'unit-store': gate.report.unitTests.every((f) => existsSync(join(ROOT, f))),
+    'e2e-every-w': everyItemE2ePasses(doc, 'W', outcomes),
+  };
+  const kitaDir = resolve(ROOT, gate.report.kitaDir);
+  const parity = buildParityReport({
+    now,
+    doc,
+    config,
+    source: relative(ROOT, docPath),
+    evidence: { outcomes, measures, kitaExists: (name) => existsSync(join(kitaDir, name)) },
+  });
 
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'gerbang.json'), `${JSON.stringify(gateReport, null, 2)}\n`);
   writeFileSync(join(outDir, 'pariti.json'), `${JSON.stringify(parity, null, 2)}\n`);
+  const table = renderParityTable(parity);
+  const updated = replaceBetween(readme, rm.tableStart, rm.tableEnd, table);
+  if (updated === null) console.error(`laporan: parity table markers not found in ${relative(ROOT, readmePath)}`);
+  else if (between(readme, rm.tableStart, rm.tableEnd) !== table) writeFileSync(readmePath, updated);
   console.log(
     `laporan: C01=${gateReport.C01} C02=${gateReport.C02} e2e=${gateReport.e2e?.passed ?? '-'}/${gateReport.e2e?.total ?? '-'} ` +
       `parity=${parity.percent ?? '-'}% (${parity.counted}/${parity.items} counted) -> ${relative(ROOT, outDir) || '.'}`,

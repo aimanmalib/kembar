@@ -2,7 +2,7 @@
 // created by the test itself, so the owner's seed can change freely.
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, ready, reloadSaved, settled } from './support/app.ts';
+import { addNote, card, ready, reloadSaved, settled, shot } from './support/app.ts';
 
 test.describe('desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop workflows; the phone search has its own test below');
@@ -40,6 +40,7 @@ test.describe('desktop', () => {
     await dialog.getByTestId('new-label').fill('Errands');
     await dialog.getByTestId('new-label').press('Enter');
     await expect(dialog.locator('input[value="Errands"]')).toHaveCount(1);
+    await shot(page, info, 'W06-edit-labels');
     const rename = dialog.getByRole('textbox', { name: `${ui.labels.rename}: Trips 2027` });
     await rename.fill('Travel');
     await rename.press('Enter');

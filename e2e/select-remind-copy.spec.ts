@@ -4,7 +4,7 @@
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import reminders from '../src/data/reminders.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, ready, reloadSaved, settled } from './support/app.ts';
+import { addNote, card, ready, reloadSaved, settled, shot } from './support/app.ts';
 
 test.describe('desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'selection and the card tools need hover (the phone uses the editor)');
@@ -25,6 +25,7 @@ test.describe('desktop', () => {
     await expect(page.getByTestId('selection-count')).toHaveText(ui.selection.count.replace('{n}', '2'));
     await expect(a).toHaveAttribute('data-selected', 'true');
     await checkA11y(page, info, 'selection bar');
+    await shot(page, info, 'W11-selection');
 
     await bar.getByTestId('color-trigger').click();
     await page.getByTestId('color-panel').getByRole('radio', { name: 'Teal' }).click();
@@ -85,6 +86,7 @@ test.describe('desktop', () => {
     await page.getByTestId('drawer').getByRole('link', { name: ui.nav.reminders }).click();
     await settled(page);
     await expect(card(page, 'Remind note')).toHaveCount(1);
+    await shot(page, info, 'W12-reminders');
 
     // Change it through the chip: a date in the past is refused, a future one saved.
     await card(page, 'Remind note').getByTestId('reminder-chip').click();

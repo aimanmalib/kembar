@@ -5,7 +5,7 @@ import type { Locator, Page } from '@playwright/test';
 import { checkA11y, expect, expectSyncedAcrossTabs, openSecondTab, test } from '../alat/gerbang/fixture.ts';
 import layout from '../src/data/layout.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, ready, reloadSaved, settled, still } from './support/app.ts';
+import { addNote, card, ready, reloadSaved, settled, shot, still } from './support/app.ts';
 
 const others = (page: Page) => page.getByTestId('others-grid').getByTestId('note-card');
 const titles = (cards: Locator) => cards.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''));
@@ -58,7 +58,7 @@ test.describe('pointer', () => {
     await expect(page.getByTestId('note-editor')).toBeVisible();
   });
 
-  test('M09: a drag that comes back to its own card and drops there does not open the note', async ({ page }) => {
+  test('M09: a drag that comes back to its own card and drops there does not open the note', async ({ page }, info) => {
     await threeNotes(page);
     const b = card(page, 'Order B');
     const box = (await b.boundingBox())!;
@@ -70,6 +70,7 @@ test.describe('pointer', () => {
     // press and release land on one card, which makes the browser send a click.
     await page.mouse.move(x + layout.drag.thresholdPx + 40, y, { steps: 6 });
     await expect(b).toHaveAttribute('data-dragging', 'true');
+    await shot(page, info, 'M09-dragging');
     await page.mouse.move(x, y, { steps: 6 });
     await page.mouse.up();
     await expect(b).not.toHaveAttribute('data-dragging', 'true');
@@ -179,7 +180,7 @@ test('M07: n / p step through checklist items and Shift+N / Shift+P move one', a
   await expect(composer.getByTestId('checked-heading')).toHaveCount(0);
 });
 
-test('M07: the shortcut help no longer marks note and item moves as not built', async ({ page }) => {
+test('M07: the shortcut help no longer marks note and item moves as not built', async ({ page }, info) => {
   await ready(page);
   await page.keyboard.press('?');
   const help = page.getByTestId('shortcut-help');
@@ -187,6 +188,7 @@ test('M07: the shortcut help no longer marks note and item moves as not built', 
     await expect(help.locator(`[data-id="${id}"]`)).toHaveAttribute('data-built', 'true');
     await expect(help.locator(`[data-id="${id}"]`)).not.toContainText(ui.shortcuts.notBuilt);
   }
+  await shot(page, info, 'M07-shortcut-help');
 });
 
 test('IndexedDB v2 notes gain an order on the upgrade to v3 and keep their newest-first places', async ({ page }) => {

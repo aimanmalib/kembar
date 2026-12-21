@@ -1,21 +1,16 @@
 // P1c workflows on desktop: W01 create, W02 checklist, W03 editor, W04 pin,
 // W05 colour, W08 archive, W09 trash. Each test writes through the UI and reads
 // back after a reload, so it proves the IndexedDB write too.
-import type { TestInfo } from '@playwright/test';
-import { toolScreenshot } from '../alat/gerbang/console.ts';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import ui from '../src/data/ui.json' with { type: 'json' };
 import type { Locator } from '@playwright/test';
-import { addNote, card, noteCount, putRawNote, rawNote, ready, reloadSaved, settled } from './support/app.ts';
+import { addNote, card, noteCount, putRawNote, rawNote, ready, reloadSaved, settled, shot } from './support/app.ts';
 
 test.skip(({ isMobile }) => isMobile, 'desktop workflows; the phone editor has its own test in storage.spec.ts');
 
 const values = (rows: Locator) => expect.poll(() => rows.locator('input').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value)));
 
-const shot = (page: import('@playwright/test').Page, _info: TestInfo, name: string) =>
-  toolScreenshot(page, `laporan/kita/${name}-desktop.png`);
-
-test('W01: closing the composer saves the note; an empty draft is discarded', async ({ page }) => {
+test('W01: closing the composer saves the note; an empty draft is discarded', async ({ page }, info) => {
   await ready(page);
   const before = await noteCount(page);
   await page.getByTestId('composer-open').click();
@@ -38,6 +33,7 @@ test('W01: closing the composer saves the note; an empty draft is discarded', as
   for (const t of ['Close button note', 'Outside click note', 'Escape note']) await expect(card(page, t)).toHaveCount(1);
   // Newest first: the last note saved leads the OTHERS grid.
   await expect(page.getByTestId('others-grid').getByTestId('note-card').first()).toContainText('Escape note');
+  await shot(page, info, 'W01-saved');
 });
 
 test('W02: a checklist adds, reorders by keyboard and drag, ticks into a checked section, and saves', async ({ page }, info) => {
@@ -112,6 +108,7 @@ test('W04 W05: pin moves a note to PINNED and back; the colour palette recolours
   await note.hover();
   await note.getByRole('button', { name: ui.card.pin }).click();
   await expect(page.getByTestId('pinned-grid').getByTestId('note-card').filter({ hasText: 'Pin and paint' })).toHaveCount(1);
+  await shot(page, info, 'W04-pinned');
 
   await card(page, 'Pin and paint').hover();
   await card(page, 'Pin and paint').getByRole('button', { name: ui.card.color }).click();
@@ -140,7 +137,7 @@ test('W04 W05: pin moves a note to PINNED and back; the colour palette recolours
   await expect(page.getByTestId('pinned-grid').getByTestId('note-card').filter({ hasText: 'Pin and paint' })).toHaveAttribute('data-color', 'yellow');
 });
 
-test('W08: archive moves a note to Archive and unarchive brings it back', async ({ page }) => {
+test('W08: archive moves a note to Archive and unarchive brings it back', async ({ page }, info) => {
   await ready(page);
   const note = await addNote(page, 'Archive me');
   await note.hover();
@@ -149,6 +146,7 @@ test('W08: archive moves a note to Archive and unarchive brings it back', async 
   await page.getByTestId('drawer').getByRole('link', { name: ui.nav.archive }).click();
   await settled(page);
   await expect(card(page, 'Archive me')).toHaveCount(1);
+  await shot(page, info, 'W08-archive');
   await reloadSaved(page);
   await card(page, 'Archive me').hover();
   await card(page, 'Archive me').getByRole('button', { name: ui.card.unarchive }).click();

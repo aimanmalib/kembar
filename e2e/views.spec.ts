@@ -3,20 +3,14 @@
 // (V12), the dark theme on every view (V13), the full phone frame (V14) and
 // the snackbar (V15). Every toolbar control either acts or says "Not in this
 // build" (K19). Captures of OUR clone go to laporan/kita/ (K6).
-import type { Locator, Page, TestInfo } from '@playwright/test';
-import { toolScreenshot } from '../alat/gerbang/console.ts';
+import type { Locator, Page } from '@playwright/test';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import rules from '../src/data/rules.json' with { type: 'json' };
 import seed from '../src/data/seed.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, ready, saved, still } from './support/app.ts';
+import { addNote, card, ready, saved, shot, still } from './support/app.ts';
 
 const firstTitle = seed.notes.find((n) => n.title)!.title;
-
-async function shot(page: Page, info: TestInfo, name: string) {
-  const vp = info.project.name.startsWith('webkit') ? 'mobile' : 'desktop';
-  await toolScreenshot(page, `laporan/kita/${name}-${vp}.png`);
-}
 
 async function dark(page: Page) {
   await page.addInitScript(([key]) => localStorage.setItem(key!, JSON.stringify({ layout: 'grid', theme: 'dark' })), [rules.prefsKey]);

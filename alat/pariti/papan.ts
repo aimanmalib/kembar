@@ -12,9 +12,9 @@ export function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function itemState(item: ParityItem): 'pass' | 'fail' | 'todo' | 'uncounted' {
-  if (!isCounted(item)) return 'uncounted';
-  if (isPassed(item)) return 'pass';
+function itemState(item: ParityItem, config: ParityConfig): 'pass' | 'fail' | 'todo' | 'uncounted' {
+  if (!isCounted(item, config)) return 'uncounted';
+  if (isPassed(item, config)) return 'pass';
   return item.status === 'fail' ? 'fail' : 'todo';
 }
 
@@ -44,7 +44,7 @@ export function renderBoard(doc: ParityDoc, config: ParityConfig, generatedAt: s
 
   const rows = doc.item
     .map((item) => {
-      const state = itemState(item);
+      const state = itemState(item, config);
       return (
         `<tr class="s-${state}"><th scope="row">${escapeHtml(item.id)}</th>` +
         `<td>${escapeHtml(item.keterangan)}</td><td>${escapeHtml(item.viewport.join(', '))}</td>` +

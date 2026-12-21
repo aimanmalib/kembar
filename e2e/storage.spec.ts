@@ -4,12 +4,12 @@
 import { checkA11y, expect, expectSyncedAcrossTabs, openSecondTab, test } from '../alat/gerbang/fixture.ts';
 import seed from '../src/data/seed.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, noteCount, ready, reloadSaved, settled, still } from './support/app.ts';
+import { addNote, card, noteCount, ready, reloadSaved, settled, shot, still } from './support/app.ts';
 
 test.describe('desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop header has the layout toggle');
 
-  test('W13: grid/list layout and the dark theme persist after a reload', async ({ page }) => {
+  test('W13: grid/list layout and the dark theme persist after a reload', async ({ page }, info) => {
     await ready(page);
     await page.getByTestId('layout-toggle').click();
     await expect(page.getByTestId('others-grid')).toHaveAttribute('data-mode', 'list');
@@ -19,6 +19,8 @@ test.describe('desktop', () => {
     await reloadSaved(page);
     await expect(page.getByTestId('others-grid')).toHaveAttribute('data-mode', 'list');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await still(page);
+    await shot(page, info, 'W13-list-dark-reloaded');
     await page.getByTestId('settings-trigger').click();
     await expect(page.getByTestId('theme-toggle')).toHaveText(ui.settings.darkOff);
   });

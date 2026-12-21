@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test';
 import { checkA11y, expect, expectReducedMotion, test } from '../alat/gerbang/fixture.ts';
 import shortcuts from '../src/data/shortcuts.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, ready, settled, still } from './support/app.ts';
+import { addNote, card, ready, settled, shot, still } from './support/app.ts';
 
 type Running = { target: string; props: string[]; name: string; duration: number };
 
@@ -266,7 +266,7 @@ test.describe('desktop', () => {
     await expect(page.getByTestId('toast')).toContainText(ui.toast.trashed);
   });
 
-  test('M08: one card per grid is in the Tab order; arrow keys move between cards', async ({ page }) => {
+  test('M08: one card per grid is in the Tab order; arrow keys move between cards', async ({ page }, info) => {
     await ready(page);
     const grid = page.getByTestId('others-grid');
     await expect(grid.locator('[data-testid="note-card"][tabindex="0"]')).toHaveCount(1);
@@ -282,6 +282,7 @@ test.describe('desktop', () => {
     // The focused card becomes the grid's Tab stop.
     await expect(grid.locator(`[data-note-id="${below}"]`)).toHaveAttribute('tabindex', '0');
     await expect(grid.locator('[data-testid="note-card"][tabindex="0"]')).toHaveCount(1);
+    await shot(page, info, 'M08-roving-focus');
   });
 
   test('M07: editor shortcut Mod+Shift+8 turns checkboxes on and off', async ({ page }) => {

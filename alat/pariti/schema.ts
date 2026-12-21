@@ -6,6 +6,13 @@ export type CategoryId = string;
 export interface CategoryConfig {
   name: string;
   weight: number;
+  /**
+   * What an item is checked against. "capture" (default): a reference capture of
+   * the target, so items without one are not counted. "spec": the PRD criterion
+   * itself (code quality has no target capture), so every item counts and passes
+   * on its measured status alone. See docs/decisions/0018.
+   */
+  bukti?: 'capture' | 'spec';
 }
 
 export interface ViewportConfig {
@@ -47,6 +54,8 @@ export interface ParityItem {
   keadaan?: string[];
   status: string;
   bukti: Evidence;
+  /** Gate measures that decide the status (e.g. C01), read by `npm run laporan`. */
+  ukur?: string[];
 }
 
 export interface ParityDoc {
@@ -99,6 +108,9 @@ export function validate(doc: unknown, config: ParityConfig): string[] {
     }
     if (item.keadaan !== undefined && (!isStringList(item.keadaan) || item.keadaan.length === 0)) {
       errors.push(`${label}: keadaan must be a non-empty list when present`);
+    }
+    if (item.ukur !== undefined && (!isStringList(item.ukur) || item.ukur.length === 0)) {
+      errors.push(`${label}: ukur must be a non-empty list when present`);
     }
     if (typeof item.status !== 'string' || !config.statuses.includes(item.status)) {
       errors.push(`${label}: status must be one of ${config.statuses.join(', ')}`);

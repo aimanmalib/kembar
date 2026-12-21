@@ -2,12 +2,11 @@
 // with PINNED / OTHERS (V05), list view (V06), phone frame (V14), and the
 // routed views. Captures of OUR clone go to laporan/kita/<ID>-<viewport>-<state>.png
 // for alat/sebelah; reference captures never enter this repo (K6).
-import type { Page, TestInfo } from '@playwright/test';
-import { toolScreenshot } from '../alat/gerbang/console.ts';
+import type { Page } from '@playwright/test';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import seed from '../src/data/seed.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { still } from './support/app.ts';
+import { shot, still } from './support/app.ts';
 
 const pinnedCount = seed.notes.filter((n) => 'pinned' in n && n.pinned).length;
 
@@ -16,10 +15,6 @@ async function ready(page: Page, path = '/') {
   await expect(page.getByTestId('app-shell')).toHaveAttribute('data-status', 'ready');
   await expect(page.getByTestId('notes-page')).toBeVisible();
   for (const grid of await page.locator('[data-laid-out]').all()) await expect(grid).toHaveAttribute('data-laid-out', 'true');
-}
-
-async function shot(page: Page, info: TestInfo, name: string) {
-  await toolScreenshot(page, `laporan/kita/${name}-${info.project.name.startsWith('webkit') ? 'mobile' : 'desktop'}.png`);
 }
 
 async function noOverflow(page: Page) {

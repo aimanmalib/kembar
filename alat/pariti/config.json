@@ -4,7 +4,7 @@
     "V": { "name": "Visual", "weight": 35 },
     "W": { "name": "Workflow", "weight": 25 },
     "M": { "name": "Motion and input", "weight": 25 },
-    "C": { "name": "Code quality", "weight": 15 }
+    "C": { "name": "Code quality", "weight": 15, "bukti": "spec" }
   },
   "viewports": {
     "desktop": { "width": 1440, "height": 900, "dpr": 1, "label": "Desktop 1440 x 900" },

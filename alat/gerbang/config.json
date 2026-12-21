@@ -15,6 +15,16 @@
   "report": {
     "e2eJson": "test-results/e2e.json",
     "outDir": "laporan",
-    "projects": ["chromium-1440", "webkit-iphone13"]
+    "projects": ["chromium-1440", "webkit-iphone13"],
+    "testDir": "e2e",
+    "kitaDir": "laporan/kita",
+    "readme": {
+      "file": "README.md",
+      "mustContain": ["Clone Hackathon", "## AI disclosure", "## Clean-room method", "## Parity report", "## Known gaps", "## Built during Clone Hackathon", "## License"],
+      "files": ["AI_USAGE.md", "LICENSE", "docs/OBSERVATION.md"],
+      "tableStart": "<!-- pariti:mula (npm run laporan) -->",
+      "tableEnd": "<!-- pariti:tamat -->"
+    },
+    "unitTests": ["tests/notesStore.test.ts", "tests/ops.test.ts"]
   }
 }
