@@ -216,7 +216,12 @@
   opacity: 0;
   transform: translateY(-50%);
   cursor: pointer;
-  transition: opacity var(--k-tool-fade);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chipRemove {
+    transition: opacity var(--k-tool-fade);
+  }
 }
 
 .labelChip:hover .chipRemove,

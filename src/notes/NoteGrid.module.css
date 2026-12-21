@@ -15,9 +15,9 @@
 }
 
 /* M05: once laid out, cards glide to their new place when notes are added,
-   removed or pinned (NoteGrid sets data-glide), not on a resize or font load. Reduced motion sets the duration to 0 (tokens.css). */
+   removed or pinned (NoteGrid sets data-glide), not on a resize or font load. Reduced motion sets both durations to 0 (tokens.css). */
 .stage > * {
-  transition: box-shadow var(--k-dur-fade) linear;
+  transition: box-shadow var(--k-dur-shadow) linear;
 }
 
 .grid[data-dragging],
@@ -29,10 +29,10 @@
 .grid[data-glide] .stage > * {
   transition:
     transform var(--k-dur-reflow) var(--k-ease-out),
-    box-shadow var(--k-dur-fade) linear;
+    box-shadow var(--k-dur-shadow) linear;
 }
 
 /* M09: the dragged card follows the pointer without lag. */
 .grid[data-glide] .stage > [data-dragging] {
-  transition: box-shadow var(--k-dur-fade) linear;
+  transition: box-shadow var(--k-dur-shadow) linear;
 }

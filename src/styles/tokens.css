@@ -117,6 +117,9 @@
   --k-dur-toast-in: 150ms;
   --k-dur-toast-out: 120ms;
   --k-dur-fade: 150ms;
+  /* Card lift on hover/drag: a decorative shadow change, not a cross-fade, so
+     reduced motion drops it to 0 (M10); --k-dur-fade stays for the fades. */
+  --k-dur-shadow: 150ms;
   --k-drawer-hover-delay: 300ms;
   --k-help-w: 720px;
   --k-swatch: 32px;
@@ -202,5 +205,6 @@ body {
     --k-dur-toast-in: 0ms;
     --k-dur-toast-out: 0ms;
     --k-drawer-hover-delay: 0ms;
+    --k-dur-shadow: 0ms;
   }
 }

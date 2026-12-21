@@ -81,6 +81,18 @@ test.describe('desktop', () => {
     const unfold = (await running(page)).filter((a) => a.props.includes('transform'));
     expect(unfold).toEqual([]);
     await page.keyboard.press('Escape');
+    // Hover a card on purpose (from off-card) so its lift is checked every run,
+    // not only when the pointer happens to land on one after the layout moves.
+    await page.mouse.move(0, 0);
+    await page.getByTestId('note-card').first().hover();
+    // The lift is 150 ms and can end before any timed read, so check its
+    // declared durations too: every transition on a card is 0 under reduce.
+    expect((await running(page)).filter((a) => a.target === 'note-card')).toEqual([]);
+    const durations = await page
+      .getByTestId('note-card')
+      .first()
+      .evaluate((el) => getComputedStyle(el).transitionDuration.split(',').map((d) => parseFloat(d)));
+    expect(durations.every((d) => d === 0)).toBe(true);
     await expectReducedMotion(page, info, 'after editor and composer');
   });
 
