@@ -128,6 +128,6 @@ export const GLOBAL: Record<string, () => boolean> = {
 };
 
 /** Shortcuts handled inside a component rather than globally. */
-export const LOCAL = ['open', 'finish-editing', 'toggle-checkboxes', 'item-next', 'item-prev', 'item-move-next', 'item-move-prev'] as const;
+export const LOCAL = ['open', 'finish-editing', 'toggle-checkboxes', 'item-next', 'item-prev', 'item-move-next', 'item-move-prev', 'indent', 'dedent'] as const;
 
 export const BUILT = new Set<string>([...Object.keys(GLOBAL), ...LOCAL]);

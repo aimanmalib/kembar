@@ -26,12 +26,13 @@ test.describe('desktop', () => {
   });
 });
 
-test('W14: notes persist after a reload and sync to a second tab', async ({ page }) => {
+test('W14: notes persist after a reload and sync to a second tab', async ({ page }, info) => {
   await ready(page);
   const second = await openSecondTab(page);
   await settled(second);
   const has = async (p: import('@playwright/test').Page) => card(p, 'Synced note').count();
   await expectSyncedAcrossTabs(page, second, async (p) => void (await addNote(p, 'Synced note')), has, 1);
+  await shot(second, info, 'W14-second-tab');
   await reloadSaved(page);
   expect(await has(page)).toBe(1);
   await second.close();

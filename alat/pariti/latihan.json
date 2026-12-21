@@ -382,12 +382,17 @@
       "status": "todo",
       "bukti": {
         "e2e": [
-          "e2e/workflows.spec.ts › W02: a checklist adds, reorders by keyboard and drag, ticks into a checked section, and saves"
+          "e2e/workflows.spec.ts › W02: a checklist adds, reorders by keyboard and drag, ticks into a checked section, and saves",
+          "e2e/workflows.spec.ts › W02: Ctrl+] indents a list item one level (never the first), Ctrl+[ brings it back, and the card keeps it"
         ],
         "kita": [
-          "W02-list-composer-desktop.png"
+          "W02-list-composer-desktop.png",
+          "W02-indent-desktop.png"
         ],
-        "rujukan": []
+        "rujukan": [
+          "H07",
+          "H08"
+        ]
       }
     },
     {
@@ -407,7 +412,9 @@
         "kita": [
           "W03-editor-desktop.png"
         ],
-        "rujukan": []
+        "rujukan": [
+          "H07"
+        ]
       }
     },
     {
@@ -489,8 +496,12 @@
           "e2e/labels-search.spec.ts › desktop › W07: search by text and by type, label and colour chips; no-results state",
           "e2e/labels-search.spec.ts › phone › W07: the search icon opens search with the box in the header"
         ],
-        "kita": [],
-        "rujukan": []
+        "kita": [
+          "W07-search-text-desktop.png"
+        ],
+        "rujukan": [
+          "H09"
+        ]
       }
     },
     {
@@ -550,8 +561,12 @@
         "e2e": [
           "e2e/labels-search.spec.ts › desktop › W10: Undo snackbar after trash and archive; Ctrl+Z / Ctrl+Shift+Z in the editor"
         ],
-        "kita": [],
-        "rujukan": []
+        "kita": [
+          "W10-undo-toast-desktop.png"
+        ],
+        "rujukan": [
+          "H07"
+        ]
       }
     },
     {
@@ -633,8 +648,12 @@
           "e2e/storage.spec.ts › W14: notes persist after a reload and sync to a second tab",
           "e2e/storage.spec.ts › IndexedDB v1 data survives the upgrade to v2 and is not reseeded"
         ],
-        "kita": [],
-        "rujukan": []
+        "kita": [
+          "W14-second-tab-desktop.png"
+        ],
+        "rujukan": [
+          "H07"
+        ]
       }
     },
     {

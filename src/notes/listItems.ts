@@ -37,3 +37,25 @@ export function insertAfter(items: ListItem[], afterId: string | null, item: Lis
 export function setItem(items: ListItem[], id: string, patch: Partial<ListItem>): ListItem[] {
   return items.map((i) => (i.id === id ? { ...i, ...patch } : i));
 }
+
+/**
+ * One level of indent (H08, Ctrl+] / Ctrl+[). The first unchecked item cannot be
+ * indented; checked items are left alone. Dedent drops the field, so a flat item
+ * has the same shape as before indent existed.
+ */
+export function indentItem(items: ListItem[], id: string, on: boolean): ListItem[] {
+  const item = items.find((i) => i.id === id);
+  if (!item || item.checked || Boolean(item.indented) === on) return items;
+  if (on && unchecked(items)[0]?.id === id) return items;
+  return items.map((i) => {
+    if (i.id !== id) return i;
+    if (on) return { ...i, indented: true };
+    const flat: ListItem = { id: i.id, text: i.text, checked: i.checked };
+    return flat;
+  });
+}
+
+/** Whether a row draws indented: the first unchecked row never does, even after a reorder brings an indented item to the top. */
+export function shownIndented(items: ListItem[], item: ListItem): boolean {
+  return Boolean(item.indented) && !item.checked && unchecked(items)[0]?.id !== item.id;
+}

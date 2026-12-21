@@ -76,6 +76,7 @@ test.describe('desktop', () => {
     await expect(page).toHaveURL(/q=UNIQUE-needle/);
     await expect(page.getByTestId('note-card')).toHaveCount(1);
     await expect(card(page, 'Zebra crossing')).toHaveCount(1);
+    await shot(page, info, 'W07-search-text');
     await page.getByTestId('search-input').fill('no-such-words-anywhere');
     await expect(page.getByTestId('empty-state')).toContainText(ui.search.none);
 
@@ -104,13 +105,14 @@ test.describe('desktop', () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
-  test('W10: Undo snackbar after trash and archive; Ctrl+Z / Ctrl+Shift+Z in the editor', async ({ page }) => {
+  test('W10: Undo snackbar after trash and archive; Ctrl+Z / Ctrl+Shift+Z in the editor', async ({ page }, info) => {
     await ready(page);
     const note = await addNote(page, 'Undo target', 'first');
     await note.hover();
     await note.getByRole('button', { name: ui.card.trash }).click();
     await expect(page.getByTestId('toast')).toContainText(ui.toast.trashed);
     await expect(card(page, 'Undo target')).toHaveCount(0);
+    await shot(page, info, 'W10-undo-toast');
     await page.getByTestId('toast-undo').click();
     await expect(card(page, 'Undo target')).toHaveCount(1);
     await expect(page.getByTestId('toast')).toHaveCount(0);

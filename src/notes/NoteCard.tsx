@@ -12,6 +12,7 @@ import type { Label, Note } from '../store/model.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { selection, useSelection } from '../store/selection.ts';
 import { ReminderChip } from './ReminderChip.tsx';
+import { shownIndented } from './listItems.ts';
 import styles from './NoteCard.module.css';
 
 type Props = {
@@ -45,6 +46,7 @@ function tick(note: Note, itemId: string) {
 export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, dragging, onOpen, onDeleteForever }: Props) {
   const inTrash = note.trashedAt !== null;
   const onNote = note.labelIds.map((id) => labels.find((l) => l.id === id)).filter((l): l is Label => l !== undefined);
+  const listItems = note.body.kind === 'list' ? note.body.items : [];
   const checked = note.body.kind === 'list' ? note.body.items.filter((i) => i.checked).length : 0;
   const selected = useSelection((s) => s.ids.includes(note.id));
   const selecting = useSelection((s) => s.ids.length > 0);
@@ -104,7 +106,12 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
             {note.body.items
               .filter((i) => !i.checked)
               .map((i) => (
-                <li key={i.id} className={styles.item}>
+                <li
+                  key={i.id}
+                  className={styles.item}
+                  data-indent={shownIndented(listItems, i) || undefined}
+                  aria-level={shownIndented(listItems, i) ? 2 : undefined}
+                >
                   <button
                     type="button"
                     role="checkbox"

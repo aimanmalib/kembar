@@ -66,6 +66,8 @@
   --k-section-tracking: 0.07em;
   --k-section-gap: 32px;
   --k-list-gap: 16px;
+  /* One level of checklist indent (H08); provisional like the other shell sizes. */
+  --k-list-indent: 24px;
   --k-empty-font: 400 22px/28px var(--k-font);
 
   /* Note colours by name (seed.json "color"). */

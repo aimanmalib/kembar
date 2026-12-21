@@ -2,7 +2,8 @@ import type { LogEntry } from './ops.ts';
 
 // Stored record shapes. IndexedDB v1 holds notes and labels; v2 adds the
 // operation log; v3 gives every note an `order` (see db.ts for the migrations).
-export type ListItem = { id: string; text: string; checked: boolean };
+/** `indented` (one level, H08) is optional, so records written before it read as flat. */
+export type ListItem = { id: string; text: string; checked: boolean; indented?: true };
 
 export type NoteBody = { kind: 'text'; text: string } | { kind: 'list'; items: ListItem[] };
 

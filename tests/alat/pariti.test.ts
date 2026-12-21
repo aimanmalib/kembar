@@ -288,3 +288,13 @@ describe("renderBoard", () => {
     ).toContain('"board"');
   });
 });
+
+describe("rehearsal references (ADR 0009)", () => {
+  it("cites only help pages listed in the observation log", () => {
+    const observation = readFileSync("docs/OBSERVATION.md", "utf8");
+    const { doc } = loadDoc(DEFAULT_DOC, config);
+    const cited = new Set((doc?.item ?? []).flatMap((i) => i.bukti.rujukan));
+    expect(cited.size).toBeGreaterThan(0);
+    for (const ref of cited) expect(observation, ref).toMatch(new RegExp(`^\\| ${ref} \\|`, "m"));
+  });
+});

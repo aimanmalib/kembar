@@ -1,6 +1,6 @@
 {
   "versi": 1,
-  "dijana": "2026-12-21T07:31:24.756Z",
+  "dijana": "2026-12-21T15:53:22.300Z",
   "sumber": "alat/pariti/latihan.json",
   "categories": [
     {
@@ -19,10 +19,10 @@
       "name": "Workflow",
       "weight": 25,
       "items": 15,
-      "counted": 9,
-      "passed": 9,
-      "countedWeight": 9,
-      "passedWeight": 9,
+      "counted": 14,
+      "passed": 14,
+      "countedWeight": 14,
+      "passedWeight": 14,
       "ratio": 1
     },
     {
@@ -51,8 +51,8 @@
   "percent": 96.2,
   "coverage": 65,
   "items": 46,
-  "counted": 18,
-  "passed": 17,
+  "counted": 23,
+  "passed": 22,
   "unproven": [
     "V01",
     "V02",
@@ -69,11 +69,6 @@
     "V13",
     "V14",
     "V15",
-    "W02",
-    "W03",
-    "W07",
-    "W10",
-    "W14",
     "W15",
     "M01",
     "M02",

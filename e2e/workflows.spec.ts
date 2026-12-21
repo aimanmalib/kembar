@@ -73,6 +73,43 @@ test('W02: a checklist adds, reorders by keyboard and drag, ticks into a checked
   await expect(card(page, 'Weekend shop').locator('li')).toHaveText(['Bread']);
 });
 
+test('W02: Ctrl+] indents a list item one level (never the first), Ctrl+[ brings it back, and the card keeps it', async ({ page }, info) => {
+  await ready(page);
+  await page.getByTestId('composer-new-list').click();
+  const composer = page.getByTestId('composer');
+  await page.getByRole('textbox', { name: ui.composer.title }).fill('Trip plan');
+  await composer.getByTestId('list-add').click();
+  for (const [n, t] of ['Flights', 'Seats', 'Meals', 'Hotel'].entries()) {
+    if (n) await page.keyboard.press('Enter');
+    await page.keyboard.type(t);
+  }
+  const rows = composer.getByTestId('list-item');
+  const indented = () => rows.evaluateAll((els) => els.map((e) => e.hasAttribute('data-indent')));
+  await rows.nth(0).locator('input').focus();
+  await page.keyboard.press('ControlOrMeta+]');
+  await expect.poll(indented).toEqual([false, false, false, false]);
+  for (const i of [1, 2]) {
+    await rows.nth(i).locator('input').focus();
+    await page.keyboard.press('ControlOrMeta+]');
+  }
+  await expect.poll(indented).toEqual([false, true, true, false]);
+  await page.keyboard.press('ControlOrMeta+[');
+  await expect.poll(indented).toEqual([false, true, false, false]);
+  await expect(rows.nth(2).locator('input')).toBeFocused();
+  // The indent is real space on screen, read from the token.
+  const pad = await rows.nth(1).evaluate((e) => getComputedStyle(e).paddingLeft);
+  expect(parseFloat(pad)).toBeGreaterThan(0);
+  await expect(rows.nth(1)).toHaveAttribute('aria-level', '2');
+  await shot(page, info, 'W02-indent');
+  await page.getByTestId('composer-close').click();
+
+  await reloadSaved(page);
+  const items = card(page, 'Trip plan').locator('li');
+  await expect(items).toHaveText(['Flights', 'Seats', 'Meals', 'Hotel']);
+  await expect.poll(() => items.evaluateAll((els) => els.map((e) => e.hasAttribute('data-indent')))).toEqual([false, true, false, false]);
+  await checkA11y(page, info, 'indented list card');
+});
+
 test('W03: the editor opens from a card, saves edits on close and updates "Edited"', async ({ page }, info) => {
   await ready(page);
   await putRawNote(page, rawNote('old-edit', { title: 'Edit me', updatedAt: '2025-03-03T12:00:00.000Z', createdAt: '2025-03-03T12:00:00.000Z' }));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { insertAfter, moveItem, reorder } from '../src/notes/listItems.ts';
+import { indentItem, insertAfter, moveItem, reorder, shownIndented } from '../src/notes/listItems.ts';
 import type { ListItem } from '../src/store/model.ts';
 
 const item = (id: string, checked = false): ListItem => ({ id, text: id, checked });
@@ -24,5 +24,23 @@ describe('checklist edits (W02)', () => {
     expect(ids(insertAfter(list, 'a', item('n')))).toEqual(['a', 'n', 'b', 'x', 'c']);
     expect(ids(insertAfter(list, null, item('n')))).toEqual(['a', 'b', 'x', 'c', 'n']);
     expect(ids(insertAfter([item('x', true)], null, item('n')))).toEqual(['n', 'x']);
+  });
+
+  it('indents one level, never the first unchecked item, and dedents back to the old shape (H08)', () => {
+    const one = indentItem(list, 'b', true);
+    expect(one.find((i) => i.id === 'b')).toEqual({ id: 'b', text: 'b', checked: false, indented: true });
+    expect(indentItem(one, 'b', true)).toBe(one);
+    expect(indentItem(list, 'a', true)).toBe(list);
+    expect(indentItem(list, 'x', true)).toBe(list);
+    expect(indentItem(one, 'b', false).find((i) => i.id === 'b')).toEqual(item('b'));
+    expect(indentItem(list, 'zz', true)).toBe(list);
+  });
+
+  it('draws the first unchecked row flat even when it carries an indent', () => {
+    const moved = reorder(indentItem(list, 'b', true), 'b', 'a', 'before');
+    const b = moved.find((i) => i.id === 'b')!;
+    expect(b.indented).toBe(true);
+    expect(shownIndented(moved, b)).toBe(false);
+    expect(shownIndented(indentItem(list, 'c', true), { ...item('c'), indented: true })).toBe(true);
   });
 });

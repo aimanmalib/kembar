@@ -46,6 +46,10 @@
   color: var(--k-fg);
 }
 
+.item[data-indent] {
+  padding-left: var(--k-list-indent);
+}
+
 .item > svg {
   flex: none;
   color: var(--k-icon);

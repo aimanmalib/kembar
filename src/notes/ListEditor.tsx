@@ -2,6 +2,7 @@
 // a "N Checked items" section, and reorder by dragging the handle or with
 // Alt+ArrowUp / Alt+ArrowDown in an item. M07: with an item's checkbox focused,
 // n / p go to the next / previous item and Shift+N / Shift+P move it.
+// H08: Ctrl+] / Ctrl+[ in an item indent it one level or bring it back.
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import ui from '../data/ui.json';
 import doc from '../data/shortcuts.json';
@@ -10,7 +11,7 @@ import { comboOf, index, isTyping } from '../keys/match.ts';
 import type { ListItem } from '../store/model.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { IconButton } from '../ui/IconButton.tsx';
-import { checked, insertAfter, moveItem, reorder, setItem, unchecked } from './listItems.ts';
+import { checked, indentItem, insertAfter, moveItem, reorder, setItem, shownIndented, unchecked } from './listItems.ts';
 import styles from './ListEditor.module.css';
 
 type Props = { items: ListItem[]; onChange: (items: ListItem[]) => void; autoFocus?: boolean };
@@ -76,6 +77,8 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
       data-testid="list-item"
       data-item-id={item.id}
       data-checked={item.checked}
+      data-indent={shownIndented(items, item) || undefined}
+      aria-level={shownIndented(items, item) ? 2 : undefined}
       data-dragging={dragging === item.id || undefined}
       onDragOver={(e) => {
         if (dragging && !item.checked) e.preventDefault();
@@ -131,10 +134,14 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
         className={styles.text}
         value={item.text}
         aria-label={ui.editor.listItem}
-        aria-keyshortcuts={item.checked ? undefined : 'Alt+ArrowUp Alt+ArrowDown'}
+        aria-keyshortcuts={item.checked ? undefined : 'Alt+ArrowUp Alt+ArrowDown Control+] Control+['}
         onChange={(e) => change(setItem(items, item.id, { text: e.target.value }))}
         onKeyDown={(e) => {
-          if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && !item.checked) {
+          const shortcut = byCombo.get(comboOf(e))?.id;
+          if (shortcut === 'indent' || shortcut === 'dedent') {
+            e.preventDefault();
+            change(indentItem(items, item.id, shortcut === 'indent'));
+          } else if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && !item.checked) {
             e.preventDefault();
             change(moveItem(items, item.id, e.key === 'ArrowUp' ? -1 : 1), item.id);
           } else if (e.key === 'Enter' && !item.checked) {

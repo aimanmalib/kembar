@@ -17,6 +17,10 @@
   padding-right: 4px;
 }
 
+.row[data-indent] {
+  padding-left: var(--k-list-indent);
+}
+
 .row[data-dragging] {
   opacity: 0.4;
 }
