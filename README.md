@@ -8,6 +8,7 @@ rehearsal for **Clone Hackathon** (haX.baby). It tests a full clone workflow
 
 - Live: https://kembar.sasateguh.com (rehearsal shell: label, demo seed, settings menu with Reset demo)
 - Rehearsal tags: `latihan-72j` and `latihan-akhir` (not cut yet)
+- Round 1 deck: [docs/deck.pdf](docs/deck.pdf), generated from `deck/kandungan.json` ([ADR 0019](docs/decisions/0019-round1-deck.md))
 
 ## Quick start
 

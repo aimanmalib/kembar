@@ -1,0 +1,10 @@
+/* Deck theme: values copied from src/styles/tokens.css (light theme) so the
+   deck wears the product's own colours. No fonts: the product uses system
+   faces, so the deck tool embeds its bundled open fonts. */
+:root {
+  --paper: #ffffff;
+  --ink: #202124;
+  --muted: #5f6368;
+  --accent: #1a73e8;
+  --line: #e0e0e0;
+}
