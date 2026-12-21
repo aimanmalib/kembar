@@ -160,9 +160,21 @@ test.describe('desktop', () => {
     await card(page, 'Toast probe').getByRole('button', { name: ui.card.archive }).click();
     const toast = page.getByTestId('toast');
     await expect(toast).toBeVisible();
+    // Record the leaving state from inside the page: on a loaded host the exit
+    // can finish before a poll from the test runner sees the attribute.
+    await page.evaluate(() => {
+      const seen = { leaving: false, animated: false };
+      (window as unknown as { __toastLeave: typeof seen }).__toastLeave = seen;
+      new MutationObserver(() => {
+        const el = document.querySelector<HTMLElement>('[data-testid="toast"][data-leaving="true"]');
+        if (!el) return;
+        seen.leaving = true;
+        if (el.getAnimations().length > 0) seen.animated = true;
+      }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-leaving'] });
+    });
     await toast.getByRole('button', { name: ui.toast.close }).click();
-    await expect(toast).toHaveAttribute('data-leaving', 'true');
     await expect(toast).toHaveCount(0);
+    expect(await page.evaluate(() => (window as unknown as { __toastLeave: object }).__toastLeave)).toEqual({ leaving: true, animated: true });
   });
 
   test('M07: navigation, compose, search, view and help shortcuts', async ({ page }, info) => {
