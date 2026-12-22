@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gridFor, place, slotAt, usedWidth, type GridSettings } from '../src/notes/masonry.ts';
+import { blockLeft, gridFor, place, slotAt, type GridSettings } from '../src/notes/masonry.ts';
 
 // Frozen settings: the shipped values live in src/data/layout.json and may change.
 const s: GridSettings = { card: { width: 240, gutter: 16 }, compact: { columns: 2, gutter: 8 } };
@@ -40,9 +40,12 @@ describe('place', () => {
     expect(place([], grid)).toEqual({ at: [], height: 0 });
   });
 
-  it('centres only the columns in use', () => {
-    expect(usedWidth(grid, 2)).toBe(210);
-    expect(usedWidth(grid, 7)).toBe(320);
+  it('centres the columns in use, and starts phone columns at the edge', () => {
+    expect(blockLeft(400, grid, 2, false)).toBe(95);
+    expect(blockLeft(400, grid, 7, false)).toBe(40);
+    expect(blockLeft(400, grid, 0, false)).toBe(150);
+    expect(blockLeft(90, grid, 1, false)).toBe(0);
+    expect(blockLeft(210, { ...grid, columns: 2 }, 1, true)).toBe(0);
   });
 });
 

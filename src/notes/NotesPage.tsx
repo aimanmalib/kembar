@@ -42,6 +42,7 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
     labels,
     mode,
     compact,
+    span: Math.max(pinned.length, others.length),
     onOpen: setEditing,
     onDeleteForever: (note: Note) => setConfirm({ kind: 'delete', note }),
   };
@@ -80,20 +81,26 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
         <>
           {pinned.length > 0 && (
             <section className={styles.section} aria-labelledby="pinned-h">
-              <h2 id="pinned-h" className={styles.sectionTitle}>
-                {ui.sections.pinned}
-              </h2>
-              <NoteGrid notes={pinned} {...grid} onMove={movable ? moveIn(pinned) : undefined} testId="pinned-grid" />
+              <NoteGrid
+                notes={pinned}
+                {...grid}
+                heading={{ id: 'pinned-h', text: ui.sections.pinned }}
+                onMove={movable ? moveIn(pinned) : undefined}
+                testId="pinned-grid"
+              />
             </section>
           )}
-          <section className={styles.section} aria-labelledby={pinned.length > 0 ? 'others-h' : undefined}>
-            {pinned.length > 0 && (
-              <h2 id="others-h" className={styles.sectionTitle}>
-                {ui.sections.others}
-              </h2>
-            )}
-            <NoteGrid notes={others} {...grid} onMove={movable ? moveIn(others) : undefined} testId="others-grid" />
-          </section>
+          {others.length > 0 && (
+            <section className={styles.section} aria-labelledby={pinned.length > 0 ? 'others-h' : undefined}>
+              <NoteGrid
+                notes={others}
+                {...grid}
+                heading={pinned.length > 0 ? { id: 'others-h', text: ui.sections.others } : undefined}
+                onMove={movable ? moveIn(others) : undefined}
+                testId="others-grid"
+              />
+            </section>
+          )}
         </>
       )}
       {editing && <NoteEditor id={editing} onClose={() => setEditing(null)} />}

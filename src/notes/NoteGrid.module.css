@@ -6,6 +6,27 @@
   position: relative;
 }
 
+.title {
+  width: fit-content;
+  margin: 0 0 8px;
+  padding-left: 16px;
+  font: var(--k-section-font);
+  letter-spacing: var(--k-section-tracking);
+  text-transform: uppercase;
+  color: var(--k-muted);
+}
+
+.title[data-glide] {
+  transition: transform var(--k-dur-reflow) var(--k-ease-out);
+}
+
+.listTitle {
+  box-sizing: border-box;
+  width: auto;
+  max-width: var(--k-composer-w);
+  margin-inline: auto;
+}
+
 .list {
   display: flex;
   flex-direction: column;

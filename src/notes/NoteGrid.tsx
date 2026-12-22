@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Keyboar
 import layout from '../data/layout.json';
 import type { Label, Note } from '../store/model.ts';
 import { selection } from '../store/selection.ts';
-import { gridFor, place, usedWidth, type Slot } from './masonry.ts';
+import { blockLeft, gridFor, place, type Slot } from './masonry.ts';
 import { NoteCard } from './NoteCard.tsx';
 import { durationMs } from '../ui/motion.ts';
 import { ARROWS, neighbour, type Arrow } from './roving.ts';
@@ -18,13 +18,17 @@ type Props = {
   mode: 'grid' | 'list';
   compact: boolean;
   testId: string;
+  /** Section title above the cards; it starts where the first column starts. */
+  heading?: { id: string; text: string } | undefined;
+  /** Cards in the fullest section of the page: sections share one left edge. */
+  span: number;
   onOpen: (id: string) => void;
   onDeleteForever: (note: Note) => void;
   /** M09: moves the card at `from` to `to`; without it cards cannot be dragged. */
   onMove?: (from: number, to: number) => void;
 };
 
-export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, onDeleteForever, onMove }: Props) {
+export function NoteGrid({ notes: given, labels, mode, compact, testId, heading, span, onOpen, onDeleteForever, onMove }: Props) {
   const ids = given.map((n) => n.id);
   const slots = useRef<(el: HTMLElement) => Slot[]>(() => []);
   const { drag, touchRef, handlers } = useCardDrag(ids, {
@@ -49,7 +53,8 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, 
   // (added, removed, pinned). A resize or a late font load moves cards too:
   // those jump, so nothing is mid-flight when the page is measured or read.
   // A drop changes the key too, so the dropped card glides into its place.
-  const key = notes.map((n) => n.id).join(' ') + (drag ? ' drag' : '');
+  // So does `span`: a note added to the other section can shift this one.
+  const key = notes.map((n) => n.id).join(' ') + ` ${span}` + (drag ? ' drag' : '');
   const lastKey = useRef(key);
   const glideUntil = useRef(0);
   if (lastKey.current !== key) {
@@ -117,7 +122,7 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, 
         grid,
       ).at[drag.from]
     : undefined;
-  const offset = Math.max(0, (width - usedWidth(grid, notes.length)) / 2);
+  const offset = blockLeft(width, grid, span, compact);
   // M09: read once as a drag begins. In the grid these come from place(), not
   // from the cards, which may still be gliding from the last drop.
   slots.current = (el) =>
@@ -167,54 +172,71 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, 
     },
   });
 
+  const title = heading && (
+    <h2
+      id={heading.id}
+      className={mode === 'list' ? `${styles.title} ${styles.listTitle}` : styles.title}
+      style={mode === 'list' ? undefined : { transform: `translateX(${offset}px)` }}
+      data-glide={glide || undefined}
+    >
+      {heading.text}
+    </h2>
+  );
+
   if (mode === 'list') {
     return (
-      <div
-        ref={touchRef}
-        className={styles.list}
-        data-testid={testId}
-        data-mode="list"
-        data-laid-out="true"
-        data-dragging={drag ? true : undefined}
-        onKeyDown={onKeyDown}
-        {...handlers}
-      >
-        {notes.map((n) => (
-          <NoteCard key={n.id} {...card(n)} />
-        ))}
-      </div>
+      <>
+        {title}
+        <div
+          ref={touchRef}
+          className={styles.list}
+          data-testid={testId}
+          data-mode="list"
+          data-laid-out="true"
+          data-dragging={drag ? true : undefined}
+          onKeyDown={onKeyDown}
+          {...handlers}
+        >
+          {notes.map((n) => (
+            <NoteCard key={n.id} {...card(n)} />
+          ))}
+        </div>
+      </>
     );
   }
 
   return (
-    <div
-      ref={gridRef}
-      className={styles.grid}
-      data-testid={testId}
-      data-mode="grid"
-      data-columns={grid.columns}
-      data-laid-out={measured}
-      data-settled={settled}
-      data-glide={glide || undefined}
-      data-dragging={drag ? true : undefined}
-      onKeyDown={onKeyDown}
-      {...handlers}
-    >
-      <div className={styles.stage} style={{ height, visibility: measured ? 'visible' : 'hidden' }}>
-        {notes.map((n, i) => {
-          const followed = drag?.id === n.id && origin;
-          const x = followed ? origin.x + drag.dx : (at[i]?.x ?? 0);
-          const y = followed ? origin.y + drag.dy : (at[i]?.y ?? 0);
-          return (
-            <NoteCard
-              key={n.id}
-              {...card(n)}
-              style={{ position: 'absolute', width: grid.cardWidth, transform: `translate(${offset + x}px, ${y}px)` }}
-            />
-          );
-        })}
+    <>
+      {title}
+      <div
+        ref={gridRef}
+        className={styles.grid}
+        data-testid={testId}
+        data-mode="grid"
+        data-columns={grid.columns}
+        data-laid-out={measured}
+        data-settled={settled}
+        data-glide={glide || undefined}
+        data-dragging={drag ? true : undefined}
+        onKeyDown={onKeyDown}
+        {...handlers}
+      >
+        <div className={styles.stage} style={{ height, visibility: measured ? 'visible' : 'hidden' }}>
+          {notes.map((n, i) => {
+            const followed = drag?.id === n.id && origin;
+            const x = followed ? origin.x + drag.dx : (at[i]?.x ?? 0);
+            const y = followed ? origin.y + drag.dy : (at[i]?.y ?? 0);
+            return (
+              <NoteCard
+                key={n.id}
+                {...card(n)}
+                style={{ position: 'absolute', width: grid.cardWidth, transform: `translate(${offset + x}px, ${y}px)` }}
+              />
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

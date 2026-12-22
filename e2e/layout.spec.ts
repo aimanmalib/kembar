@@ -40,6 +40,51 @@ async function noOverlap(page: Page) {
     }
 }
 
+/** Left edges on screen: each section's title and its first column of cards. */
+async function sectionEdges(page: Page) {
+  await still(page);
+  return page.locator('section[aria-labelledby]').evaluateAll((sections) =>
+    sections.map((s) => {
+      const title = s.querySelector('h2')!;
+      return {
+        title: Math.round(title.getBoundingClientRect().left),
+        cards: Math.round(Math.min(...[...s.querySelectorAll('[data-testid="note-card"]')].map((c) => c.getBoundingClientRect().left))),
+      };
+    }),
+  );
+}
+
+/** V05: PINNED and OTHERS start at one left edge, and so do their titles. */
+async function oneEdge(page: Page) {
+  const [pinned, others] = await sectionEdges(page);
+  expect(others).toEqual(pinned);
+  expect(pinned!.title).toBe(pinned!.cards);
+}
+
+test('V05: PINNED and OTHERS share one left edge, and a section without notes has no title', async ({ page }) => {
+  test.slow();
+  await ready(page);
+  await oneEdge(page);
+  if (!page.viewportSize() || page.viewportSize()!.width > 600) {
+    await page.setViewportSize({ width: 900, height: 900 });
+    await expect(page.getByTestId('others-grid')).toHaveAttribute('data-columns', '2');
+    await oneEdge(page);
+    await page.getByTestId('layout-toggle').click();
+    await expect(page.getByTestId('others-grid')).toHaveAttribute('data-mode', 'list');
+    await oneEdge(page);
+  }
+
+  // A label view whose only note is pinned: nothing is left for OTHERS.
+  await page.goto('/label/Personal');
+  await expect(page.getByTestId('note-card')).toHaveCount(1);
+  await page.getByTestId('note-card').click();
+  const editor = page.getByTestId('note-editor');
+  await editor.getByRole('button', { name: ui.card.pin, exact: true }).click();
+  await editor.getByTestId('editor-close').click();
+  await expect(page.getByRole('heading', { name: ui.sections.pinned })).toBeVisible();
+  await expect(page.getByRole('heading', { name: ui.sections.others })).toHaveCount(0);
+});
+
 test.describe('desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop layout; the phone frame has its own tests');
 

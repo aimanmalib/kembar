@@ -13,15 +13,6 @@
   margin-top: var(--k-section-gap);
 }
 
-.sectionTitle {
-  margin: 0 auto 8px;
-  padding-left: 16px;
-  font: var(--k-section-font);
-  letter-spacing: var(--k-section-tracking);
-  text-transform: uppercase;
-  color: var(--k-muted);
-}
-
 .banner {
   margin: 0 auto var(--k-composer-gap);
   text-align: center;

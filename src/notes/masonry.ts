@@ -40,8 +40,13 @@ export function slotAt(slots: Slot[], x: number, y: number): number | null {
   return i < 0 ? null : i;
 }
 
-/** Width the grid actually occupies, so it can be centred. */
-export function usedWidth(grid: Grid, count: number): number {
+/**
+ * Left edge of the block of columns in a container. `count` is the number of
+ * cards in the fullest section of the page, so every section starts at the
+ * same edge. The block is centred; phone columns fill the width and start at 0.
+ */
+export function blockLeft(width: number, grid: Grid, count: number, compact: boolean): number {
+  if (compact) return 0;
   const cols = Math.min(grid.columns, Math.max(count, 1));
-  return cols * grid.cardWidth + (cols - 1) * grid.gutter;
+  return Math.max(0, (width - cols * grid.cardWidth - (cols - 1) * grid.gutter) / 2);
 }

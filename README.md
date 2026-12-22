@@ -6,7 +6,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a
 rehearsal for **Clone Hackathon** (haX.baby). It tests a full clone workflow
 (observe, build, compare, gate, deploy) before the finale target is revealed.
 
-- Live: https://kembar.sasateguh.com (rehearsal shell: label, demo seed, settings menu with Reset demo)
+- Live: https://kembar.sasateguh.com (opens with ten demo notes; Settings has Reset demo)
 - Rehearsal tags: `latihan-72j` and `latihan-akhir` (not cut yet)
 - Round 1 deck: [docs/deck.pdf](docs/deck.pdf), generated from `deck/kandungan.json` ([ADR 0019](docs/decisions/0019-round1-deck.md))
 
@@ -87,13 +87,14 @@ unpassed ([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md)).
 | M Motion and input | 25 | 10 | 3 | 3 | 100 % |
 | C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
 
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 10:27 UTC.
+Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 12:50 UTC.
 <!-- pariti:tamat -->
 
 ## Known gaps and limitations
 
 The current build has the Keep frame (header, drawer, composer, note cards, a
-masonry grid with Pinned and Others, list view, and the Notes, Reminders,
+masonry grid with Pinned and Others on one left edge
+([ADR 0028](docs/decisions/0028-one-left-edge.md)), list view, and the Notes, Reminders,
 label, Archive and Trash views) and the core workflows: create a note or a
 checklist (empty drafts are discarded), edit in a dialog with an "Edited"
 time, tick and reorder list items (drag or Alt+Up/Down), pin, colour, archive,
