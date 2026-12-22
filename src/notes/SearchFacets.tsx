@@ -9,6 +9,7 @@ import styles from './Search.module.css';
 
 const typeIcon: Record<NoteType, IconName> = {
   lists: 'check_box',
+  urls: 'link',
   images: 'image',
   reminders: 'notifications',
 };

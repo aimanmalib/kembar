@@ -37,6 +37,10 @@
     "unreadable": "That file could not be added. Choose a PNG, JPEG, GIF or WebP picture up to {mb} MB.",
     "notSaved": "The picture could not be saved: this browser's storage may be full."
   },
+  "links": {
+    "inNote": "Links in this note",
+    "open": "Open in a new tab"
+  },
   "sections": {
     "pinned": "Pinned",
     "others": "Others"
@@ -198,6 +202,7 @@
     "colors": "Colors",
     "type": {
       "lists": "Lists",
+      "urls": "URLs",
       "images": "Images",
       "reminders": "Reminders"
     },

@@ -3,6 +3,7 @@
 // not used because its scroll lock injects a <style> element the site's CSP
 // (style-src 'self') blocks.
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { fitText } from './fitText.ts';
 import { flip, type Box } from './motion.ts';
 import styles from './Modal.module.css';
 
@@ -32,6 +33,8 @@ export function Modal({ label, onClose, children, className, testId, origin, dia
     // The dialog unmounts rather than closing, so focus goes back by hand (M08).
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (!el.open) el.showModal();
+    // Text fields were laid out while the dialog was hidden: fit them before its size is animated.
+    el.querySelectorAll('textarea').forEach(fitText);
     if (dialogRef) dialogRef.current = el;
     if (from.current) flip(el, from.current(), 'open');
     const onCancel = (e: Event) => {

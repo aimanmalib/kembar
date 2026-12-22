@@ -14,6 +14,7 @@ import { Icon } from '../ui/Icon.tsx';
 import { usePrefs } from '../store/usePrefs.ts';
 import { selection, useSelection } from '../store/selection.ts';
 import { NoteImages } from './NoteImages.tsx';
+import { LinkedText } from './NoteLinks.tsx';
 import { ReminderChip } from './ReminderChip.tsx';
 import { mainRows, shownIndented } from './listItems.ts';
 import styles from './NoteCard.module.css';
@@ -78,7 +79,10 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
         if (e.target === e.currentTarget) onFocus?.();
       }}
       onClick={(e) => {
-        if (fromControl(e)) return;
+        // While notes are being selected, a click on a link selects its note too.
+        const onLink = e.target instanceof Element && e.target.closest('[data-note-link]') !== null;
+        if (selecting && onLink) e.preventDefault();
+        else if (fromControl(e)) return;
         if (selecting) selection().toggle(note.id);
         else if (!inTrash) onOpen(note.id);
       }}
@@ -107,7 +111,11 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
       <NoteImages images={note.images} place="card" />
       {note.title && <h3 className={styles.title}>{note.title}</h3>}
       {note.body.kind === 'text' ? (
-        note.body.text && <p className={styles.text}>{note.body.text}</p>
+        note.body.text && (
+          <p className={styles.text}>
+            <LinkedText text={note.body.text} />
+          </p>
+        )
       ) : (
         <>
           <ul className={styles.items}>
@@ -130,7 +138,9 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
                 >
                   <Icon name={i.checked ? 'check_box' : 'check_box_outline_blank'} size={18} />
                 </button>
-                <span>{i.text}</span>
+                <span>
+                  <LinkedText text={i.text} />
+                </span>
               </li>
             ))}
           </ul>

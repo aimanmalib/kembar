@@ -1,8 +1,18 @@
 // W07 search: free text plus one type, label or colour filter, read from the
 // /search URL so a search can be reloaded or shared. Pure.
 import type { Label, Note } from '../store/model.ts';
+import { linksIn } from './links.ts';
 
-export type NoteType = 'lists' | 'images' | 'reminders';
+/** The type filters, in the order they are offered, and what each one asks of a note. */
+const hasType = {
+  lists: (n: Note) => n.body.kind === 'list',
+  urls: (n: Note) => linksIn(n.body).length > 0,
+  images: (n: Note) => !!n.images?.length,
+  reminders: (n: Note) => n.reminder !== null,
+};
+
+export type NoteType = keyof typeof hasType;
+const noteTypes = Object.keys(hasType) as NoteType[];
 
 export type Query = {
   text: string;
@@ -19,10 +29,9 @@ export const emptyQuery: Query = {
 };
 
 export function readQuery(params: URLSearchParams): Query {
-  const type = params.get('type');
   return {
     text: params.get('q') ?? '',
-    type: type === 'lists' || type === 'images' || type === 'reminders' ? type : null,
+    type: noteTypes.find((t) => t === params.get('type')) ?? null,
     label: params.get('label'),
     color: params.get('color'),
   };
@@ -55,9 +64,7 @@ export function search(notes: Note[], labels: Label[], q: Query): Note[] {
   return notes.filter(
     (n) =>
       n.trashedAt === null &&
-      (q.type !== 'lists' || n.body.kind === 'list') &&
-      (q.type !== 'images' || !!n.images?.length) &&
-      (q.type !== 'reminders' || n.reminder !== null) &&
+      (q.type === null || hasType[q.type](n)) &&
       (labelId === null || n.labelIds.includes(labelId)) &&
       (q.color === null || n.color === q.color) &&
       words.every((w) => haystack(n).includes(w)),
@@ -69,12 +76,8 @@ export type Facets = { types: NoteType[]; labels: Label[]; colors: string[] };
 /** Filter chips worth offering: only what at least one note outside Trash has. */
 export function facets(notes: Note[], labels: Label[], colorOrder: string[]): Facets {
   const live = notes.filter((n) => n.trashedAt === null);
-  const types: NoteType[] = [];
-  if (live.some((n) => n.body.kind === 'list')) types.push('lists');
-  if (live.some((n) => n.images?.length)) types.push('images');
-  if (live.some((n) => n.reminder !== null)) types.push('reminders');
   return {
-    types,
+    types: noteTypes.filter((t) => live.some(hasType[t])),
     labels: labels.filter((l) => live.some((n) => n.labelIds.includes(l.id))),
     colors: colorOrder.filter((c) => c !== 'default' && live.some((n) => n.color === c)),
   };

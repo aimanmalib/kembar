@@ -1,0 +1,51 @@
+/* The text colour is kept: it is the one colour checked against every note
+   colour in both themes, so the underline alone marks a link. */
+.inline {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.inline:focus-visible {
+  outline: 2px solid var(--k-focus);
+  border-radius: 2px;
+}
+
+.list {
+  margin: 0;
+  padding: 4px 16px 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font: var(--k-card-body-font);
+  color: var(--k-fg);
+  text-underline-offset: 2px;
+}
+
+.row > svg {
+  flex: none;
+  color: var(--k-icon);
+}
+
+.row > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: -2px;
+}
+
+/* A finger needs a taller row. */
+@media (hover: none) {
+  .row {
+    min-height: 44px;
+  }
+}

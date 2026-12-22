@@ -87,7 +87,7 @@ unpassed ([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md)).
 | M Motion and input | 25 | 10 | 3 | 3 | 100 % |
 | C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
 
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 12:50 UTC.
+Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 14:44 UTC.
 <!-- pariti:tamat -->
 
 ## Known gaps and limitations
@@ -119,7 +119,9 @@ can be labelled together
 a note or be added in the composer and the editor, up to six per note; they are
 kept in this browser only and can be found with the Images search filter, and
 Refresh reads the notes from storage again
-([ADR 0024](docs/decisions/0024-pictures-and-refresh.md)). Drawing,
+([ADR 0024](docs/decisions/0024-pictures-and-refresh.md)). Web addresses in a
+note are links and can be found with the URLs search filter; there are no link
+previews ([ADR 0029](docs/decisions/0029-links-in-notes.md)). Drawing,
 collaborators, place reminders and custom repeat rules are not built; those controls say "Not in this build" and do
 nothing. The dark theme covers every view, with twelve note colours
 checked for 4.5:1 text contrast in both themes; on a phone the editor fills

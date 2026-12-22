@@ -40,7 +40,7 @@ type Options = {
 
 const CARD = '[data-testid="note-card"]';
 const HEADER = 'header';
-const CONTROL = 'button, input, a, [role="checkbox"], [role="dialog"]';
+const CONTROL = 'button, input, a:not([data-note-link]), [role="checkbox"], [role="dialog"]';
 
 /** `items` with the item at `from` moved to `to`. */
 export function arrayMove<T>(items: T[], from: number, to: number): T[] {

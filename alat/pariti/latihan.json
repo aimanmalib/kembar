@@ -502,7 +502,8 @@
       "bukti": {
         "e2e": [
           "e2e/labels-search.spec.ts › desktop › W07: search by text and by type, label and colour chips; no-results state",
-          "e2e/labels-search.spec.ts › phone › W07: the search icon opens search with the box in the header"
+          "e2e/labels-search.spec.ts › phone › W07: the search icon opens search with the box in the header",
+          "e2e/links.spec.ts › search offers URLs once a note has an address and finds that note"
         ],
         "kita": [
           "W07-search-text-desktop.png"

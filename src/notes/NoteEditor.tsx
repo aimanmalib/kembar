@@ -14,6 +14,7 @@ import { cardBox, useClosing } from '../ui/useClosing.ts';
 import { PinButton, toggleArchive, trashNote } from './CardTools.tsx';
 import { MoreMenu } from './MoreMenu.tsx';
 import { NoteImages } from './NoteImages.tsx';
+import { EditorLinks } from './NoteLinks.tsx';
 import { ReminderPicker } from './ReminderPicker.tsx';
 import { DraftChips, UndoRedo } from './DraftParts.tsx';
 import { draftKeys } from './draftKeys.ts';
@@ -101,6 +102,7 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
         ) : (
           <ListEditor items={body.items} onChange={(items) => setBody({ kind: 'list', items })} />
         )}
+        <EditorLinks body={body} />
         <DraftChips
           labels={labels}
           labelIds={note.labelIds}
