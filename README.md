@@ -7,7 +7,9 @@ rehearsal for **Clone Hackathon** (haX.baby). It tests a full clone workflow
 (observe, build, compare, gate, deploy) before the finale target is revealed.
 
 - Live: https://kembar.sasateguh.com (opens with ten demo notes; Settings has Reset demo)
-- Rehearsal tags: `latihan-72j` and `latihan-akhir` (not cut yet)
+- Rehearsal tags: `latihan-72j` (`7e56d4d`, the state after 72 hours) and
+  `latihan-akhir` (the repairs after it, not cut yet)
+- What the 72 hours cost and taught: [docs/RETRO.md](docs/RETRO.md)
 - Round 1 deck: [docs/deck.pdf](docs/deck.pdf), generated from `deck/kandungan.json` ([ADR 0019](docs/decisions/0019-round1-deck.md))
 
 ## Quick start

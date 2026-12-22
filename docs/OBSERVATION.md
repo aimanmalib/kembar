@@ -8,7 +8,7 @@ fallback used for this rehearsal: [ADR 0009](decisions/0009-rehearsal-fallback-r
 ## Rehearsal clock
 
 T0 = **2026-12-19 20:49 UTC** (start of the first rehearsal work session). The
-72-hour mark is 2026-12-22 20:49 UTC; the `latihan-72j` tag goes on the last
+72-hour mark is 2026-12-22 20:49 UTC; the `latihan-72j` tag is on the last
 commit before it.
 
 ## Manual captures (planned set, PRD §6.1)
