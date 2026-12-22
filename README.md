@@ -87,7 +87,7 @@ unpassed ([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md)).
 | M Motion and input | 25 | 10 | 3 | 3 | 100 % |
 | C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
 
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 04:52 UTC.
+Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 05:12 UTC.
 <!-- pariti:tamat -->
 
 ## Known gaps and limitations

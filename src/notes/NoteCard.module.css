@@ -120,8 +120,9 @@
   padding-right: 28px;
 }
 
-/* Over a picture the pin needs its own ground. */
+/* Over a picture the pin needs its own ground, and to sit above it. */
 .card[data-pictured] .pin {
+  z-index: 1;
   border-radius: 50%;
   background: var(--k-bg);
 }

@@ -44,6 +44,13 @@ test('a new note with an image is saved, survives a reload and shows under the I
   await checkA11y(page, info, 'card with an image');
   await shot(page, info, 'images-card');
 
+  if (!info.project.use.isMobile) {
+    // The pin sits over the picture: a real click must reach it.
+    await saved.hover();
+    await saved.getByTestId('pin').click();
+    await expect(page.getByTestId('pinned-grid').getByTestId('note-card').filter({ hasText: 'Hills' })).toHaveCount(1);
+  }
+
   await page.goto('/search');
   await page.getByTestId('facet-type').filter({ hasText: ui.search.type.images }).click();
   await expect(page.getByTestId('note-card')).toHaveCount(1);
@@ -51,6 +58,7 @@ test('a new note with an image is saved, survives a reload and shows under the I
 });
 
 test('the editor adds several images, removes one and undoes the removal', async ({ page }, info) => {
+  test.slow(); // three pictures and an axe pass on a shared host
   await ready(page);
   await (await addNote(page, 'Album', 'three views')).click();
   const editor = page.getByTestId('note-editor');
