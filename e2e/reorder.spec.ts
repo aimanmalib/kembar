@@ -6,6 +6,7 @@ import { checkA11y, expect, expectSyncedAcrossTabs, openSecondTab, test } from '
 import layout from '../src/data/layout.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
 import { addNote, card, ready, reloadSaved, settled, shot, still } from './support/app.ts';
+import { liveDrag } from './support/drag.ts';
 
 const others = (page: Page) => page.getByTestId('others-grid').getByTestId('note-card');
 const titles = (cards: Locator) => cards.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''));
@@ -27,15 +28,15 @@ async function drag(page: Page, from: Locator, onto: Locator) {
   await page.mouse.down();
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 12 });
   await expect(from).toHaveAttribute('data-dragging', 'true');
-  await still(page);
-  await page.mouse.move(b.x + b.width / 2 + 2, b.y + b.height / 2, { steps: 2 });
+  // No wait here: the drop must hold while the other cards are still making room.
+  await page.mouse.move(b.x + b.width / 2 + 2, b.y + b.height / 2, { steps: 4 });
   await page.mouse.up();
   await expect(from).not.toHaveAttribute('data-dragging', 'true');
   await still(page);
 }
 
 test.describe('pointer', () => {
-  test.skip(({ isMobile }) => isMobile, 'mouse drag; touch keeps scrolling (ADR 0016) and phones use the keys');
+  test.skip(({ isMobile }) => isMobile, 'mouse drag; touch-hold.spec.ts covers phones (ADR 0026)');
 
   test('M09: dragging a card reorders the grid, without opening the note, and the order is kept', async ({ page }, info) => {
     test.slow(); // a reload and a second tab
@@ -56,6 +57,23 @@ test.describe('pointer', () => {
     // A click without movement still opens the note.
     await card(page, 'Order A').click();
     await expect(page.getByTestId('note-editor')).toBeVisible();
+  });
+
+  test('M09: the order changes once per slot crossed, in the grid and in the list', async ({ page }) => {
+    await threeNotes(page);
+    const mouse = { pointerType: 'mouse', holdMs: 0 } as const;
+    expect(await liveDrag(page, { fromTitle: 'Order C', ontoTitle: 'Order B', ...mouse })).toEqual([
+      ['Order C', 'Order B', 'Order A'],
+      ['Order B', 'Order C', 'Order A'],
+    ]);
+    await still(page);
+    await page.getByTestId('layout-toggle').click();
+    await expect(page.getByTestId('others-grid')).toHaveAttribute('data-mode', 'list');
+    await still(page);
+    expect(await liveDrag(page, { fromTitle: 'Order B', ontoTitle: 'Order C', ...mouse })).toEqual([
+      ['Order B', 'Order C', 'Order A'],
+      ['Order C', 'Order B', 'Order A'],
+    ]);
   });
 
   test('M09: a drag that comes back to its own card and drops there does not open the note', async ({ page }, info) => {

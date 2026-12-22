@@ -43,3 +43,19 @@ Safari's own handling, which still needs a try on a real iPhone.
   (it can in the editor).
 - A drag does not scroll the page when it reaches an edge, by mouse or touch.
 - Undo: revert this ADR's commit.
+
+## Amendment (2026-12-22): where a drag lands
+
+A review found that a touch drag often dropped back where it began. The target
+was the card under the pointer, read from cards that were still gliding to
+their new places. The neighbour that had just made room was still under the
+finger, so the next move flipped the target back. Mouse drags share the code.
+
+The target is now the slot under the pointer. Slots are the resting boxes of
+the cards when the drag begins: from `place()` in the grid, from the layout in
+the list (`slotAt` in `src/notes/masonry.ts`). They do not move during a drag,
+so the target depends only on where the pointer is. Over the card's own slot
+the drag returns to its start; between slots it keeps the last target.
+
+`e2e/support/drag.ts` moves the pointer on every frame and releases without
+waiting for the glide. The older tests waited for it, which hid the fault.

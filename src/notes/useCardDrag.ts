@@ -1,18 +1,23 @@
 // M09: drag a card to a new place with a mouse or pen. Past a small threshold
-// the card follows the pointer; the card under the pointer marks where it will
-// land, and the grid shows the other cards in that order while dragging.
+// the card follows the pointer, and the grid shows the other cards in the order
+// the drop would give. The target is the slot under the pointer, and the slots
+// are the cards' resting boxes from when the drag began: the cards on screen
+// glide while they make room, so reading them would flip the target back.
 // Dropping commits one move (one undo step); Escape cancels. The keyboard has
 // Shift+J / Shift+K (shortcuts.json).
 // Touch (ADR 0026): a finger that moves at once scrolls the page. A finger held
 // still selects the card (W11); moving it after that drags the card instead.
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import layout from '../data/layout.json';
+import { slotAt, type Slot } from './masonry.ts';
 
 export type Drag = { id: string; from: number; to: number; dx: number; dy: number };
 
-type Start = { id: string; from: number; x: number; y: number; pointer: number; touch: boolean; held: boolean };
+type Start = { id: string; from: number; x: number; y: number; pointer: number; touch: boolean; held: boolean; slots: Slot[] };
 
 type Options = {
+  /** Resting boxes of the cards, in the order of `ids`, relative to `box` (the grid element). */
+  slots: (box: HTMLElement) => Slot[];
   /** Commits a move; without it cards cannot be dragged (search, Trash). */
   onMove?: (from: number, to: number) => void;
   /** A touch hold on a card; called again for the same card when the hold turns into a drag. */
@@ -31,15 +36,15 @@ export function arrayMove<T>(items: T[], from: number, to: number): T[] {
   return next;
 }
 
-export function useCardDrag(ids: string[], { onMove, onHold }: Options) {
+export function useCardDrag(ids: string[], { slots, onMove, onHold }: Options) {
   const [drag, setDrag] = useState<Drag | null>(null);
   const start = useRef<Start | null>(null);
   const dragRef = useRef<Drag | null>(null);
   const box = useRef<HTMLElement | null>(null);
   const swallowClick = useRef(false);
   const holdTimer = useRef(0);
-  const latest = useRef({ ids, onMove, onHold });
-  latest.current = { ids, onMove, onHold };
+  const latest = useRef({ ids, slots, onMove, onHold });
+  latest.current = { ids, slots, onMove, onHold };
 
   const update = (next: Drag | null) => {
     dragRef.current = next;
@@ -70,13 +75,16 @@ export function useCardDrag(ids: string[], { onMove, onHold }: Options) {
       }
       if (!latest.current.onMove || (!d && Math.hypot(dx, dy) < layout.drag.thresholdPx)) return;
       e.preventDefault();
+      const grid = box.current;
+      if (!grid) return;
       if (!d) {
+        s.slots = latest.current.slots(grid);
         window.getSelection()?.removeAllRanges(); // text the press began to select
         if (s.held) latest.current.onHold(s.id); // a drag, so take the hold's selection back
       }
-      // Indexes are read in the order shown now, which already has the card at `to`.
-      const shown = arrayMove(latest.current.ids, s.from, d?.to ?? s.from);
-      update({ id: s.id, from: s.from, to: hovered(box.current, s.id, e, shown) ?? d?.to ?? s.from, dx, dy });
+      const at = grid.getBoundingClientRect();
+      const to = slotAt(s.slots, e.clientX - at.left, e.clientY - at.top) ?? d?.to ?? s.from;
+      update({ id: s.id, from: s.from, to, dx, dy });
     };
     const up = (e: globalThis.PointerEvent) => {
       if (start.current?.pointer === e.pointerId) end(e.type === 'pointerup');
@@ -123,7 +131,7 @@ export function useCardDrag(ids: string[], { onMove, onHold }: Options) {
     const from = id ? latest.current.ids.indexOf(id) : -1;
     if (!id || from < 0) return;
     box.current = e.currentTarget;
-    const press: Start = { id, from, x: e.clientX, y: e.clientY, pointer: e.pointerId, touch, held: false };
+    const press: Start = { id, from, x: e.clientX, y: e.clientY, pointer: e.pointerId, touch, held: false, slots: [] };
     start.current = press;
     if (!touch) return;
     holdTimer.current = window.setTimeout(() => {
@@ -147,19 +155,4 @@ export function useCardDrag(ids: string[], { onMove, onHold }: Options) {
   };
 
   return { drag, touchRef, handlers: { onPointerDown, onContextMenu, onClickCapture } };
-}
-
-/** Index (in `shown`) of the card under the pointer, other than the dragged one. */
-function hovered(box: HTMLElement | null, dragged: string, e: { clientX: number; clientY: number }, shown: string[]): number | null {
-  if (!box) return null;
-  for (const card of box.querySelectorAll<HTMLElement>(CARD)) {
-    const id = card.dataset.noteId;
-    if (!id || id === dragged) continue;
-    const r = card.getBoundingClientRect();
-    if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
-      const at = shown.indexOf(id);
-      return at < 0 ? null : at;
-    }
-  }
-  return null;
 }

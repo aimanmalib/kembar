@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Keyboar
 import layout from '../data/layout.json';
 import type { Label, Note } from '../store/model.ts';
 import { selection } from '../store/selection.ts';
-import { gridFor, place, usedWidth } from './masonry.ts';
+import { gridFor, place, usedWidth, type Slot } from './masonry.ts';
 import { NoteCard } from './NoteCard.tsx';
 import { durationMs } from '../ui/motion.ts';
 import { ARROWS, neighbour, type Arrow } from './roving.ts';
@@ -26,7 +26,12 @@ type Props = {
 
 export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, onDeleteForever, onMove }: Props) {
   const ids = given.map((n) => n.id);
-  const { drag, touchRef, handlers } = useCardDrag(ids, { onMove, onHold: (id) => selection().toggle(id) });
+  const slots = useRef<(el: HTMLElement) => Slot[]>(() => []);
+  const { drag, touchRef, handlers } = useCardDrag(ids, {
+    slots: (el) => slots.current(el),
+    onMove,
+    onHold: (id) => selection().toggle(id),
+  });
   // While dragging, the other cards show the order the drop would give.
   const notes = drag ? arrayMove(given, drag.from, drag.to) : given;
   const box = useRef<HTMLDivElement>(null);
@@ -112,6 +117,21 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, 
         grid,
       ).at[drag.from]
     : undefined;
+  const offset = Math.max(0, (width - usedWidth(grid, notes.length)) / 2);
+  // M09: read once as a drag begins. In the grid these come from place(), not
+  // from the cards, which may still be gliding from the last drop.
+  slots.current = (el) =>
+    given.map((n, i) => {
+      const c = cards.current.get(n.id);
+      if (mode === 'list')
+        return {
+          left: (c?.offsetLeft ?? 0) - el.offsetLeft,
+          top: (c?.offsetTop ?? 0) - el.offsetTop,
+          width: c?.offsetWidth ?? 0,
+          height: c?.offsetHeight ?? 0,
+        };
+      return { left: offset + (at[i]?.x ?? 0), top: at[i]?.y ?? 0, width: grid.cardWidth, height: heights[n.id] ?? 0 };
+    });
 
   useEffect(() => {
     if (!measured) return;
@@ -166,7 +186,6 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, 
     );
   }
 
-  const offset = Math.max(0, (width - usedWidth(grid, notes.length)) / 2);
   return (
     <div
       ref={gridRef}

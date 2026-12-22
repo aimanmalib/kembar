@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gridFor, place, usedWidth, type GridSettings } from '../src/notes/masonry.ts';
+import { gridFor, place, slotAt, usedWidth, type GridSettings } from '../src/notes/masonry.ts';
 
 // Frozen settings: the shipped values live in src/data/layout.json and may change.
 const s: GridSettings = { card: { width: 240, gutter: 16 }, compact: { columns: 2, gutter: 8 } };
@@ -43,5 +43,27 @@ describe('place', () => {
   it('centres only the columns in use', () => {
     expect(usedWidth(grid, 2)).toBe(210);
     expect(usedWidth(grid, 7)).toBe(320);
+  });
+});
+
+describe('slotAt', () => {
+  // A short card, a tall neighbour and one below the first, 8 px apart.
+  const slots = [
+    { left: 0, top: 0, width: 100, height: 50 },
+    { left: 108, top: 0, width: 100, height: 200 },
+    { left: 0, top: 58, width: 100, height: 50 },
+  ];
+
+  it('finds the slot that holds the point, edges included', () => {
+    expect(slotAt(slots, 50, 25)).toBe(0);
+    expect(slotAt(slots, 208, 200)).toBe(1);
+    expect(slotAt(slots, 50, 58)).toBe(2);
+  });
+
+  it('finds nothing between slots or outside them', () => {
+    expect(slotAt(slots, 104, 25)).toBeNull();
+    expect(slotAt(slots, 50, 54)).toBeNull();
+    expect(slotAt(slots, 50, 150)).toBeNull();
+    expect(slotAt([], 0, 0)).toBeNull();
   });
 });

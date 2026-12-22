@@ -7,6 +7,7 @@ import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import layout from '../src/data/layout.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
 import { addNote, card, ready, shot, still } from './support/app.ts';
+import { liveDrag } from './support/drag.ts';
 
 test.use({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
 
@@ -154,13 +155,30 @@ test('M09 touch: hold and move drags the note to a new place and leaves nothing 
   for (let i = 1; i <= 10; i++) await f.move({ x: from.x + ((to.x - from.x) * i) / 10, y: from.y + ((to.y - from.y) * i) / 10 });
   await expect(c).toHaveAttribute('data-dragging', 'true');
   await expect(page.getByTestId('selection-bar')).toHaveCount(0);
-  await still(page); // the other cards have made room; the finger is never perfectly still
-  await f.move({ x: to.x + 2, y: to.y });
+  // More moves while the other cards are still making room: a finger is never perfectly still.
+  for (let i = 0; i < 6; i++) await f.move({ x: to.x + (i % 2 ? 2 : -2), y: to.y });
   await f.up();
   await still(page);
   expect(await order()).toEqual(['Touch B', 'Touch A', 'Touch C']);
   expect(await page.evaluate(() => window.scrollY)).toBe(scroll);
   await expect(page.getByTestId('note-editor')).toHaveCount(0);
+});
+
+test('M09 touch: the order changes once and stays, while the cards are still gliding', async ({ page }) => {
+  await ready(page);
+  await addNote(page, 'Live A');
+  await addNote(page, 'Live B', 'A much taller neighbour.\nTwo\nThree\nFour\nFive\nSix');
+  await addNote(page, 'Live C');
+  await still(page);
+  const seen = await liveDrag(page, { fromTitle: 'Live C', ontoTitle: 'Live B', pointerType: 'touch', holdMs: HOLD });
+  expect(seen).toEqual([
+    ['Live C', 'Live B', 'Live A'],
+    ['Live B', 'Live C', 'Live A'],
+  ]);
+  await still(page);
+  const back = await liveDrag(page, { fromTitle: 'Live B', ontoTitle: 'Live C', pointerType: 'touch', holdMs: HOLD });
+  expect(back.at(-1)).toEqual(['Live C', 'Live B', 'Live A']);
+  expect(back).toHaveLength(2);
 });
 
 test('W11 touch: a finger that moves at once scrolls and selects nothing', async ({ page }, info) => {

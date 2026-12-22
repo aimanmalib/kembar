@@ -57,6 +57,8 @@ model; they stay marked "Not in this build" in the shortcut help (K19).
 ## Consequences
 
 - `Note` has a required `order`; fixtures and the seed set it.
+- Since 2026-12-22 the drop place is a fixed slot, not the card under the
+  pointer ([ADR 0026](0026-touch-hold.md), amendment).
 - Undo: sort by `createdAt` again in `views.ts` and drop the drag and move
   handlers, but keep `DB_VERSION` at 3: IndexedDB does not downgrade, so code
   that asks for v2 would put browsers that already opened v3 in memory mode.

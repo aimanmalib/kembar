@@ -31,6 +31,15 @@ export function place(heights: number[], grid: Grid): { at: Placement[]; height:
   return { at, height };
 }
 
+/** A card's resting box, relative to the element that holds the cards. */
+export type Slot = { left: number; top: number; width: number; height: number };
+
+/** Index of the slot that holds the point, or null between slots. */
+export function slotAt(slots: Slot[], x: number, y: number): number | null {
+  const i = slots.findIndex((s) => x >= s.left && x <= s.left + s.width && y >= s.top && y <= s.top + s.height);
+  return i < 0 ? null : i;
+}
+
 /** Width the grid actually occupies, so it can be centred. */
 export function usedWidth(grid: Grid, count: number): number {
   const cols = Math.min(grid.columns, Math.max(count, 1));
