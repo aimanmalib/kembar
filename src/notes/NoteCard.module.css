@@ -50,6 +50,11 @@
   padding-left: var(--k-list-indent);
 }
 
+.item[data-checked='true'] > span {
+  color: var(--k-muted);
+  text-decoration: line-through;
+}
+
 .item > svg {
   flex: none;
   color: var(--k-icon);

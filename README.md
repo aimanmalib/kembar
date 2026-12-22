@@ -28,7 +28,7 @@ production build, and fails if no tests ran.
 
 ## AI disclosure
 
-Built with Claude Code running Claude Opus 5.5. Full list and how it is used:
+Built with Claude Code running Claude Opus 5.5 and Opus 5.6. Full list and how it is used:
 [AI_USAGE.md](AI_USAGE.md).
 
 ## Clean-room method
@@ -85,7 +85,7 @@ unpassed ([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md)).
 | M Motion and input | 25 | 10 | 3 | 3 | 100 % |
 | C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
 
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-21 15:53 UTC.
+Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 00:55 UTC.
 <!-- pariti:tamat -->
 
 ## Known gaps and limitations
@@ -119,14 +119,17 @@ dragged into a new order with a mouse (not by touch) or moved with Shift+J /
 Shift+K; the order is stored and syncs. In a checklist, n / p and Shift+N /
 Shift+P step through and move items
 ([ADR 0016](docs/decisions/0016-note-order.md)); Ctrl+] / Ctrl+[ indent an
-item one level, never the first, but dragging right to indent and the list
-settings are not built ([ADR 0020](docs/decisions/0020-list-indent-more-help-pages.md)). All sizes and colours are
+item one level, never the first, and dragging
+an item's handle right or left does the same with a mouse
+([ADR 0020](docs/decisions/0020-list-indent-more-help-pages.md)). The Settings
+window chooses where new and ticked list items go
+([ADR 0021](docs/decisions/0021-list-settings-drag-indent.md)). All sizes and colours are
 estimates, not measurements, and the proprietary typeface is replaced by
 Roboto/Arial from the visitor's system
 ([ADR 0010](docs/decisions/0010-layout-frame-estimated-tokens.md)).
 
 The rehearsal started (T0 2026-12-19 20:49 UTC) without the planned manual
-captures: references are nine public help pages, text only
+captures: references are ten public help pages, text only
 ([ADR 0009](docs/decisions/0009-rehearsal-fallback-references.md)). Visual
 and most motion items have no reference yet, so the parity score covers
 documented behaviour and code quality only.

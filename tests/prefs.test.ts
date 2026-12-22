@@ -4,7 +4,13 @@ import { defaultPrefs, parsePrefs } from '../src/store/prefs.ts';
 
 describe('prefs (W13)', () => {
   it('reads stored layout and theme and falls back on anything else', () => {
-    expect(parsePrefs('{"layout":"list","theme":"dark"}')).toEqual({ layout: 'list', theme: 'dark' });
+    expect(parsePrefs('{"layout":"list","theme":"dark"}')).toEqual({ ...defaultPrefs, layout: 'list', theme: 'dark' });
+    expect(parsePrefs('{"newItemsBottom":false,"checkedItemsBottom":false}')).toEqual({
+      ...defaultPrefs,
+      newItemsBottom: false,
+      checkedItemsBottom: false,
+    });
+    expect(parsePrefs('{"newItemsBottom":"no"}')).toEqual(defaultPrefs);
     expect(parsePrefs('{"layout":"tiles","theme":7}')).toEqual(defaultPrefs);
     expect(parsePrefs('not json')).toEqual(defaultPrefs);
     expect(parsePrefs(null)).toEqual(defaultPrefs);

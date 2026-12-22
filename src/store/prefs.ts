@@ -1,10 +1,17 @@
-// W13: layout and theme persist per browser. localStorage is synchronous, so
+// W13: layout and theme persist per browser; so do the two list settings (H10). localStorage is synchronous, so
 // the first paint already uses the stored layout and theme (no flash).
 import rules from '../data/rules.json';
 
-export type Prefs = { layout: 'grid' | 'list'; theme: 'light' | 'dark' };
+export type Prefs = {
+  layout: 'grid' | 'list';
+  theme: 'light' | 'dark';
+  /** "Add new items to the bottom"; off = to the top. */
+  newItemsBottom: boolean;
+  /** "Move checked items to bottom"; off = ticked items stay where they are. */
+  checkedItemsBottom: boolean;
+};
 
-export const defaultPrefs: Prefs = { layout: 'grid', theme: 'light' };
+export const defaultPrefs: Prefs = { layout: 'grid', theme: 'light', newItemsBottom: true, checkedItemsBottom: true };
 
 export function parsePrefs(raw: string | null): Prefs {
   try {
@@ -12,6 +19,8 @@ export function parsePrefs(raw: string | null): Prefs {
     return {
       layout: p.layout === 'list' ? 'list' : 'grid',
       theme: p.theme === 'dark' ? 'dark' : 'light',
+      newItemsBottom: p.newItemsBottom !== false,
+      checkedItemsBottom: p.checkedItemsBottom !== false,
     };
   } catch {
     return { ...defaultPrefs };

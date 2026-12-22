@@ -1,12 +1,12 @@
 {
   "versi": 1,
-  "dijana": "2026-12-21T15:53:22.300Z",
+  "dijana": "2026-12-22T00:55:59.953Z",
   "C01": 0,
   "C02": 0,
   "e2e": {
     "projects": {
       "chromium-1440": {
-        "passed": 64,
+        "passed": 66,
         "failed": 0,
         "flaky": 0,
         "skipped": 6
@@ -15,34 +15,34 @@
         "passed": 28,
         "failed": 0,
         "flaky": 0,
-        "skipped": 42
+        "skipped": 44
       }
     },
-    "passed": 92,
-    "total": 140,
+    "passed": 94,
+    "total": 144,
     "expectedFailures": 2,
     "console": {
       "errors": 0,
       "warnings": 0,
-      "testsChecked": 138
+      "testsChecked": 142
     },
     "axe": {
       "serious": 0,
       "critical": 0,
-      "views": 29
+      "views": 31
     }
   },
-  "e2eSource": "test-results/e2e.json",
+  "e2eSource": "test-results/jauh/chromium.json,test-results/jauh/webkit.json",
   "komit": {
-    "count": 38,
+    "count": 39,
     "shallow": false,
     "first": {
       "sha": "aa9cb1487345e7d1f3c8415e85f7576670558f3c",
       "date": "2026-12-02T19:01:56+00:00"
     },
     "last": {
-      "sha": "f0239cd3ac30841dce22b9c5269f1600f4239c50",
-      "date": "2026-12-21T10:13:52+00:00"
+      "sha": "c50685349e5b5fa573f048bdf9839bcec73a789d",
+      "date": "2026-12-21T15:53:42+00:00"
     }
   }
 }

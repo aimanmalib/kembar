@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { indentItem, insertAfter, moveItem, reorder, shownIndented } from '../src/notes/listItems.ts';
+import { addItem, dropItem, indentItem, insertAfter, moveItem, reorder, shownIndented } from '../src/notes/listItems.ts';
 import type { ListItem } from '../src/store/model.ts';
 
 const item = (id: string, checked = false): ListItem => ({ id, text: id, checked });
@@ -20,10 +20,14 @@ describe('checklist edits (W02)', () => {
     expect(reorder(list, 'a', 'a', 'after')).toBe(list);
   });
 
-  it('inserts after an item, or after the last unchecked item', () => {
+  it('inserts after an item; the adder row goes below the last main row, or above the first (H08, H10)', () => {
     expect(ids(insertAfter(list, 'a', item('n')))).toEqual(['a', 'n', 'b', 'x', 'c']);
-    expect(ids(insertAfter(list, null, item('n')))).toEqual(['a', 'b', 'x', 'c', 'n']);
-    expect(ids(insertAfter([item('x', true)], null, item('n')))).toEqual(['n', 'x']);
+    expect(ids(addItem(list, item('n')))).toEqual(['a', 'b', 'x', 'c', 'n']);
+    expect(ids(addItem([item('x', true)], item('n')))).toEqual(['n', 'x']);
+    expect(ids(addItem(list, item('n'), false))).toEqual(['n', 'a', 'b', 'x', 'c']);
+    // Checked items left in place: the bottom is below a ticked last row too.
+    expect(ids(addItem([item('a'), item('x', true)], item('n'), true, false))).toEqual(['a', 'x', 'n']);
+    expect(ids(addItem([item('a'), item('x', true)], item('n'), true, true))).toEqual(['a', 'n', 'x']);
   });
 
   it('indents one level, never the first unchecked item, and dedents back to the old shape (H08)', () => {
@@ -42,5 +46,27 @@ describe('checklist edits (W02)', () => {
     expect(b.indented).toBe(true);
     expect(shownIndented(moved, b)).toBe(false);
     expect(shownIndented(indentItem(list, 'c', true), { ...item('c'), indented: true })).toBe(true);
+  });
+  it('a drop to the right indents and to the left brings back; a short sideways drift does neither (H08)', () => {
+    const drop = (from: ListItem[], id: string, target: string, dx: number) =>
+      dropItem(from, id, { target, where: 'after', dx, step: 24 });
+    const right = drop(list, 'b', 'b', 24);
+    expect(right.find((i) => i.id === 'b')?.indented).toBe(true);
+    expect(drop(list, 'b', 'b', 23)).toBe(list);
+    expect(drop(right, 'b', 'b', -24).find((i) => i.id === 'b')).toEqual(item('b'));
+    const both = drop(list, 'a', 'b', 40);
+    expect(ids(both)).toEqual(['b', 'a', 'x', 'c']);
+    expect(both.find((i) => i.id === 'a')?.indented).toBe(true);
+    // The first item cannot be indented, and that is judged where it lands.
+    expect(dropItem(list, 'b', { target: 'a', where: 'before', dx: 40, step: 24 }).some((i) => i.indented)).toBe(false);
+  });
+
+  it('with checked items left in place, they move, indent and count as rows (H10)', () => {
+    expect(ids(moveItem(list, 'x', -1, false))).toEqual(['a', 'x', 'b', 'c']);
+    expect(ids(moveItem(list, 'c', -1, false))).toEqual(['a', 'b', 'c', 'x']);
+    const x = indentItem(list, 'x', true, false).find((i) => i.id === 'x')!;
+    expect(x.indented).toBe(true);
+    expect(shownIndented(list, x, false)).toBe(true);
+    expect(shownIndented(list, x, true)).toBe(false);
   });
 });

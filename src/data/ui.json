@@ -80,7 +80,14 @@
   "settings": {
     "darkOn": "Enable dark theme",
     "darkOff": "Disable dark theme",
-    "shortcuts": "Keyboard shortcuts"
+    "shortcuts": "Keyboard shortcuts",
+    "open": "Settings",
+    "title": "Settings",
+    "lists": "Notes and Lists",
+    "newItemsBottom": "Add new items to the bottom",
+    "checkedItemsBottom": "Move checked items to bottom",
+    "cancel": "Cancel",
+    "save": "Save"
   },
   "card": {
     "pin": "Pin note",

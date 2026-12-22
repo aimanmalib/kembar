@@ -10,9 +10,10 @@ import { NoteTools, PinButton } from './CardTools.tsx';
 import ui from '../data/ui.json';
 import type { Label, Note } from '../store/model.ts';
 import { Icon } from '../ui/Icon.tsx';
+import { usePrefs } from '../store/usePrefs.ts';
 import { selection, useSelection } from '../store/selection.ts';
 import { ReminderChip } from './ReminderChip.tsx';
-import { shownIndented } from './listItems.ts';
+import { mainRows, shownIndented } from './listItems.ts';
 import styles from './NoteCard.module.css';
 
 type Props = {
@@ -46,8 +47,10 @@ function tick(note: Note, itemId: string) {
 export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, dragging, onOpen, onDeleteForever }: Props) {
   const inTrash = note.trashedAt !== null;
   const onNote = note.labelIds.map((id) => labels.find((l) => l.id === id)).filter((l): l is Label => l !== undefined);
+  const { checkedItemsBottom: split } = usePrefs();
   const listItems = note.body.kind === 'list' ? note.body.items : [];
-  const checked = note.body.kind === 'list' ? note.body.items.filter((i) => i.checked).length : 0;
+  // With "Move checked items to bottom" off, ticked items show in place and there is no count line.
+  const checked = split ? listItems.filter((i) => i.checked).length : 0;
   const selected = useSelection((s) => s.ids.includes(note.id));
   const selecting = useSelection((s) => s.ids.length > 0);
   return (
@@ -103,29 +106,28 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
       ) : (
         <>
           <ul className={styles.items}>
-            {note.body.items
-              .filter((i) => !i.checked)
-              .map((i) => (
-                <li
-                  key={i.id}
-                  className={styles.item}
-                  data-indent={shownIndented(listItems, i) || undefined}
-                  aria-level={shownIndented(listItems, i) ? 2 : undefined}
+            {mainRows(listItems, split).map((i) => (
+              <li
+                key={i.id}
+                className={styles.item}
+                data-checked={i.checked}
+                data-indent={shownIndented(listItems, i, split) || undefined}
+                aria-level={shownIndented(listItems, i, split) ? 2 : undefined}
+              >
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={i.checked}
+                  aria-label={`${i.checked ? ui.card.untick : ui.card.tick}: ${i.text}`}
+                  className={styles.tick}
+                  disabled={inTrash}
+                  onClick={() => tick(note, i.id)}
                 >
-                  <button
-                    type="button"
-                    role="checkbox"
-                    aria-checked={false}
-                    aria-label={`${ui.card.tick}: ${i.text}`}
-                    className={styles.tick}
-                    disabled={inTrash}
-                    onClick={() => tick(note, i.id)}
-                  >
-                    <Icon name="check_box_outline_blank" size={18} />
-                  </button>
-                  <span>{i.text}</span>
-                </li>
-              ))}
+                  <Icon name={i.checked ? 'check_box' : 'check_box_outline_blank'} size={18} />
+                </button>
+                <span>{i.text}</span>
+              </li>
+            ))}
           </ul>
           {checked > 0 && <p className={styles.checked}>{checkedLine(checked)}</p>}
         </>

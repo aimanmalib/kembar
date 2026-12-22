@@ -3,6 +3,7 @@
 // back after a reload, so it proves the IndexedDB write too.
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import ui from '../src/data/ui.json' with { type: 'json' };
+import rules from '../src/data/rules.json' with { type: 'json' };
 import type { Locator } from '@playwright/test';
 import { addNote, card, noteCount, putRawNote, rawNote, ready, reloadSaved, settled, shot } from './support/app.ts';
 
@@ -108,6 +109,104 @@ test('W02: Ctrl+] indents a list item one level (never the first), Ctrl+[ brings
   await expect(items).toHaveText(['Flights', 'Seats', 'Meals', 'Hotel']);
   await expect.poll(() => items.evaluateAll((els) => els.map((e) => e.hasAttribute('data-indent')))).toEqual([false, true, false, false]);
   await checkA11y(page, info, 'indented list card');
+});
+
+test('W02: dragging the handle right indents an item, left brings it back, and one Undo reverts the drop', async ({ page }) => {
+  await ready(page);
+  await putRawNote(
+    page,
+    rawNote('drag-indent', {
+      title: 'Drag indent',
+      body: { kind: 'list', items: ['Tent', 'Poles', 'Pegs'].map((text) => ({ id: text, text, checked: false })) },
+    }),
+  );
+  await reloadSaved(page);
+  await card(page, 'Drag indent').click();
+  const editor = page.getByTestId('note-editor');
+  await settled(page);
+  const rows = editor.getByTestId('list-item');
+  const indented = () => rows.evaluateAll((els) => els.map((e) => e.hasAttribute('data-indent')));
+  /** Drags a row's handle sideways by dx, staying on its own row; `during` runs before the drop. */
+  const pull = async (n: number, dx: number, during?: () => Promise<void>) => {
+    await rows.nth(n).hover();
+    const box = (await rows.nth(n).getByTestId('drag-handle').boundingBox())!;
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx / 2, y, { steps: 3 });
+    await page.mouse.move(x + dx, y, { steps: 3 });
+    await during?.();
+    await page.mouse.up();
+  };
+  await pull(1, 30, () => expect.poll(indented).toEqual([false, true, false]));
+  await expect.poll(indented).toEqual([false, true, false]);
+  await values(rows).toEqual(['Tent', 'Poles', 'Pegs']);
+  await pull(0, 30);
+  await pull(2, 10);
+  await expect.poll(indented).toEqual([false, true, false]);
+  // Edits closer than this join one undo step, so the next drop gets its own.
+  await page.waitForTimeout(rules.editorHistoryMs);
+  await pull(1, -30);
+  await expect.poll(indented).toEqual([false, false, false]);
+  await editor.getByRole('button', { name: ui.editor.undo }).click();
+  await expect.poll(indented).toEqual([false, true, false]);
+  await page.getByTestId('editor-close').click();
+  await reloadSaved(page);
+  await expect(card(page, 'Drag indent').locator('li').nth(1)).toHaveAttribute('data-indent', 'true');
+});
+
+test('W02: list settings put new items on top and leave ticked items in place, only after Save', async ({ page }, info) => {
+  await ready(page);
+  await putRawNote(
+    page,
+    rawNote('list-settings', {
+      title: 'List settings',
+      body: { kind: 'list', items: ['One', 'Two', 'Three'].map((text) => ({ id: text, text, checked: text === 'Two' })) },
+    }),
+  );
+  await reloadSaved(page);
+  const note = card(page, 'List settings');
+  await expect(note.locator('li')).toHaveText(['One', 'Three']);
+  const dialog = page.getByTestId('settings-dialog');
+  const openSettings = async () => {
+    await page.getByTestId('settings-trigger').click();
+    await page.getByTestId('settings-open').click();
+    await expect(dialog).toBeVisible();
+  };
+  const newBottom = dialog.getByRole('checkbox', { name: ui.settings.newItemsBottom });
+  const checkedBottom = dialog.getByRole('checkbox', { name: ui.settings.checkedItemsBottom });
+
+  await openSettings();
+  await checkedBottom.uncheck();
+  await page.getByTestId('settings-cancel').click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByTestId('settings-trigger')).toBeFocused();
+  await expect(note.locator('li')).toHaveText(['One', 'Three']);
+
+  await openSettings();
+  await expect(checkedBottom).toBeChecked();
+  await newBottom.uncheck();
+  await checkedBottom.uncheck();
+  await checkA11y(page, info, 'settings dialog');
+  await shot(page, info, 'W02-settings');
+  await page.getByTestId('settings-save').click();
+  await expect(note.locator('li')).toHaveText(['One', 'Two', 'Three']);
+  await expect(note.getByRole('checkbox', { name: `${ui.card.untick}: Two` })).toBeChecked();
+  await expect(note).not.toContainText(ui.checkedItems.one);
+
+  await reloadSaved(page);
+  await note.click();
+  const editor = page.getByTestId('note-editor');
+  await settled(page);
+  const rows = editor.getByTestId('list-item');
+  await values(rows).toEqual(['One', 'Two', 'Three']);
+  await expect(editor.getByTestId('checked-heading')).toHaveCount(0);
+  await editor.getByTestId('list-add').click();
+  await page.keyboard.type('Zero');
+  await values(rows).toEqual(['Zero', 'One', 'Two', 'Three']);
+  await checkA11y(page, info, 'editor with ticked items in place');
+  await page.getByTestId('editor-close').click();
+  await expect(note.locator('li')).toHaveText(['Zero', 'One', 'Two', 'Three']);
 });
 
 test('W03: the editor opens from a card, saves edits on close and updates "Edited"', async ({ page }, info) => {

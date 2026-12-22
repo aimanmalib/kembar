@@ -18,6 +18,7 @@
   ],
   "glideWindowMs": 300,
   "drag": {
-    "thresholdPx": 6
+    "thresholdPx": 6,
+    "indentPx": 16
   }
 }

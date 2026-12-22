@@ -6,6 +6,7 @@ updated when a new tool or model is used; it is not a template.
 | Tool | Model | Used for |
 |---|---|---|
 | Claude Code (Anthropic CLI agent) | Claude Opus 5.5 (`claude-opus-5-5`) | Planning, scaffolding, writing code, tests, docs and commits, run as an autopilot agent on the owner's server |
+| Claude Code (Anthropic CLI agent) | Claude Opus 5.6 (`claude-opus-5-6`) | Same work, from 2026-12-22 on |
 
 How it is used:
 

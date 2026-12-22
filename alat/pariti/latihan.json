@@ -383,15 +383,19 @@
       "bukti": {
         "e2e": [
           "e2e/workflows.spec.ts › W02: a checklist adds, reorders by keyboard and drag, ticks into a checked section, and saves",
-          "e2e/workflows.spec.ts › W02: Ctrl+] indents a list item one level (never the first), Ctrl+[ brings it back, and the card keeps it"
+          "e2e/workflows.spec.ts › W02: Ctrl+] indents a list item one level (never the first), Ctrl+[ brings it back, and the card keeps it",
+          "e2e/workflows.spec.ts › W02: dragging the handle right indents an item, left brings it back, and one Undo reverts the drop",
+          "e2e/workflows.spec.ts › W02: list settings put new items on top and leave ticked items in place, only after Save"
         ],
         "kita": [
           "W02-list-composer-desktop.png",
-          "W02-indent-desktop.png"
+          "W02-indent-desktop.png",
+          "W02-settings-desktop.png"
         ],
         "rujukan": [
           "H07",
-          "H08"
+          "H08",
+          "H10"
         ]
       }
     },
