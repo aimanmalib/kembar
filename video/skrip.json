@@ -1,0 +1,46 @@
+{
+ "_nota": "Narration, one line per scene. sari = burnt-in caption, baca = how it is read aloud when that differs. Claims come from laporan/ and the e2e specs.",
+ "baris": [
+  {
+   "id": "open",
+   "sari": "Kembar is a clean-room rebuild of Google Keep, made as a rehearsal for Clone Hackathon."
+  },
+  {
+   "id": "create",
+   "sari": "Take a note. Turn it into a checklist, tick items off, and drag a handle sideways to indent."
+  },
+  {
+   "id": "organise",
+   "sari": "Pin a note, give it a colour, and the grid rearranges around it."
+  },
+  {
+   "id": "undo",
+   "sari": "Select several, archive them together, and one undo brings them all back."
+  },
+  {
+   "id": "search",
+   "sari": "Search by word, type, label or colour."
+  },
+  {
+   "id": "keys",
+   "sari": "Shortcuts follow the official help page, so your hands can stay on the keyboard."
+  },
+  {
+   "id": "keep",
+   "sari": "Switch to dark, reload the page, and every note is still there."
+  },
+  {
+   "id": "phone",
+   "sari": "On a phone, the drawer slides in, and the editor fills the screen."
+  },
+  {
+   "id": "proof",
+   "sari": "The full test run passes in Chromium and WebKit, with zero console errors.",
+   "baca": "The full test run passes in Chromium and Web Kit, with zero console errors."
+  },
+  {
+   "id": "end",
+   "sari": "Kembar. Built from scratch, for Clone Hackathon."
+  }
+ ]
+}

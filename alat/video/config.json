@@ -1,19 +1,136 @@
 {
-  "outDir": "laporan/video",
-  "durationMin": 55,
-  "durationMax": 60,
-  "phases": {
-    "desktop": { "engine": "chromium", "viewport": { "width": 1920, "height": 1080 }, "deviceScaleFactor": 1 },
-    "mobile": { "engine": "webkit", "device": "iPhone 13", "viewport": { "width": 390, "height": 844 } }
+ "outDir": "laporan/video",
+ "durationMin": 55,
+ "durationMax": 60,
+ "voiceDelay": 0.4,
+ "maxDrift": 0.1,
+ "noteColours": ["yellow", "green", "blue", "purple"],
+ "act": {"typeMs": 45, "moveSteps": 18, "dropMs": 250, "touchColour": "#5f6368"},
+ "phases": {
+  "desktop": {"engine": "webkit", "viewport": {"width": 1280, "height": 720}, "deviceScaleFactor": 1.5, "size": {"width": 1920, "height": 1080}},
+  "mobile": {"engine": "webkit", "device": "iPhone 13", "viewport": {"width": 390, "height": 844}, "size": {"width": 780, "height": 1688}},
+  "card": {"engine": "none", "viewport": {"width": 1920, "height": 1080}}
+ },
+ "scenes": [
+  {
+   "id": "open", "phase": "desktop", "path": "/", "seconds": 6.5,
+   "sari": "Kembar is a clean-room rebuild of Google Keep, made as a rehearsal for Clone Hackathon.",
+   "steps": [
+    {"jeda": 1800},
+    {"arah": "[data-testid=\"note-card\"] >> text=\"Trip to Penang\""},
+    {"jeda": 700},
+    {"arah": "[data-testid=\"note-card\"] >> text=\"Groceries\""}
+   ]
   },
-  "scenes": [
-    { "id": "buka", "phase": "desktop", "path": "/", "seconds": 6, "sari": "Kembar: a clean-room study of a notes app.", "steps": [] },
-    { "id": "grid", "phase": "desktop", "path": "/", "seconds": 8, "sari": "Pinned and other notes in a responsive masonry grid.", "steps": [] },
-    { "id": "cipta", "phase": "desktop", "path": "/", "seconds": 9, "sari": "Take a note, add a checklist, pick a colour.", "steps": [] },
-    { "id": "susun", "phase": "desktop", "path": "/", "seconds": 8, "sari": "Labels, search, archive and trash, with undo.", "steps": [] },
-    { "id": "papan", "phase": "desktop", "path": "/", "seconds": 7, "sari": "Every action works from the keyboard.", "steps": [] },
-    { "id": "telefon", "phase": "mobile", "path": "/", "seconds": 9, "sari": "The same notes at 390 pixels, two columns.", "steps": [] },
-    { "id": "simpan", "phase": "mobile", "path": "/", "seconds": 6, "sari": "Saved in the browser, synced across tabs.", "steps": [] },
-    { "id": "tutup", "phase": "mobile", "path": "/", "seconds": 5, "sari": "Kembar. Clone Hackathon rehearsal.", "steps": [] }
-  ]
+  {
+   "id": "create", "phase": "desktop", "path": "/", "seconds": 8.5,
+   "sari": "Take a note. Turn it into a checklist, tick items off, and drag a handle sideways to indent.",
+   "steps": [
+    {"klik": "[data-testid=\"composer-new-list\"]"},
+    {"klik": "[data-testid=\"composer\"] input[aria-label=\"Title\"]"},
+    {"taip": "Night market"},
+    {"klik": "[data-testid=\"list-add\"]"},
+    {"taip": "Satay"},
+    {"tekan": "Enter"},
+    {"taip": "Peanut sauce"},
+    {"tekan": "Enter"},
+    {"taip": "Cash"},
+    {"klik": "[data-testid=\"list-item\"]:nth-child(3) [role=checkbox]"},
+    {"jeda": 400},
+    {"arah": "[data-testid=\"list-item\"]:nth-child(2)"},
+    {"seret": "[data-testid=\"list-item\"]:nth-child(2) [data-testid=\"drag-handle\"]", "dx": 36}
+   ]
+  },
+  {
+   "id": "organise", "phase": "desktop", "path": "/", "seconds": 6,
+   "sari": "Pin a note, give it a colour, and the grid rearranges around it.",
+   "steps": [
+    {"klik": "[data-testid=\"composer-close\"]"},
+    {"jeda": 600},
+    {"arah": "[data-testid=\"note-card\"] >> text=\"Night market\""},
+    {"klik": "[data-testid=\"note-card\"]:has-text(\"Night market\") [data-testid=\"pin\"]"},
+    {"jeda": 700},
+    {"arah": "[data-testid=\"note-card\"] >> text=\"Night market\""},
+    {"klik": "[data-testid=\"note-card\"]:has-text(\"Night market\") [data-testid=\"color-trigger\"]"},
+    {"klik": "[data-testid=\"color-panel\"] [aria-label=\"Teal\"]"},
+    {"jeda": 300},
+    {"tekan": "Escape"}
+   ]
+  },
+  {
+   "id": "undo", "phase": "desktop", "path": "/", "seconds": 6.5,
+   "sari": "Select several, archive them together, and one undo brings them all back.",
+   "steps": [
+    {"arah": "[data-testid=\"note-card\"] >> text=\"Wi-Fi\""},
+    {"klik": "[data-testid=\"note-card\"]:has-text(\"Wi-Fi\") [data-testid=\"select\"]"},
+    {"klik": "[data-testid=\"note-card\"] >> text=\"Ideas\""},
+    {"klik": "[data-testid=\"note-card\"] >> text=\"Quotes\""},
+    {"klik": "[data-testid=\"selection-archive\"]"},
+    {"jeda": 2700},
+    {"klik": "[data-testid=\"toast-undo\"]"}
+   ]
+  },
+  {
+   "id": "search", "phase": "desktop", "path": "/", "seconds": 5.5,
+   "sari": "Search by word, type, label or colour.",
+   "steps": [
+    {"klik": "[data-testid=\"search-input\"]"},
+    {"jeda": 700},
+    {"klik": "[data-testid=\"facet-type\"]"},
+    {"jeda": 700},
+    {"klik": "[data-testid=\"search-input\"]"},
+    {"taip": "milk"}
+   ]
+  },
+  {
+   "id": "keys", "phase": "desktop", "path": "/", "seconds": 6,
+   "sari": "Shortcuts follow the official help page, so your hands can stay on the keyboard.",
+   "steps": [
+    {"klik": "[data-testid=\"search-close\"]"},
+    {"jeda": 200},
+    {"tekan": "j"},
+    {"jeda": 250},
+    {"tekan": "j"},
+    {"jeda": 250},
+    {"tekan": "Enter"},
+    {"jeda": 900},
+    {"tekan": "Escape"},
+    {"jeda": 500},
+    {"tekan": "?"}
+   ]
+  },
+  {
+   "id": "keep", "phase": "desktop", "path": "/", "seconds": 5.5,
+   "sari": "Switch to dark, reload the page, and every note is still there.",
+   "steps": [
+    {"tekan": "Escape"},
+    {"klik": "[data-testid=\"settings-trigger\"]"},
+    {"klik": "[data-testid=\"theme-toggle\"]"},
+    {"jeda": 900},
+    {"muat": true}
+   ]
+  },
+  {
+   "id": "phone", "phase": "mobile", "path": "/", "seconds": 6,
+   "sari": "On a phone, the drawer slides in, and the editor fills the screen.",
+   "steps": [
+    {"jeda": 500},
+    {"klik": "[data-testid=\"main-menu\"]"},
+    {"jeda": 1700},
+    {"tekan": "Escape"},
+    {"jeda": 500},
+    {"klik": "[data-testid=\"note-card\"] >> text=\"Meeting notes\""}
+   ]
+  },
+  {
+   "id": "proof", "phase": "card", "path": "/", "seconds": 5.5,
+   "sari": "The full test run passes in Chromium and WebKit, with zero console errors.",
+   "steps": []
+  },
+  {
+   "id": "end", "phase": "card", "path": "/", "seconds": 3.5,
+   "sari": "Kembar. Built from scratch, for Clone Hackathon.",
+   "steps": []
+  }
+ ]
 }

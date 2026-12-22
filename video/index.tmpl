@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Source of the walkthrough film. index.html is generated from this file, filem.json (times, text) and skrip.json
+     (captions); colours come from deck/tema.css. How to rebuild it: video/README.md. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--TOKEN-->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); color: var(--dakwat); font-family: var(--fon-teks); }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--latar); }
+      .full { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      .big { font: 800 112px/1.04 var(--fon-paparan); letter-spacing: -0.03em; }
+      .line { font: 500 40px/1.35 var(--fon-teks); color: var(--lembut); }
+      #phone-say { position: absolute; left: 160px; top: 400px; width: 860px; }
+      #bezel { position: absolute; left: 1330px; top: 48px; width: 466px; height: 984px; border-radius: 64px; background: var(--dakwat); }
+      #v-phone { position: absolute; left: 1344px; top: 62px; width: 438px; height: 948px; border-radius: 50px; object-fit: cover; }
+      /* The four note colours the product itself opens with, as a grid of cards. */
+      .note { position: absolute; border-radius: 20px; padding: 44px 48px; }
+      .note b { display: block; font: 800 104px/1 var(--fon-paparan); letter-spacing: -0.03em; }
+      .note span { display: block; margin-top: 20px; font: 500 34px/1.3 var(--fon-teks); }
+      #end-name { position: absolute; left: 160px; top: 330px; font-size: 220px; }
+      #end-line { position: absolute; left: 168px; top: 600px; }
+      #end-url { position: absolute; left: 168px; top: 670px; font: 600 40px/1.35 var(--fon-teks); color: var(--aksen); }
+      #end-label { position: absolute; left: 168px; top: 760px; font: 500 28px/1.3 var(--fon-teks); color: var(--lembut); }
+      .cap { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 600 42px/1.25 var(--fon-teks); color: #fff; background: rgba(32,33,36,.92); padding: 10px 24px 12px; border-radius: 12px; max-width: 1600px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
+      <video id="v-desktop" class="clip full" src="assets/desktop.mp4" data-start="0" data-duration="{{d_desktop}}" data-media-start="{{m_desktop}}" data-track-index="1" muted playsinline></video>
+
+      <div id="s-phone" class="clip scene" data-start="{{s_phone}}" data-duration="{{d_phone}}" data-track-index="2" data-track-kind="graphics">
+        <div id="phone-say" class="big">{{t_phone}}</div>
+        <div id="bezel"></div>
+      </div>
+      <video id="v-phone" class="clip" src="assets/mobile.mp4" data-start="{{s_phone}}" data-duration="{{d_phone}}" data-media-start="{{m_mobile}}" data-track-index="3" muted playsinline></video>
+
+      <div id="s-proof" class="clip scene" data-start="{{s_proof}}" data-duration="{{d_proof}}" data-track-index="4" data-track-kind="graphics">
+        <div class="note" style="left:160px; top:130px; width:780px; height:330px; background:{{c_yellow}}"><b>{{n_tests}}</b><span>{{t_tests}}</span></div>
+        <div class="note" style="left:980px; top:130px; width:780px; height:330px; background:{{c_green}}"><b>{{n_console}}</b><span>{{t_console}}</span></div>
+        <div class="note" style="left:160px; top:500px; width:780px; height:330px; background:{{c_blue}}"><b>{{n_axe}}</b><span>{{t_axe}}</span></div>
+        <div class="note" style="left:980px; top:500px; width:780px; height:330px; background:{{c_purple}}"><b>{{n_counted}}</b><span>{{t_counted}}</span></div>
+      </div>
+
+      <div id="s-end" class="clip scene" data-start="{{s_end}}" data-duration="{{d_end}}" data-track-index="5" data-track-kind="graphics">
+        <div id="end-name" class="big">{{tajuk}}</div>
+        <div id="end-line" class="line">{{slogan}}</div>
+        <div id="end-url">{{url}}</div>
+        <div id="end-label">{{t_label}}{{label_ai}}</div>
+      </div>
+      <div id="captions" data-track-kind="captions">
+        <!--SARI-->
+      </div>
+      <!--SUARA-->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const at = (id) => +document.getElementById(id).dataset.start;
+      // The proof cards settle the way the product's own masonry grid does; the end card holds still.
+      tl.fromTo("#s-proof .note", { y: 60 }, { y: 0, duration: 0.45, ease: "power3.out", stagger: 0.09 }, at("s-proof"));
+      document.querySelectorAll(".cap span").forEach((s) => {
+        const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(s, { opacity: 0, duration: 0.1, ease: "power2.in" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

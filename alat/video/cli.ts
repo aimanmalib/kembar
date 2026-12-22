@@ -2,19 +2,20 @@
 // Records the 55–60 s walkthrough of OUR clone (PRD K17) and writes captions.
 // Usage: node alat/video/cli.ts [base-url] [--out laporan/video] [--config alat/video/config.json] [--rancang]
 //   --rancang  plan only: validate, write captions + pakej drafts, no browser.
-// Output: <phase>.webm per phase (desktop first, then mobile), sari.srt, sari.vtt,
-// skrip-draf.json + filem-draf.json (input for `pakej video`). Our clone only (K6).
+// Output: <phase>.webm per recorded phase, marks.json (where each scene starts in
+// it), sari.srt, sari.vtt, skrip-draf.json + filem-draf.json (input for `pakej video`). Our clone only (K6).
 
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, devices, webkit } from '@playwright/test';
-import type { Browser } from '@playwright/test';
 import { assertAllowed } from '../tangkap/plan.ts';
 import type { CaptureConfig } from '../tangkap/plan.ts';
-import { blockForeignHosts, runStep } from '../tangkap/steps.ts';
+import { blockForeignHosts } from '../tangkap/steps.ts';
+import { act, showPointer } from './act.ts';
+import type { Mark } from './film.ts';
 import { timeline, validateVideo } from './plan.ts';
-import type { TimedScene, VideoConfig } from './plan.ts';
+import type { PhaseConfig, TimedScene, VideoConfig } from './plan.ts';
 import { toPakejDraft, toSrt, toVtt } from './sari.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -38,43 +39,55 @@ export function writeCaptions(outDir: string, scenes: TimedScene[]): void {
   writeFileSync(join(outDir, 'filem-draf.json'), json(draft.filem));
 }
 
-async function record(config: VideoConfig, capture: CaptureConfig, scenes: TimedScene[], outDir: string): Promise<string[]> {
-  const browsers: Partial<Record<'chromium' | 'webkit', Browser>> = {};
-  const files: string[] = [];
+async function recordPhase(name: string, phase: PhaseConfig, config: VideoConfig, capture: CaptureConfig, own: TimedScene[], outDir: string): Promise<Mark[]> {
+  const browser = await (phase.engine === 'webkit' ? webkit : chromium).launch();
   try {
-    for (const [name, phase] of Object.entries(config.phases)) {
-      const own = scenes.filter((s) => s.phase === name);
-      if (own.length === 0) continue;
-      const browser = (browsers[phase.engine] ??= await (phase.engine === 'webkit' ? webkit : chromium).launch());
-      const base = phase.device ? { ...devices[phase.device] } : {};
-      const context = await browser.newContext({
-        ...base,
-        viewport: phase.viewport,
-        ...(phase.deviceScaleFactor ? { deviceScaleFactor: phase.deviceScaleFactor } : {}),
-        recordVideo: { dir: outDir, size: phase.viewport },
-      });
-      await blockForeignHosts(context, capture);
-      const page = await context.newPage();
-      let current = '';
-      for (const scene of own) {
-        const began = Date.now();
-        if (scene.url !== current) await page.goto(scene.url, { waitUntil: 'networkidle' });
-        current = scene.url;
-        for (const step of scene.steps) await runStep(page, step);
-        await page.waitForTimeout(Math.max(0, scene.seconds * 1000 - (Date.now() - began)));
+    const touch = phase.device !== undefined;
+    const context = await browser.newContext({
+      ...(phase.device ? devices[phase.device] : {}),
+      viewport: phase.viewport,
+      ...(phase.deviceScaleFactor ? { deviceScaleFactor: phase.deviceScaleFactor } : {}),
+      recordVideo: { dir: outDir, size: phase.size ?? phase.viewport },
+    });
+    await blockForeignHosts(context, capture);
+    await showPointer(context, touch, config.act.touchColour);
+    const page = await context.newPage();
+    const zero = Date.now();
+    const file = `${name}.webm`;
+    const marks: Mark[] = [];
+    const late: string[] = []; // every overrun is reported, not only the first
+    let current = '';
+    for (const scene of own) {
+      if (scene.url !== current) await page.goto(scene.url, { waitUntil: 'networkidle' });
+      current = scene.url;
+      const began = Date.now();
+      for (const [n, step] of scene.steps.entries()) {
+        await act(page, step, config.act, touch).catch((e: unknown) => {
+          throw new Error(`video: scene ${scene.id}, step ${n + 1} (${JSON.stringify(step)}): ${(e as Error).message}`);
+        });
       }
-      const video = page.video();
-      await context.close();
-      if (video) {
-        const target = join(outDir, `${name}.webm`);
-        renameSync(await video.path(), target);
-        files.push(target);
-      }
+      const left = scene.seconds * 1000 - (Date.now() - began);
+      console.log(`video: ${scene.id} has ${(left / 1000).toFixed(1)} s to spare`);
+      await page.waitForTimeout(Math.max(0, left));
+      if (left < 0) late.push(`${scene.id} ran ${(-left / 1000).toFixed(1)} s over its ${scene.seconds} s`);
+      marks.push({ id: scene.id, file, start: (began - zero) / 1000, seconds: scene.seconds });
     }
+    const video = page.video();
+    await context.close();
+    if (video) renameSync(await video.path(), join(outDir, file));
+    if (late.length > 0) throw new Error(`video: ${late.join('; ')}`);
+    return marks;
   } finally {
-    for (const b of Object.values(browsers)) await b?.close();
+    await browser.close();
   }
-  return files;
+}
+
+/** Phases do not depend on each other, so they are recorded side by side. */
+async function record(config: VideoConfig, capture: CaptureConfig, scenes: TimedScene[], outDir: string): Promise<Mark[]> {
+  const jobs = Object.entries(config.phases)
+    .filter(([name, p]) => p.engine !== 'none' && scenes.some((s) => s.phase === name))
+    .map(([name, p]) => recordPhase(name, p, config, capture, scenes.filter((s) => s.phase === name), outDir));
+  return (await Promise.all(jobs)).flat();
 }
 
 async function main(argv: string[]): Promise<number> {
@@ -103,8 +116,9 @@ async function main(argv: string[]): Promise<number> {
     console.log(`video: plan ok, ${scenes.length} scenes, ${scenes.at(-1)?.end ?? 0} s -> captions in ${outDir}`);
     return 0;
   }
-  const files = await record(config, capture, scenes, outDir);
-  console.log(`video: recorded ${files.length} phase file(s), ${scenes.at(-1)?.end ?? 0} s -> ${outDir}`);
+  const marks = await record(config, capture, scenes, outDir);
+  writeFileSync(join(outDir, 'marks.json'), json(marks));
+  console.log(`video: recorded ${marks.length} scene(s) of ${scenes.length}, film ${scenes.at(-1)?.end ?? 0} s -> ${outDir}`);
   return 0;
 }
 

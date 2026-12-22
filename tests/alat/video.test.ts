@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { CaptureConfig } from '../../alat/tangkap/plan.ts';
+import { filmTimes, noteColours } from '../../alat/video/film.ts';
+import type { Mark } from '../../alat/video/film.ts';
 import { timeline, validateVideo } from '../../alat/video/plan.ts';
 import type { VideoConfig } from '../../alat/video/plan.ts';
 import { toPakejDraft, toSrt, toVtt } from '../../alat/video/sari.ts';
@@ -75,5 +77,44 @@ describe('caption files', () => {
     expect(d.skrip.baris[1]).toEqual({ id: 'b', sari: 'Second.' });
     expect(d.filem.tempoh).toBe(57.5);
     expect(d.filem.suara[2]).toEqual({ id: 'c', mula: 40.5 });
+  });
+});
+
+describe('film values', () => {
+  const film: VideoConfig = {
+    ...config,
+    voiceDelay: 0.5,
+    maxDrift: 0.1,
+    phases: { desktop: config.phases.desktop!, mobile: config.phases.mobile!, card: { engine: 'none', viewport: { width: 1, height: 1 } } },
+    scenes: [...config.scenes.slice(0, 2), { ...config.scenes[2]!, phase: 'mobile' }, { ...config.scenes[2]!, id: 'd', phase: 'card', seconds: 1 }],
+  };
+  const marks: Mark[] = [
+    { id: 'a', file: 'desktop.webm', start: 2, seconds: 20 },
+    { id: 'b', file: 'desktop.webm', start: 22.01, seconds: 20.5 },
+    { id: 'c', file: 'mobile.webm', start: 3, seconds: 17 },
+  ];
+  const voice = { a: 4, b: 4, c: 4, d: 0.5 };
+
+  it('places clips and voice from the plan, the footage and the recorded lines', () => {
+    const f = filmTimes(film, marks, voice);
+    expect(f.tempoh).toBe(58.5);
+    expect(f.suara.map((s) => s.mula)).toEqual([0.5, 20.5, 41, 58]);
+    expect(f.teks).toMatchObject({ m_desktop: '2', d_desktop: '40.5', m_mobile: '3', s_mobile: '40.5', s_c: '40.5', s_d: '57.5' });
+  });
+
+  it('refuses a line longer than its scene, slipped footage and a scene that was not recorded', () => {
+    expect(() => filmTimes(film, marks, { ...voice, d: 0.6 })).toThrow(/voice of d needs 1\.1 s/);
+    expect(() => filmTimes(film, [marks[0]!, { ...marks[1]!, start: 22.3 }, marks[2]!], voice)).toThrow(/b drifts 0\.3 s/);
+    expect(() => filmTimes(film, marks.slice(0, 2), voice)).toThrow(/c is not in the recording/);
+  });
+
+  it('reads the light value of a note colour', () => {
+    expect(noteColours('--k-note-blue: #d4e4ed;\n--k-note-blue: #2d555e;', ['blue'])).toEqual({ c_blue: '#d4e4ed' });
+    expect(() => noteColours('', ['blue'])).toThrow(/no colour token/);
+  });
+
+  it('the committed script speaks the shipped captions, scene by scene', () => {
+    const script = JSON.parse(readFileSync('video/skrip.json', 'utf8')) as { baris: { id: string; sari: string }[] };
+    expect(script.baris.map((b) => [b.id, b.sari])).toEqual(shipped.scenes.map((s) => [s.id, s.sari]));
   });
 });

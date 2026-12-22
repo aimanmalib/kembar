@@ -24,7 +24,7 @@ every finale commit timestamp falls inside the window.
 | T+24–48 | agent | Depth: undo/redo, shortcuts, modals/drawers/menus, empty/loading/error states; motion + reduced motion; visual pass per screen | parity report every 6 h (`npm run laporan`) |
 | T+48–60 | agent | Side-by-side polish; 390 px; accessibility; console clean | console errors/warnings = 0, axe serious/critical = 0 |
 | **T+60** | — | **Feature freeze.** After this only fixes, docs, video | — |
-| T+60–66 | agent | README, `AI_USAGE.md`, `NOTES.md` (module map + likely judge questions), 55–60 s video (`npm run video` recording) | submission checks green |
+| T+60–66 | agent | README, `AI_USAGE.md`, `NOTES.md` (module map + likely judge questions), 55–60 s video (`npm run video` recording, then [`video/README.md`](../video/README.md); allow 45 min) | submission checks green |
 | T+66–70 | agent + owner | Final deploy + tag `final`; owner reads `NOTES.md` (±20 min) | green |
 | **T+70–71:30** | owner | Submit on the dashboard: URL, repo, video, AI disclosure | submitted ≥ 30 min before close |
 | **T+72** | — | **No commit, push or deploy after this.** The site stays up ≥ 60 days with an uptime monitor | — |

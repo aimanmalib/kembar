@@ -59,9 +59,11 @@ Reusable tools for any clone target, in `alat/`:
 - `npm run sebelah -- <reference-folder>` — side-by-side page (ours, reference,
   overlay with opacity slider and 8 px grid) in `laporan/sebelah/`. The
   reference folder must be outside the repo or git-ignored; it is refused otherwise.
-- `npm run video -- [base-url] [--rancang]` — records the 55–60 s walkthrough
-  of this clone (desktop, then 390 px) plus `.srt`/`.vtt` captions and draft
-  narration JSON in `laporan/video/`.
+- `npm run video -- [base-url] [--rancang]` — acts out and records the 55–60 s
+  walkthrough of this clone (desktop, then 390 px) plus `.srt`/`.vtt` captions
+  and draft narration JSON in `laporan/video/`. The film made from it is
+  described in [video/README.md](video/README.md)
+  ([ADR 0022](docs/decisions/0022-walkthrough-film.md)).
 - `npm run benih -- <folder> --nama … --tajuk … --sasaran … --domain …` —
   generates the finale project: same locked stack, this kit, nginx/Docker,
   the finale label and a README skeleton. `--uji-kering` builds a throwaway

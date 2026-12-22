@@ -1,0 +1,98 @@
+{
+ "_nota": "Film values. alat/video/film.ts fills tempoh, suara and the s_, d_, m_, c_ and n_ keys; the rest of teks is on-screen text.",
+ "tempoh": 59.5,
+ "sari": {
+  "maks_perkataan": 8,
+  "tanpa": []
+ },
+ "suara": [
+  {
+   "id": "open",
+   "mula": 0.4
+  },
+  {
+   "id": "create",
+   "mula": 6.9
+  },
+  {
+   "id": "organise",
+   "mula": 15.4
+  },
+  {
+   "id": "undo",
+   "mula": 21.4
+  },
+  {
+   "id": "search",
+   "mula": 27.9
+  },
+  {
+   "id": "keys",
+   "mula": 33.4
+  },
+  {
+   "id": "keep",
+   "mula": 39.4
+  },
+  {
+   "id": "phone",
+   "mula": 44.9
+  },
+  {
+   "id": "proof",
+   "mula": 50.9
+  },
+  {
+   "id": "end",
+   "mula": 56.4
+  }
+ ],
+ "teks": {
+  "tajuk": "Kembar",
+  "slogan": "Rebuilt from scratch for Clone Hackathon",
+  "url": "kembar.sasateguh.com",
+  "label_ai": "",
+  "t_label": "Clean-room study of Google Keep. Not affiliated with Google.",
+  "t_phone": "The same notes, at 390 pixels wide.",
+  "t_tests": "end-to-end tests pass in Chromium and WebKit",
+  "t_console": "console errors or warnings",
+  "t_axe": "serious or critical accessibility issues",
+  "t_counted": "checklist items with a public reference pass",
+  "s_open": "0",
+  "d_open": "6.5",
+  "m_desktop": "2.14",
+  "s_create": "6.5",
+  "d_create": "8.5",
+  "s_organise": "15",
+  "d_organise": "6",
+  "s_undo": "21",
+  "d_undo": "6.5",
+  "s_search": "27.5",
+  "d_search": "5.5",
+  "s_keys": "33",
+  "d_keys": "6",
+  "s_keep": "39",
+  "d_keep": "5.5",
+  "s_phone": "44.5",
+  "d_phone": "6",
+  "m_mobile": "2.121",
+  "s_proof": "50.5",
+  "d_proof": "5.5",
+  "s_end": "56",
+  "d_end": "3.5",
+  "s_desktop": "0",
+  "d_desktop": "44.5",
+  "s_mobile": "44.5",
+  "d_mobile": "6",
+  "s_card": "50.5",
+  "d_card": "9",
+  "c_yellow": "#fff8b8",
+  "c_green": "#e2f6d3",
+  "c_blue": "#d4e4ed",
+  "c_purple": "#d3bfdb",
+  "n_tests": "94",
+  "n_console": "0",
+  "n_axe": "0",
+  "n_counted": "22 of 23"
+ }
+}

@@ -5,10 +5,27 @@
 import { shotUrl } from '../tangkap/plan.ts';
 import type { CaptureConfig, Step } from '../tangkap/plan.ts';
 
+/** Capture steps plus the ones only a film needs: hover, typing, a pause, a sideways drag, a reload. */
+export type VideoStep = Step | { arah: string } | { taip: string } | { jeda: number } | { seret: string; dx: number } | { muat: true };
+
+export interface ActConfig {
+  /** Delay between typed characters, ms. */
+  typeMs: number;
+  /** Points on the pointer's path to a target. */
+  moveSteps: number;
+  /** Pause at the end of a drag before the drop, ms. */
+  dropMs: number;
+  /** Colour of the touch dot on the phone. */
+  touchColour: string;
+}
+
 export interface PhaseConfig {
-  engine: 'chromium' | 'webkit';
+  /** 'none' = drawn in the film (a card), nothing to record. */
+  engine: 'chromium' | 'webkit' | 'none';
   device?: string;
   viewport: { width: number; height: number };
+  /** Video frame size; the viewport when absent. */
+  size?: { width: number; height: number };
   deviceScaleFactor?: number;
 }
 
@@ -19,13 +36,20 @@ export interface Scene {
   seconds: number;
   /** On-screen caption, English (K17). */
   sari: string;
-  steps: Step[];
+  steps: VideoStep[];
 }
 
 export interface VideoConfig {
+  act: ActConfig;
   outDir: string;
   durationMin: number;
   durationMax: number;
+  /** Silence before each spoken line, s. */
+  voiceDelay: number;
+  /** Most the footage may slip from the plan, s. */
+  maxDrift: number;
+  /** Note colours the film borrows from the app's tokens. */
+  noteColours: string[];
   phases: Record<string, PhaseConfig>;
   scenes: Scene[];
 }
