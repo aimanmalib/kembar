@@ -3,11 +3,14 @@
 // "New list" opens it as a checklist (W02). The toolbar works on the draft:
 // pin, reminder, colour, labels, checkboxes, undo and redo apply to the note
 // that closing creates; Archive creates it straight into the archive. In a
-// label view the new note starts with that label (H06).
+// label view the new note starts with that label (H06). "New note with image"
+// asks for the picture first, then opens the composer with it (H11).
 import { useEffect, useRef, useState } from 'react';
+import imageRules from '../data/images.json';
 import ui from '../data/ui.json';
 import { toggledBody } from '../store/bulk.ts';
-import type { Label, NoteBody } from '../store/model.ts';
+import { withImages, withoutImage } from '../store/images.ts';
+import type { Label, NoteBody, NoteImage } from '../store/model.ts';
 import { toastStore } from '../store/toast.ts';
 import { actions, useNotes } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
@@ -16,39 +19,47 @@ import { DraftChips, UndoRedo } from './DraftParts.tsx';
 import { draftKeys } from './draftKeys.ts';
 import { ListEditor } from './ListEditor.tsx';
 import { MoreMenu } from './MoreMenu.tsx';
+import { NoteImages } from './NoteImages.tsx';
 import { ReminderPicker } from './ReminderPicker.tsx';
 import { TextBody } from './TextBody.tsx';
 import { useHistory } from './useHistory.ts';
+import { useImagePicker } from './useImagePicker.tsx';
 import styles from './Composer.module.css';
 
 type Kind = NoteBody['kind'];
+type Start = { kind: Kind; images?: NoteImage[] };
 
 const noLabels: Label[] = [];
 const newItemId = () => `item-${crypto.randomUUID()}`;
 const inPopover = (target: EventTarget | null) => target instanceof Element && !!target.closest('[data-radix-popper-content-wrapper]');
 
 export function Composer({ viewLabel }: { viewLabel?: string }) {
-  const [open, setOpen] = useState<Kind | null>(null);
-  if (open) return <OpenComposer kind={open} viewLabel={viewLabel} onClose={() => setOpen(null)} />;
+  const [open, setOpen] = useState<Start | null>(null);
+  const picker = useImagePicker(0, (images) => setOpen({ kind: 'text', images }));
+  if (open) return <OpenComposer start={open} viewLabel={viewLabel} onClose={() => setOpen(null)} />;
   return (
     <div className={styles.composer} data-testid="composer" data-open="false">
-      <button type="button" className={styles.placeholder} onClick={() => setOpen('text')} data-testid="composer-open">
+      <button type="button" className={styles.placeholder} onClick={() => setOpen({ kind: 'text' })} data-testid="composer-open">
         {ui.composer.placeholder}
       </button>
-      <IconButton icon="check_box" label={ui.composer.newList} onClick={() => setOpen('list')} data-testid="composer-new-list" />
+      <IconButton icon="check_box" label={ui.composer.newList} onClick={() => setOpen({ kind: 'list' })} data-testid="composer-new-list" />
       <IconButton icon="brush" label={ui.composer.newDrawing} notBuilt />
-      <IconButton icon="image" label={ui.composer.newImage} notBuilt />
+      <IconButton icon="image" label={ui.composer.newImage} onClick={picker.open} data-testid="composer-new-image" />
+      {picker.input}
     </div>
   );
 }
 
-function OpenComposer({ kind, viewLabel, onClose }: { kind: Kind; viewLabel?: string; onClose: () => void }) {
-  const draft = useHistory<{ title: string; body: NoteBody }>({
+function OpenComposer({ start, viewLabel, onClose }: { start: Start; viewLabel?: string; onClose: () => void }) {
+  const draft = useHistory<{ title: string; body: NoteBody; images: NoteImage[] | undefined }>({
     title: '',
-    body: kind === 'list' ? { kind, items: [] } : { kind, text: '' },
+    body: start.kind === 'list' ? { kind: 'list', items: [] } : { kind: 'text', text: '' },
+    images: start.images,
   });
-  const { title, body } = draft.value;
-  const setBody = (b: NoteBody) => draft.set({ title, body: b });
+  const { title, body, images } = draft.value;
+  const setBody = (b: NoteBody) => draft.set({ ...draft.value, body: b });
+  const add = (more: NoteImage[]) => withImages(images, more, imageRules.maxPerNote);
+  const picker = useImagePicker(images?.length ?? 0, (more) => draft.setStep({ ...draft.value, images: add(more) }));
   const [pinned, setPinned] = useState(false);
   const [color, setColor] = useState('default');
   const [reminder, setReminder] = useState<string | null>(null);
@@ -57,7 +68,11 @@ function OpenComposer({ kind, viewLabel, onClose }: { kind: Kind; viewLabel?: st
   const root = useRef<HTMLDivElement>(null);
   const saveRef = useRef<() => void>(() => undefined);
 
-  const create = (archived: boolean) => actions().create({ title, body, pinned, color, reminder, labelIds, archived });
+  const create = async (archived: boolean) => {
+    const late = picker.late();
+    const all = late ? add(await late) : images;
+    return actions().create({ title, body, images: all, pinned, color, reminder, labelIds, archived });
+  };
   const save = () => {
     void create(false);
     onClose();
@@ -103,13 +118,14 @@ function OpenComposer({ kind, viewLabel, onClose }: { kind: Kind; viewLabel?: st
         else keys(e);
       }}
     >
+      <NoteImages images={images} place="draft" onRemove={(id) => draft.setStep({ ...draft.value, images: withoutImage(images, id) })} />
       <div className={styles.titleRow}>
         <input
           className={styles.title}
           placeholder={ui.composer.title}
           aria-label={ui.composer.title}
           value={title}
-          onChange={(e) => draft.set({ title: e.target.value, body })}
+          onChange={(e) => draft.set({ ...draft.value, title: e.target.value })}
         />
         <IconButton
           icon={pinned ? 'keep_off' : 'keep'}
@@ -130,7 +146,8 @@ function OpenComposer({ kind, viewLabel, onClose }: { kind: Kind; viewLabel?: st
           <ReminderPicker onSet={setReminder} current={reminder} />
           <IconButton icon="person_add" label={ui.composer.collaborator} size="small" notBuilt />
           <ColorPicker value={color} onChange={setColor} />
-          <IconButton icon="image" label={ui.composer.addImage} size="small" notBuilt />
+          <IconButton icon="image" label={ui.composer.addImage} size="small" onClick={picker.open} data-testid="composer-add-image" />
+          {picker.input}
           <IconButton icon="archive" label={ui.card.archive} size="small" onClick={archive} data-testid="composer-archive" />
           <MoreMenu labelIds={labelIds} labels={labels} onToggleLabel={toggleLabel} bodyKind={body.kind} onCheckboxes={toggleChecks} />
           <UndoRedo draft={draft} testId="composer" />

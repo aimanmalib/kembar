@@ -2,7 +2,7 @@
 // /search URL so a search can be reloaded or shared. Pure.
 import type { Label, Note } from '../store/model.ts';
 
-export type NoteType = 'lists' | 'reminders';
+export type NoteType = 'lists' | 'images' | 'reminders';
 
 export type Query = {
   text: string;
@@ -22,7 +22,7 @@ export function readQuery(params: URLSearchParams): Query {
   const type = params.get('type');
   return {
     text: params.get('q') ?? '',
-    type: type === 'lists' || type === 'reminders' ? type : null,
+    type: type === 'lists' || type === 'images' || type === 'reminders' ? type : null,
     label: params.get('label'),
     color: params.get('color'),
   };
@@ -56,6 +56,7 @@ export function search(notes: Note[], labels: Label[], q: Query): Note[] {
     (n) =>
       n.trashedAt === null &&
       (q.type !== 'lists' || n.body.kind === 'list') &&
+      (q.type !== 'images' || !!n.images?.length) &&
       (q.type !== 'reminders' || n.reminder !== null) &&
       (labelId === null || n.labelIds.includes(labelId)) &&
       (q.color === null || n.color === q.color) &&
@@ -70,6 +71,7 @@ export function facets(notes: Note[], labels: Label[], colorOrder: string[]): Fa
   const live = notes.filter((n) => n.trashedAt === null);
   const types: NoteType[] = [];
   if (live.some((n) => n.body.kind === 'list')) types.push('lists');
+  if (live.some((n) => n.images?.length)) types.push('images');
   if (live.some((n) => n.reminder !== null)) types.push('reminders');
   return {
     types,

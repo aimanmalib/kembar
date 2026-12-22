@@ -252,6 +252,13 @@ test.describe('desktop', () => {
       for (const label of labels) {
         const button = (await open()).locator(`button:not([data-not-built])[aria-label="${label}"]`).first();
         if (await button.isDisabled()) continue; // undo/redo before any edit
+        if (label === ui.composer.addImage) {
+          // Its result is the browser's own file dialog, outside the page.
+          const chooser = page.waitForEvent('filechooser');
+          await button.click();
+          await chooser;
+          continue;
+        }
         await changes(button);
       }
     }

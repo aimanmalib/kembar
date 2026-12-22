@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { record, redoStep, undoStep, type History } from '../src/notes/useHistory.ts';
+import { record, recordStep, redoStep, undoStep, type History } from '../src/notes/useHistory.ts';
 
 const start: History<string> = { past: [], present: '', future: [], at: 0 };
 
@@ -25,6 +25,14 @@ describe('editor history (W10)', () => {
     h = record(h, 'y', 5000, 600);
     expect(h.future).toEqual([]);
     expect(redoStep(h)).toBe(h);
+  });
+
+  it('a picture is its own step however quickly edits follow each other', () => {
+    let h = record(start, 'text', 1000, 600);
+    h = recordStep(h, 'text+a');
+    h = recordStep(h, 'text');
+    h = record(h, 'text!', 1010, 600);
+    expect(h.past).toEqual(['', 'text', 'text+a', 'text']);
   });
 
   it('keeps at most `limit` steps', () => {

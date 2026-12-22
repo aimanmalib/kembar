@@ -55,7 +55,7 @@ captures arrive later, each row gets its date and the measurements taken.
 ## Public help pages (read by hand)
 
 H01–H06 were read once each in a work session on 2026-12-19, H07–H09 on
-2026-12-21 and H10 on 2026-12-22 (robots.txt allows `/keep/answer/`). We took text only: behaviour, labels and keyboard keys. No
+2026-12-21, H10 and H11 on 2026-12-22 (robots.txt allows `/keep/answer/`). We took text only: behaviour, labels and keyboard keys. No
 image on these pages was downloaded, so they give **no pixel measurements**.
 
 | ID | Page (Google Keep Help, Computer) | Used for | Parity items |
@@ -70,6 +70,7 @@ image on these pages was downloaded, so they give **no pixel measurements**.
 | H08 | Make a list — `/keep/answer/6395451` (read 2026-12-21) | New list; More → Show checkboxes turns a note into a list; reorder by dragging Move; indent an item one level, never the first item; a setting for where new items go | W02, W15 (checkboxes half) |
 | H09 | Search for notes & lists — `/keep/answer/2888263` (read 2026-12-21) | Search bar; filter by type (reminders, URLs and more), label and colour; click a result to open it | W07 |
 | H10 | Change list & sharing settings — `/keep/answer/6358550` (read 2026-12-22 as text in a search result) | A Settings window with list behaviour (where new and checked items show), applied with Save | W02 |
+| H11 | Take image notes — `/keep/answer/6395566` (read 2026-12-22 as text in a search result) | "New note with image" and "Add image" choose a photo from the computer; more can be added; an image can be removed | none in the 46-item list |
 
 ## Accuracy limits
 

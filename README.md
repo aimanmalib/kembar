@@ -87,7 +87,7 @@ unpassed ([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md)).
 | M Motion and input | 25 | 10 | 3 | 3 | 100 % |
 | C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
 
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 03:16 UTC.
+Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 04:52 UTC.
 <!-- pariti:tamat -->
 
 ## Known gaps and limitations
@@ -113,8 +113,12 @@ system notifications); a note can be copied and its checkboxes shown or hidden
 ([ADR 0013](docs/decisions/0013-select-remind-copy.md)). The open composer has
 working reminder, colour, label, checkbox, archive, undo and redo tools, a note made in a label view gets that label, and selected notes
 can be labelled together
-([ADR 0023](docs/decisions/0023-composer-tools-bulk-labels.md)). Refresh, drawing,
-images, collaborators, place and repeating reminders and phone
+([ADR 0023](docs/decisions/0023-composer-tools-bulk-labels.md)). Pictures can start
+a note or be added in the composer and the editor, up to six per note; they are
+kept in this browser only and can be found with the Images search filter, and
+Refresh reads the notes from storage again
+([ADR 0024](docs/decisions/0024-pictures-and-refresh.md)). Drawing,
+collaborators, place and repeating reminders and phone
 selection are not built; those controls say "Not in this build" and do
 nothing. The dark theme covers every view, with twelve note colours
 checked for 4.5:1 text contrast in both themes; on a phone the editor fills
@@ -134,7 +138,7 @@ Roboto/Arial from the visitor's system
 ([ADR 0010](docs/decisions/0010-layout-frame-estimated-tokens.md)).
 
 The rehearsal started (T0 2026-12-19 20:49 UTC) without the planned manual
-captures: references are ten public help pages, text only
+captures: references are eleven public help pages, text only
 ([ADR 0009](docs/decisions/0009-rehearsal-fallback-references.md)). Visual
 and most motion items have no reference yet, so the parity score covers
 documented behaviour and code quality only.

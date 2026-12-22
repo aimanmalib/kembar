@@ -18,6 +18,11 @@ export function record<T>(
   return { past, present: next, future: [], at: now };
 }
 
+/** Records `next` as a step of its own: nothing before or after joins it. */
+export function recordStep<T>(h: History<T>, next: T, limit = rules.editorHistoryLimit): History<T> {
+  return Object.is(next, h.present) ? h : { past: [...h.past, h.present].slice(-limit), present: next, future: [], at: 0 };
+}
+
 export function undoStep<T>(h: History<T>): History<T> {
   const prev = h.past.at(-1);
   if (prev === undefined) return h;
@@ -44,11 +49,14 @@ export function useHistory<T>(initial: T) {
   });
   const clock = useRef(() => Date.now());
   const set = useCallback((next: T) => setH((cur) => record(cur, next, clock.current())), []);
+  /** A change that is always its own step, such as adding a picture; the next edit does not join it either. */
+  const setStep = useCallback((next: T) => setH((cur) => recordStep(cur, next)), []);
   const undo = useCallback(() => setH(undoStep), []);
   const redo = useCallback(() => setH(redoStep), []);
   return {
     value: h.present,
     set,
+    setStep,
     undo,
     redo,
     canUndo: h.past.length > 0,

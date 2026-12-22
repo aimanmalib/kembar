@@ -2,19 +2,23 @@
 // and saved when the dialog closes, which also moves the "Edited" time. Pin,
 // colour, archive and delete act at once, as on the card. W10: Undo and Redo
 // (buttons, Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y) step through the draft's history.
+import imageRules from '../data/images.json';
 import ui from '../data/ui.json';
-import type { Note, NoteBody } from '../store/model.ts';
+import { withImages, withoutImage } from '../store/images.ts';
+import type { Note, NoteBody, NoteImage } from '../store/model.ts';
 import { actions, useNotes } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { Modal } from '../ui/Modal.tsx';
 import { cardBox, useClosing } from '../ui/useClosing.ts';
 import { PinButton, toggleArchive, trashNote } from './CardTools.tsx';
 import { MoreMenu } from './MoreMenu.tsx';
+import { NoteImages } from './NoteImages.tsx';
 import { ReminderPicker } from './ReminderPicker.tsx';
 import { DraftChips, UndoRedo } from './DraftParts.tsx';
 import { draftKeys } from './draftKeys.ts';
 import { toggledBody } from '../store/bulk.ts';
 import { useHistory } from './useHistory.ts';
+import { useImagePicker } from './useImagePicker.tsx';
 import { ColorPicker } from './ColorPicker.tsx';
 import { editedLabel } from './edited.ts';
 import { ListEditor } from './ListEditor.tsx';
@@ -33,20 +37,26 @@ export function NoteEditor({ id, onClose }: Props) {
 }
 
 function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
-  const draft = useHistory<{ title: string; body: NoteBody }>({
+  const draft = useHistory<{ title: string; body: NoteBody; images: NoteImage[] | undefined }>({
     title: note.title,
     body: note.body,
+    images: note.images,
   });
-  const { title, body } = draft.value;
-  const setTitle = (t: string) => draft.set({ title: t, body });
-  const setBody = (b: NoteBody) => draft.set({ title, body: b });
+  const { title, body, images } = draft.value;
+  const setTitle = (t: string) => draft.set({ ...draft.value, title: t });
+  const setBody = (b: NoteBody) => draft.set({ ...draft.value, body: b });
+  const add = (more: NoteImage[]) => withImages(images, more, imageRules.maxPerNote);
+  const picker = useImagePicker(images?.length ?? 0, (more) => draft.setStep({ ...draft.value, images: add(more) }));
   const labels = useNotes((s) => s.snapshot?.labels ?? []);
   const toggleLabel = (labelId: string) => void actions().toggleLabel(note.id, labelId);
   const setReminder = (at: string | null) => void actions().setReminder([note.id], at);
 
   const origin = cardBox(note.id);
   const { dialogRef, close: shut } = useClosing(origin, onClose);
-  const save = () => actions().patch(note.id, { title, body });
+  const save = async () => {
+    const late = picker.late();
+    await actions().patch(note.id, { title, body, images: late ? add(await late) : images });
+  };
   const close = () => {
     void save();
     shut();
@@ -69,6 +79,7 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
         data-color={note.color}
         style={{ background: `var(--k-note-${note.color}, var(--k-bg))` }}
       >
+        <NoteImages images={images} place="draft" onRemove={(x) => draft.setStep({ ...draft.value, images: withoutImage(images, x) })} />
         <div className={shared.titleRow}>
           <input
             className={`${shared.title} ${styles.title}`}
@@ -104,6 +115,8 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
           <div className={shared.tools}>
             <ReminderPicker onSet={setReminder} current={note.reminder} portal={false} />
             <ColorPicker value={note.color} onChange={(color) => void actions().patch(note.id, { color })} portal={false} />
+            <IconButton icon="image" label={ui.composer.addImage} size="small" onClick={picker.open} data-testid="editor-add-image" />
+            {picker.input}
             <IconButton
               icon={note.archived ? 'unarchive' : 'archive'}
               label={note.archived ? ui.card.unarchive : ui.card.archive}

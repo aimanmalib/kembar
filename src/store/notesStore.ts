@@ -4,9 +4,11 @@
 // re-read storage (W14). Storage is injected: IndexedDB in the app, memory in
 // tests and in memory mode (C05).
 import { createStore } from 'zustand/vanilla';
+import imageRules from '../data/images.json';
 import rules from '../data/rules.json';
 import { materialize, type Seed } from '../data/seed.ts';
-import type { Note, NoteBody, NoteStorage, Snapshot } from './model.ts';
+import { imageUrls, usedImages, type Picture } from './images.ts';
+import type { Note, NoteBody, NoteImage, NoteStorage, Snapshot } from './model.ts';
 import { copyNote, patchManyOp, pinTarget, toggledBody, toggleLabelManyOp } from './bulk.ts';
 import { createLabelOp, deleteLabelOp, findByName, renameLabelOp, toggleLabelOp } from './labels.ts';
 import { apply, expiredTrash, invert, isEmptyNote, touched, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
@@ -21,6 +23,7 @@ export type Draft = {
   pinned?: boolean;
   color?: string;
   labelIds?: string[];
+  images?: NoteImage[] | undefined;
   reminder?: string | null;
   /** Archive the new note at once, as its own undo step: Undo leaves the note in Notes. */
   archived?: boolean;
@@ -43,6 +46,7 @@ export type Deps = {
   newId?: () => string;
   newLabelId?: () => string;
   newItemId?: () => string;
+  newImageId?: () => string;
 };
 
 /** Operations this tab can undo and redo (session only; the stored log is the record). */
@@ -86,6 +90,10 @@ export type NotesState = {
   setBodyKind(id: string, kind: NoteBody['kind']): Promise<void>;
   /** M09: moves the note at `from` to `to` within `section` (note ids in display order); one undo step. */
   move(section: string[], from: number, to: number): Promise<void>;
+  /** Stores a picture; the caller then puts the returned reference on a note. */
+  addImage(picture: Picture): Promise<NoteImage>;
+  /** An object URL for a stored picture, or null when it is gone. */
+  imageUrl(id: string): Promise<string | null>;
   reset(): Promise<void>;
   refresh(): Promise<void>;
   /** Resolves once every queued write has reached storage. */
@@ -97,9 +105,11 @@ export function createNotesStore(deps: Deps) {
   const newId = deps.newId ?? (() => `note-${crypto.randomUUID()}`);
   const newLabelId = deps.newLabelId ?? (() => `label-${crypto.randomUUID()}`);
   const newItemId = deps.newItemId ?? (() => `item-${crypto.randomUUID()}`);
+  const newImageId = deps.newImageId ?? (() => `image-${crypto.randomUUID()}`);
   const tab = Math.random().toString(36).slice(2);
   let storage: NoteStorage | null = null;
   let queue: Promise<void> = Promise.resolve();
+  const urls = imageUrls(() => storage);
 
   const announce = () => deps.channel?.postMessage({ type: 'changed', from: tab });
 
@@ -142,6 +152,10 @@ export function createNotesStore(deps: Deps) {
           set({ snapshot });
           await write({ at: now().toISOString(), op: expired }, snapshot);
         }
+        // Pictures no note shows any more go at the next start, but only once
+        // they are old: a new one may belong to a draft open in another tab.
+        const before = new Date(now().getTime() - imageRules.orphanDays * 86_400_000).toISOString();
+        void storage.pruneImages(usedImages(snapshot), before).catch(() => undefined);
         deps.channel?.addEventListener('message', (e) => {
           const msg = e.data as { type?: string; from?: string } | null;
           if (msg?.type === 'changed' && msg.from !== tab) void get().refresh();
@@ -197,6 +211,7 @@ export function createNotesStore(deps: Deps) {
           trashedAt: null,
           color: draft.color ?? 'default',
           labelIds: [...(draft.labelIds ?? [])],
+          ...(draft.images?.length ? { images: draft.images } : {}),
           reminder: draft.reminder ?? null,
           order: topOrder(get().snapshot?.notes ?? [], at),
           createdAt: at,
@@ -213,7 +228,7 @@ export function createNotesStore(deps: Deps) {
       async patch(id, patch) {
         const note = find(id);
         if (!note) return;
-        const content = 'title' in patch || 'body' in patch;
+        const content = 'title' in patch || 'body' in patch || 'images' in patch;
         const op = updateOp(note, patch);
         // Content edits move the "Edited" time; pin, colour and archive do not (W03).
         if (op && op.type === 'update' && content) {
@@ -316,9 +331,19 @@ export function createNotesStore(deps: Deps) {
         await get().dispatch(moveOp(notes, from, to));
       },
 
+      async addImage(picture) {
+        if (!storage) throw new Error('storage is not open');
+        const image: NoteImage = { id: newImageId(), width: picture.width, height: picture.height };
+        await storage.putImage({ ...picture, ...image, at: now().toISOString() });
+        return image;
+      },
+
+      imageUrl: (id) => urls.get(id),
+
       async reset() {
         const data = storage ? await resetDemo(storage, deps.seed, now()) : materialize(deps.seed, now());
         set({ snapshot: data, log: [], history: { undo: [], redo: [] } });
+        urls.clear();
         announce();
       },
 

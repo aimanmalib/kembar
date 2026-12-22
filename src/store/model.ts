@@ -7,6 +7,12 @@ export type ListItem = { id: string; text: string; checked: boolean; indented?: 
 
 export type NoteBody = { kind: 'text'; text: string } | { kind: 'list'; items: ListItem[] };
 
+/** A picture on a note; its bytes are the StoredImage with the same id. */
+export type NoteImage = { id: string; width: number; height: number };
+
+/** Bytes are an ArrayBuffer, not a Blob: WebKit private windows cannot store Blobs. */
+export type StoredImage = NoteImage & { type: string; bytes: ArrayBuffer; at: string };
+
 export type Note = {
   id: string;
   title: string;
@@ -17,6 +23,8 @@ export type Note = {
   /** Colour name; the swatch values live in tokens.css, not here. */
   color: string;
   labelIds: string[];
+  /** Optional, so records written before pictures existed read as having none. */
+  images?: NoteImage[] | undefined;
   reminder: string | null;
   /** Position (M09): higher shows first; see order.ts. */
   order: number;
@@ -39,4 +47,8 @@ export interface SeedTarget {
 export interface NoteStorage extends SeedTarget {
   /** Writes `put` notes, removes `del` ids, replaces the labels when given and appends `entry` to the log, in one transaction. */
   commit(entry: LogEntry, put: Note[], del: string[], labels?: Label[]): Promise<void>;
+  putImage(image: StoredImage): Promise<void>;
+  getImage(id: string): Promise<StoredImage | undefined>;
+  /** Drops pictures stored before `before` (ISO) that are not in `used`. */
+  pruneImages(used: Set<string>, before: string): Promise<void>;
 }

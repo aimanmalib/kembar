@@ -1,0 +1,9 @@
+{
+  "types": ["image/png", "image/jpeg", "image/gif", "image/webp"],
+  "maxEdgePx": 1600,
+  "maxFileBytes": 26214400,
+  "keepBytes": 2097152,
+  "jpegQuality": 0.85,
+  "maxPerNote": 6,
+  "orphanDays": 1
+}

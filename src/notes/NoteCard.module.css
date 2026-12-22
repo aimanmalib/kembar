@@ -120,6 +120,16 @@
   padding-right: 28px;
 }
 
+/* Over a picture the pin needs its own ground. */
+.card[data-pictured] .pin {
+  border-radius: 50%;
+  background: var(--k-bg);
+}
+
+.card[data-pictured] .title {
+  padding-right: 0;
+}
+
 .tick {
   display: grid;
   place-items: center;

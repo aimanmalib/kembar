@@ -46,7 +46,7 @@ test.describe('desktop', () => {
   test('V01 V05: header and a masonry grid with PINNED and OTHERS sections', async ({ page }, info) => {
     await ready(page);
     await expect(page.getByRole('search')).toBeVisible();
-    await expect(page.getByRole('button', { name: ui.header.refresh })).toHaveAttribute('aria-disabled', 'true');
+    await expect(page.getByRole('button', { name: ui.header.refresh })).toBeVisible();
     await expect(page.getByRole('heading', { name: ui.sections.pinned })).toBeVisible();
     await expect(page.getByRole('heading', { name: ui.sections.others })).toBeVisible();
     await expect(page.getByTestId('pinned-grid').getByTestId('note-card')).toHaveCount(pinnedCount);

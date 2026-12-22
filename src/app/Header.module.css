@@ -69,3 +69,8 @@
 [data-compact='true'] .start {
   min-width: 0;
 }
+
+.refresh svg {
+  transform: rotate(calc(var(--turns, 0) * 360deg));
+  transition: transform var(--k-dur-spin) var(--k-ease-out);
+}

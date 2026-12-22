@@ -1,9 +1,12 @@
 // V01 header: main menu, wordmark (never the target's logo, K7), search bar,
 // refresh, grid/list toggle, settings. Search is W07; on a phone the search
 // icon opens the search page, where the box takes the wordmark's place.
+import { useRef, useState, type CSSProperties } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import label from '../data/label.json';
 import ui from '../data/ui.json';
+import { toastStore } from '../store/toast.ts';
+import { actions } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { SearchBox } from './SearchBox.tsx';
 import { SettingsMenu } from './SettingsMenu.tsx';
@@ -50,7 +53,7 @@ export function Header({ compact, drawerOpen, onMenu, layout, onToggleLayout, on
         <>
           <SearchBox />
           <div className={styles.end}>
-            <IconButton icon="refresh" label={ui.header.refresh} notBuilt />
+            <RefreshButton />
             <IconButton
               icon={toList ? 'view_agenda' : 'grid_view'}
               label={toList ? ui.header.listView : ui.header.gridView}
@@ -62,5 +65,32 @@ export function Header({ compact, drawerOpen, onMenu, layout, onToggleLayout, on
         </>
       )}
     </header>
+  );
+}
+
+/** Reads the notes from storage again; the icon turns once so the press is answered even when nothing changed. */
+function RefreshButton() {
+  const [turns, setTurns] = useState(0);
+  const busy = useRef(false);
+  const refresh = () => {
+    if (busy.current) return;
+    busy.current = true;
+    setTurns((t) => t + 1);
+    actions()
+      .refresh()
+      .catch(() => toastStore.getState().show(ui.header.refreshFailed, false))
+      .finally(() => {
+        busy.current = false;
+      });
+  };
+  return (
+    <IconButton
+      icon="refresh"
+      label={ui.header.refresh}
+      className={styles.refresh}
+      style={{ '--turns': turns } as CSSProperties}
+      onClick={refresh}
+      data-testid="refresh"
+    />
   );
 }

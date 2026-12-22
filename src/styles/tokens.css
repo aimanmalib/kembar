@@ -57,7 +57,15 @@
   --k-composer-title-font: 500 16px/24px var(--k-font);
 
   --k-card-radius: 8px;
-  --k-card-pad: 12px 16px;
+  --k-card-pad-y: 12px;
+  --k-card-pad-x: 16px;
+  --k-card-pad: var(--k-card-pad-y) var(--k-card-pad-x);
+  /* Pictures on notes (estimated, ADR 0024). */
+  --k-image-gap: 2px;
+  --k-image-card-max-h: 480px;
+  --k-image-draft-max-h: 45dvh;
+  --k-image-tile-ratio: 1 / 1;
+  --k-image-wide-ratio: 2 / 1;
   --k-card-title-font: 500 16px/24px var(--k-font);
   --k-card-body-font: 400 14px/20px var(--k-font-body);
   --k-card-body-lines: 18;
@@ -124,6 +132,7 @@
   /* Card lift on hover/drag: a decorative shadow change, not a cross-fade, so
      reduced motion drops it to 0 (M10); --k-dur-fade stays for the fades. */
   --k-dur-shadow: 150ms;
+  --k-dur-spin: 600ms;
   --k-drawer-hover-delay: 300ms;
   --k-help-w: 720px;
   --k-swatch: 32px;
@@ -212,6 +221,7 @@ body {
     --k-dur-toast-out: 0ms;
     --k-drawer-hover-delay: 0ms;
     --k-dur-shadow: 0ms;
+    --k-dur-spin: 0ms;
   }
 }
 

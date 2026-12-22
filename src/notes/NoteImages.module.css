@@ -1,0 +1,84 @@
+.images {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-image-gap);
+  overflow: hidden;
+}
+
+.images[data-place='card'] {
+  margin: calc(-1 * var(--k-card-pad-y)) calc(-1 * var(--k-card-pad-x)) var(--k-card-pad-y);
+  border-radius: calc(var(--k-card-radius) - 1px) calc(var(--k-card-radius) - 1px) 0 0;
+}
+
+/* A draft keeps its fields and toolbar in reach: tall pictures scroll. */
+.images[data-place='draft'] {
+  flex: none;
+  max-height: var(--k-image-draft-max-h);
+  overflow: auto;
+  border-radius: inherit;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.images:not([data-count='1']) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.frame {
+  position: relative;
+  min-width: 0;
+}
+
+/* An odd one out takes the full row instead of leaving a hole. */
+.images:not([data-count='1']) .frame:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.picture,
+.waiting {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.images[data-place='card'] .picture,
+.images[data-place='card'] .waiting {
+  max-height: var(--k-image-card-max-h);
+}
+
+.picture {
+  object-fit: cover;
+}
+
+.waiting {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 8px;
+  background: var(--k-hover);
+  color: var(--k-fg);
+  font: var(--k-meta-font);
+  text-align: center;
+}
+
+.images:not([data-count='1']) .picture,
+.images:not([data-count='1']) .waiting {
+  aspect-ratio: var(--k-image-tile-ratio) !important; /* over the inline natural ratio */
+}
+
+.images:not([data-count='1']) .frame:last-child:nth-child(odd) > * {
+  aspect-ratio: var(--k-image-wide-ratio) !important;
+}
+
+/* On a picture the button needs its own ground, whatever is behind it. */
+.frame .remove {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: var(--k-bg);
+  color: var(--k-fg);
+}
+
+.frame .remove:hover {
+  background: var(--k-search-bg);
+}

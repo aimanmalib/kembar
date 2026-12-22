@@ -12,6 +12,7 @@ import type { Label, Note } from '../store/model.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { usePrefs } from '../store/usePrefs.ts';
 import { selection, useSelection } from '../store/selection.ts';
+import { NoteImages } from './NoteImages.tsx';
 import { ReminderChip } from './ReminderChip.tsx';
 import { mainRows, shownIndented } from './listItems.ts';
 import styles from './NoteCard.module.css';
@@ -69,6 +70,7 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
       data-trashed={inTrash}
       data-selected={selected}
       data-dragging={dragging || undefined}
+      data-pictured={note.images ? true : undefined}
       tabIndex={inTrash ? undefined : tabbable ? 0 : -1}
       onFocus={(e) => {
         if (e.target === e.currentTarget) onFocus?.();
@@ -100,6 +102,7 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
           <PinButton note={note} size="small" />
         </div>
       )}
+      <NoteImages images={note.images} place="card" />
       {note.title && <h3 className={styles.title}>{note.title}</h3>}
       {note.body.kind === 'text' ? (
         note.body.text && <p className={styles.text}>{note.body.text}</p>

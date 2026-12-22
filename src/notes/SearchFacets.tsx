@@ -9,6 +9,7 @@ import styles from './Search.module.css';
 
 const typeIcon: Record<NoteType, IconName> = {
   lists: 'check_box',
+  images: 'image',
   reminders: 'notifications',
 };
 const colorOrder = ui.colors.map(([name]) => name as string);

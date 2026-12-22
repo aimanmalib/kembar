@@ -107,8 +107,8 @@ export function expiredTrash(notes: Note[], now: Date, days: number): Op | null 
   return ops.length ? { type: 'batch', ops } : null;
 }
 
-/** A note is empty when it has no title and no text or list item text; empty drafts are discarded (W01). */
-export function isEmptyNote(n: Pick<Note, 'title' | 'body'>): boolean {
-  if (n.title.trim()) return false;
+/** A note is empty when it has no title, no picture and no text or list item text; empty drafts are discarded (W01). */
+export function isEmptyNote(n: Pick<Note, 'title' | 'body' | 'images'>): boolean {
+  if (n.title.trim() || n.images?.length) return false;
   return n.body.kind === 'text' ? !n.body.text.trim() : n.body.items.every((i) => !i.text.trim());
 }

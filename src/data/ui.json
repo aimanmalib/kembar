@@ -4,6 +4,7 @@
     "mainMenu": "Main menu",
     "search": "Search",
     "refresh": "Refresh",
+    "refreshFailed": "Notes could not be read again. Reload the page.",
     "listView": "List view",
     "gridView": "Grid view",
     "clearSearch": "Clear search",
@@ -27,6 +28,14 @@
     "pin": "Pin note",
     "collaborator": "Collaborator",
     "addImage": "Add image"
+  },
+  "images": {
+    "alt": "Picture {i} of {n}",
+    "remove": "Remove {name}",
+    "missing": "Picture not available",
+    "tooMany": "A note holds up to {n} pictures; the rest were left out.",
+    "unreadable": "That file could not be added. Choose a PNG, JPEG, GIF or WebP picture up to {mb} MB.",
+    "notSaved": "The picture could not be saved: this browser's storage may be full."
   },
   "sections": {
     "pinned": "Pinned",
@@ -189,6 +198,7 @@
     "colors": "Colors",
     "type": {
       "lists": "Lists",
+      "images": "Images",
       "reminders": "Reminders"
     },
     "none": "No matching results.",
