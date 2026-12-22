@@ -27,12 +27,19 @@ measured match.
 4. The editor's text field cannot hold links, so the addresses are listed under
    it, each one once, and follow the text as it is typed.
 5. Search offers "URLs" when a note outside Trash has an address.
+6. A card cuts a long text. An address below the cut cannot take keyboard focus
+   there, because focus would scroll the hidden part into view and leave the card
+   showing the middle of the note. The editor's list has it. In Trash, where
+   notes do not open, such an address is reached by restoring the note first.
+   List cards show every item, so all their links stay reachable.
 
 ## Evidence
 
 `tests/links.test.ts` covers what is and is not an address. `e2e/links.spec.ts`
 opens, drags and selects by a link in Chromium and WebKit, and answers the
-outside address inside the test.
+outside address inside the test. It also tabs through a card with an address
+below the cut. The unit tests include a browser without `URL.canParse` (Safari
+before 17), where one saved address used to blank the whole app.
 
 ## Consequences
 

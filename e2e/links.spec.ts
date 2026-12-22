@@ -1,9 +1,9 @@
 // Web addresses in notes (ADR 0029): links on the card, a list of them in the
 // editor, and the URLs search filter (H09). Runs on desktop and phone.
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, ready, reloadSaved, settled, shot, still } from './support/app.ts';
+import { addNote, card, putRawNote, rawNote, ready, reloadSaved, settled, shot, still } from './support/app.ts';
 
 const long = `https://example.com/${'timetable-'.repeat(20)}end`;
 
@@ -48,6 +48,69 @@ test('an address on a card opens in a new tab; the rest of the card still opens 
   // The list follows the text as it is typed.
   await editor.getByRole('textbox', { name: ui.composer.placeholder }).fill('No address');
   await expect(editor.getByTestId('editor-links')).toHaveCount(0);
+});
+
+/** Tabs through the card and tells which links took focus and how far its text was scrolled on the way. */
+async function tabThrough(page: Page, note: Locator, key: string) {
+  const links: string[] = [];
+  let scrolled = 0;
+  await note.focus();
+  for (let inside = true; inside; ) {
+    await page.keyboard.press(key);
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const at = await note.evaluate((c) => {
+      const a = document.activeElement;
+      return {
+        inside: c.contains(a) && a !== c,
+        link: a?.matches('[data-note-link]') ? (a.textContent ?? '') : null,
+        top: c.querySelector('[data-testid="card-text"]')?.scrollTop ?? 0,
+      };
+    });
+    if (at.inside && at.link !== null) links.push(at.link);
+    scrolled = Math.max(scrolled, at.top);
+    inside = at.inside;
+  }
+  return { links, scrolled };
+}
+
+test('a link below the cut of a long note takes no focus and the note keeps showing its start', async ({ page, browserName }) => {
+  const key = browserName === 'webkit' ? 'Alt+Tab' : 'Tab'; // Safari reaches links with Option+Tab
+  await ready(page);
+  const rows = Array.from({ length: 30 }, (_, i) => `Stop ${i + 1}`).join('\n');
+  const bus = await addNote(page, 'Night bus', `https://example.com/top\n${rows}\nhttps://example.com/end`);
+  await still(page);
+  const end = bus.locator('a', { hasText: 'example.com/end' });
+  await expect(end).toHaveAttribute('tabindex', '-1');
+  expect(await tabThrough(page, bus, key)).toEqual({ links: ['https://example.com/top'], scrolled: 0 });
+
+  // A screen reader can still put focus there: the text goes back to its start.
+  await end.evaluate((a) => a.focus());
+  await expect.poll(() => bus.getByTestId('card-text').evaluate((p) => p.scrollTop)).toBe(0);
+
+  // A shorter text brings the link above the cut and back into the Tab order.
+  await bus.getByRole('heading').click();
+  const editor = page.getByTestId('note-editor');
+  await editor.getByRole('textbox', { name: ui.composer.placeholder }).fill('https://example.com/top\nhttps://example.com/end');
+  await page.keyboard.press('Escape');
+  await expect(editor).toHaveCount(0);
+  await still(page);
+  await expect(end).toHaveAttribute('tabindex', '0');
+  expect((await tabThrough(page, bus, key)).links).toEqual(['https://example.com/top', 'https://example.com/end']);
+});
+
+test('a list card shows every item, so each of its links can take focus in view', async ({ page, browserName }) => {
+  await ready(page);
+  const items = Array.from({ length: 24 }, (_, i) => ({ id: `i${i}`, text: `Stop ${i + 1}`, checked: false }));
+  items.push({ id: 'end', text: 'https://example.com/end', checked: false });
+  await putRawNote(page, rawNote('stops', { title: 'Night bus', body: { kind: 'list', items } }));
+  await page.reload();
+  await settled(page);
+  const bus = card(page, 'Night bus');
+  const seen = await tabThrough(page, bus, browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  expect(seen.links).toEqual(['https://example.com/end']);
+  await bus.getByRole('link').focus();
+  await expect(bus.getByRole('link')).toBeInViewport({ ratio: 1 });
+  expect(await bus.evaluate((c) => [c, ...c.querySelectorAll('*')].every((e) => e.scrollTop === 0))).toBe(true);
 });
 
 test('while notes are selected, a link selects its note instead of opening', async ({ page, context }) => {

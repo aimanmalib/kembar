@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { linkParts, linksIn } from '../src/notes/links.ts';
 import { emptyQuery, facets, readQuery, search } from '../src/notes/search.ts';
 import { note } from './fixtures/notes.ts';
@@ -31,6 +31,17 @@ describe('links in note text (ADR 0029)', () => {
       'https://example.com/',
       'https://www.example.org/',
     ]);
+  });
+
+  it('works in a browser without URL.canParse (Safari before 17), also for a broken address', () => {
+    const canParse = vi.spyOn(URL, 'canParse');
+    Object.assign(URL, { canParse: undefined });
+    try {
+      expect(hrefs('https://example.com/x and https://[broken')).toEqual(['https://example.com/x']);
+    } finally {
+      canParse.mockRestore();
+    }
+    expect(URL.canParse('https://example.com')).toBe(true);
   });
 
   it('backs the URLs search filter (H09)', () => {

@@ -25,8 +25,12 @@ function trimmed(raw: string): string {
 /** The address to open, or null when the text is not a usable web address. */
 function hrefOf(text: string): string | null {
   const full = /^www\./i.test(text) ? `https://${text}` : text;
-  if (!URL.canParse(full)) return null;
-  const url = new URL(full);
+  let url: URL;
+  try {
+    url = new URL(full); // not URL.canParse: Safari before 17 has none, and one saved address then blanks the app
+  } catch {
+    return null;
+  }
   // "www.", "www.x" and "http://x" are words being typed, not addresses; localhost is one.
   const parts = url.hostname.split('.').filter(Boolean);
   const enough = /^www\./i.test(text) ? 3 : 2;

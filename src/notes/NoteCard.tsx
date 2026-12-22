@@ -14,7 +14,7 @@ import { Icon } from '../ui/Icon.tsx';
 import { usePrefs } from '../store/usePrefs.ts';
 import { selection, useSelection } from '../store/selection.ts';
 import { NoteImages } from './NoteImages.tsx';
-import { LinkedText } from './NoteLinks.tsx';
+import { CardText, LinkedText } from './NoteLinks.tsx';
 import { ReminderChip } from './ReminderChip.tsx';
 import { mainRows, shownIndented } from './listItems.ts';
 import styles from './NoteCard.module.css';
@@ -111,11 +111,7 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
       <NoteImages images={note.images} place="card" />
       {note.title && <h3 className={styles.title}>{note.title}</h3>}
       {note.body.kind === 'text' ? (
-        note.body.text && (
-          <p className={styles.text}>
-            <LinkedText text={note.body.text} />
-          </p>
-        )
+        note.body.text && <CardText text={note.body.text} className={styles.text} />
       ) : (
         <>
           <ul className={styles.items}>
