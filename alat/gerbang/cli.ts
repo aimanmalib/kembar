@@ -11,6 +11,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_DOC, loadConfig, loadDoc } from '../pariti/io.ts';
+import { SIZE_LOG_ARGS, commitsHold, measureCommits, parseSizes } from './commits.ts';
+import type { CommitMeasure } from './commits.ts';
 import { between, readmeHolds, renderParityTable, replaceBetween } from './readme.ts';
 import { buildGateReport, buildParityReport, mergeReports, parseCommits } from './report.ts';
 import type { CommitRange, PwReport } from './report.ts';
@@ -37,6 +39,14 @@ function commits(): CommitRange | null {
   return parseCommits(log, git(['rev-parse', '--is-shallow-repository'])?.trim() === 'true');
 }
 
+/** A shallow clone hides older commits, so it is not measured. */
+function commitSizes(range: CommitRange | null): CommitMeasure | null {
+  if (!range || range.shallow) return null;
+  const log = git([...SIZE_LOG_ARGS, 'HEAD']);
+  const rules = gate.report.commits;
+  return log === null ? null : measureCommits(parseSizes(log, rules), rules);
+}
+
 function main(argv: string[]): number {
   const e2ePath = flag(argv, '--e2e', gate.report.e2eJson);
   const outDir = resolve(ROOT, flag(argv, '--out', gate.report.outDir));
@@ -55,7 +65,15 @@ function main(argv: string[]): number {
   const e2e = e2eFiles.every((f) => existsSync(f)) ? mergeReports(e2eFiles.map((f) => JSON.parse(readFileSync(f, 'utf8')) as PwReport)) : null;
   if (!e2e) console.error(`laporan: no e2e report at ${e2eFiles.map((f) => relative(ROOT, f)).join(', ')}; C01/C02 written as null`);
 
-  const gateReport = buildGateReport({ now, e2e, e2eSource: e2eFiles.map((f) => relative(ROOT, f)).join(','), commits: commits(), gate });
+  const range = commits();
+  const gateReport = buildGateReport({
+    now,
+    e2e,
+    e2eSource: e2eFiles.map((f) => relative(ROOT, f)).join(','),
+    commits: range,
+    sizes: commitSizes(range),
+    gate,
+  });
   const outcomes = e2e ? e2eOutcomes(e2e, gate.report.testDir) : null;
   const rm = gate.report.readme;
   const readme = existsSync(readmePath) ? readFileSync(readmePath, 'utf8') : '';
@@ -63,6 +81,7 @@ function main(argv: string[]): number {
   const measures: Record<string, boolean | null> = {
     C01: isZero(gateReport.C01),
     C02: isZero(gateReport.C02),
+    C04: commitsHold(gateReport.C04),
     'readme-k15': readmeHolds(
       readme,
       rm.mustContain,
@@ -88,7 +107,7 @@ function main(argv: string[]): number {
   if (updated === null) console.error(`laporan: parity table markers not found in ${relative(ROOT, readmePath)}`);
   else if (between(readme, rm.tableStart, rm.tableEnd) !== table) writeFileSync(readmePath, updated);
   console.log(
-    `laporan: C01=${gateReport.C01} C02=${gateReport.C02} e2e=${gateReport.e2e?.passed ?? '-'}/${gateReport.e2e?.total ?? '-'} ` +
+    `laporan: C01=${gateReport.C01} C02=${gateReport.C02} C04=${gateReport.C04 ? `${gateReport.C04.small}/${gateReport.C04.measured}` : '-'} e2e=${gateReport.e2e?.passed ?? '-'}/${gateReport.e2e?.total ?? '-'} ` +
       `parity=${parity.percent ?? '-'}% (${parity.counted}/${parity.items} counted) -> ${relative(ROOT, outDir) || '.'}`,
   );
   return 0;

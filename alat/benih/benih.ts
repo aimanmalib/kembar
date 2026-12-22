@@ -95,6 +95,10 @@ export function planProject(kitRoot: string, templateDir: string, o: BenihOption
   const local = tangkap.allowedHosts.filter((h) => h === 'localhost' || h === '127.0.0.1');
   add('alat/tangkap/config.json', json({ ...tangkap, allowedHosts: [...local, o.domain], items: {} }));
 
+  // C04 in the new repo measures its own commits: everything after the generated root commit.
+  const gerbang = JSON.parse(readFileSync(join(kitRoot, 'alat/gerbang/config.json'), 'utf8')) as { report: { commits: object } };
+  add('alat/gerbang/config.json', json({ ...gerbang, report: { ...gerbang.report, commits: { ...gerbang.report.commits, since: null } } }));
+
   // Deploy: the kit's site-agnostic deploy.sh (config.copy) reads these; same entry labels as the kit.
   const kitSite = readFileSync(join(kitRoot, 'deploy/site.env'), 'utf8');
   add('deploy/site.env', siteEnv(siteEnvHeader(kitSite), { ...parseSiteEnv(kitSite), SITE_NAME: o.nama, SITE_HOST: o.domain }));

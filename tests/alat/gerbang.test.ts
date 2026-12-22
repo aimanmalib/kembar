@@ -98,13 +98,13 @@ describe('mergeReports', () => {
 
 describe('buildGateReport', () => {
   it('writes C01 and C02 as totals when an e2e report exists', () => {
-    const r = buildGateReport({ now: 'now', e2e: report, e2eSource: 'x.json', commits: null, gate });
+    const r = buildGateReport({ now: 'now', e2e: report, e2eSource: 'x.json', commits: null, sizes: null, gate });
     expect(r.C01).toBe(3);
     expect(r.C02).toBe(2);
   });
 
   it('writes null, not zero, when no e2e report was found', () => {
-    const r = buildGateReport({ now: 'now', e2e: null, e2eSource: 'x.json', commits: null, gate });
+    const r = buildGateReport({ now: 'now', e2e: null, e2eSource: 'x.json', commits: null, sizes: null, gate });
     expect(r.C01).toBeNull();
     expect(r.C02).toBeNull();
     expect(r.e2e).toBeNull();
@@ -124,7 +124,8 @@ describe('parseCommits', () => {
   });
 });
 
-describe('npm run laporan (cli)', () => {
+// These start node and git; a busy machine needs longer than the default 5 s.
+describe('npm run laporan (cli)', { timeout: 60_000 }, () => {
   const cleanEnv = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
 
   it('writes both gerbang.json and pariti.json', () => {

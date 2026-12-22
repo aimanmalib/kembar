@@ -104,6 +104,10 @@ describe('finale project plan', () => {
     expect(JSON.parse(text('alat/tangkap/config.json')).allowedHosts).toEqual(['localhost', '127.0.0.1', SAMPLE.domain]);
   });
 
+  it('measures commit size over its own history, not from the rehearsal start (C04)', () => {
+    expect(JSON.parse(text('alat/gerbang/config.json')).report.commits).toMatchObject({ since: null, maxLines: 400 });
+  });
+
   it('locks the same dependencies as the kit under the new name', () => {
     const pkg = JSON.parse(text('package.json'));
     const lock = JSON.parse(text('package-lock.json'));

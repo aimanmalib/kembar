@@ -4,6 +4,7 @@
 
 import type { ParityConfig, ParityDoc } from '../pariti/schema.ts';
 import { score } from '../pariti/score.ts';
+import type { CommitMeasure } from './commits.ts';
 import type { GateConfig } from './settings.ts';
 import { deriveStatuses } from './status.ts';
 import type { Evidence } from './status.ts';
@@ -148,6 +149,8 @@ export interface GateReport {
   e2e: E2eSummary | null;
   e2eSource: string | null;
   komit: CommitRange | null;
+  /** C04: commit sizes in the measured window; null in a shallow clone or without git. */
+  C04: CommitMeasure | null;
 }
 
 export function buildGateReport(input: {
@@ -155,6 +158,7 @@ export function buildGateReport(input: {
   e2e: PwReport | null;
   e2eSource: string | null;
   commits: CommitRange | null;
+  sizes: CommitMeasure | null;
   gate: GateConfig;
 }): GateReport {
   const e2e = input.e2e ? summarizeE2e(input.e2e, input.gate) : null;
@@ -166,6 +170,7 @@ export function buildGateReport(input: {
     e2e,
     e2eSource: e2e ? input.e2eSource : null,
     komit: input.commits,
+    C04: input.sizes,
   };
 }
 

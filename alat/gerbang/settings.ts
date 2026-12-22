@@ -1,6 +1,7 @@
 // Gate kit settings (alat/gerbang/config.json). Code reads; config holds values (PRD K22).
 
 import { readFileSync } from 'node:fs';
+import type { CommitRules } from './commits.ts';
 
 export interface GateConfig {
   console: { failTypes: string[]; pageErrors: boolean; toolScreenshotNoise: string };
@@ -19,6 +20,8 @@ export interface GateConfig {
     kitaDir: string;
     /** C03: README K15 text and companion files; markers around the generated parity table. */
     readme: { file: string; mustContain: string[]; files: string[]; tableStart: string; tableEnd: string };
+    /** C04: what counts as a small, meaningful commit (ADR 0031). */
+    commits: CommitRules;
     /** C06: unit test files for the store and the operation log. */
     unitTests: string[];
   };
