@@ -1,7 +1,7 @@
 // Pieces the editor and the composer share: the reminder and label chips, and
 // the Undo / Redo buttons over the draft's history (W10).
 import ui from '../data/ui.json';
-import type { Label } from '../store/model.ts';
+import type { Label, Reminder } from '../store/model.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { ReminderChip } from './ReminderChip.tsx';
 import styles from './Editor.module.css';
@@ -10,8 +10,8 @@ type ChipsProps = {
   labels: Label[];
   labelIds: string[];
   onRemoveLabel: (labelId: string) => void;
-  reminder: string | null;
-  onReminder: (at: string | null) => void;
+  reminder: Reminder | null;
+  onReminder: (reminder: Reminder | null) => void;
   /** False inside a modal <dialog> (see ColorPicker). */
   portal?: boolean;
 };
@@ -21,7 +21,7 @@ export function DraftChips({ labels, labelIds, onRemoveLabel, reminder, onRemind
   if (shown.length === 0 && !reminder) return null;
   return (
     <div className={styles.chips}>
-      {reminder && <ReminderChip at={reminder} onSet={onReminder} className={styles.chip} portal={portal} />}
+      {reminder && <ReminderChip reminder={reminder} onSet={onReminder} className={styles.chip} portal={portal} />}
       {shown.map((l) => (
         <span key={l.id} className={styles.chip} data-testid="editor-label">
           {l.name}

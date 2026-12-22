@@ -1,48 +1,48 @@
 {
   "versi": 1,
-  "dijana": "2026-12-22T05:12:08.572Z",
+  "dijana": "2026-12-22T06:44:17.653Z",
   "C01": 0,
   "C02": 0,
   "e2e": {
     "projects": {
       "chromium-1440": {
-        "passed": 75,
+        "passed": 77,
         "failed": 0,
         "flaky": 0,
         "skipped": 6
       },
       "webkit-iphone13": {
-        "passed": 35,
+        "passed": 36,
         "failed": 0,
         "flaky": 0,
-        "skipped": 46
+        "skipped": 47
       }
     },
-    "passed": 110,
-    "total": 162,
+    "passed": 113,
+    "total": 166,
     "expectedFailures": 2,
     "console": {
       "errors": 0,
       "warnings": 0,
-      "testsChecked": 160
+      "testsChecked": 164
     },
     "axe": {
       "serious": 0,
       "critical": 0,
-      "views": 40
+      "views": 41
     }
   },
-  "e2eSource": "../../../tmp/a0eqe/hasil-chromium1/e2e.json,../../../tmp/a0eqe/hasil-chromium2/e2e.json,../../../tmp/a0eqe/hasil-webkit1/e2e.json,../../../tmp/a0eqe/hasil-webkit2/e2e.json",
+  "e2eSource": "../../../tmp/a0esf/h/chromium1/e2e.json,../../../tmp/a0esf/h/chromium2/e2e.json,../../../tmp/a0esf/h/webkit1/e2e.json,../../../tmp/a0esf/h/webkit2/e2e.json",
   "komit": {
-    "count": 43,
+    "count": 44,
     "shallow": false,
     "first": {
       "sha": "aa9cb1487345e7d1f3c8415e85f7576670558f3c",
       "date": "2026-12-02T19:01:56+00:00"
     },
     "last": {
-      "sha": "4f9dc93c44a3178a6884bafe0c41bf255c882d00",
-      "date": "2026-12-22T04:52:38+00:00"
+      "sha": "70b695eab77133c232327b15c9615fff1895efb6",
+      "date": "2026-12-22T05:12:09+00:00"
     }
   }
 }

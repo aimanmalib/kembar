@@ -10,7 +10,7 @@ import imageRules from '../data/images.json';
 import ui from '../data/ui.json';
 import { toggledBody } from '../store/bulk.ts';
 import { withImages, withoutImage } from '../store/images.ts';
-import type { Label, NoteBody, NoteImage } from '../store/model.ts';
+import type { Label, NoteBody, NoteImage, Reminder } from '../store/model.ts';
 import { toastStore } from '../store/toast.ts';
 import { actions, useNotes } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
@@ -62,7 +62,7 @@ function OpenComposer({ start, viewLabel, onClose }: { start: Start; viewLabel?:
   const picker = useImagePicker(images?.length ?? 0, (more) => draft.setStep({ ...draft.value, images: add(more) }));
   const [pinned, setPinned] = useState(false);
   const [color, setColor] = useState('default');
-  const [reminder, setReminder] = useState<string | null>(null);
+  const [reminder, setReminder] = useState<Reminder | null>(null);
   const [labelIds, setLabelIds] = useState<string[]>(viewLabel ? [viewLabel] : []);
   const labels = useNotes((s) => s.snapshot?.labels ?? noLabels);
   const root = useRef<HTMLDivElement>(null);

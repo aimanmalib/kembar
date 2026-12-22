@@ -79,6 +79,8 @@ image on these pages was downloaded, so they give **no pixel measurements**.
   counted, so the parity score covers behaviour items backed by H01–H09 only.
 - W15 stays uncounted: H08 documents Show checkboxes, but no official help
   text we read describes Make a copy, and we do not use unofficial guides.
+- H05 says a recurrence is chosen in "Pick date & time" but does not list the
+  choices, so the four we offer (daily, weekly, monthly, yearly) are ours.
 - Read but not built: the Things / People search filters (H09), and the
   sharing and link preview settings (H10). The help text does not say which
   list settings are on by default, nor whether indented items move with the item

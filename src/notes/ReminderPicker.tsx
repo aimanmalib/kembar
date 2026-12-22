@@ -1,22 +1,24 @@
 // W12 "Remind me": presets from reminders.json, or "Pick date & time" (date
 // and time inputs). The reminder shows as a chip on the card and puts the note
 // in the Reminders view; no system notification is ever shown (PRD §3).
-// Place and repeat are listed but not in this build (K19).
+// It can repeat (H05). Place is listed but not in this build (K19).
 import * as Popover from '@radix-ui/react-popover';
 import { useState, type ReactNode } from 'react';
 import config from '../data/reminders.json';
 import ui from '../data/ui.json';
-import { fromInputs, pickDefault, presets, toInputs } from '../store/reminders.ts';
+import type { Reminder, Repeat } from '../store/model.ts';
+import { dueAt, fromInputs, pickDefault, presets, toInputs } from '../store/reminders.ts';
+import { Icon } from '../ui/Icon.tsx';
 import { IconButton } from '../ui/IconButton.tsx';
 import styles from './Picker.module.css';
 
 const t = config.text;
 
 type Props = {
-  /** Called with the chosen time (ISO), or null to remove the reminder. */
-  onSet: (at: string | null) => void;
+  /** Called with the chosen reminder, or null to remove it. */
+  onSet: (reminder: Reminder | null) => void;
   /** The current reminder when one note is shown, to prefill the pick form. */
-  current?: string | null;
+  current?: Reminder | null;
   size?: 'normal' | 'small';
   /** False inside a modal <dialog> (see ColorPicker). */
   portal?: boolean;
@@ -26,15 +28,23 @@ type Props = {
 
 const timeText = (d: Date) => d.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
 
+/** The pick form; `repeat` is '' for a reminder that happens once. */
+type Form = { date: string; time: string; repeat: Repeat | '' };
+
 export function ReminderPicker({ onSet, current = null, size = 'small', portal = true, trigger }: Props) {
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState<'menu' | 'pick'>('menu');
-  const [form, setForm] = useState({ date: '', time: '' });
+  const [form, setForm] = useState<Form>({ date: '', time: '', repeat: '' });
   const [error, setError] = useState(false);
   const now = new Date();
 
-  const save = (at: Date) => {
-    onSet(at.toISOString());
+  const due = current && dueAt(current, now);
+
+  const save = (at: Date, repeat?: Repeat) => {
+    // Saving the form unchanged keeps the first time, so a monthly reminder on
+    // the 31st does not become one on the 28th.
+    const same = due && toInputs(due).date === toInputs(at).date && toInputs(due).time === toInputs(at).time && current.repeat === repeat;
+    if (!same) onSet({ at: at.toISOString(), repeat });
     setOpen(false);
   };
 
@@ -65,7 +75,7 @@ export function ReminderPicker({ onSet, current = null, size = 'small', portal =
                 className={styles.item}
                 data-testid="reminder-pick"
                 onClick={() => {
-                  setForm(toInputs(current && Date.parse(current) > now.getTime() ? new Date(current) : pickDefault(now)));
+                  setForm({ ...toInputs(due && due.getTime() > now.getTime() ? due : pickDefault(now)), repeat: current?.repeat ?? '' });
                   setError(false);
                   setPage('pick');
                 }}
@@ -103,7 +113,7 @@ export function ReminderPicker({ onSet, current = null, size = 'small', portal =
             e.preventDefault();
             const at = fromInputs(form.date, form.time);
             if (!at || at.getTime() <= Date.now()) return setError(true);
-            save(at);
+            save(at, form.repeat || undefined);
           }}
         >
           <div className={styles.pickHead}>
@@ -130,12 +140,25 @@ export function ReminderPicker({ onSet, current = null, size = 'small', portal =
               data-testid="reminder-time"
             />
           </label>
-          <p className={styles.formRow}>
+          <label className={styles.formRow}>
             <span className={styles.formLabel}>{t.repeat}</span>
-            <span className={styles.formStatic} aria-disabled="true" title={`${t.repeat} — ${ui.notBuilt}`}>
-              {t.repeatNone}
+            <span className={styles.selectBox}>
+              <select
+                className={`${styles.formInput} ${styles.select}`}
+                value={form.repeat}
+                onChange={(e) => setForm({ ...form, repeat: e.target.value as Form['repeat'] })}
+                data-testid="reminder-repeat"
+              >
+                <option value="">{t.repeatNone}</option>
+                {config.repeats.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+              <Icon name="arrow_drop_down" size={20} />
             </span>
-          </p>
+          </label>
           {error && (
             <p className={styles.error} role="alert">
               {t.past}

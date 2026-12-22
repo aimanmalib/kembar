@@ -87,7 +87,7 @@ unpassed ([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md)).
 | M Motion and input | 25 | 10 | 3 | 3 | 100 % |
 | C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
 
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 05:12 UTC.
+Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 06:44 UTC.
 <!-- pariti:tamat -->
 
 ## Known gaps and limitations
@@ -109,7 +109,8 @@ Undo snackbar, and the editor has Undo/Redo with Ctrl+Z and Ctrl+Shift+Z
 can be selected (check on the card corner) and pinned, coloured, reminded,
 archived, trashed or copied together as one Undo step; reminders come from
 presets or a date and time, show as a chip and fill the Reminders view (no
-system notifications); a note can be copied and its checkboxes shown or hidden
+system notifications); they can repeat daily, weekly, monthly or yearly
+([ADR 0025](docs/decisions/0025-repeating-reminders.md)); a note can be copied and its checkboxes shown or hidden
 ([ADR 0013](docs/decisions/0013-select-remind-copy.md)). The open composer has
 working reminder, colour, label, checkbox, archive, undo and redo tools, a note made in a label view gets that label, and selected notes
 can be labelled together
@@ -118,7 +119,7 @@ a note or be added in the composer and the editor, up to six per note; they are
 kept in this browser only and can be found with the Images search filter, and
 Refresh reads the notes from storage again
 ([ADR 0024](docs/decisions/0024-pictures-and-refresh.md)). Drawing,
-collaborators, place and repeating reminders and phone
+collaborators, place reminders, custom repeat rules and phone
 selection are not built; those controls say "Not in this build" and do
 nothing. The dark theme covers every view, with twelve note colours
 checked for 4.5:1 text contrast in both themes; on a phone the editor fills

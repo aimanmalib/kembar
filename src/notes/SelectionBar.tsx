@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import ui from '../data/ui.json';
 import { labelState } from '../store/bulk.ts';
 import type { Label, Note } from '../store/model.ts';
+import { reminderOf } from '../store/reminders.ts';
 import { selection, useSelection } from '../store/selection.ts';
 import { toastStore } from '../store/toast.ts';
 import { actions, useNotes } from '../store/useNotes.ts';
@@ -60,7 +61,7 @@ export function SelectionBar() {
   const inTrash = notes.every((x) => x.trashedAt !== null);
   const archived = notes.every((x) => x.archived);
   const unpin = notes.every((x) => x.pinned);
-  const reminder = n === 1 ? (notes[0]?.reminder ?? null) : common(notes, (x) => x.reminder) || null;
+  const reminder = common(notes, (x) => JSON.stringify(reminderOf(x))) ? reminderOf(notes[0]!) : null;
 
   return (
     <div className={styles.bar} role="toolbar" aria-label={ui.selection.toolbar} data-testid="selection-bar">
@@ -95,7 +96,7 @@ export function SelectionBar() {
               onClick={() => void actions().togglePinMany(ids)}
               data-testid="selection-pin"
             />
-            <ReminderPicker onSet={(at) => void actions().setReminder(ids, at)} current={reminder} size="normal" />
+            <ReminderPicker onSet={(next) => void actions().setReminder(ids, next)} current={reminder} size="normal" />
             <ColorPicker
               value={common(notes, (x) => x.color)}
               onChange={(color) => void actions().patchMany(ids, { color })}

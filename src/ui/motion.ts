@@ -43,13 +43,16 @@ export function flip(el: HTMLElement, origin: Box | null, dir: 'open' | 'close')
   const dur = durationMs(dir === 'open' ? '--k-dur-open' : '--k-dur-close');
   const ease = easing(dir === 'open' ? '--k-ease-out' : '--k-ease-in');
   const target = el.getBoundingClientRect();
+  // An opened dialog must drop the animation when it ends: a held transform makes
+  // it the containing block of the fixed popovers inside, and it would clip them.
+  const fill = dir === 'open' ? 'backwards' : 'both';
   const visible = origin !== null && origin.width > 0 && origin.top < innerHeight && origin.top + origin.height > 0;
   if (reducedMotion() || dur === 0 || !visible) {
     const fade = durationMs('--k-dur-fade');
     const frames = [{ opacity: 0 }, { opacity: 1 }];
-    return el.animate(dir === 'open' ? frames : frames.reverse(), { duration: fade, easing: 'linear', fill: 'both' });
+    return el.animate(dir === 'open' ? frames : frames.reverse(), { duration: fade, easing: 'linear', fill });
   }
   const from = { transform: invert(origin, target), opacity: 0.6, transformOrigin: 'top left' };
   const to = { transform: 'none', opacity: 1, transformOrigin: 'top left' };
-  return el.animate(dir === 'open' ? [from, to] : [to, from], { duration: dur, easing: ease, fill: 'both' });
+  return el.animate(dir === 'open' ? [from, to] : [to, from], { duration: dur, easing: ease, fill });
 }

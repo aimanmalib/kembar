@@ -20,6 +20,32 @@
     }
   ],
   "pickDefaultHour": 8,
+  "repeats": [
+    {
+      "id": "daily",
+      "label": "Daily",
+      "chip": "daily",
+      "days": 1
+    },
+    {
+      "id": "weekly",
+      "label": "Weekly",
+      "chip": "weekly",
+      "days": 7
+    },
+    {
+      "id": "monthly",
+      "label": "Monthly",
+      "chip": "monthly",
+      "months": 1
+    },
+    {
+      "id": "yearly",
+      "label": "Yearly",
+      "chip": "yearly",
+      "months": 12
+    }
+  ],
   "text": {
     "remindMe": "Remind me",
     "title": "Reminder:",
@@ -36,6 +62,7 @@
     "repeatNone": "Does not repeat",
     "today": "Today, {time}",
     "tomorrow": "Tomorrow, {time}",
-    "other": "{date}, {time}"
+    "other": "{date}, {time}",
+    "repeating": "{when}, {repeat}"
   }
 }

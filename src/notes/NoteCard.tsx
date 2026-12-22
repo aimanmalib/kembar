@@ -9,6 +9,7 @@ import { actions } from '../store/useNotes.ts';
 import { NoteTools, PinButton } from './CardTools.tsx';
 import ui from '../data/ui.json';
 import type { Label, Note } from '../store/model.ts';
+import { reminderOf } from '../store/reminders.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { usePrefs } from '../store/usePrefs.ts';
 import { selection, useSelection } from '../store/selection.ts';
@@ -47,6 +48,7 @@ function tick(note: Note, itemId: string) {
 
 export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, dragging, onOpen, onDeleteForever }: Props) {
   const inTrash = note.trashedAt !== null;
+  const reminder = reminderOf(note);
   const onNote = note.labelIds.map((id) => labels.find((l) => l.id === id)).filter((l): l is Label => l !== undefined);
   const { checkedItemsBottom: split } = usePrefs();
   const listItems = note.body.kind === 'list' ? note.body.items : [];
@@ -135,12 +137,12 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
           {checked > 0 && <p className={styles.checked}>{checkedLine(checked)}</p>}
         </>
       )}
-      {(onNote.length > 0 || note.reminder) && (
+      {(onNote.length > 0 || reminder) && (
         <div className={styles.chips} data-testid="chips">
-          {note.reminder && (
+          {reminder && (
             <ReminderChip
-              at={note.reminder}
-              onSet={(at) => void actions().setReminder([note.id], at)}
+              reminder={reminder}
+              onSet={(next) => void actions().setReminder([note.id], next)}
               className={styles.chip}
               disabled={inTrash}
             />

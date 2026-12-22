@@ -3,6 +3,7 @@
 // the same actions, so phones (no hover) lose nothing.
 import ui from '../data/ui.json';
 import type { Label, Note } from '../store/model.ts';
+import { reminderOf } from '../store/reminders.ts';
 import { toastStore } from '../store/toast.ts';
 import { actions } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
@@ -62,7 +63,7 @@ export function NoteTools({ note, labels, onDeleteForever }: ToolsProps) {
   }
   return (
     <div className={styles.tools} data-testid="card-tools">
-      <ReminderPicker onSet={(at) => void actions().setReminder([note.id], at)} current={note.reminder} />
+      <ReminderPicker onSet={(next) => void actions().setReminder([note.id], next)} current={reminderOf(note)} />
       <ColorPicker value={note.color} onChange={(color) => void actions().patch(note.id, { color })} />
       <IconButton
         icon={note.archived ? 'unarchive' : 'archive'}

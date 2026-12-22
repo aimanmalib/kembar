@@ -99,11 +99,11 @@ describe('reminder times (W12)', () => {
   });
 
   it('labels chips relative to today and marks past reminders', () => {
-    expect(chipText(new Date(2026, 1, 4, 20, 0).toISOString(), morning)).toMatch(/^Today, /);
-    expect(chipText(new Date(2026, 1, 5, 8, 0).toISOString(), morning)).toMatch(/^Tomorrow, /);
-    expect(chipText(new Date(2026, 1, 9, 8, 0).toISOString(), morning)).not.toMatch(/^(Today|Tomorrow)/);
-    expect(isPast(new Date(2026, 1, 4, 9, 0).toISOString(), morning)).toBe(true);
-    expect(isPast(new Date(2026, 1, 4, 10, 0).toISOString(), morning)).toBe(false);
+    expect(chipText({ at: new Date(2026, 1, 4, 20, 0).toISOString() }, morning)).toMatch(/^Today, /);
+    expect(chipText({ at: new Date(2026, 1, 5, 8, 0).toISOString() }, morning)).toMatch(/^Tomorrow, /);
+    expect(chipText({ at: new Date(2026, 1, 9, 8, 0).toISOString() }, morning)).not.toMatch(/^(Today|Tomorrow)/);
+    expect(isPast({ at: new Date(2026, 1, 4, 9, 0).toISOString() }, morning)).toBe(true);
+    expect(isPast({ at: new Date(2026, 1, 4, 10, 0).toISOString() }, morning)).toBe(false);
   });
 });
 
@@ -135,7 +135,7 @@ describe('notes store bulk actions', () => {
   it('creates a note from a full composer draft; archiving it is its own undo step', async () => {
     const { s, get } = await ready();
     const reminder = '2026-02-02T08:00:00.000Z';
-    const draft = { title: 'T', body: { kind: 'text' as const, text: '' }, color: 'teal', labelIds: ['l1'], reminder, archived: true };
+    const draft = { title: 'T', body: { kind: 'text' as const, text: '' }, color: 'teal', labelIds: ['l1'], reminder: { at: reminder }, archived: true };
     const done = s.getState().create(draft);
     expect(get('new-1')?.archived).toBe(true); // never on screen as an unarchived note
     expect(await done).toBe('new-1');
@@ -159,7 +159,7 @@ describe('notes store bulk actions', () => {
     expect(ids.every((id) => get(id)!.pinned)).toBe(true);
     await s.getState().togglePinMany(ids);
     expect(ids.every((id) => !get(id)!.pinned)).toBe(true);
-    await s.getState().setReminder(ids.slice(1), '2026-02-02T08:00:00.000Z');
+    await s.getState().setReminder(ids.slice(1), { at: '2026-02-02T08:00:00.000Z' });
     expect(ids.map((id) => get(id)!.reminder)).toEqual([null, '2026-02-02T08:00:00.000Z', '2026-02-02T08:00:00.000Z']);
     await s.getState().setReminder([ids[1]!], null);
     expect(get(ids[1]!)!.reminder).toBeNull();

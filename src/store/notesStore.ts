@@ -8,7 +8,7 @@ import imageRules from '../data/images.json';
 import rules from '../data/rules.json';
 import { materialize, type Seed } from '../data/seed.ts';
 import { imageUrls, usedImages, type Picture } from './images.ts';
-import type { Note, NoteBody, NoteImage, NoteStorage, Snapshot } from './model.ts';
+import type { Note, NoteBody, NoteImage, NoteStorage, Reminder, Snapshot } from './model.ts';
 import { copyNote, patchManyOp, pinTarget, toggledBody, toggleLabelManyOp } from './bulk.ts';
 import { createLabelOp, deleteLabelOp, findByName, renameLabelOp, toggleLabelOp } from './labels.ts';
 import { apply, expiredTrash, invert, isEmptyNote, touched, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
@@ -24,7 +24,7 @@ export type Draft = {
   color?: string;
   labelIds?: string[];
   images?: NoteImage[] | undefined;
-  reminder?: string | null;
+  reminder?: Reminder | null;
   /** Archive the new note at once, as its own undo step: Undo leaves the note in Notes. */
   archived?: boolean;
 };
@@ -78,7 +78,7 @@ export type NotesState = {
   /** W11: puts the label on every note when any lacks it, otherwise takes it off them all. */
   toggleLabelMany(ids: string[], labelId: string): Promise<void>;
   /** Sets or clears (null) a reminder on each note (W12). */
-  setReminder(ids: string[], at: string | null): Promise<void>;
+  setReminder(ids: string[], reminder: Reminder | null): Promise<void>;
   /** W11 bulk actions: each is one operation, so one undo step. */
   patchMany(ids: string[], patch: NotePatch): Promise<void>;
   /** Pins every note when any is unpinned, otherwise unpins them all. */
@@ -212,7 +212,8 @@ export function createNotesStore(deps: Deps) {
           color: draft.color ?? 'default',
           labelIds: [...(draft.labelIds ?? [])],
           ...(draft.images?.length ? { images: draft.images } : {}),
-          reminder: draft.reminder ?? null,
+          reminder: draft.reminder?.at ?? null,
+          ...(draft.reminder?.repeat ? { repeat: draft.reminder.repeat } : {}),
           order: topOrder(get().snapshot?.notes ?? [], at),
           createdAt: at,
           updatedAt: at,
@@ -289,8 +290,8 @@ export function createNotesStore(deps: Deps) {
         await get().dispatch(toggleLabelManyOp(findAll(ids), labelId));
       },
 
-      async setReminder(ids, at) {
-        await get().dispatch(patchManyOp(findAll(ids), () => ({ reminder: at })));
+      async setReminder(ids, reminder) {
+        await get().dispatch(patchManyOp(findAll(ids), () => ({ reminder: reminder?.at ?? null, repeat: reminder?.repeat })));
       },
 
       async patchMany(ids, patch) {

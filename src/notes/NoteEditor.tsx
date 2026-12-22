@@ -5,7 +5,8 @@
 import imageRules from '../data/images.json';
 import ui from '../data/ui.json';
 import { withImages, withoutImage } from '../store/images.ts';
-import type { Note, NoteBody, NoteImage } from '../store/model.ts';
+import type { Note, NoteBody, NoteImage, Reminder } from '../store/model.ts';
+import { reminderOf } from '../store/reminders.ts';
 import { actions, useNotes } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { Modal } from '../ui/Modal.tsx';
@@ -49,7 +50,7 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
   const picker = useImagePicker(images?.length ?? 0, (more) => draft.setStep({ ...draft.value, images: add(more) }));
   const labels = useNotes((s) => s.snapshot?.labels ?? []);
   const toggleLabel = (labelId: string) => void actions().toggleLabel(note.id, labelId);
-  const setReminder = (at: string | null) => void actions().setReminder([note.id], at);
+  const setReminder = (next: Reminder | null) => void actions().setReminder([note.id], next);
 
   const origin = cardBox(note.id);
   const { dialogRef, close: shut } = useClosing(origin, onClose);
@@ -104,7 +105,7 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
           labels={labels}
           labelIds={note.labelIds}
           onRemoveLabel={toggleLabel}
-          reminder={note.reminder}
+          reminder={reminderOf(note)}
           onReminder={setReminder}
           portal={false}
         />
@@ -113,7 +114,7 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
         </p>
         <div className={shared.toolbar}>
           <div className={shared.tools}>
-            <ReminderPicker onSet={setReminder} current={note.reminder} portal={false} />
+            <ReminderPicker onSet={setReminder} current={reminderOf(note)} portal={false} />
             <ColorPicker value={note.color} onChange={(color) => void actions().patch(note.id, { color })} portal={false} />
             <IconButton icon="image" label={ui.composer.addImage} size="small" onClick={picker.open} data-testid="editor-add-image" />
             {picker.input}

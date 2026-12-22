@@ -1,11 +1,49 @@
 // Reminder times (W12). Pure: the presets live in reminders.json and are
 // resolved against `now` in local time. Reminders are stored as ISO strings;
-// no system notification is ever shown (PRD §3).
+// no system notification is ever shown (PRD §3). A repeating reminder keeps its
+// first time; the next one is worked out when shown, so nothing is rewritten.
 import config from '../data/reminders.json';
+import type { Note, Reminder } from './model.ts';
 
 export type Preset = { id: string; label: string; at: Date };
 
 type PresetRule = { id: string; label: string; hour: number; days?: number; weekday?: number };
+
+type RepeatRule = { id: string; label: string; chip: string; days?: number; months?: number };
+
+const repeatRule = (id: string | undefined): RepeatRule | undefined => (config.repeats as RepeatRule[]).find((r) => r.id === id);
+
+/** The note's reminder with its repeat, or null when it has none. */
+export const reminderOf = (note: Note): Reminder | null => (note.reminder === null ? null : { at: note.reminder, repeat: note.repeat });
+
+/** `start` moved on by `count` steps in local time; a month too short for the day uses its last day. */
+function step(start: Date, rule: RepeatRule, count: number): Date {
+  const at = new Date(start);
+  if (rule.months) {
+    at.setDate(1);
+    at.setMonth(at.getMonth() + count * rule.months);
+    const last = new Date(at.getFullYear(), at.getMonth() + 1, 0).getDate();
+    at.setDate(Math.min(start.getDate(), last));
+  } else {
+    at.setDate(at.getDate() + count * (rule.days ?? 1));
+  }
+  // Again from the start time: a clock change on the way must not shift it.
+  at.setHours(start.getHours(), start.getMinutes(), 0, 0);
+  return at;
+}
+
+/** When the reminder is next due: its own time, or for a repeating one that has passed, the first later repeat. */
+export function dueAt({ at, repeat }: Reminder, now: Date): Date {
+  const start = new Date(at);
+  const rule = repeatRule(repeat);
+  if (!rule || start.getTime() > now.getTime()) return start;
+  const passed = rule.months
+    ? ((now.getFullYear() - start.getFullYear()) * 12 + now.getMonth() - start.getMonth()) / rule.months
+    : (now.getTime() - start.getTime()) / 86_400_000 / (rule.days ?? 1);
+  let count = Math.max(1, Math.floor(passed) - 1);
+  while (step(start, rule, count).getTime() <= now.getTime()) count += 1;
+  return step(start, rule, count);
+}
 
 function resolve(rule: PresetRule, now: Date): Date {
   const at = new Date(now);
@@ -51,9 +89,14 @@ export function pickDefault(now: Date): Date {
   return at;
 }
 
-/** Short chip text, e.g. "Today, 8:00 PM", "Tomorrow, 8:00 AM", "Dec 28, 8:00 AM". */
-export function chipText(iso: string, now: Date): string {
-  const at = new Date(iso);
+/** Short chip text, e.g. "Today, 8:00 PM", "Dec 28, 8:00 AM", "Tomorrow, 8:00 AM, weekly". */
+export function chipText(reminder: Reminder, now: Date): string {
+  const when = whenText(dueAt(reminder, now), now);
+  const rule = repeatRule(reminder.repeat);
+  return rule ? config.text.repeating.replace('{when}', when).replace('{repeat}', rule.chip) : when;
+}
+
+function whenText(at: Date, now: Date): string {
   const time = at.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
   const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   const diff = Math.round((day(at) - day(now)) / 86_400_000);
@@ -68,5 +111,5 @@ export function chipText(iso: string, now: Date): string {
   return fill(config.text.other, date);
 }
 
-/** Past reminders show struck through on the chip, as an overdue cue. */
-export const isPast = (iso: string, now: Date) => Date.parse(iso) <= now.getTime();
+/** Past reminders show struck through on the chip, as an overdue cue; a repeating one is never past. */
+export const isPast = (reminder: Reminder, now: Date) => dueAt(reminder, now).getTime() <= now.getTime();

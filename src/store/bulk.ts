@@ -47,6 +47,7 @@ export function copyNote(note: Note, id: string, at: string, itemId: () => strin
     archived: false,
     trashedAt: null,
     reminder: null,
+    repeat: undefined,
     order,
     createdAt: at,
     updatedAt: at,

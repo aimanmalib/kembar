@@ -13,6 +13,12 @@ export type NoteImage = { id: string; width: number; height: number };
 /** Bytes are an ArrayBuffer, not a Blob: WebKit private windows cannot store Blobs. */
 export type StoredImage = NoteImage & { type: string; bytes: ArrayBuffer; at: string };
 
+/** How often a reminder comes back; the steps and labels are in reminders.json. */
+export type Repeat = 'daily' | 'weekly' | 'monthly' | 'yearly';
+
+/** A reminder as the picker and the chip pass it around; `at` is its first time (ISO). */
+export type Reminder = { at: string; repeat?: Repeat | undefined };
+
 export type Note = {
   id: string;
   title: string;
@@ -26,6 +32,8 @@ export type Note = {
   /** Optional, so records written before pictures existed read as having none. */
   images?: NoteImage[] | undefined;
   reminder: string | null;
+  /** Optional, so reminders written before it existed read as happening once. */
+  repeat?: Repeat | undefined;
   /** Position (M09): higher shows first; see order.ts. */
   order: number;
   createdAt: string;

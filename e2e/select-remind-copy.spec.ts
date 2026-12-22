@@ -145,6 +145,43 @@ test.describe('desktop', () => {
     await expect(card(page, 'Remind note').getByTestId('reminder-chip')).toHaveCount(0);
   });
 
+  test('W12: a repeating reminder shows how often, is kept after a reload, and can be made to happen once', async ({ page }, info) => {
+    test.slow();
+    await ready(page);
+    const [often, other] = [reminders.repeats[1]!, reminders.repeats[2]!];
+    const note = await addNote(page, 'Repeat note');
+    await note.hover();
+    await note.getByTestId('reminder-trigger').click();
+    const panel = page.getByTestId('reminder-panel');
+    await panel.getByTestId('reminder-pick').click();
+    await expect(panel.getByTestId('reminder-repeat').locator('option')).toHaveText([
+      reminders.text.repeatNone,
+      ...reminders.repeats.map((r) => r.label),
+    ]);
+    await panel.getByTestId('reminder-repeat').selectOption(often.id);
+    await checkA11y(page, info, 'reminder pick form');
+    await panel.getByTestId('reminder-save').click();
+    const chip = note.getByTestId('reminder-chip');
+    await expect(chip).toContainText(often.chip);
+    await reloadSaved(page);
+    await expect(chip).toContainText(often.chip);
+
+    // The form opens with the saved choice; in the editor too.
+    await note.getByText('Repeat note').click();
+    const editor = page.getByTestId('note-editor');
+    await editor.getByTestId('reminder-chip').click();
+    await editor.getByTestId('reminder-pick').click();
+    await expect(editor.getByTestId('reminder-repeat')).toHaveValue(often.id);
+    await editor.getByTestId('reminder-repeat').selectOption(other.id);
+    await editor.getByTestId('reminder-save').click();
+    await expect(editor.getByTestId('reminder-chip')).toContainText(other.chip);
+    await editor.getByTestId('reminder-chip').click();
+    await editor.getByTestId('reminder-pick').click();
+    await editor.getByTestId('reminder-repeat').selectOption('');
+    await editor.getByTestId('reminder-save').click();
+    await expect(editor.getByTestId('reminder-chip')).not.toContainText(other.chip);
+  });
+
   test('W15: Make a copy from a card; show and hide checkboxes in the editor', async ({ page }) => {
     test.slow();
     await ready(page);
@@ -171,4 +208,28 @@ test.describe('desktop', () => {
     await expect(card(page, 'Copy me').first()).toContainText('milk');
     await expect(card(page, 'Copy me').first().getByRole('checkbox')).toHaveCount(0);
   });
+});
+
+test('W12: the whole pick form shows over the editor of a short note', async ({ page }) => {
+  test.slow();
+  await ready(page);
+  const often = reminders.repeats[0]!;
+  await (await addNote(page, 'Repeat anywhere')).click();
+  const editor = page.getByTestId('note-editor');
+  await editor.getByTestId('reminder-trigger').click();
+  await editor.getByTestId('reminder-pick').click();
+  await editor.getByTestId('reminder-repeat').selectOption(often.id);
+  // The editor of a short note is lower than the panel and must not clip it.
+  const visible = await editor.getByTestId('reminder-panel').evaluate((el) => {
+    const { left, right, top, bottom } = el.getBoundingClientRect();
+    const x = (left + right) / 2;
+    return {
+      inside: left >= 0 && top >= 0 && right <= innerWidth && bottom <= innerHeight,
+      topEdge: el.contains(document.elementFromPoint(x, top + 4)),
+      bottomEdge: el.contains(document.elementFromPoint(x, bottom - 4)),
+    };
+  });
+  expect(visible).toEqual({ inside: true, topEdge: true, bottomEdge: true });
+  await editor.getByTestId('reminder-save').click();
+  await expect(editor.getByTestId('reminder-chip')).toContainText(often.chip);
 });
