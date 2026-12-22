@@ -11,7 +11,8 @@ import { cardBox, useClosing } from '../ui/useClosing.ts';
 import { PinButton, toggleArchive, trashNote } from './CardTools.tsx';
 import { MoreMenu } from './MoreMenu.tsx';
 import { ReminderPicker } from './ReminderPicker.tsx';
-import { ReminderChip } from './ReminderChip.tsx';
+import { DraftChips, UndoRedo } from './DraftParts.tsx';
+import { draftKeys } from './draftKeys.ts';
 import { toggledBody } from '../store/bulk.ts';
 import { useHistory } from './useHistory.ts';
 import { ColorPicker } from './ColorPicker.tsx';
@@ -40,7 +41,8 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
   const setTitle = (t: string) => draft.set({ title: t, body });
   const setBody = (b: NoteBody) => draft.set({ title, body: b });
   const labels = useNotes((s) => s.snapshot?.labels ?? []);
-  const onNote = labels.filter((l) => note.labelIds.includes(l.id));
+  const toggleLabel = (labelId: string) => void actions().toggleLabel(note.id, labelId);
+  const setReminder = (at: string | null) => void actions().setReminder([note.id], at);
 
   const origin = cardBox(note.id);
   const { dialogRef, close: shut } = useClosing(origin, onClose);
@@ -62,17 +64,7 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
   return (
     <Modal label={ui.editor.dialog} onClose={close} className={styles.editor} testId="note-editor" origin={origin} dialogRef={dialogRef}>
       <div
-        onKeyDown={(e) => {
-          if (!(e.ctrlKey || e.metaKey)) return;
-          const k = e.key.toLowerCase();
-          // M07 editor shortcuts (shortcuts.json: finish-editing, toggle-checkboxes).
-          if (k === 'enter') close();
-          else if (e.shiftKey && (e.code === 'Digit8' || k === '*')) toggleChecks();
-          else if (k === 'z' && !e.shiftKey) draft.undo();
-          else if ((k === 'z' && e.shiftKey) || k === 'y') draft.redo();
-          else return;
-          e.preventDefault();
-        }}
+        onKeyDown={draftKeys({ finish: close, toggleChecks, undo: draft.undo, redo: draft.redo })}
         className={styles.sheet}
         data-color={note.color}
         style={{ background: `var(--k-note-${note.color}, var(--k-bg))` }}
@@ -97,29 +89,20 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
         ) : (
           <ListEditor items={body.items} onChange={(items) => setBody({ kind: 'list', items })} />
         )}
-        {(onNote.length > 0 || note.reminder) && (
-          <div className={styles.chips}>
-            {note.reminder && <ReminderChip noteId={note.id} at={note.reminder} className={styles.chip} portal={false} />}
-            {onNote.map((l) => (
-              <span key={l.id} className={styles.chip} data-testid="editor-label">
-                {l.name}
-                <IconButton
-                  icon="close"
-                  label={ui.card.removeLabel.replace('{name}', l.name)}
-                  size="small"
-                  className={styles.chipRemove}
-                  onClick={() => void actions().toggleLabel(note.id, l.id)}
-                />
-              </span>
-            ))}
-          </div>
-        )}
+        <DraftChips
+          labels={labels}
+          labelIds={note.labelIds}
+          onRemoveLabel={toggleLabel}
+          reminder={note.reminder}
+          onReminder={setReminder}
+          portal={false}
+        />
         <p className={styles.edited} data-testid="edited">
           {editedLabel(note.updatedAt, new Date())}
         </p>
         <div className={shared.toolbar}>
           <div className={shared.tools}>
-            <ReminderPicker ids={[note.id]} current={note.reminder} portal={false} />
+            <ReminderPicker onSet={setReminder} current={note.reminder} portal={false} />
             <ColorPicker value={note.color} onChange={(color) => void actions().patch(note.id, { color })} portal={false} />
             <IconButton
               icon={note.archived ? 'unarchive' : 'archive'}
@@ -128,33 +111,16 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
               onClick={thenClose(() => toggleArchive(note))}
             />
             <MoreMenu
-              note={note}
+              labelIds={note.labelIds}
               labels={labels}
+              onToggleLabel={toggleLabel}
               onTrash={() => void thenClose(() => trashNote(note))()}
               onCopy={() => void thenClose(async () => void (await actions().copyMany([note.id])))()}
               bodyKind={body.kind}
-              onCheckboxes={(kind) => {
-                const next = toggledBody(body, kind, newItemId);
-                if (next) setBody(next);
-              }}
+              onCheckboxes={toggleChecks}
               portal={false}
             />
-            <IconButton
-              icon="undo"
-              label={ui.editor.undo}
-              size="small"
-              disabled={!draft.canUndo}
-              onClick={draft.undo}
-              data-testid="editor-undo"
-            />
-            <IconButton
-              icon="redo"
-              label={ui.editor.redo}
-              size="small"
-              disabled={!draft.canRedo}
-              onClick={draft.redo}
-              data-testid="editor-redo"
-            />
+            <UndoRedo draft={draft} testId="editor" />
           </div>
           <button type="button" className={shared.close} onClick={close} data-testid="editor-close">
             {ui.editor.close}

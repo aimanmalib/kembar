@@ -25,40 +25,8 @@
     "newDrawing": "New note with drawing",
     "newImage": "New note with image",
     "pin": "Pin note",
-    "tools": [
-      [
-        "add_alert",
-        "Remind me"
-      ],
-      [
-        "person_add",
-        "Collaborator"
-      ],
-      [
-        "palette",
-        "Background options"
-      ],
-      [
-        "image",
-        "Add image"
-      ],
-      [
-        "archive",
-        "Archive"
-      ],
-      [
-        "more_vert",
-        "More"
-      ],
-      [
-        "undo",
-        "Undo"
-      ],
-      [
-        "redo",
-        "Redo"
-      ]
-    ]
+    "collaborator": "Collaborator",
+    "addImage": "Add image"
   },
   "sections": {
     "pinned": "Pinned",
@@ -242,7 +210,6 @@
     "unarchive": "Unarchive",
     "trash": "Delete notes",
     "copy": "Make a copy",
-    "labels": "Change labels",
     "restore": "Restore",
     "deleteForever": "Delete forever",
     "confirmDelete": "Delete {n} notes forever?",

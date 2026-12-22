@@ -7,14 +7,14 @@ import { ReminderPicker } from './ReminderPicker.tsx';
 import styles from './ReminderChip.module.css';
 
 type Props = {
-  noteId: string;
   at: string;
+  onSet: (at: string | null) => void;
   className?: string;
   disabled?: boolean;
   portal?: boolean;
 };
 
-export function ReminderChip({ noteId, at, className, disabled, portal }: Props) {
+export function ReminderChip({ at, onSet, className, disabled, portal }: Props) {
   const now = new Date();
   const text = chipText(at, now);
   const chip = (
@@ -32,5 +32,5 @@ export function ReminderChip({ noteId, at, className, disabled, portal }: Props)
     </button>
   );
   if (disabled) return chip;
-  return <ReminderPicker ids={[noteId]} current={at} trigger={chip} portal={portal} />;
+  return <ReminderPicker onSet={onSet} current={at} trigger={chip} portal={portal} />;
 }

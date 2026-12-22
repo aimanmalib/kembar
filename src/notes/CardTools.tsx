@@ -62,7 +62,7 @@ export function NoteTools({ note, labels, onDeleteForever }: ToolsProps) {
   }
   return (
     <div className={styles.tools} data-testid="card-tools">
-      <ReminderPicker ids={[note.id]} current={note.reminder} />
+      <ReminderPicker onSet={(at) => void actions().setReminder([note.id], at)} current={note.reminder} />
       <ColorPicker value={note.color} onChange={(color) => void actions().patch(note.id, { color })} />
       <IconButton
         icon={note.archived ? 'unarchive' : 'archive'}
@@ -71,7 +71,15 @@ export function NoteTools({ note, labels, onDeleteForever }: ToolsProps) {
         onClick={() => void toggleArchive(note)}
       />
       <IconButton icon="delete" label={ui.card.trash} size="small" onClick={() => void trashNote(note)} />
-      <MoreMenu note={note} labels={labels} onTrash={() => void trashNote(note)} />
+      <MoreMenu
+        labelIds={note.labelIds}
+        labels={labels}
+        onToggleLabel={(id) => void actions().toggleLabel(note.id, id)}
+        onTrash={() => void trashNote(note)}
+        onCopy={() => void actions().copyMany([note.id])}
+        bodyKind={note.body.kind}
+        onCheckboxes={(kind) => void actions().setBodyKind(note.id, kind)}
+      />
     </div>
   );
 }

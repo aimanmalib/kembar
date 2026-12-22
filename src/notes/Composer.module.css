@@ -107,6 +107,13 @@
   background: var(--k-hover);
 }
 
+/* Phone: a tighter Close keeps all eight tools on one row at 390 px. */
+@media (max-width: 600px) {
+  .close {
+    padding: 8px 12px;
+  }
+}
+
 /* M02: the open composer unfolds from the "Take a note…" bar; closing is
    immediate, as the new card's fade-in carries the result (M05). The fields
    fade in under reduced motion too (only the movement is dropped). */

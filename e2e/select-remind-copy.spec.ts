@@ -71,6 +71,40 @@ test.describe('desktop', () => {
     await expect(card(page, 'Select A')).toHaveCount(2);
   });
 
+  test('W11: label several notes at once; a label on some of them shows as mixed', async ({ page }, info) => {
+    test.slow();
+    await ready(page);
+    const names = ['Bulk one', 'Bulk two'];
+    for (const n of names) await addNote(page, n);
+    const pick = async (n: string) => {
+      await card(page, n).hover();
+      await card(page, n).getByTestId('select').click();
+    };
+    const openPicker = async () => {
+      await page.getByTestId('selection-more').click();
+      await page.getByTestId('selection-labels').click();
+    };
+    const box = page.getByTestId('label-picker').getByRole('checkbox', { name: 'Bulk label' });
+
+    // Label one note, then select both: the label is mixed; ticking it covers both.
+    await pick('Bulk one');
+    await openPicker();
+    await page.getByTestId('label-picker-input').fill('Bulk label');
+    await page.getByTestId('label-picker-create').click();
+    await expect(box).toHaveAttribute('aria-checked', 'true');
+    await page.keyboard.press('Escape');
+    await pick('Bulk two');
+    await openPicker();
+    await expect(box).toHaveAttribute('aria-checked', 'mixed');
+    await checkA11y(page, info, 'bulk label picker');
+    await shot(page, info, 'W11-labels');
+    await box.click();
+    await expect(box).toHaveAttribute('aria-checked', 'true');
+    for (const n of names) await expect(card(page, n).getByTestId('label-chip')).toHaveText('Bulk label');
+    await box.click();
+    for (const n of names) await expect(card(page, n).getByTestId('label-chip')).toHaveCount(0);
+  });
+
   test('W12: set a reminder from a preset and from date and time; chip, Reminders view, remove', async ({ page }, info) => {
     test.slow();
     await ready(page);

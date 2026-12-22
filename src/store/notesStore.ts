@@ -7,7 +7,7 @@ import { createStore } from 'zustand/vanilla';
 import rules from '../data/rules.json';
 import { materialize, type Seed } from '../data/seed.ts';
 import type { Note, NoteBody, NoteStorage, Snapshot } from './model.ts';
-import { copyNote, patchManyOp, pinTarget, toggledBody } from './bulk.ts';
+import { copyNote, patchManyOp, pinTarget, toggledBody, toggleLabelManyOp } from './bulk.ts';
 import { createLabelOp, deleteLabelOp, findByName, renameLabelOp, toggleLabelOp } from './labels.ts';
 import { apply, expiredTrash, invert, isEmptyNote, touched, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
 import { loadOrSeed, resetDemo } from './seeding.ts';
@@ -20,6 +20,10 @@ export type Draft = {
   body: NoteBody;
   pinned?: boolean;
   color?: string;
+  labelIds?: string[];
+  reminder?: string | null;
+  /** Archive the new note at once, as its own undo step: Undo leaves the note in Notes. */
+  archived?: boolean;
 };
 
 /** The subset of BroadcastChannel the store uses. */
@@ -67,6 +71,8 @@ export type NotesState = {
   renameLabel(id: string, name: string): Promise<boolean>;
   deleteLabel(id: string): Promise<void>;
   toggleLabel(noteId: string, labelId: string): Promise<void>;
+  /** W11: puts the label on every note when any lacks it, otherwise takes it off them all. */
+  toggleLabelMany(ids: string[], labelId: string): Promise<void>;
   /** Sets or clears (null) a reminder on each note (W12). */
   setReminder(ids: string[], at: string | null): Promise<void>;
   /** W11 bulk actions: each is one operation, so one undo step. */
@@ -190,13 +196,17 @@ export function createNotesStore(deps: Deps) {
           archived: false,
           trashedAt: null,
           color: draft.color ?? 'default',
-          labelIds: [],
-          reminder: null,
+          labelIds: [...(draft.labelIds ?? [])],
+          reminder: draft.reminder ?? null,
           order: topOrder(get().snapshot?.notes ?? [], at),
           createdAt: at,
           updatedAt: at,
         };
-        await get().dispatch({ type: 'create', note });
+        // Both operations reach the snapshot before the first await, so an
+        // archived note never flashes in the grid.
+        const created = get().dispatch({ type: 'create', note });
+        if (draft.archived) await get().dispatch(updateOp(note, { archived: true, pinned: false }));
+        await created;
         return note.id;
       },
 
@@ -258,6 +268,10 @@ export function createNotesStore(deps: Deps) {
       async toggleLabel(noteId, labelId) {
         const note = find(noteId);
         if (note) await get().dispatch(toggleLabelOp(note, labelId));
+      },
+
+      async toggleLabelMany(ids, labelId) {
+        await get().dispatch(toggleLabelManyOp(findAll(ids), labelId));
       },
 
       async setReminder(ids, at) {

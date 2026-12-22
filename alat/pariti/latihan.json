@@ -361,10 +361,13 @@
       "status": "todo",
       "bukti": {
         "e2e": [
-          "e2e/workflows.spec.ts › W01: closing the composer saves the note; an empty draft is discarded"
+          "e2e/workflows.spec.ts › W01: closing the composer saves the note; an empty draft is discarded",
+          "e2e/composer.spec.ts › W01: the composer tools set colour, reminder, label and checkboxes on the new note",
+          "e2e/composer.spec.ts › W01: Archive in the composer files the new note; Undo brings it back to Notes"
         ],
         "kita": [
-          "W01-saved-desktop.png"
+          "W01-saved-desktop.png",
+          "W01-composer-tools-desktop.png"
         ],
         "rujukan": [
           "H02"
@@ -475,7 +478,8 @@
       "status": "todo",
       "bukti": {
         "e2e": [
-          "e2e/labels-search.spec.ts › desktop › W06: create a label from the picker, rename and delete it in Edit labels, notes stay"
+          "e2e/labels-search.spec.ts › desktop › W06: create a label from the picker, rename and delete it in Edit labels, notes stay",
+          "e2e/composer.spec.ts › W06: a note made in a label view gets that label"
         ],
         "kita": [
           "W06-edit-labels-desktop.png"
@@ -584,10 +588,12 @@
       "status": "todo",
       "bukti": {
         "e2e": [
-          "e2e/select-remind-copy.spec.ts › desktop › W11: select two notes, bulk colour, pin, archive with one Undo, Escape clears"
+          "e2e/select-remind-copy.spec.ts › desktop › W11: select two notes, bulk colour, pin, archive with one Undo, Escape clears",
+          "e2e/select-remind-copy.spec.ts › desktop › W11: label several notes at once; a label on some of them shows as mixed"
         ],
         "kita": [
-          "W11-selection-desktop.png"
+          "W11-selection-desktop.png",
+          "W11-labels-desktop.png"
         ],
         "rujukan": [
           "H01",

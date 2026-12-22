@@ -13,6 +13,8 @@
   --k-bg: #ffffff;
   --k-fg: #202124;
   --k-muted: #5f6368;
+  /* Muted text and icons on a coloured note: 4.5:1 on every --k-note-* (tests/alat/contrast.test.ts). */
+  --k-muted-on-color: #3c4043;
   --k-icon: #5f6368;
   --k-line: #e0e0e0;
   --k-hover: rgb(95 99 104 / 0.157);
@@ -165,6 +167,7 @@
   --k-bg: #202124;
   --k-fg: #e8eaed;
   --k-muted: #9aa0a6;
+  --k-muted-on-color: #dadce0;
   --k-icon: #9aa0a6;
   --k-line: #5f6368;
   --k-hover: rgb(232 234 237 / 0.08);
@@ -210,4 +213,10 @@ body {
     --k-drawer-hover-delay: 0ms;
     --k-dur-shadow: 0ms;
   }
+}
+
+/* Coloured cards, the editor and the composer (all carry data-color). */
+[data-color]:not([data-color='default']) {
+  --k-muted: var(--k-muted-on-color);
+  --k-icon: var(--k-muted-on-color);
 }

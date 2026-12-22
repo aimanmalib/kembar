@@ -134,7 +134,14 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
       )}
       {(onNote.length > 0 || note.reminder) && (
         <div className={styles.chips} data-testid="chips">
-          {note.reminder && <ReminderChip noteId={note.id} at={note.reminder} className={styles.chip} disabled={inTrash} />}
+          {note.reminder && (
+            <ReminderChip
+              at={note.reminder}
+              onSet={(at) => void actions().setReminder([note.id], at)}
+              className={styles.chip}
+              disabled={inTrash}
+            />
+          )}
           {onNote.map((l) => (
             <span key={l.id} className={`${styles.chip} ${styles.labelChip}`} data-testid="label-chip">
               <Link to={`/label/${encodeURIComponent(l.name)}`} className={styles.chipLink} tabIndex={inTrash ? -1 : undefined}>

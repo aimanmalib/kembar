@@ -16,6 +16,21 @@ export function pinTarget(notes: Note[]): boolean {
   return notes.some((n) => !n.pinned);
 }
 
+/** Whether every, some ('mixed') or none of the notes carry the label. */
+export function labelState(notes: Note[], labelId: string): boolean | 'mixed' {
+  const on = notes.filter((n) => n.labelIds.includes(labelId)).length;
+  return on === 0 ? false : on === notes.length || 'mixed';
+}
+
+/** Adds the label to every note that lacks it; when none lacks it, removes it from all. */
+export function toggleLabelManyOp(notes: Note[], labelId: string): Op | null {
+  const off = labelState(notes, labelId) === true;
+  return patchManyOp(notes, (n) => {
+    const rest = n.labelIds.filter((x) => x !== labelId);
+    return { labelIds: off ? rest : n.labelIds.includes(labelId) ? n.labelIds : [...rest, labelId] };
+  });
+}
+
 /**
  * A copy of `note`: same title, body, colour and labels; new ids for the note
  * and its list items; not pinned, no reminder, in Notes (not archived).

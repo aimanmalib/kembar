@@ -72,6 +72,10 @@
   outline: none;
 }
 
+.text::placeholder {
+  color: var(--k-muted);
+}
+
 .row[data-checked='true'] .text {
   color: var(--k-muted);
   text-decoration: line-through;

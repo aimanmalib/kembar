@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Seed } from '../src/data/seed.ts';
-import { copyNote, listToText, patchManyOp, pinTarget, textToList, toggledBody } from '../src/store/bulk.ts';
+import { copyNote, labelState, listToText, patchManyOp, pinTarget, textToList, toggledBody, toggleLabelManyOp } from '../src/store/bulk.ts';
 import { memoryStorage } from '../src/store/memory.ts';
 import { createNotesStore } from '../src/store/notesStore.ts';
 import { chipText, fromInputs, isPast, pickDefault, presets, toInputs } from '../src/store/reminders.ts';
@@ -18,6 +18,18 @@ describe('bulk op builders (W11, W15)', () => {
     expect(op?.type === 'batch' && op.ops.map((o) => (o.type === 'update' ? o.id : ''))).toEqual(['a', 'c']);
     expect(patchManyOp([note('a', { archived: true })], () => ({ archived: true }))).toBeNull();
     expect(patchManyOp([note('a')], () => ({ archived: true }))?.type).toBe('update');
+  });
+
+  it('labels every note when some lack the label, else takes it off all', () => {
+    const some = [note('a', { labelIds: ['l1'] }), note('b', { labelIds: ['l2'] })];
+    expect([labelState(some, 'l1'), labelState(some, 'l3')]).toEqual(['mixed', false]);
+    expect(toggleLabelManyOp(some, 'l1')).toMatchObject({ type: 'update', id: 'b', after: { labelIds: ['l2', 'l1'] } });
+    const all = [note('a', { labelIds: ['l1'] }), note('b', { labelIds: ['l2', 'l1'] })];
+    expect(labelState(all, 'l1')).toBe(true);
+    expect(toggleLabelManyOp(all, 'l1')).toMatchObject({
+      type: 'batch',
+      ops: [{ after: { labelIds: [] } }, { after: { labelIds: ['l2'] } }],
+    });
   });
 
   it('pins all when any is unpinned, else unpins', () => {
@@ -119,6 +131,18 @@ describe('notes store bulk actions', () => {
     const ids = s.getState().snapshot!.notes.map((n) => n.id);
     return { s, ids, get: (id: string) => s.getState().snapshot!.notes.find((n) => n.id === id) };
   }
+
+  it('creates a note from a full composer draft; archiving it is its own undo step', async () => {
+    const { s, get } = await ready();
+    const reminder = '2026-02-02T08:00:00.000Z';
+    const draft = { title: 'T', body: { kind: 'text' as const, text: '' }, color: 'teal', labelIds: ['l1'], reminder, archived: true };
+    const done = s.getState().create(draft);
+    expect(get('new-1')?.archived).toBe(true); // never on screen as an unarchived note
+    expect(await done).toBe('new-1');
+    await s.getState().undo();
+    expect(get('new-1')).toMatchObject({ color: 'teal', labelIds: ['l1'], reminder, archived: false });
+    expect(await s.getState().create({ ...draft, title: ' ' })).toBeNull();
+  });
 
   it('archives many notes in one undo step', async () => {
     const { s, ids, get } = await ready();

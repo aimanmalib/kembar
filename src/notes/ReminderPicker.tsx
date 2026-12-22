@@ -7,14 +7,14 @@ import { useState, type ReactNode } from 'react';
 import config from '../data/reminders.json';
 import ui from '../data/ui.json';
 import { fromInputs, pickDefault, presets, toInputs } from '../store/reminders.ts';
-import { actions } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import styles from './Picker.module.css';
 
 const t = config.text;
 
 type Props = {
-  ids: string[];
+  /** Called with the chosen time (ISO), or null to remove the reminder. */
+  onSet: (at: string | null) => void;
   /** The current reminder when one note is shown, to prefill the pick form. */
   current?: string | null;
   size?: 'normal' | 'small';
@@ -26,7 +26,7 @@ type Props = {
 
 const timeText = (d: Date) => d.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
 
-export function ReminderPicker({ ids, current = null, size = 'small', portal = true, trigger }: Props) {
+export function ReminderPicker({ onSet, current = null, size = 'small', portal = true, trigger }: Props) {
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState<'menu' | 'pick'>('menu');
   const [form, setForm] = useState({ date: '', time: '' });
@@ -34,7 +34,7 @@ export function ReminderPicker({ ids, current = null, size = 'small', portal = t
   const now = new Date();
 
   const save = (at: Date) => {
-    void actions().setReminder(ids, at.toISOString());
+    onSet(at.toISOString());
     setOpen(false);
   };
 
@@ -85,7 +85,7 @@ export function ReminderPicker({ ids, current = null, size = 'small', portal = t
                   className={`${styles.item} ${styles.divided}`}
                   data-testid="reminder-remove"
                   onClick={() => {
-                    void actions().setReminder(ids, null);
+                    onSet(null);
                     setOpen(false);
                   }}
                 >

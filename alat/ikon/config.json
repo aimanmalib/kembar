@@ -19,6 +19,7 @@
     "delete",
     "check_box",
     "check_box_outline_blank",
+    "indeterminate_check_box",
     "alarm",
     "brush",
     "image",

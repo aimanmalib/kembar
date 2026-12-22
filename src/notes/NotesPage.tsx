@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import ui from '../data/ui.json';
 import type { Label, Note } from '../store/model.ts';
+import { findByName } from '../store/labels.ts';
 import { actions } from '../store/useNotes.ts';
 import { ConfirmDialog } from './ConfirmDialog.tsx';
 import { NoteEditor } from './NoteEditor.tsx';
@@ -66,7 +67,7 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
           )}
         </div>
       )}
-      {composer && <Composer />}
+      {composer && <Composer viewLabel={view.kind === 'label' ? findByName(labels, view.name)?.id : undefined} />}
       {view.kind === 'search' && <ActiveFilter query={view.query} />}
       {facets ? (
         <SearchFacets notes={notes} labels={labels} />

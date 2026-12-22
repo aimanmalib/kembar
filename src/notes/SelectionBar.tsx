@@ -4,16 +4,20 @@
 import * as Popover from '@radix-ui/react-popover';
 import { useEffect, useState } from 'react';
 import ui from '../data/ui.json';
-import type { Note } from '../store/model.ts';
+import { labelState } from '../store/bulk.ts';
+import type { Label, Note } from '../store/model.ts';
 import { selection, useSelection } from '../store/selection.ts';
 import { toastStore } from '../store/toast.ts';
 import { actions, useNotes } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { ColorPicker } from './ColorPicker.tsx';
 import { ConfirmDialog } from './ConfirmDialog.tsx';
+import { LabelPicker } from './LabelPicker.tsx';
 import { ReminderPicker } from './ReminderPicker.tsx';
 import picker from './Picker.module.css';
 import styles from './SelectionBar.module.css';
+
+const noLabels: Label[] = [];
 
 const count = (tpl: string, n: number) => tpl.replace('{n}', String(n));
 
@@ -91,7 +95,7 @@ export function SelectionBar() {
               onClick={() => void actions().togglePinMany(ids)}
               data-testid="selection-pin"
             />
-            <ReminderPicker ids={ids} current={reminder} size="normal" />
+            <ReminderPicker onSet={(at) => void actions().setReminder(ids, at)} current={reminder} size="normal" />
             <ColorPicker
               value={common(notes, (x) => x.color)}
               onChange={(color) => void actions().patchMany(ids, { color })}
@@ -108,6 +112,7 @@ export function SelectionBar() {
               data-testid="selection-archive"
             />
             <SelectionMore
+              notes={notes}
               onTrash={done(async () => {
                 toastFor(n, ui.toast.trashed, ui.toast.trashedMany);
                 await actions().trashMany(ids);
@@ -132,8 +137,11 @@ export function SelectionBar() {
   );
 }
 
-function SelectionMore({ onTrash, onCopy }: { onTrash: () => void; onCopy: () => void }) {
+function SelectionMore({ notes, onTrash, onCopy }: { notes: Note[]; onTrash: () => void; onCopy: () => void }) {
   const [open, setOpen] = useState(false);
+  const [page, setPage] = useState<'menu' | 'labels'>('menu');
+  const labels = useNotes((s) => s.snapshot?.labels ?? noLabels);
+  const ids = notes.map((n) => n.id);
   const item = (text: string, act: () => void, testId: string) => (
     <li>
       <button
@@ -150,7 +158,13 @@ function SelectionMore({ onTrash, onCopy }: { onTrash: () => void; onCopy: () =>
     </li>
   );
   return (
-    <Popover.Root open={open} onOpenChange={setOpen}>
+    <Popover.Root
+      open={open}
+      onOpenChange={(o) => {
+        setOpen(o);
+        if (o) setPage('menu');
+      }}
+    >
       <Popover.Trigger asChild>
         <IconButton icon="more_vert" label={ui.card.more} data-testid="selection-more" />
       </Popover.Trigger>
@@ -163,21 +177,23 @@ function SelectionMore({ onTrash, onCopy }: { onTrash: () => void; onCopy: () =>
           aria-label={ui.card.more}
           data-testid="selection-more-panel"
         >
-          <ul className={picker.menu}>
-            {item(ui.selection.trash, onTrash, 'selection-trash')}
-            {item(ui.selection.copy, onCopy, 'selection-copy')}
-            <li>
-              <button
-                type="button"
-                className={picker.item}
-                aria-disabled="true"
-                title={`${ui.selection.labels} — ${ui.notBuilt}`}
-                data-not-built
-              >
-                {ui.selection.labels}
-              </button>
-            </li>
-          </ul>
+          {page === 'labels' ? (
+            <LabelPicker
+              labels={labels}
+              state={(id) => labelState(notes, id)}
+              onToggle={(id) => void actions().toggleLabelMany(ids, id)}
+            />
+          ) : (
+            <ul className={picker.menu}>
+              {item(ui.selection.trash, onTrash, 'selection-trash')}
+              <li>
+                <button type="button" className={picker.item} onClick={() => setPage('labels')} data-testid="selection-labels">
+                  {notes.some((n) => n.labelIds.length) ? ui.card.changeLabels : ui.card.addLabel}
+                </button>
+              </li>
+              {item(ui.selection.copy, onCopy, 'selection-copy')}
+            </ul>
+          )}
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
