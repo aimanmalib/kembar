@@ -73,7 +73,7 @@ committed outside these sessions.
 
 | Items | State | Why |
 |---|---|---|
-| C04, small and meaningful commits | Not passed | No script measures it, so the report does not claim it. The largest commit, `258f4b8`, added 2,019 lines, which is not small. |
+| C04, small and meaningful commits | Not passed | 17 of the 32 commits up to `latihan-72j` changed more than 400 hand-written lines; the largest, `258f4b8`, changed 2,112. When the 72 hours ended no script measured this. One does now ([ADR 0031](decisions/0031-measure-commit-size.md)), and the item still fails. |
 | V01 to V15, all visual items | Not counted | No capture of Google Keep to compare with. Their browser tests pass, but those only show that our build is consistent with itself. |
 | M01 to M06 and M10, motion | Not counted | The help pages do not describe motion, and there were no recordings. |
 | W15, make a copy and checkboxes | Not counted | Help page H08 covers showing checkboxes, but no official page we read describes Make a copy. |
@@ -103,6 +103,9 @@ build time.
 - Parity status now comes from the test run and the gate measures. Setting an
   item to "pass" by hand has no effect ([ADR 0018](decisions/0018-parity-status-from-evidence.md)).
 - `npm run laporan` writes the parity table in the README.
+- After the tag, `npm run laporan` also measures commit size (C04), so a commit
+  that is too large shows up in the next report instead of in a retrospective
+  ([ADR 0031](decisions/0031-measure-commit-size.md)).
 - `alat/ikon` builds the icon subset from an open icon set.
 - `alat/video` acts out each scene and fills times and results into the narration
   from the sources ([ADR 0022](decisions/0022-walkthrough-film.md)).

@@ -8,7 +8,9 @@ rehearsal for **Clone Hackathon** (haX.baby). It tests a full clone workflow
 
 - Live: https://kembar.sasateguh.com (opens with ten demo notes; Settings has Reset demo)
 - Rehearsal tags: `latihan-72j` (`7e56d4d`, the state after 72 hours) and
-  `latihan-akhir` (the repairs after it, not cut yet)
+  `latihan-akhir` (the repairs after it). Between them: the retrospective,
+  a script that measures commit size (C04), and a deck with the final
+  numbers and current screenshots. The app itself did not change.
 - What the 72 hours cost and taught: [docs/RETRO.md](docs/RETRO.md)
 - Round 1 deck: [docs/deck.pdf](docs/deck.pdf), generated from `deck/kandungan.json` ([ADR 0019](docs/decisions/0019-round1-deck.md))
 
@@ -78,8 +80,10 @@ Produced by `npm run laporan` from `laporan/pariti.json` (with
 run: an item passes when every e2e test it names passed and our screenshot of
 it exists; code-quality items pass on gate measures (C01 console, C02 axe).
 Items without a reference are not counted, so the 15 visual items wait for
-captures; C04 (small, meaningful commits) has no script measure and stays
-unpassed ([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md)).
+captures. C04 (small, meaningful commits) is measured from git and does not
+pass: 17 commits of the rehearsal changed more than 400 hand-written lines
+([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md),
+[ADR 0031](docs/decisions/0031-measure-commit-size.md)).
 
 <!-- pariti:mula (npm run laporan) -->
 | Category | Weight | Items | Counted | Passed | Passed / counted |
@@ -89,7 +93,7 @@ unpassed ([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md)).
 | M Motion and input | 25 | 10 | 3 | 3 | 100 % |
 | C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
 
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 14:44 UTC.
+Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 21:27 UTC.
 <!-- pariti:tamat -->
 
 ## Known gaps and limitations
