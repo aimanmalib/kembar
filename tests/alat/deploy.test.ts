@@ -45,6 +45,21 @@ describe('image contents', () => {
     for (const l of copies) expect(l).toMatch(/--from=build \/app\/dist\/|^COPY deploy\/(nginx|headers)\.conf /);
   });
 
+  it('checks health every two minutes, but every few seconds while starting (ADR 0030)', () => {
+    const final = read('deploy/Dockerfile').split(/^FROM /m).at(-1) ?? '';
+    const checks = final.split('\n').filter((l) => l.startsWith('HEALTHCHECK '));
+    expect(checks).toHaveLength(1);
+    const [options = '', cmd] = (checks[0] ?? '').split(' CMD ');
+    const option = (name: string) => Number(new RegExp(` --${name}=(\\d+)s?(?= |$)`).exec(options)?.[1]);
+    expect(option('interval')).toBe(120);
+    expect(option('retries')).toBeGreaterThanOrEqual(1);
+    expect(option('retries')).toBeLessThanOrEqual(3);
+    expect(option('start-period')).toBeGreaterThanOrEqual(30);
+    expect(option('start-interval')).toBeGreaterThan(0);
+    expect(option('start-interval')).toBeLessThanOrEqual(3);
+    expect(cmd).toBe('wget -q -O /dev/null http://127.0.0.1/ || exit 1');
+  });
+
   it('keeps internal notes, git and node_modules out of the build context', () => {
     const ignore = read('.dockerignore').split('\n');
     for (const p of ['dalaman/', 'node_modules/', '.git/', 'laporan/']) expect(ignore).toContain(p);
