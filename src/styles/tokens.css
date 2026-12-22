@@ -167,6 +167,7 @@
   --k-reminder-w: 280px;
   --k-select-ring: var(--k-fg);
   --k-select-check: 22px;
+  --k-selbar-hit-compact: 44px;
   --k-selbar-font: 400 22px/28px var(--k-font);
 }
 

@@ -31,12 +31,30 @@
   gap: 4px;
 }
 
-@media (max-width: 420px) {
-  .bar {
-    gap: 0;
-  }
+/* Phone: six tools leave no room for "3 selected", so the bar shows the bare
+   number (the full text stays for screen readers) and slightly closer tools. */
+[data-compact='true'] .bar {
+  --k-icon-hit: var(--k-selbar-hit-compact);
 
-  .tools {
-    gap: 0;
-  }
+  gap: 0;
+}
+
+[data-compact='true'] .tools {
+  gap: 0;
+}
+
+.number {
+  display: none;
+}
+
+[data-compact='true'] .number {
+  display: inline;
+}
+
+[data-compact='true'] .full {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }

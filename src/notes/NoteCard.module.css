@@ -306,15 +306,25 @@
   }
 }
 
-/* Touch has no hover: the check shows once a selection has started, or on
-   the selected card; long-press is not built. */
+/* Touch has no hover: a hold on the card selects it (useCardDrag), then a tap
+   anywhere on another card adds it. Only selected cards show the check: on all
+   of them it reads as "all selected". The hidden check takes no taps but stays
+   there for screen readers and a connected keyboard. */
 @media (hover: none) {
-  .select {
-    display: none;
+  .card {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
 
-  :root[data-selecting='true'] .select,
+  .select {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .select:focus-visible,
   .card[data-selected='true'] .select {
-    display: grid;
+    opacity: 1;
+    pointer-events: auto;
   }
 }

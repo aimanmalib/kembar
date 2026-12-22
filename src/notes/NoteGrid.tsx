@@ -1,9 +1,10 @@
 // V05 masonry grid and V06 list view. Cards are measured after render and
 // placed by `place()`; the grid reports data-laid-out once every card has a
 // measured height, which the e2e tests wait for.
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import layout from '../data/layout.json';
 import type { Label, Note } from '../store/model.ts';
+import { selection } from '../store/selection.ts';
 import { gridFor, place, usedWidth } from './masonry.ts';
 import { NoteCard } from './NoteCard.tsx';
 import { durationMs } from '../ui/motion.ts';
@@ -25,7 +26,7 @@ type Props = {
 
 export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, onDeleteForever, onMove }: Props) {
   const ids = given.map((n) => n.id);
-  const { drag, onPointerDown, onClickCapture } = useCardDrag(ids, onMove !== undefined, (from, to) => onMove?.(from, to));
+  const { drag, touchRef, handlers } = useCardDrag(ids, { onMove, onHold: (id) => selection().toggle(id) });
   // While dragging, the other cards show the order the drop would give.
   const notes = drag ? arrayMove(given, drag.from, drag.to) : given;
   const box = useRef<HTMLDivElement>(null);
@@ -86,6 +87,18 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, 
     };
   });
 
+  const gridRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      box.current = el;
+      const stop = touchRef(el);
+      return () => {
+        box.current = null;
+        stop?.();
+      };
+    },
+    [touchRef],
+  );
+
   const grid = gridFor(width, layout, compact);
   const measured = mode === 'list' || (width > 0 && notes.every((n) => heights[n.id] !== undefined));
   const { at, height } = place(
@@ -137,14 +150,14 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, 
   if (mode === 'list') {
     return (
       <div
+        ref={touchRef}
         className={styles.list}
         data-testid={testId}
         data-mode="list"
         data-laid-out="true"
         data-dragging={drag ? true : undefined}
         onKeyDown={onKeyDown}
-        onPointerDown={onPointerDown}
-        onClickCapture={onClickCapture}
+        {...handlers}
       >
         {notes.map((n) => (
           <NoteCard key={n.id} {...card(n)} />
@@ -156,7 +169,7 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, 
   const offset = Math.max(0, (width - usedWidth(grid, notes.length)) / 2);
   return (
     <div
-      ref={box}
+      ref={gridRef}
       className={styles.grid}
       data-testid={testId}
       data-mode="grid"
@@ -166,8 +179,7 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, onOpen, 
       data-glide={glide || undefined}
       data-dragging={drag ? true : undefined}
       onKeyDown={onKeyDown}
-      onPointerDown={onPointerDown}
-      onClickCapture={onClickCapture}
+      {...handlers}
     >
       <div className={styles.stage} style={{ height, visibility: measured ? 'visible' : 'hidden' }}>
         {notes.map((n, i) => {

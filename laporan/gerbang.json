@@ -1,48 +1,48 @@
 {
   "versi": 1,
-  "dijana": "2026-12-22T06:44:17.653Z",
+  "dijana": "2026-12-22T07:47:23.249Z",
   "C01": 0,
   "C02": 0,
   "e2e": {
     "projects": {
       "chromium-1440": {
-        "passed": 77,
+        "passed": 81,
         "failed": 0,
         "flaky": 0,
         "skipped": 6
       },
       "webkit-iphone13": {
-        "passed": 36,
+        "passed": 40,
         "failed": 0,
         "flaky": 0,
         "skipped": 47
       }
     },
-    "passed": 113,
-    "total": 166,
+    "passed": 121,
+    "total": 174,
     "expectedFailures": 2,
     "console": {
       "errors": 0,
       "warnings": 0,
-      "testsChecked": 164
+      "testsChecked": 172
     },
     "axe": {
       "serious": 0,
       "critical": 0,
-      "views": 41
+      "views": 43
     }
   },
-  "e2eSource": "../../../tmp/a0esf/h/chromium1/e2e.json,../../../tmp/a0esf/h/chromium2/e2e.json,../../../tmp/a0esf/h/webkit1/e2e.json,../../../tmp/a0esf/h/webkit2/e2e.json",
+  "e2eSource": "../../../tmp/kembar-jauh.tHAH/out-c1/c1.json,../../../tmp/kembar-jauh.tHAH/out-c2/c2.json,../../../tmp/kembar-jauh.tHAH/out-w1/w1.json,../../../tmp/kembar-jauh.tHAH/out-w2/w2.json",
   "komit": {
-    "count": 44,
+    "count": 45,
     "shallow": false,
     "first": {
       "sha": "aa9cb1487345e7d1f3c8415e85f7576670558f3c",
       "date": "2026-12-02T19:01:56+00:00"
     },
     "last": {
-      "sha": "70b695eab77133c232327b15c9615fff1895efb6",
-      "date": "2026-12-22T05:12:09+00:00"
+      "sha": "4a0e23c681a813d8a1a86b397eb28aea96f2d5b6",
+      "date": "2026-12-22T06:44:42+00:00"
     }
   }
 }

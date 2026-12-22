@@ -48,10 +48,6 @@ export function SelectionBar() {
     return () => window.removeEventListener('keydown', onKey, true);
   }, [ids.length]);
 
-  useEffect(() => {
-    document.documentElement.dataset.selecting = String(notes.length > 0);
-  }, [notes.length]);
-
   if (notes.length === 0) return null;
   const n = notes.length;
   const done = (act: () => Promise<unknown>) => () => {
@@ -66,8 +62,13 @@ export function SelectionBar() {
   return (
     <div className={styles.bar} role="toolbar" aria-label={ui.selection.toolbar} data-testid="selection-bar">
       <IconButton icon="close" label={ui.selection.clear} onClick={() => selection().clear()} data-testid="selection-clear" />
-      <p className={styles.count} aria-live="polite" data-testid="selection-count">
-        {count(ui.selection.count, n)}
+      <p className={styles.count} aria-live="polite">
+        <span className={styles.number} aria-hidden="true" data-testid="selection-number">
+          {n}
+        </span>
+        <span className={styles.full} data-testid="selection-count">
+          {count(ui.selection.count, n)}
+        </span>
       </p>
       <div className={styles.tools}>
         {inTrash ? (

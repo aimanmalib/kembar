@@ -87,7 +87,7 @@ unpassed ([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md)).
 | M Motion and input | 25 | 10 | 3 | 3 | 100 % |
 | C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
 
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 06:44 UTC.
+Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 07:47 UTC.
 <!-- pariti:tamat -->
 
 ## Known gaps and limitations
@@ -105,8 +105,8 @@ the app runs from memory and says so
 created, renamed and deleted (Edit labels) and added from a note's More menu;
 search finds notes by text, type, label or colour; trash and archive show an
 Undo snackbar, and the editor has Undo/Redo with Ctrl+Z and Ctrl+Shift+Z
-([ADR 0012](docs/decisions/0012-labels-search-undo.md)). On desktop, notes
-can be selected (check on the card corner) and pinned, coloured, reminded,
+([ADR 0012](docs/decisions/0012-labels-search-undo.md)). Notes
+can be selected (check on the card corner, or hold a note on a touch screen) and pinned, coloured, reminded,
 archived, trashed or copied together as one Undo step; reminders come from
 presets or a date and time, show as a chip and fill the Reminders view (no
 system notifications); they can repeat daily, weekly, monthly or yearly
@@ -119,14 +119,15 @@ a note or be added in the composer and the editor, up to six per note; they are
 kept in this browser only and can be found with the Images search filter, and
 Refresh reads the notes from storage again
 ([ADR 0024](docs/decisions/0024-pictures-and-refresh.md)). Drawing,
-collaborators, place reminders, custom repeat rules and phone
-selection are not built; those controls say "Not in this build" and do
+collaborators, place reminders and custom repeat rules are not built; those controls say "Not in this build" and do
 nothing. The dark theme covers every view, with twelve note colours
 checked for 4.5:1 text contrast in both themes; on a phone the editor fills
 the screen with its toolbar at the bottom
 ([ADR 0014](docs/decisions/0014-views-dark-phone-editor.md)). Notes can be
-dragged into a new order with a mouse (not by touch) or moved with Shift+J /
-Shift+K; the order is stored and syncs. In a checklist, n / p and Shift+N /
+dragged into a new order with a mouse, or by touch after holding the note
+([ADR 0026](docs/decisions/0026-touch-hold.md)), or moved with Shift+J /
+Shift+K; the order is stored and syncs. A drag does not scroll the page at
+its edges. In a checklist, n / p and Shift+N /
 Shift+P step through and move items
 ([ADR 0016](docs/decisions/0016-note-order.md)); Ctrl+] / Ctrl+[ indent an
 item one level, never the first, and dragging

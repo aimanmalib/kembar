@@ -1,7 +1,7 @@
 // V04 note card: colour, title, clamped body, unchecked list items with a
 // "N checked items" line, label and reminder chips. P1c adds the pin, the
 // action row (CardTools), ticking list items and opening the editor (W03).
-// W11: the check in the corner selects the card; while any card is selected,
+// W11: the check in the corner (or a touch hold, NoteGrid) selects the card; while any card is selected,
 // clicking a card selects it instead of opening it.
 import type { CSSProperties, KeyboardEvent, MouseEvent, Ref } from 'react';
 import { Link } from 'react-router';

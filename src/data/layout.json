@@ -20,5 +20,9 @@
   "drag": {
     "thresholdPx": 6,
     "indentPx": 16
+  },
+  "hold": {
+    "ms": 500,
+    "slopPx": 10
   }
 }
