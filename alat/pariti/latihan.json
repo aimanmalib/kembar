@@ -848,7 +848,8 @@
           "e2e/reorder.spec.ts › pointer › M09: dragging a card reorders the grid, without opening the note, and the order is kept",
           "e2e/reorder.spec.ts › pointer › M09: a drag that comes back to its own card and drops there does not open the note",
           "e2e/reorder.spec.ts › pointer › M09: Escape cancels a drag and list view reorders too",
-          "e2e/reorder.spec.ts › M09: Shift+J and Shift+K move the focused note one place within its section"
+          "e2e/reorder.spec.ts › M09: Shift+J and Shift+K move the focused note one place within its section",
+          "e2e/edge-scroll.spec.ts › touch › M09 touch: a note held at the bottom edge travels to the end, and back to the top"
         ],
         "kita": [
           "M09-dragging-desktop.png"

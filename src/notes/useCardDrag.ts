@@ -7,13 +7,27 @@
 // Shift+J / Shift+K (shortcuts.json).
 // Touch (ADR 0026): a finger that moves at once scrolls the page. A finger held
 // still selects the card (W11); moving it after that drags the card instead.
+// Near the top or bottom edge the page scrolls (ADR 0027, edgeScroll.ts).
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import layout from '../data/layout.json';
+import { startEdgeScroll } from './edgeScroll.ts';
 import { slotAt, type Slot } from './masonry.ts';
 
 export type Drag = { id: string; from: number; to: number; dx: number; dy: number };
 
-type Start = { id: string; from: number; x: number; y: number; pointer: number; touch: boolean; held: boolean; slots: Slot[] };
+type Start = {
+  id: string;
+  from: number;
+  x: number;
+  y: number;
+  /** The pointer now, and the page's scroll when it was pressed. */
+  now: { x: number; y: number };
+  scrollY: number;
+  pointer: number;
+  touch: boolean;
+  held: boolean;
+  slots: Slot[];
+};
 
 type Options = {
   /** Resting boxes of the cards, in the order of `ids`, relative to `box` (the grid element). */
@@ -25,6 +39,7 @@ type Options = {
 };
 
 const CARD = '[data-testid="note-card"]';
+const HEADER = 'header';
 const CONTROL = 'button, input, a, [role="checkbox"], [role="dialog"]';
 
 /** `items` with the item at `from` moved to `to`. */
@@ -43,6 +58,7 @@ export function useCardDrag(ids: string[], { slots, onMove, onHold }: Options) {
   const box = useRef<HTMLElement | null>(null);
   const swallowClick = useRef(false);
   const holdTimer = useRef(0);
+  const stopScroll = useRef<(() => void) | null>(null);
   const latest = useRef({ ids, slots, onMove, onHold });
   latest.current = { ids, slots, onMove, onHold };
 
@@ -54,6 +70,8 @@ export function useCardDrag(ids: string[], { slots, onMove, onHold }: Options) {
   const end = useCallback((commit: boolean) => {
     const d = dragRef.current;
     window.clearTimeout(holdTimer.current);
+    stopScroll.current?.();
+    stopScroll.current = null;
     start.current = null;
     if (d) {
       swallowClick.current = true;
@@ -63,6 +81,20 @@ export function useCardDrag(ids: string[], { slots, onMove, onHold }: Options) {
   }, []);
 
   useEffect(() => {
+    /** Puts the card under the pointer and finds its slot: after every move and every scroll. */
+    const follow = () => {
+      const s = start.current;
+      const grid = box.current;
+      if (!s || !grid) return;
+      const d = dragRef.current;
+      const at = grid.getBoundingClientRect();
+      const to = slotAt(s.slots, s.now.x - at.left, s.now.y - at.top) ?? d?.to ?? s.from;
+      const dx = s.now.x - s.x;
+      const dy = s.now.y - s.y + window.scrollY - s.scrollY;
+      // Our own scrolling is followed at once; its scroll event then has nothing to add.
+      if (d?.to === to && d.dx === dx && d.dy === dy) return;
+      update({ id: s.id, from: s.from, to, dx, dy });
+    };
     const move = (e: globalThis.PointerEvent) => {
       const s = start.current;
       if (!s || e.pointerId !== s.pointer) return;
@@ -77,14 +109,20 @@ export function useCardDrag(ids: string[], { slots, onMove, onHold }: Options) {
       e.preventDefault();
       const grid = box.current;
       if (!grid) return;
+      s.now = { x: e.clientX, y: e.clientY };
       if (!d) {
         s.slots = latest.current.slots(grid);
         window.getSelection()?.removeAllRanges(); // text the press began to select
         if (s.held) latest.current.onHold(s.id); // a drag, so take the hold's selection back
+        const header = document.querySelector(HEADER);
+        stopScroll.current = startEdgeScroll({
+          settings: layout.drag.edge,
+          top: () => header?.getBoundingClientRect().bottom ?? 0,
+          pointer: () => ({ y: s.now.y, from: s.y }),
+          onScroll: follow,
+        });
       }
-      const at = grid.getBoundingClientRect();
-      const to = slotAt(s.slots, e.clientX - at.left, e.clientY - at.top) ?? d?.to ?? s.from;
-      update({ id: s.id, from: s.from, to, dx, dy });
+      follow();
     };
     const up = (e: globalThis.PointerEvent) => {
       if (start.current?.pointer === e.pointerId) end(e.type === 'pointerup');
@@ -101,6 +139,7 @@ export function useCardDrag(ids: string[], { slots, onMove, onHold }: Options) {
     window.addEventListener('keydown', key, true);
     return () => {
       window.clearTimeout(holdTimer.current);
+      stopScroll.current?.();
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', up);
@@ -131,7 +170,8 @@ export function useCardDrag(ids: string[], { slots, onMove, onHold }: Options) {
     const from = id ? latest.current.ids.indexOf(id) : -1;
     if (!id || from < 0) return;
     box.current = e.currentTarget;
-    const press: Start = { id, from, x: e.clientX, y: e.clientY, pointer: e.pointerId, touch, held: false, slots: [] };
+    const now = { x: e.clientX, y: e.clientY };
+    const press: Start = { id, from, ...now, now, scrollY: window.scrollY, pointer: e.pointerId, touch, held: false, slots: [] };
     start.current = press;
     if (!touch) return;
     holdTimer.current = window.setTimeout(() => {

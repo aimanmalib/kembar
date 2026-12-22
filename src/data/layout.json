@@ -19,7 +19,12 @@
   "glideWindowMs": 300,
   "drag": {
     "thresholdPx": 6,
-    "indentPx": 16
+    "indentPx": 16,
+    "edge": {
+      "zonePx": 72,
+      "maxPxPerSec": 900,
+      "maxFrameMs": 50
+    }
   },
   "hold": {
     "ms": 500,

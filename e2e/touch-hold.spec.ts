@@ -4,52 +4,12 @@
 // WebKit has no such input in Playwright, so its pointer events are dispatched.
 import type { Locator, Page } from '@playwright/test';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
-import layout from '../src/data/layout.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
 import { addNote, card, ready, shot, still } from './support/app.ts';
 import { liveDrag } from './support/drag.ts';
+import { finger, HOLD, middle, type Finger } from './support/finger.ts';
 
 test.use({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
-
-type Point = { x: number; y: number };
-type Finger = { down(p: Point): Promise<void>; move(p: Point): Promise<void>; up(): Promise<void> };
-
-const HOLD = layout.hold.ms + 150;
-
-async function finger(page: Page): Promise<Finger> {
-  if (page.context().browser()?.browserType().name() === 'chromium') {
-    const cdp = await page.context().newCDPSession(page);
-    const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', touchPoints: Point[]) =>
-      cdp.send('Input.dispatchTouchEvent', { type, touchPoints }).then(() => undefined);
-    return { down: (p) => send('touchStart', [p]), move: (p) => send('touchMove', [p]), up: () => send('touchEnd', []) };
-  }
-  let at: Point = { x: 0, y: 0 };
-  const fire = (type: string, p: Point) =>
-    page.evaluate(
-      ([t, x, y]) => {
-        const init = { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 };
-        const target = document.elementFromPoint(x, y) ?? document.body;
-        if (t === 'click') target.dispatchEvent(new MouseEvent(t, init));
-        else target.dispatchEvent(new PointerEvent(t, { ...init, pointerId: 7, pointerType: 'touch', isPrimary: true, button: 0 }));
-      },
-      [type, p.x, p.y] as const,
-    );
-  return {
-    down: (p) => fire('pointerdown', (at = p)),
-    move: (p) => fire('pointermove', (at = p)),
-    // The browser may send a click after a hold; the app has to swallow it.
-    up: async () => {
-      await fire('pointerup', at);
-      await fire('click', at);
-    },
-  };
-}
-
-async function middle(note: Locator): Promise<Point> {
-  await note.scrollIntoViewIfNeeded();
-  const b = (await note.boundingBox())!;
-  return { x: b.x + b.width / 2, y: b.y + b.height * 0.45 };
-}
 
 async function hold(page: Page, f: Finger, note: Locator) {
   await f.down(await middle(note));
