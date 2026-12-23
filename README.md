@@ -1,6 +1,16 @@
-# Kembar
+<p align="center"><img src="brand/logo-512.png" width="112" height="112" alt="Kembar"></p>
 
-Clone Hackathon rehearsal · clean-room study of Google Keep · not affiliated with Google.
+<h1 align="center">Kembar</h1>
+
+<p align="center">Clone Hackathon rehearsal · clean-room study of Google Keep · not affiliated with Google<br><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a></p>
+
+<p align="center"><b>Google Keep's documented behaviour, rebuilt from an empty folder</b><br>
+<a href="https://kembar.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">Round 1 deck (PDF)</a> · <a href="#quick-start">Quick start</a> · <a href="#known-gaps-and-limitations">Limits</a><br>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+144 browser tests pass (95 in Chromium, 49 in WebKit). 22 of 23 scored checklist items pass; counting the 23 items without a reference as zero, parity is 43.3 %.
+
+<p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="Kembar on desktop: pinned and other notes in a grid"> <img src="docs/images/screenshot-mobile.png" width="180" alt="Kembar on iPhone: notes in two columns"></p>
 
 Kembar is a from-scratch rebuild of the Google Keep web app, made as a
 rehearsal for **Clone Hackathon** (haX.baby). It tests a full clone workflow
@@ -11,7 +21,7 @@ rehearsal for **Clone Hackathon** (haX.baby). It tests a full clone workflow
   `latihan-akhir` (the repairs after it). Between them: the retrospective,
   a script that measures commit size (C04), and a deck with the final
   numbers and current screenshots. The app itself did not change.
-- What the 72 hours cost and taught: [docs/RETRO.md](docs/RETRO.md)
+- What the 72 hours cost and taught: [the retrospective](docs/RETRO.md)
 - Round 1 deck: [docs/deck.pdf](docs/deck.pdf), generated from `deck/kandungan.json` ([ADR 0019](docs/decisions/0019-round1-deck.md))
 
 ## Quick start
@@ -43,32 +53,32 @@ screenshots taken by the owner and public help pages read by hand. Those
 screenshots are never committed. Details:
 [docs/decisions/0002-clean-room.md](docs/decisions/0002-clean-room.md).
 Every source we looked at, with dates and what it was used for, is in
-[docs/OBSERVATION.md](docs/OBSERVATION.md).
+[the observation log](docs/OBSERVATION.md).
 
 ## Clone kit
 
 Reusable tools for any clone target, in `alat/`:
 
-- `npm run pariti -- validate|score|import|board` — parity checklist
+- `npm run pariti -- validate|score|import|board`: parity checklist
   (`alat/pariti/latihan.json`, 46 items), weighted score and a static HTML
   board. Scoring rule: [docs/decisions/0003-parity-kit.md](docs/decisions/0003-parity-kit.md).
-- `npm run shotlist` — turns the checklist into a named list of manual
+- `npm run shotlist`: turns the checklist into a named list of manual
   captures (Telegram text plus a Markdown table kept out of git).
-- `alat/gerbang/` — shared e2e fixture: console errors/warnings fail every
+- `alat/gerbang/`: shared e2e fixture. Console errors/warnings fail every
   spec, axe per view (serious/critical fail), keyboard-only, reduced-motion,
   reload and two-tab checks. `npm run laporan` writes `laporan/gerbang.json`
   and `laporan/pariti.json`. Rules: [docs/decisions/0004-gate-kit.md](docs/decisions/0004-gate-kit.md).
-- `node alat/tangkap/cli.ts [base-url]` — screenshots of this clone per parity
+- `node alat/tangkap/cli.ts [base-url]`: screenshots of this clone per parity
   item, viewport and state; any host outside its allowlist is refused.
-- `npm run sebelah -- <reference-folder>` — side-by-side page (ours, reference,
+- `npm run sebelah -- <reference-folder>`: side-by-side page (ours, reference,
   overlay with opacity slider and 8 px grid) in `laporan/sebelah/`. The
   reference folder must be outside the repo or git-ignored; it is refused otherwise.
-- `npm run video -- [base-url] [--rancang]` — acts out and records the 55–60 s
+- `npm run video -- [base-url] [--rancang]`: acts out and records the 55–60 s
   walkthrough of this clone (desktop, then 390 px) plus `.srt`/`.vtt` captions
   and draft narration JSON in `laporan/video/`. The film made from it is
   described in [video/README.md](video/README.md)
   ([ADR 0022](docs/decisions/0022-walkthrough-film.md)).
-- `npm run benih -- <folder> --nama … --tajuk … --sasaran … --domain …` —
+- `npm run benih -- <folder> --nama … --tajuk … --sasaran … --domain …`:
   generates the finale project: same locked stack, this kit, nginx/Docker,
   the finale label and a README skeleton. `--uji-kering` builds a throwaway
   copy. Rules: [docs/decisions/0005-side-by-side-video-seed.md](docs/decisions/0005-side-by-side-video-seed.md).
