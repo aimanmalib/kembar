@@ -13,10 +13,14 @@ How it is used:
 
 - The agent works in small slices from a written plan. Every slice must pass
   type checking, unit tests and browser tests (Chromium and WebKit) before it
-  is committed.
+  is accepted.
 - The agent never opens the target product with an automated browser, never
   downloads its files, and never reads other people's Keep clones. See
   [docs/decisions/0002-clean-room.md](docs/decisions/0002-clean-room.md).
-- Reference screenshots are taken by hand by the owner and stay off git.
+- For the rehearsal the agent read eleven public Google Keep help pages as
+  text, through web search tools (Exa and Claude Code's own search). No page
+  or image from them is stored in this repository.
+- The rehearsal had no reference screenshots. In the finale the owner takes them
+  by hand, and they stay off git.
 
 The model list comes from the agent's session logs, not from memory.

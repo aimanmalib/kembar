@@ -2,6 +2,9 @@
 
 Status: accepted (2026-12-21)
 
+Corrected 2026-12-24: point 1 is wrong about "by hand once each". The coding agent read
+the three help pages as text through a web search tool.
+
 ## Context
 
 Before the 72-hour mark the plan says to close the largest parity gaps. With

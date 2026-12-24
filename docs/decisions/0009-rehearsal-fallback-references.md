@@ -2,6 +2,10 @@
 
 Status: accepted (2026-12-19)
 
+Corrected 2026-12-24: points 2 and 3 are wrong about "by hand" and "once each". The
+coding agent read the help pages as text through web search tools, and wrote
+`shortcuts.json` from that text.
+
 ## Context
 
 PRD §5 P1 starts the 72-hour rehearsal when the owner's manual captures of

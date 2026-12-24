@@ -67,9 +67,12 @@ Built with Claude Code running Claude Opus 5.5 and Opus 5.6. Full list and how i
 ## Clean-room method
 
 No code, styles, fonts, icons or assets are taken from Google's servers, and
-no automated browser ever opens the target. Observation is limited to manual
-screenshots taken by the owner and public help pages read by hand. Those
-screenshots are never committed. Details:
+no automated browser ever opens the target. For this rehearsal the only source
+was the text of eleven public Google Keep help pages, which the coding agent
+read through web search. No screenshots of the target were available or used.
+In the finale the owner takes them by hand, and they are never committed.
+
+Details:
 [docs/decisions/0002-clean-room.md](docs/decisions/0002-clean-room.md).
 Every source we looked at, with dates and what it was used for, is in
 [the observation log](docs/OBSERVATION.md).

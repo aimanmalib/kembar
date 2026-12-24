@@ -2,6 +2,11 @@
 
 Status: accepted (2026-12-05)
 
+Corrected 2026-12-24: the rehearsal had no screenshots or recordings, and point 2 is wrong
+about the help pages. A person did not read them by hand: the coding agent read
+their text through web search tools. The pages are listed in
+[the observation log](../OBSERVATION.md).
+
 ## Context
 
 Clone Hackathon rules disqualify automated scraping, downloaded target code

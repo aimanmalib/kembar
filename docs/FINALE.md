@@ -9,7 +9,7 @@ every finale commit timestamp falls inside the window.
   small commit at a time (≤ 60 min of work each).
 - **Clean room:** the same rules as the rehearsal ([ADR 0002](decisions/0002-clean-room.md)). No automated browser, `curl` or
   fetch touches the target; observation = the owner's own screenshots and screen recordings plus the target's public help pages,
-  read by hand. Captures stay on the build host, outside git, the image, the site, the deck and the video.
+  read as text. Captures stay on the build host, outside git, the image, the site, the deck and the video.
 
 ## Timeline
 
