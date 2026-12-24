@@ -1,20 +1,37 @@
-// W07 header search. Typing writes the text into the /search URL (replacing
-// history while on the page); focusing it opens the search page; the cross or
-// Escape closes search and returns to Notes.
-import { useLocation, useNavigate, useSearchParams } from 'react-router';
+// W07 header search. The box owns the text being typed and copies it to the
+// /search URL (replacing history while on the page); focusing it opens the
+// search page; the cross or Escape closes search and returns to Notes.
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import ui from '../data/ui.json';
 import { emptyQuery, readQuery, writeQuery } from '../notes/search.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { IconButton } from '../ui/IconButton.tsx';
 import styles from './Header.module.css';
 
+const SEARCH = '/search';
+
+/**
+ * The query in the address bar right now, or null off the search page. The
+ * router renders a navigation in a transition, so while someone types quickly
+ * its own location can be several letters behind; the address never is.
+ */
+function addressQuery() {
+  const { pathname, search } = window.location;
+  return pathname === SEARCH ? readQuery(new URLSearchParams(search)) : null;
+}
+
+const addressText = () => (addressQuery() ?? emptyQuery).text;
+
 export function SearchBox({ autoFocus }: { autoFocus?: boolean }) {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
-  const [params] = useSearchParams();
-  const onSearch = pathname === '/search';
-  const query = onSearch ? readQuery(params) : emptyQuery;
+  const location = useLocation();
+  const [text, setText] = useState(addressText);
   const close = () => navigate('/');
+
+  // Follow Back, the cross, a link or a filter. After typing this changes
+  // nothing, because each letter reached the address before it was rendered.
+  useEffect(() => setText(addressText()), [location]);
 
   return (
     <div className={styles.search} role="search" data-testid="search-box">
@@ -24,25 +41,31 @@ export function SearchBox({ autoFocus }: { autoFocus?: boolean }) {
         type="search"
         placeholder={ui.header.search}
         aria-label={ui.header.search}
-        value={query.text}
+        value={text}
         autoFocus={autoFocus}
         onFocus={() => {
-          if (!onSearch) navigate('/search');
+          if (!addressQuery()) navigate(SEARCH);
         }}
-        onChange={(e) =>
-          navigate(writeQuery({ ...query, text: e.target.value }), {
-            replace: onSearch,
-          })
-        }
+        onChange={(e) => {
+          const typed = e.target.value;
+          const current = addressQuery();
+          setText(typed);
+          navigate(writeQuery({ ...(current ?? emptyQuery), text: typed }), { replace: current !== null });
+        }}
         onKeyDown={(e) => {
-          if (e.key === 'Escape') {
+          // While an input method is composing, Escape belongs to it.
+          if (e.key === 'Escape' && !e.nativeEvent.isComposing) {
+            // Chromium would also clear the box, and that change would reopen search.
+            e.preventDefault();
             e.currentTarget.blur();
             close();
           }
         }}
         data-testid="search-input"
       />
-      {onSearch && <IconButton icon="close" label={ui.header.closeSearch} size="small" onClick={close} data-testid="search-close" />}
+      {location.pathname === SEARCH && (
+        <IconButton icon="close" label={ui.header.closeSearch} size="small" onClick={close} data-testid="search-close" />
+      )}
     </div>
   );
 }
