@@ -8,7 +8,7 @@
 <a href="https://kembar.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">Round 1 deck (PDF)</a> · <a href="#quick-start">Quick start</a> · <a href="#known-gaps-and-limitations">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-144 browser tests pass (95 in Chromium, 49 in WebKit). 22 of 23 scored checklist items pass; counting the 23 items without a reference as zero, parity is 43.3 %.
+156 browser tests pass (101 in Chromium, 55 in WebKit). 22 of 23 scored checklist items pass; counting the 23 items without a reference as zero, parity is 43.3 %.
 
 <p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="Kembar on desktop: pinned and other notes in a grid"> <img src="docs/images/screenshot-mobile.png" width="180" alt="Kembar on iPhone: notes in two columns"></p>
 
@@ -21,6 +21,8 @@ rehearsal for **Clone Hackathon** (haX.baby). It tests a full clone workflow
   `latihan-akhir` (the repairs after it). Between them: the retrospective,
   a script that measures commit size (C04), and a deck with the final
   numbers and current screenshots. The app itself did not change.
+- After the tags: drafts are stored while they are typed, and a refused write
+  is reported ([ADR 0032](docs/decisions/0032-save-while-typing.md)).
 - What the 72 hours cost and taught: [the retrospective](docs/RETRO.md)
 - How the code fits together: [module map and ten questions](NOTES.md)
 - Round 1 deck: [docs/deck.pdf](docs/deck.pdf), generated from `deck/kandungan.json` ([ADR 0019](docs/decisions/0019-round1-deck.md))
@@ -104,7 +106,7 @@ pass: 17 commits of the rehearsal changed more than 400 hand-written lines
 | M Motion and input | 25 | 10 | 3 | 3 | 100 % |
 | C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
 
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-22 21:27 UTC.
+Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-24 02:25 UTC.
 <!-- pariti:tamat -->
 
 ## Known gaps and limitations

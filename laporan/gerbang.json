@@ -1,57 +1,57 @@
 {
   "versi": 1,
-  "dijana": "2026-12-22T21:27:29.453Z",
+  "dijana": "2026-12-24T02:25:22.354Z",
   "C01": 0,
   "C02": 0,
   "e2e": {
     "projects": {
       "chromium-1440": {
-        "passed": 95,
+        "passed": 101,
         "failed": 0,
         "flaky": 0,
         "skipped": 6
       },
       "webkit-iphone13": {
-        "passed": 49,
+        "passed": 55,
         "failed": 0,
         "flaky": 0,
         "skipped": 52
       }
     },
-    "passed": 144,
-    "total": 202,
+    "passed": 156,
+    "total": 214,
     "expectedFailures": 2,
     "console": {
       "errors": 0,
       "warnings": 0,
-      "testsChecked": 200
+      "testsChecked": 212
     },
     "axe": {
       "serious": 0,
       "critical": 0,
-      "views": 49
+      "views": 51
     }
   },
-  "e2eSource": "test-results/r/c1.json,test-results/r/c2.json,test-results/r/w1.json,test-results/r/w2.json",
+  "e2eSource": "test-results/r/c.json,test-results/r/w.json",
   "komit": {
-    "count": 54,
+    "count": 61,
     "shallow": false,
     "first": {
       "sha": "aa9cb1487345e7d1f3c8415e85f7576670558f3c",
       "date": "2026-12-02T19:01:56+00:00"
     },
     "last": {
-      "sha": "1081e169365dcee28a27f2879df86e469b656b29",
-      "date": "2026-12-22T21:27:25+00:00"
+      "sha": "1a919f9b70141901d7d54b2daf41b77296ebf012",
+      "date": "2026-12-24T02:15:08+00:00"
     }
   },
   "C04": {
     "since": "2026-12-19T20:49:00Z",
     "maxLines": 400,
-    "measured": 34,
-    "small": 17,
-    "meaningful": 34,
-    "medianLines": 400,
+    "measured": 41,
+    "small": 24,
+    "meaningful": 41,
+    "medianLines": 306,
     "largest": {
       "sha": "258f4b8",
       "lines": 2112

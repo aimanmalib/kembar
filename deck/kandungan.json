@@ -103,14 +103,14 @@
         },
         {
           "nilai": "0",
-          "label": "console errors and warnings in 200 checked tests"
+          "label": "console errors and warnings in 212 checked tests"
         },
         {
           "nilai": "0",
-          "label": "serious or critical axe findings across 49 views"
+          "label": "serious or critical axe findings across 51 views"
         },
         {
-          "nilai": "144",
+          "nilai": "156",
           "label": "e2e tests passed, Chromium and WebKit"
         }
       ],
