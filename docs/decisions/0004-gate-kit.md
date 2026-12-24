@@ -31,6 +31,11 @@ ever touching the target site (K6).
    report, C01/C02 are written as `null`, never `0`. Specs marked `test.fail`
    (the gate's own self-tests) are left out of the console/axe totals.
    A shallow CI clone is flagged with `komit.shallow`.
+   Added 2026-12-24: `unit` holds the Vitest counts (files, passed, failed,
+   skipped), so the unit test number in the README comes from the report too.
+   `scripts/gerbang-ujian.sh` writes the Vitest JSON to `unitJson`, which is
+   outside `test-results/` because Playwright empties that folder when it
+   starts. No unit report means `null`, as with e2e.
 5. `alat/tangkap/` captures only hosts in `alat/tangkap/config.json`
    (`localhost`, `127.0.0.1`, our clone domain). The base URL and every
    configured path are checked before a browser opens, and inside the browser

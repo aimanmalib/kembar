@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // `npm run laporan` (PRD K11). Usage:
-//   node alat/gerbang/cli.ts [--e2e test-results/e2e.json[,more.json]] [--out laporan] [--doc alat/pariti/latihan.json] [--readme README.md]
+//   node alat/gerbang/cli.ts [--e2e test-results/e2e.json[,more.json]] [--unit node_modules/.tmp/unit.json] [--out laporan] [--doc alat/pariti/latihan.json] [--readme README.md]
 // Writes <out>/gerbang.json and <out>/pariti.json, and the parity table between
 // the README markers. A missing e2e report is not an error: C01/C02 are written
-// as null so nobody reads them as zero, and no e2e-based item passes.
+// as null so nobody reads them as zero, and no e2e-based item passes. A missing
+// unit report likewise writes `unit` as null (scripts/gerbang-ujian.sh makes it).
 // Item statuses come from evidence (status.ts), not from the checklist.
 
 import { spawnSync } from 'node:child_process';
@@ -15,7 +16,7 @@ import { SIZE_LOG_ARGS, commitsHold, measureCommits, parseSizes } from './commit
 import type { CommitMeasure } from './commits.ts';
 import { between, readmeHolds, renderParityTable, replaceBetween } from './readme.ts';
 import { buildGateReport, buildParityReport, mergeReports, parseCommits } from './report.ts';
-import type { CommitRange, PwReport } from './report.ts';
+import type { CommitRange, PwReport, VitestReport } from './report.ts';
 import { gate } from './settings.ts';
 import { e2eOutcomes, everyItemE2ePasses } from './status.ts';
 
@@ -49,6 +50,7 @@ function commitSizes(range: CommitRange | null): CommitMeasure | null {
 
 function main(argv: string[]): number {
   const e2ePath = flag(argv, '--e2e', gate.report.e2eJson);
+  const unitPath = resolve(ROOT, flag(argv, '--unit', gate.report.unitJson));
   const outDir = resolve(ROOT, flag(argv, '--out', gate.report.outDir));
   const docPath = resolve(ROOT, flag(argv, '--doc', DEFAULT_DOC));
   const readmePath = resolve(ROOT, flag(argv, '--readme', gate.report.readme.file));
@@ -65,9 +67,13 @@ function main(argv: string[]): number {
   const e2e = e2eFiles.every((f) => existsSync(f)) ? mergeReports(e2eFiles.map((f) => JSON.parse(readFileSync(f, 'utf8')) as PwReport)) : null;
   if (!e2e) console.error(`laporan: no e2e report at ${e2eFiles.map((f) => relative(ROOT, f)).join(', ')}; C01/C02 written as null`);
 
+  const unit = existsSync(unitPath) ? (JSON.parse(readFileSync(unitPath, 'utf8')) as VitestReport) : null;
+  if (!unit) console.error(`laporan: no unit report at ${relative(ROOT, unitPath)}; unit written as null`);
+
   const range = commits();
   const gateReport = buildGateReport({
     now,
+    unit,
     e2e,
     e2eSource: e2eFiles.map((f) => relative(ROOT, f)).join(','),
     commits: range,
@@ -107,7 +113,7 @@ function main(argv: string[]): number {
   if (updated === null) console.error(`laporan: parity table markers not found in ${relative(ROOT, readmePath)}`);
   else if (between(readme, rm.tableStart, rm.tableEnd) !== table) writeFileSync(readmePath, updated);
   console.log(
-    `laporan: C01=${gateReport.C01} C02=${gateReport.C02} C04=${gateReport.C04 ? `${gateReport.C04.small}/${gateReport.C04.measured}` : '-'} e2e=${gateReport.e2e?.passed ?? '-'}/${gateReport.e2e?.total ?? '-'} ` +
+    `laporan: C01=${gateReport.C01} C02=${gateReport.C02} C04=${gateReport.C04 ? `${gateReport.C04.small}/${gateReport.C04.measured}` : '-'} unit=${gateReport.unit?.passed ?? '-'} e2e=${gateReport.e2e?.passed ?? '-'}/${gateReport.e2e?.total ?? '-'} ` +
       `parity=${parity.percent ?? '-'}% (${parity.counted}/${parity.items} counted) -> ${relative(ROOT, outDir) || '.'}`,
   );
   return 0;

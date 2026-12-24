@@ -12,6 +12,8 @@ export interface GateConfig {
   annotations: { console: string; axe: string };
   report: {
     e2eJson: string;
+    /** Vitest JSON report. Not in test-results/: Playwright empties that folder when it starts. */
+    unitJson: string;
     outDir: string;
     projects: string[];
     /** Playwright testDir; prefixes test names as latihan.json writes them. */

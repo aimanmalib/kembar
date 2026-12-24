@@ -50,6 +50,30 @@ export interface E2eSummary {
   axe: { serious: number; critical: number; views: number };
 }
 
+/** The fields used from a Vitest JSON report (`--reporter=json`). */
+export interface VitestReport {
+  numPassedTests: number;
+  numFailedTests: number;
+  numPendingTests: number;
+  testResults: unknown[];
+}
+
+export interface UnitSummary {
+  files: number;
+  passed: number;
+  failed: number;
+  skipped: number;
+}
+
+export function summarizeUnit(report: VitestReport): UnitSummary {
+  return {
+    files: report.testResults.length,
+    passed: report.numPassedTests,
+    failed: report.numFailedTests,
+    skipped: report.numPendingTests,
+  };
+}
+
 export interface CommitRange {
   count: number;
   shallow: boolean;
@@ -146,6 +170,8 @@ export interface GateReport {
   C01: number | null;
   /** C02: axe serious + critical findings over all checked views; null when no e2e report was found. */
   C02: number | null;
+  /** Unit tests; null when no Vitest report was found. */
+  unit: UnitSummary | null;
   e2e: E2eSummary | null;
   e2eSource: string | null;
   komit: CommitRange | null;
@@ -155,6 +181,7 @@ export interface GateReport {
 
 export function buildGateReport(input: {
   now: string;
+  unit: VitestReport | null;
   e2e: PwReport | null;
   e2eSource: string | null;
   commits: CommitRange | null;
@@ -167,6 +194,7 @@ export function buildGateReport(input: {
     dijana: input.now,
     C01: e2e ? e2e.console.errors + e2e.console.warnings : null,
     C02: e2e ? e2e.axe.serious + e2e.axe.critical : null,
+    unit: input.unit ? summarizeUnit(input.unit) : null,
     e2e,
     e2eSource: e2e ? input.e2eSource : null,
     komit: input.commits,

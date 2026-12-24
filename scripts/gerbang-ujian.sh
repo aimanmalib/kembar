@@ -5,7 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 echo "== typecheck"; npm run typecheck
-echo "== unit"; npx vitest run --reporter=dot
+echo "== unit"
+unit=$(node -p 'require("./alat/gerbang/config.json").report.unitJson')
+npx vitest run --reporter=dot --reporter=json --outputFile.json="$unit"
 echo "== build"; npx vite build
 echo "== browsers"; npx playwright install --with-deps chromium webkit
 echo "== e2e"; CI=1 npx playwright test
