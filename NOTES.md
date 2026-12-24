@@ -1,4 +1,4 @@
-# Notes: module map and ten questions
+# Notes: module map, features and ten questions
 
 A short tour of the code for anyone who has to explain or change it. The
 decision records in [docs/decisions](docs/decisions) hold the longer reasons.
@@ -41,6 +41,56 @@ Three changes and where they go:
 - **A limit** (trash days, undo steps, toast time): `src/data/rules.json`.
 - **A new field on a note:** `model.ts`, and an upgrade step in `db.ts` if old
   records need a value.
+
+## What is built
+
+- **Frame.** Header, drawer, composer, note cards, a masonry grid with Pinned and
+  Others on one left edge ([ADR 0028](docs/decisions/0028-one-left-edge.md)), a list
+  view, and the Notes, Reminders, label, Archive and Trash views.
+- **Notes and checklists.** Create one (an empty draft is discarded), edit it in a
+  dialog with an "Edited" time, tick and reorder list items (drag or Alt+Up/Down),
+  pin, colour, archive, trash, restore, delete forever and Empty Trash. Trash
+  empties itself after 7 days.
+- **Storage.** Notes live in IndexedDB with an operation log, survive a reload and
+  sync between tabs; layout and theme persist
+  ([ADR 0011](docs/decisions/0011-store-operation-log.md)). Text is stored while it is
+  typed, and a refused write shows an alert with Try again
+  ([ADR 0032](docs/decisions/0032-save-while-typing.md)). Refresh reads the notes from
+  storage again ([ADR 0024](docs/decisions/0024-pictures-and-refresh.md)).
+- **Labels, search, undo.** Labels can be created, renamed and deleted (Edit labels)
+  and added from a note's More menu. Search finds notes by text, type, label or
+  colour. Trash and archive show an Undo snackbar, and the editor has Undo/Redo with
+  Ctrl+Z and Ctrl+Shift+Z ([ADR 0012](docs/decisions/0012-labels-search-undo.md)).
+- **Several notes at once.** Select them with the check on the card corner, or by
+  holding a note on a touch screen, then pin, colour, remind, archive, trash or copy
+  them as one Undo step ([ADR 0013](docs/decisions/0013-select-remind-copy.md)), or label
+  them together ([ADR 0023](docs/decisions/0023-composer-tools-bulk-labels.md)).
+- **Reminders.** Presets or a date and time, shown as a chip and in the Reminders
+  view; they can repeat daily, weekly, monthly or yearly
+  ([ADR 0025](docs/decisions/0025-repeating-reminders.md)).
+- **Copy and checkboxes.** A note can be copied, and its checkboxes shown or hidden
+  ([ADR 0013](docs/decisions/0013-select-remind-copy.md)).
+- **Composer tools.** Reminder, colour, label, checkbox, archive, undo and redo. A
+  note made in a label view gets that label
+  ([ADR 0023](docs/decisions/0023-composer-tools-bulk-labels.md)).
+- **Pictures and links.** A picture can start a note or be added in the composer and
+  the editor, up to six per note; the Images search filter finds them
+  ([ADR 0024](docs/decisions/0024-pictures-and-refresh.md)). Web addresses in a note are
+  links, found with the URLs filter ([ADR 0029](docs/decisions/0029-links-in-notes.md)).
+- **Dark theme and phone.** The dark theme covers every view, with twelve note colours
+  checked for 4.5:1 text contrast in both themes. On a phone the editor fills the
+  screen with its toolbar at the bottom
+  ([ADR 0014](docs/decisions/0014-views-dark-phone-editor.md)).
+- **Order.** Drag notes with a mouse, or by touch after holding the note
+  ([ADR 0026](docs/decisions/0026-touch-hold.md)), or move them with Shift+J / Shift+K. The
+  order is stored and syncs. A drag held near the top or bottom edge scrolls the
+  page ([ADR 0027](docs/decisions/0027-edge-scroll.md)).
+- **Inside a checklist.** n / p and Shift+N / Shift+P step through and move items
+  ([ADR 0016](docs/decisions/0016-note-order.md)). Ctrl+] / Ctrl+[ indent an item one level,
+  never the first ([ADR 0020](docs/decisions/0020-list-indent-more-help-pages.md)), and
+  dragging an item's handle right or left does the same with a mouse. The Settings
+  window chooses where new and ticked items go
+  ([ADR 0021](docs/decisions/0021-list-settings-drag-indent.md)).
 
 ## Ten questions
 

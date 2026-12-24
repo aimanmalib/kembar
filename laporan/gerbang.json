@@ -1,8 +1,14 @@
 {
   "versi": 1,
-  "dijana": "2026-12-24T02:25:22.354Z",
+  "dijana": "2026-12-24T18:03:36.486Z",
   "C01": 0,
   "C02": 0,
+  "unit": {
+    "files": 36,
+    "passed": 276,
+    "failed": 0,
+    "skipped": 0
+  },
   "e2e": {
     "projects": {
       "chromium-1440": {
@@ -34,24 +40,24 @@
   },
   "e2eSource": "test-results/r/c.json,test-results/r/w.json",
   "komit": {
-    "count": 61,
+    "count": 64,
     "shallow": false,
     "first": {
       "sha": "aa9cb1487345e7d1f3c8415e85f7576670558f3c",
       "date": "2026-12-02T19:01:56+00:00"
     },
     "last": {
-      "sha": "1a919f9b70141901d7d54b2daf41b77296ebf012",
-      "date": "2026-12-24T02:15:08+00:00"
+      "sha": "7fd69347bae808a88053d211c1daa35d9be5be72",
+      "date": "2026-12-24T18:01:24+00:00"
     }
   },
   "C04": {
     "since": "2026-12-19T20:49:00Z",
     "maxLines": 400,
-    "measured": 41,
-    "small": 24,
-    "meaningful": 41,
-    "medianLines": 306,
+    "measured": 44,
+    "small": 27,
+    "meaningful": 44,
+    "medianLines": 263.5,
     "largest": {
       "sha": "258f4b8",
       "lines": 2112

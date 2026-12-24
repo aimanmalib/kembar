@@ -8,15 +8,29 @@
 <a href="https://kembar.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">Round 1 deck (PDF)</a> · <a href="#quick-start">Quick start</a> · <a href="#known-gaps-and-limitations">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-156 browser tests pass (101 in Chromium, 55 in WebKit). 22 of 23 scored checklist items pass; counting the 23 items without a reference as zero, parity is 43.3 %.
+Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal for **Clone Hackathon** (haX.baby): 72 hours on the clock, then repairs.
 
 <p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="Kembar on desktop: pinned and other notes in a grid"> <img src="docs/images/screenshot-mobile.png" width="180" alt="Kembar on iPhone: notes in two columns"></p>
 
-Kembar is a from-scratch rebuild of the Google Keep web app, made as a
-rehearsal for **Clone Hackathon** (haX.baby). It tests a full clone workflow
-(observe, build, compare, gate, deploy) before the finale target is revealed.
+## For judges: two minutes
 
-- Live: https://kembar.sasateguh.com (opens with ten demo notes; Settings has Reset demo)
+1. Open https://kembar.sasateguh.com. It starts with ten demo notes and needs no sign-in.
+2. Press `?` for the 24 shortcuts. Try `c` to write a note, `j` and `k` to move, `e` to archive, then Undo in the toast.
+3. Reload the page, or open a second tab: the notes are still there and both tabs agree.
+4. Narrow the window below 600 px, or open it on a phone: two columns, a drawer, a full-screen editor.
+5. Code: `src/store/` (one store, one operation log, one storage layer), `src/notes/masonry.ts` (the grid as a pure function), [the module map and ten questions](NOTES.md).
+
+| Check | Result |
+|---|---|
+| Unit tests | 276 pass |
+| Browser tests | 156 pass (101 in Chromium at 1440 px, 55 in WebKit as iPhone 13) |
+| Console errors or warnings in those tests | 0 |
+| Serious or critical axe findings | 0 in 51 views |
+
+What is not proven: visual fidelity. The rehearsal ran without reference captures, so none of the 15 visual checklist items could be scored and every size is an estimate. Counting unscored items as zero, parity is 43.3 %; over the 23 items that had a reference it is 96.2 %. The finale starts with captures taken by hand.
+
+## Rehearsal record
+
 - Rehearsal tags: `latihan-72j` (`7e56d4d`, the state after 72 hours) and
   `latihan-akhir` (the repairs after it). Between them: the retrospective,
   a script that measures commit size (C04), and a deck with the final
@@ -24,7 +38,7 @@ rehearsal for **Clone Hackathon** (haX.baby). It tests a full clone workflow
 - After the tags: drafts are stored while they are typed, and a refused write
   is reported ([ADR 0032](docs/decisions/0032-save-while-typing.md)).
 - What the 72 hours cost and taught: [the retrospective](docs/RETRO.md)
-- How the code fits together: [module map and ten questions](NOTES.md)
+- How the code fits together, and what each feature does: [module map, feature list and ten questions](NOTES.md)
 - Round 1 deck: [docs/deck.pdf](docs/deck.pdf), generated from `deck/kandungan.json` ([ADR 0019](docs/decisions/0019-round1-deck.md))
 
 ## Quick start
@@ -32,6 +46,8 @@ rehearsal for **Clone Hackathon** (haX.baby). It tests a full clone workflow
 ```sh
 npm ci && npm run dev
 ```
+
+It opens with the ten demo notes; Settings has Reset demo.
 
 ## Tests
 
@@ -106,76 +122,44 @@ pass: 17 commits of the rehearsal changed more than 400 hand-written lines
 | M Motion and input | 25 | 10 | 3 | 3 | 100 % |
 | C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
 
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-24 02:25 UTC.
+Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-24 18:03 UTC.
 <!-- pariti:tamat -->
 
 ## Known gaps and limitations
 
-The current build has the Keep frame (header, drawer, composer, note cards, a
-masonry grid with Pinned and Others on one left edge
-([ADR 0028](docs/decisions/0028-one-left-edge.md)), list view, and the Notes, Reminders,
-label, Archive and Trash views) and the core workflows: create a note or a
-checklist (empty drafts are discarded), edit in a dialog with an "Edited"
-time, tick and reorder list items (drag or Alt+Up/Down), pin, colour, archive,
-trash, restore, delete forever and Empty Trash (Trash empties itself after 7
-days). Notes live in IndexedDB with an operation log, survive a reload and sync
-between tabs; layout and theme persist. Without IndexedDB (some private modes)
-the app runs from memory and says so
-([ADR 0011](docs/decisions/0011-store-operation-log.md)). Text is stored while it
-is typed, so a reload keeps an open draft (all but about the last 0.4 seconds,
-longer on a busy machine), and a write the browser refuses (a full disk) shows
-an alert with Try again
-([ADR 0032](docs/decisions/0032-save-while-typing.md)). A refused change lives
-only on screen until a retry works. Labels can be
-created, renamed and deleted (Edit labels) and added from a note's More menu;
-search finds notes by text, type, label or colour; trash and archive show an
-Undo snackbar, and the editor has Undo/Redo with Ctrl+Z and Ctrl+Shift+Z
-([ADR 0012](docs/decisions/0012-labels-search-undo.md)). Notes
-can be selected (check on the card corner, or hold a note on a touch screen) and pinned, coloured, reminded,
-archived, trashed or copied together as one Undo step; reminders come from
-presets or a date and time, show as a chip and fill the Reminders view (no
-system notifications); they can repeat daily, weekly, monthly or yearly
-([ADR 0025](docs/decisions/0025-repeating-reminders.md)); a note can be copied and its checkboxes shown or hidden
-([ADR 0013](docs/decisions/0013-select-remind-copy.md)). The open composer has
-working reminder, colour, label, checkbox, archive, undo and redo tools, a note made in a label view gets that label, and selected notes
-can be labelled together
-([ADR 0023](docs/decisions/0023-composer-tools-bulk-labels.md)). Pictures can start
-a note or be added in the composer and the editor, up to six per note; they are
-kept in this browser only and can be found with the Images search filter, and
-Refresh reads the notes from storage again
-([ADR 0024](docs/decisions/0024-pictures-and-refresh.md)). Web addresses in a
-note are links and can be found with the URLs search filter; there are no link
-previews ([ADR 0029](docs/decisions/0029-links-in-notes.md)). Drawing,
-collaborators, place reminders and custom repeat rules are not built; those controls say "Not in this build" and do
-nothing. The dark theme covers every view, with twelve note colours
-checked for 4.5:1 text contrast in both themes; on a phone the editor fills
-the screen with its toolbar at the bottom
-([ADR 0014](docs/decisions/0014-views-dark-phone-editor.md)). Notes can be
-dragged into a new order with a mouse, or by touch after holding the note
-([ADR 0026](docs/decisions/0026-touch-hold.md)), or moved with Shift+J /
-Shift+K; the order is stored and syncs. A drag held near the top or bottom
-edge scrolls the page ([ADR 0027](docs/decisions/0027-edge-scroll.md)). In a checklist, n / p and Shift+N /
-Shift+P step through and move items
-([ADR 0016](docs/decisions/0016-note-order.md)); Ctrl+] / Ctrl+[ indent an
-item one level, never the first, and dragging
-an item's handle right or left does the same with a mouse
-([ADR 0020](docs/decisions/0020-list-indent-more-help-pages.md)). The Settings
-window chooses where new and ticked list items go
-([ADR 0021](docs/decisions/0021-list-settings-drag-indent.md)). All sizes and colours are
-estimates, not measurements, and the proprietary typeface is replaced by
-Roboto/Arial from the visitor's system
-([ADR 0010](docs/decisions/0010-layout-frame-estimated-tokens.md)).
+What is built, feature by feature, is in [the feature list](NOTES.md#what-is-built).
 
-The rehearsal started (T0 2026-12-19 20:49 UTC) without the planned manual
-captures: references are eleven public help pages, text only
-([ADR 0009](docs/decisions/0009-rehearsal-fallback-references.md)). Visual
-and most motion items have no reference yet, so the parity score covers
-documented behaviour and code quality only.
+- **Nothing visual is measured.** The rehearsal started (T0 2026-12-19 20:49 UTC)
+  without the planned manual captures. The references are eleven public help
+  pages, text only. Visual and most motion items have no reference yet, so the
+  parity score covers documented behaviour and code quality ([ADR 0009](docs/decisions/0009-rehearsal-fallback-references.md)). All
+  sizes and colours are estimates, and the proprietary typeface is replaced by
+  Roboto/Arial from the visitor's system
+  ([ADR 0010](docs/decisions/0010-layout-frame-estimated-tokens.md)).
+- **Some controls do nothing.** Drawing, collaborators, place reminders and custom
+  repeat rules are not built; those controls say "Not in this build"
+  ([ADR 0025](docs/decisions/0025-repeating-reminders.md)).
+- **Reminders stay inside the app.** They show as a chip and in the Reminders
+  view; there are no system notifications
+  ([ADR 0013](docs/decisions/0013-select-remind-copy.md)).
+- **Everything stays in one browser.** There is no account and no server. Two tabs
+  agree, but the last write wins and text is not merged; without IndexedDB (some
+  private modes) the app runs from memory and says so
+  ([ADR 0011](docs/decisions/0011-store-operation-log.md)). Pictures, up to six per
+  note, are kept in this browser only
+  ([ADR 0024](docs/decisions/0024-pictures-and-refresh.md)).
+- **The last moment of typing can be lost.** A reload keeps an open draft, all but
+  about the last 0.4 seconds, longer on a busy machine. A write the browser
+  refuses (a full disk) lives only on screen until Try again works
+  ([ADR 0032](docs/decisions/0032-save-while-typing.md)).
+- **Web addresses are links without previews**
+  ([ADR 0029](docs/decisions/0029-links-in-notes.md)).
 
 ## Built during Clone Hackathon
 
 This repository is the rehearsal and kit for Clone Hackathon, started with
-commit `aa9cb14` on 2026-12-02. The finale clone is a separate repository
+commit `aa9cb14` on 2026-12-02. It tests a full clone workflow (observe, build,
+compare, gate, deploy) before the finale target is revealed. The finale clone is a separate repository
 generated by `alat/benih` from a tagged commit of this one; that tag and its
 hash are recorded here before the finale kickoff.
 
