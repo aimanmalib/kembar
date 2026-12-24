@@ -5,7 +5,7 @@ updated when a new tool or model is used; it is not a template.
 
 | Tool | Model | Used for |
 |---|---|---|
-| Claude Code (Anthropic CLI agent) | Claude Opus 5.5 (`claude-opus-5-5`) | Planning, scaffolding, writing code, tests, docs and commits, run as an autopilot agent on the owner's server |
+| Claude Code (Anthropic CLI agent) | Claude Opus 5.5 (`claude-opus-5-5`) | Planning, scaffolding, writing code, tests, docs and commits |
 | Claude Code (Anthropic CLI agent) | Claude Opus 5.6 (`claude-opus-5-6`) | Same work, from 2026-12-22 on |
 | ElevenLabs text to speech | `eleven_v3`, a clone of the owner's own voice | Narration of the rehearsal walkthrough film (`video/`), which is not part of the Round 1 submission |
 

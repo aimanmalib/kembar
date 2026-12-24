@@ -28,6 +28,12 @@ typecheck and unit tests, printed one total and had no budget.
    the table in `docs/FINALE.md` is copied from it, with the date and the host
    load at the time, since a shared host inflates the numbers.
 
+## Amendment (2026-12-24)
+
+`docs/FINALE.md` is now a short 72-hour plan. The step-by-step runbook and the
+timing table moved to the internal notes, which are not in git. The run behind
+that table (2026-12-05, e2e and image included) took 304 s of the 1200 s budget.
+
 ## Undo
 
 Revert this commit: the dry run goes back to the untimed P0e checks and the CI
