@@ -21,6 +21,10 @@ click, key or drag
 
 ## Module map
 
+IDs in code comments and test names (V01, W07, M09, C04) are items of the parity
+checklist, [`alat/pariti/latihan.json`](alat/pariti/latihan.json). H-IDs are the help
+pages in the [observation log](docs/OBSERVATION.md).
+
 | Folder | What lives there | Start with |
 |---|---|---|
 | `src/App.tsx`, `src/app/` | Frame, routes, header, drawer, settings | `App.tsx` |

@@ -1,7 +1,7 @@
 // W12 "Remind me": presets from reminders.json, or "Pick date & time" (date
 // and time inputs). The reminder shows as a chip on the card and puts the note
-// in the Reminders view; no system notification is ever shown (PRD §3).
-// It can repeat (H05). Place is listed but not in this build (K19).
+// in the Reminders view; no system notification is ever shown (ADR 0013).
+// It can repeat (H05). Place is listed but not in this build.
 import * as Popover from '@radix-ui/react-popover';
 import { useState, type ReactNode } from 'react';
 import config from '../data/reminders.json';

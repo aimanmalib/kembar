@@ -1,5 +1,5 @@
-// PRD K9: the seed loads only into an empty database; "Reset demo" replaces
-// everything with a fresh seed.
+// The seed loads only into an empty database, never over a visitor's
+// notes; "Reset demo" replaces everything with a fresh seed.
 import { materialize, type Seed } from '../data/seed.ts';
 import type { SeedTarget, Snapshot } from './model.ts';
 

@@ -1,5 +1,5 @@
-// Fixed, non-dismissable Clone Hackathon label (PRD K8). Text lives in
-// src/data/label.json. It ignores pointer events so it never blocks the clone.
+// Fixed, non-dismissable Clone Hackathon label, required by the event. Text
+// lives in src/data/label.json. It ignores pointer events so it never blocks the clone.
 import label from '../data/label.json';
 import styles from './LabelPill.module.css';
 

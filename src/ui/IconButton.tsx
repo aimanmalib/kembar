@@ -1,4 +1,4 @@
-// Round icon button. `notBuilt` = K19: visible, labelled, aria-disabled, with
+// Round icon button. `notBuilt` = visible, labelled, aria-disabled, with
 // the "Not in this build" tooltip, and it does nothing when pressed.
 import type { ButtonHTMLAttributes } from 'react';
 import ui from '../data/ui.json';

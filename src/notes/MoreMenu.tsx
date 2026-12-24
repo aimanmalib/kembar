@@ -1,6 +1,6 @@
 // The card and editor "More" menu: Delete note, Add/Change labels (W06), Make
 // a copy and Show/Hide checkboxes (W15); drawing is listed but not in this
-// build (K19). Picking "Add label" swaps the menu for the label picker in the
+// build. Picking "Add label" swaps the menu for the label picker in the
 // same popover. The caller supplies every action, because the editor and the
 // composer act on an unsaved draft; the composer has no delete or copy yet.
 import * as Popover from '@radix-ui/react-popover';

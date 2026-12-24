@@ -1,11 +1,11 @@
 /*
- * Design tokens (PRD K4, K22). Target values are filled from measurements of
- * the owner's manual reference captures (docs/OBSERVATION.md, P1a) — never
- * copied from the target's CSS (K6).
+ * Design tokens: one file, so a new measurement changes one line. Values come
+ * from estimates or from captures taken by hand, never from the target's CSS
+ * (ADR 0002).
  */
 :root {
   /*
-   * Rehearsal tokens (P1b). ESTIMATED, not measured: no reference capture has
+   * Rehearsal tokens. ESTIMATED, not measured: no reference capture has
    * arrived (ADR 0009), so these follow the target's publicly known layout and
    * are listed as estimates in README "Known gaps". A capture re-points them
    * here without code changes.
@@ -22,7 +22,7 @@
   --k-active: #feefc3;
   --k-search-bg: #f1f3f4;
   --k-scrim: rgb(32 33 36 / 0.6);
-  --k-font: Roboto, Arial, sans-serif; /* K7: open substitute for the proprietary face, self-hosted in fonts.css (ADR 0033) */
+  --k-font: Roboto, Arial, sans-serif; /* Open substitute for the proprietary face, self-hosted in fonts.css (ADR 0033) */
   --k-font-body: Roboto, Arial, sans-serif;
   --k-shadow-1: 0 1px 2px 0 rgb(60 64 67 / 0.3), 0 2px 6px 2px rgb(60 64 67 / 0.15);
   --k-shadow-hover: 0 1px 2px 0 rgb(60 64 67 / 0.302), 0 1px 3px 1px rgb(60 64 67 / 0.149);
@@ -94,7 +94,7 @@
   --k-note-brown: #e9e3d4;
   --k-note-gray: #efeff1;
 
-  /* Shell chrome (P0f) now points at the rehearsal tokens. */
+  /* Shell chrome points at the rehearsal tokens. */
   --shell-bg: var(--k-bg);
   --shell-fg: var(--k-fg);
   --shell-muted: var(--k-muted);
@@ -114,10 +114,10 @@
   --shell-menu-item-pad: 10px 16px;
   --shell-menu-font: 400 14px/20px var(--k-font-body);
 
-  /* P1c: card tools, editor dialog, skeleton, banner (estimated, ADR 0010). */
+  /* Card tools, editor dialog, skeleton, banner (estimated, ADR 0010). */
   --k-tool-fade: 218ms;
 
-  /* P1f motion (M01-M10, estimated like the rest, ADR 0015). Durations are read
+  /* Motion (M01-M10, estimated like the rest, ADR 0015). Durations are read
      by src/ui/motion.ts too, so CSS and the FLIP code share one source. Under
      reduced motion the spatial ones drop to 0 and only cross-fades remain. */
   --k-ease-out: cubic-bezier(0.2, 0, 0, 1);
@@ -148,7 +148,7 @@
   --k-editor-title-font: 400 22px/28px var(--k-font);
   --k-confirm-w: 432px;
 
-  /* P1d: snackbar, label picker, edit-labels dialog, search chips (estimated, ADR 0012). */
+  /* Snackbar, label picker, edit-labels dialog, search chips (estimated, ADR 0012). */
   --k-toast-bg: #323232;
   --k-toast-fg: #ffffff;
   --k-toast-action: #fbbc04;
@@ -163,7 +163,7 @@
   --k-facet-font: 400 13px/16px var(--k-font-body);
   --k-facet-heading-font: 500 14px/20px var(--k-font);
 
-  /* P1d part 2: selection, reminder picker (estimated, ADR 0013). */
+  /* Selection, reminder picker (estimated, ADR 0013). */
   --k-reminder-w: 280px;
   --k-select-ring: var(--k-fg);
   --k-select-check: 22px;
@@ -171,7 +171,7 @@
   --k-selbar-font: 400 22px/28px var(--k-font);
 }
 
-/* W13 dark theme: the switch persists now; V13 (P1e) measures the palette. */
+/* W13 dark theme: the switch persists now; V13 checks the palette. */
 :root[data-theme='dark'] {
   color-scheme: dark;
   --k-bg: #202124;

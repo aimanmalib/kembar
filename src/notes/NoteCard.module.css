@@ -154,7 +154,7 @@
 }
 
 /* A narrow window with a mouse: two thin columns cannot hold the tool row,
-   so it wraps instead of spilling past the card (seen at 320 px, P1f). */
+   so it wraps instead of spilling past the card (seen at 320 px). */
 [data-compact='true'] .tools {
   flex-wrap: wrap;
 }

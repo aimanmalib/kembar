@@ -1,5 +1,5 @@
 // App frame: header, drawer and the routed views (H06 addresses: home,
-// reminders, archive, trash, label/<name>), plus the fixed K8 label pill.
+// reminders, archive, trash, label/<name>), plus the fixed event label pill.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router';
 import label from './data/label.json';

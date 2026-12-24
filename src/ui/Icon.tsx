@@ -1,4 +1,4 @@
-// Material Symbols subset (K7), path data from src/data/icons.json.
+// Material Symbols subset (Apache-2.0), path data from src/data/icons.json.
 import icons from '../data/icons.json';
 
 export type IconName = keyof typeof icons.paths;

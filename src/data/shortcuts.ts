@@ -1,4 +1,4 @@
-// Keyboard shortcuts (PRD §6.3 M07): the list lives in shortcuts.json, taken
+// Keyboard shortcuts (M07): the list lives in shortcuts.json, taken
 // from the text of the official help page cited by `source.ref` (an H-ID whose
 // page path is listed in docs/OBSERVATION.md; no URL lives in src). This module checks
 // the shape and renders key combos for a platform; it never fetches anything.

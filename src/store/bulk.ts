@@ -1,4 +1,4 @@
-// Pure op builders for P1d part 2: bulk changes to selected notes (W11), Make a
+// Pure op builders: bulk changes to selected notes (W11), Make a
 // copy and show / hide checkboxes (W15). Each returns the Op to dispatch, or
 // null when nothing changes, so one bulk action is one undo step.
 import type { ListItem, Note, NoteBody } from './model.ts';

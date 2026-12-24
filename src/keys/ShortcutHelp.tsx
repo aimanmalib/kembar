@@ -1,6 +1,6 @@
 // M07 help: every shortcut from the official list, grouped as on the help
 // page, with the keys for this platform. Ones this build does not do yet stay
-// listed and say so (K19), rather than vanishing.
+// listed and say so, rather than vanishing.
 import { useStore } from 'zustand';
 import doc from '../data/shortcuts.json';
 import ui from '../data/ui.json';

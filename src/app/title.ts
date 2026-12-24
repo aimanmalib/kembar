@@ -1,6 +1,6 @@
 /**
  * Builds a document title that always ends with the rehearsal label suffix
- * (PRD K8: the label is also a `<title>` suffix). The suffix text itself lives
+ * (the event label must show in the tab title too). The suffix text itself lives
  * in data, not here; this only guarantees it is present exactly once.
  */
 export function withLabel(title: string, suffix: string): string {

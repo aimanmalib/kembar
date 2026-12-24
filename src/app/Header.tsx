@@ -1,4 +1,4 @@
-// V01 header: main menu, wordmark (never the target's logo, K7), search bar,
+// V01 header: main menu, wordmark (our own, never the target's logo), search bar,
 // refresh, grid/list toggle, settings. Search is W07; on a phone the search
 // icon opens the search page, where the box takes the wordmark's place.
 import { useRef, useState, type CSSProperties } from 'react';

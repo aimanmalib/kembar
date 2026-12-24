@@ -1,6 +1,6 @@
 // Reminder times (W12). Pure: the presets live in reminders.json and are
 // resolved against `now` in local time. Reminders are stored as ISO strings;
-// no system notification is ever shown (PRD §3). A repeating reminder keeps its
+// no system notification is ever shown (ADR 0013). A repeating reminder keeps its
 // first time; the next one is worked out when shown, so nothing is rewritten.
 import config from '../data/reminders.json';
 import type { Note, Reminder } from './model.ts';

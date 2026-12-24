@@ -1,6 +1,7 @@
-// Demo seed (PRD §6.2, K9): the content lives in seed.json; this module only
-// checks its shape and turns it into stored records. Relative values (a reminder
-// "tomorrow 09:00") are resolved against the clock at seeding time.
+// Demo seed, so a first visit is not an empty page. The content lives in
+// seed.json; this module only checks its shape and turns it into stored records.
+// Relative values (a reminder "tomorrow 09:00") are resolved against the clock
+// at seeding time.
 import type { Label, Note } from '../store/model.ts';
 
 export type SeedNote = {

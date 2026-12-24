@@ -1,6 +1,6 @@
-// Operation log (PRD W10/W14): every change to the notes is one operation.
+// Operation log (W10, W14; ADR 0011): every change to the notes is one operation.
 // `apply` is pure and `invert` gives the undo of any operation, so the store,
-// the IndexedDB log and (in P1d) undo/redo all share one vocabulary.
+// the IndexedDB log and undo/redo all share one vocabulary.
 import type { Label, Note, Snapshot } from './model.ts';
 
 export type NotePatch = Partial<Omit<Note, 'id' | 'createdAt'>>;

@@ -1,5 +1,5 @@
 /*
- * Roboto, self-hosted (PRD K7, ADR 0033). The files come from the official
+ * Roboto, self-hosted (ADR 0033). The files come from the official
  * @fontsource/roboto package (OFL-1.1, public/licenses/roboto-OFL.txt); Vite
  * puts them in /assets/. Only the two weights tokens.css uses, Latin subset:
  * characters outside unicode-range fall through to the next family in --k-font.
