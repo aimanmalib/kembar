@@ -14,6 +14,7 @@ import { createLabelOp, deleteLabelOp, findByName, renameLabelOp, toggleLabelOp 
 import { apply, expiredTrash, invert, isEmptyNote, touched, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
 import { loadOrSeed, resetDemo } from './seeding.ts';
 import { moveOp, topOrder } from './order.ts';
+import { createBacklog } from './backlog.ts';
 
 export type LoadStatus = 'loading' | 'ready' | 'memory';
 
@@ -58,6 +59,8 @@ export type NotesState = {
   log: LogEntry[];
   /** Writes queued but not yet in storage. */
   saving: number;
+  /** Storage refused a change that is still on screen; retrySave() or the next good write stores it. */
+  unsaved: boolean;
   history: History;
   init(): Promise<void>;
   /** Applies, stores and logs `op`; it joins the undo history unless `record` is false. */
@@ -96,6 +99,8 @@ export type NotesState = {
   imageUrl(id: string): Promise<string | null>;
   reset(): Promise<void>;
   refresh(): Promise<void>;
+  /** Tries again to store the changes storage refused. */
+  retrySave(): Promise<void>;
   /** Resolves once every queued write has reached storage. */
   flushed(): Promise<void>;
 };
@@ -110,6 +115,7 @@ export function createNotesStore(deps: Deps) {
   let storage: NoteStorage | null = null;
   let queue: Promise<void> = Promise.resolve();
   const urls = imageUrls(() => storage);
+  const backlog = createBacklog(rules.logLimit);
 
   const announce = () => deps.channel?.postMessage({ type: 'changed', from: tab });
 
@@ -122,10 +128,26 @@ export function createNotesStore(deps: Deps) {
       const notes = next.notes.filter((n) => put.has(n.id));
       set({ saving: get().saving + 1 });
       queue = queue
-        .then(() => storage?.commit(entry, notes, [...del], labels ? next.labels : undefined))
-        .then(announce, () => undefined)
-        .finally(() => set({ saving: get().saving - 1 }));
+        .then(() => storage?.commit([entry], notes, [...del], labels ? next.labels : undefined))
+        .then(announce, () => backlog.add(entry))
+        // A write that went through may have freed the space an earlier one needed.
+        .then(storeBacklog)
+        .finally(() => set({ saving: get().saving - 1, unsaved: !backlog.isEmpty() }));
       return queue;
+    };
+
+    /** Stores what was refused before, as it is on screen now. Still refused: it stays in the backlog. */
+    const storeBacklog = async () => {
+      const snapshot = get().snapshot;
+      if (!storage || !snapshot || backlog.isEmpty()) return;
+      const { entries, put, del, labels } = backlog.pending(snapshot);
+      try {
+        await storage.commit(entries, put, del, labels);
+      } catch {
+        return;
+      }
+      backlog.clear();
+      announce();
     };
 
     return {
@@ -133,6 +155,7 @@ export function createNotesStore(deps: Deps) {
       status: 'loading',
       log: [],
       saving: 0,
+      unsaved: false,
       history: { undo: [], redo: [] },
 
       async init() {
@@ -343,15 +366,38 @@ export function createNotesStore(deps: Deps) {
 
       async reset() {
         const data = storage ? await resetDemo(storage, deps.seed, now()) : materialize(deps.seed, now());
-        set({ snapshot: data, log: [], history: { undo: [], redo: [] } });
+        backlog.clear();
+        set({ snapshot: data, log: [], history: { undo: [], redo: [] }, unsaved: false });
         urls.clear();
         announce();
       },
 
       async refresh() {
         if (!storage) return;
-        await queue;
-        set({ snapshot: await storage.read() });
+        let seen: Promise<void>;
+        let stored: Snapshot;
+        do {
+          seen = queue;
+          await seen;
+          stored = await storage.read();
+        } while (seen !== queue); // a change made during the read is not in it
+        const shown = get().snapshot;
+        set({ snapshot: shown ? backlog.over(stored, shown) : stored });
+      },
+
+      retrySave() {
+        set({ saving: get().saving + 1 });
+        queue = queue
+          .then(async () => {
+            await storeBacklog();
+            if (backlog.isEmpty() || get().status !== 'ready') return;
+            // Still refused: the connection itself may be closed, so open a new one.
+            storage = await deps.open();
+            await storeBacklog();
+          })
+          .catch(() => undefined)
+          .finally(() => set({ saving: get().saving - 1, unsaved: !backlog.isEmpty() }));
+        return queue;
       },
 
       flushed() {

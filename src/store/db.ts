@@ -74,27 +74,46 @@ export function idbStorage(db: KembarDb, logLimit: number = rules.logLimit): Not
       await Promise.all([...notes.map((n) => ns.put(n)), ...labels.map((l) => ls.put(l))]);
       await tx.done;
     },
-    async commit(entry, put, del, labels) {
+    async commit(entries, put, del, labels) {
       const tx = db.transaction(['notes', 'labels', 'ops'], 'readwrite');
-      const ns = tx.objectStore('notes');
-      const log = tx.objectStore('ops');
-      const writes: Promise<unknown>[] = [...put.map((n) => ns.put(n)), ...del.map((id) => ns.delete(id)), log.add(entry)];
-      if (labels) {
-        const ls = tx.objectStore('labels');
-        await ls.clear();
-        writes.push(...labels.map((l) => ls.put(l)));
-      }
-      // Keep the log bounded: drop the oldest entries beyond the limit.
-      const count = await log.count();
-      if (count >= logLimit) {
-        let cursor = await log.openCursor();
-        for (let extra = count - logLimit + 1; cursor && extra > 0; extra--) {
-          writes.push(cursor.delete());
-          cursor = await cursor.continue();
+      // A refused transaction rejects every request in it as well as `done`:
+      // the first rejection is reported, the rest must not surface as unhandled.
+      const heard = <T>(p: Promise<T>): Promise<T> => {
+        p.catch(() => undefined);
+        return p;
+      };
+      const done = heard(tx.done);
+      try {
+        const ns = tx.objectStore('notes');
+        const log = tx.objectStore('ops');
+        const writes: Promise<unknown>[] = [];
+        for (const n of put) writes.push(heard(ns.put(n)));
+        for (const id of del) writes.push(heard(ns.delete(id)));
+        for (const entry of entries) writes.push(heard(log.add(entry)));
+        if (labels) {
+          const ls = tx.objectStore('labels');
+          writes.push(heard(ls.clear()));
+          for (const l of labels) writes.push(heard(ls.put(l)));
         }
+        // Keep the log bounded: drop the oldest entries beyond the limit.
+        const count = await log.count();
+        if (count > logLimit) {
+          let cursor = await log.openCursor();
+          for (let extra = count - logLimit; cursor && extra > 0; extra--) {
+            writes.push(heard(cursor.delete()));
+            cursor = await cursor.continue();
+          }
+        }
+        await Promise.all(writes);
+      } catch (error) {
+        try {
+          tx.abort();
+        } catch {
+          // Already aborted by the browser.
+        }
+        throw error;
       }
-      await Promise.all(writes);
-      await tx.done;
+      await done;
     },
     async putImage(image) {
       await db.put('images', image);

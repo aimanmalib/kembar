@@ -10,6 +10,7 @@ import { reminderOf } from '../store/reminders.ts';
 import { actions, useNotes } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { Modal } from '../ui/Modal.tsx';
+import { SaveAlert } from '../ui/SaveAlert.tsx';
 import { cardBox, useClosing } from '../ui/useClosing.ts';
 import { PinButton, toggleArchive, trashNote } from './CardTools.tsx';
 import { MoreMenu } from './MoreMenu.tsx';
@@ -114,6 +115,7 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
         <p className={styles.edited} data-testid="edited">
           {editedLabel(note.updatedAt, new Date())}
         </p>
+        <SaveAlert place="editor" />
         <div className={shared.toolbar}>
           <div className={shared.tools}>
             <ReminderPicker onSet={setReminder} current={reminderOf(note)} portal={false} />

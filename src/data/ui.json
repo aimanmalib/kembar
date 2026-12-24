@@ -161,7 +161,9 @@
   },
   "status": {
     "loading": "Loading notes…",
-    "memory": "Notes cannot be saved in this browser (storage is blocked, for example in private mode). Changes stay in this tab until you close or reload it."
+    "memory": "Notes cannot be saved in this browser (storage is blocked, for example in private mode). Changes stay in this tab until you close or reload it.",
+    "unsaved": "Your latest changes are not saved. This browser's storage may be full. They stay here until you close or reload this tab.",
+    "retry": "Try again"
   },
   "toast": {
     "trashed": "Note trashed",

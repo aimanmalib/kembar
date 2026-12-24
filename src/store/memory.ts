@@ -22,11 +22,11 @@ export function memoryStorage(initial: Snapshot = { notes: [], labels: [] }): No
       log.length = 0;
       images.clear();
     },
-    async commit(entry, put, del, next) {
+    async commit(entries, put, del, next) {
       for (const n of put) notes.set(n.id, n);
       if (next) labels = [...next];
       for (const id of del) notes.delete(id);
-      log.push(entry);
+      log.push(...entries);
     },
     async putImage(image) {
       images.set(image.id, image);

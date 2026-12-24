@@ -16,6 +16,7 @@ import { useCompact } from './app/useCompact.ts';
 import { NotesPage } from './notes/NotesPage.tsx';
 import type { View } from './notes/views.ts';
 import { readQuery } from './notes/search.ts';
+import { SaveAlert } from './ui/SaveAlert.tsx';
 import { Toast } from './ui/Toast.tsx';
 import { EditLabels } from './labels/EditLabels.tsx';
 import { SelectionBar } from './notes/SelectionBar.tsx';
@@ -108,6 +109,7 @@ function Frame() {
               {ui.status.memory}
             </p>
           )}
+          <SaveAlert place="page" />
           {status === 'loading' && <LoadingSkeleton />}
           <Routes>
             <Route index element={page({ kind: 'notes' })} />
