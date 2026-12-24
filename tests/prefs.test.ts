@@ -12,6 +12,9 @@ describe('prefs (W13)', () => {
     });
     expect(parsePrefs('{"newItemsBottom":"no"}')).toEqual(defaultPrefs);
     expect(parsePrefs('{"layout":"tiles","theme":7}')).toEqual(defaultPrefs);
+    expect(parsePrefs('{"drawer":"rail"}')).toEqual({ ...defaultPrefs, drawer: 'rail' });
+    expect(parsePrefs('{"drawer":"open"}')).toEqual({ ...defaultPrefs, drawer: 'open' });
+    expect(parsePrefs('{"drawer":true}')).toEqual(defaultPrefs);
     expect(parsePrefs('not json')).toEqual(defaultPrefs);
     expect(parsePrefs(null)).toEqual(defaultPrefs);
   });

@@ -50,6 +50,11 @@
   outline: none;
 }
 
+.searchInput::-webkit-search-cancel-button {
+  /* The box has its own cross, which also leaves the search page. */
+  display: none;
+}
+
 .searchInput::placeholder {
   color: var(--k-muted);
 }

@@ -51,13 +51,15 @@ Three changes and where they go:
 
 - **Frame.** Header, drawer, composer, note cards, a masonry grid with Pinned and
   Others on one left edge ([ADR 0028](docs/decisions/0028-one-left-edge.md)), a list
-  view, and the Notes, Reminders, label, Archive and Trash views.
+  view, and the Notes, Reminders, label, Archive and Trash views. At 1024 px and
+  below the drawer starts as an icon rail, until the visitor chooses
+  ([ADR 0035](docs/decisions/0035-icon-rail-on-tablets.md)).
 - **Notes and checklists.** Create one (an empty draft is discarded), edit it in a
   dialog with an "Edited" time, tick and reorder list items (drag or Alt+Up/Down),
   pin, colour, archive, trash, restore, delete forever and Empty Trash. Trash
   empties itself after 7 days.
 - **Storage.** Notes live in IndexedDB with an operation log, survive a reload and
-  sync between tabs; layout and theme persist
+  sync between tabs; layout, theme and the drawer choice persist
   ([ADR 0011](docs/decisions/0011-store-operation-log.md)). Text is stored while it is
   typed, and a refused write shows an alert with Try again
   ([ADR 0032](docs/decisions/0032-save-while-typing.md)). Refresh reads the notes from

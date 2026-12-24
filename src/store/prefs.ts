@@ -1,5 +1,5 @@
-// W13: layout and theme persist per browser; so do the two list settings (H10). localStorage is synchronous, so
-// the first paint already uses the stored layout and theme (no flash).
+// W13: layout and theme persist per browser; so do the two list settings (H10) and the
+// drawer. localStorage is synchronous, so the first render already uses the stored values.
 import rules from '../data/rules.json';
 
 export type Prefs = {
@@ -9,9 +9,17 @@ export type Prefs = {
   newItemsBottom: boolean;
   /** "Move checked items to bottom"; off = ticked items stay where they are. */
   checkedItemsBottom: boolean;
+  /** Side drawer above phone width; null = never chosen, so the window width decides (ADR 0035). */
+  drawer: 'open' | 'rail' | null;
 };
 
-export const defaultPrefs: Prefs = { layout: 'grid', theme: 'light', newItemsBottom: true, checkedItemsBottom: true };
+export const defaultPrefs: Prefs = {
+  layout: 'grid',
+  theme: 'light',
+  newItemsBottom: true,
+  checkedItemsBottom: true,
+  drawer: null,
+};
 
 export function parsePrefs(raw: string | null): Prefs {
   try {
@@ -21,6 +29,7 @@ export function parsePrefs(raw: string | null): Prefs {
       theme: p.theme === 'dark' ? 'dark' : 'light',
       newItemsBottom: p.newItemsBottom !== false,
       checkedItemsBottom: p.checkedItemsBottom !== false,
+      drawer: p.drawer === 'open' || p.drawer === 'rail' ? p.drawer : null,
     };
   } catch {
     return { ...defaultPrefs };

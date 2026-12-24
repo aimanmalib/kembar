@@ -12,7 +12,7 @@ import { withLabel } from './app/title.ts';
 import { LabelPill } from './label/LabelPill.tsx';
 import { Header } from './app/Header.tsx';
 import { Drawer } from './app/Drawer.tsx';
-import { useCompact } from './app/useCompact.ts';
+import { useCompact, useRailWidth } from './app/useWidth.ts';
 import { NotesPage } from './notes/NotesPage.tsx';
 import type { View } from './notes/views.ts';
 import { readQuery } from './notes/search.ts';
@@ -46,14 +46,17 @@ function Frame() {
   );
   const status = useNotes((s) => s.status);
   const saving = useNotes((s) => s.saving > 0);
-  const { layout: mode, theme } = usePrefs();
+  const { layout: mode, theme, drawer: chosen } = usePrefs();
   useThemeAttribute(theme);
   const compact = useCompact();
   const [resetting, setResetting] = useState(false);
   const [editLabels, setEditLabels] = useState(false);
-  const [drawer, setDrawer] = useState({ desktop: true, phone: false });
-  const open = compact ? drawer.phone : drawer.desktop;
-  const closePhone = useCallback(() => setDrawer((d) => ({ ...d, phone: false })), []);
+  // V02: on a phone the drawer opens for one visit. Elsewhere the visitor's stored
+  // choice wins; before any choice, narrow windows start with the icon rail.
+  const [phoneOpen, setPhoneOpen] = useState(false);
+  const railWidth = useRailWidth();
+  const open = compact ? phoneOpen : chosen ? chosen === 'open' : !railWidth;
+  const closePhone = useCallback(() => setPhoneOpen(false), []);
 
   useEffect(() => {
     document.title = withLabel(label.appName, label.titleSuffix);
@@ -83,7 +86,7 @@ function Frame() {
       <Header
         compact={compact}
         drawerOpen={open}
-        onMenu={() => setDrawer((d) => (compact ? { ...d, phone: !d.phone } : { ...d, desktop: !d.desktop }))}
+        onMenu={() => (compact ? setPhoneOpen(!open) : prefsStore.set({ drawer: open ? 'rail' : 'open' }))}
         layout={mode}
         onToggleLayout={() => prefsStore.set({ layout: mode === 'grid' ? 'list' : 'grid' })}
         onResetDemo={onReset}

@@ -1,5 +1,5 @@
-// V02 side drawer. Desktop: expanded (280 px) or a collapsed icon rail, both
-// with the active pill. Phone: an overlay over a scrim, closed by Escape, the
+// V02 side drawer. Desktop and tablet: expanded (280 px) or a collapsed icon rail,
+// both with the active pill. Phone: an overlay over a scrim, closed by Escape, the
 // scrim, or picking a view. M04: resting the mouse on the desktop rail expands it
 // over the page after a short delay (data-peek); the phone drawer slides in. Edit labels opens
 // the W06 dialog.

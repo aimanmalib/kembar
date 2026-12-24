@@ -67,7 +67,7 @@ test('V05: PINNED and OTHERS share one left edge, and a section without notes ha
   await oneEdge(page);
   if (!page.viewportSize() || page.viewportSize()!.width > 600) {
     await page.setViewportSize({ width: 900, height: 900 });
-    await expect(page.getByTestId('others-grid')).toHaveAttribute('data-columns', '2');
+    await expect(page.getByTestId('others-grid')).toHaveAttribute('data-columns', '3');
     await oneEdge(page);
     await page.getByTestId('layout-toggle').click();
     await expect(page.getByTestId('others-grid')).toHaveAttribute('data-mode', 'list');
