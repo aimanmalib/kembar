@@ -65,11 +65,13 @@ Until then it lives only in memory, so closing the tab loses it.
 Files: `src/store/backlog.ts`, [ADR 0032](docs/decisions/0032-save-while-typing.md).
 
 **4. When is an edit saved?**
-While it is typed: at most 0.4 seconds after a change (`draftSaveMs` in
-`rules.json`), and at once when the page is hidden. A reload sooner than that
-can lose the last characters. Everything typed until the editor closes is one
-Undo step. The composer works the same way, and its note gets a card when it
-closes. Files: `src/store/drafts.ts`, `src/notes/useDraftSaving.ts`.
+While it is typed: a write starts at most 0.4 seconds after a change
+(`draftSaveMs` in `rules.json`), and at once when the page is hidden. That is a
+timer, not a limit on the write: on a busy machine the last change took 0.3 to
+1.1 seconds to reach IndexedDB, and 2.4 seconds once. A reload before then can
+lose the last characters. Everything typed until the editor closes is one Undo
+step. The composer works the same way, and its note gets a card when it closes.
+Files: `src/store/drafts.ts`, `src/notes/useDraftSaving.ts`.
 
 **5. How does the masonry grid work, and what does a screen reader hear?**
 Each card goes into the shortest column so far (`src/notes/masonry.ts`). Cards are

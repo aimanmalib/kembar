@@ -122,8 +122,9 @@ days). Notes live in IndexedDB with an operation log, survive a reload and sync
 between tabs; layout and theme persist. Without IndexedDB (some private modes)
 the app runs from memory and says so
 ([ADR 0011](docs/decisions/0011-store-operation-log.md)). Text is stored while it
-is typed, so a reload keeps an open draft (all but the last 0.4 seconds), and a
-write the browser refuses (a full disk) shows an alert with Try again
+is typed, so a reload keeps an open draft (all but about the last 0.4 seconds,
+longer on a busy machine), and a write the browser refuses (a full disk) shows
+an alert with Try again
 ([ADR 0032](docs/decisions/0032-save-while-typing.md)). A refused change lives
 only on screen until a retry works. Labels can be
 created, renamed and deleted (Edit labels) and added from a note's More menu;

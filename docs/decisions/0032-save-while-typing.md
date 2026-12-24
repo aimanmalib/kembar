@@ -14,7 +14,7 @@ note stayed on screen and was gone after a reload.
 
 ## Decision
 
-1. **A draft is stored at most `draftSaveMs` after a change**
+1. **Storing a draft starts at most `draftSaveMs` after a change**
    (`src/data/rules.json`), and at once when the page is hidden. The
    timer is not restarted by the next key, so steady typing is stored as it goes.
 2. **One session is one Undo step.** Writes made while typing enter the stored
@@ -40,7 +40,8 @@ note stayed on screen and was gone after a reload.
 - Refused changes live in memory only. Closing the tab still loses them, and
   the alert says so.
 - What was typed in the last `draftSaveMs` before a reload or a closed tab can
-  be lost. A save on `pagehide` was tried and removed: Chromium had already
+  be lost, and more on a busy machine, where the write itself takes time (0.3 to
+  1.1 seconds from the last change, 2.4 seconds once). A save on `pagehide` was tried and removed: Chromium had already
   closed the database, and WebKit dropped the write although it was committed.
 
 ## Rollback
