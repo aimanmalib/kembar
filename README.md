@@ -18,7 +18,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 2. Press `?` for the 24 shortcuts. Try `c` to write a note, `j` and `k` to move, `e` to archive, then Undo in the toast.
 3. Reload the page, or open a second tab: the notes are still there and both tabs agree.
 4. Narrow the window below 600 px, or open it on a phone: two columns, a drawer, a full-screen editor.
-5. Code: `src/store/` (one store, one operation log, one storage layer), `src/notes/masonry.ts` (the grid as a pure function), [the module map and ten questions](NOTES.md).
+5. Code: `src/store/` (one store, one operation log, one storage layer), `src/notes/masonry.ts` (the grid as a pure function), [the module map and ten questions](NOTES.md). The full [Round 1 dossier](docs/ROUND-1.md) is here too.
 
 | Check | Result |
 |---|---|
@@ -27,7 +27,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 | Console errors or warnings in those tests | 0 |
 | Serious or critical axe findings | 0 in 51 views |
 
-What is not proven: visual fidelity. The rehearsal ran without reference captures, so none of the 15 visual checklist items could be scored and every size is an estimate. Counting unscored items as zero, parity is 43.3 %; over the 23 items that had a reference it is 96.2 %. The finale starts with captures taken by hand.
+Not proven yet: visual fidelity. The rehearsal had no reference captures, so sizes are estimates and the 15 visual checklist items are unscored. The numbers are in the [parity report](#parity-report). The finale starts with captures taken by hand.
 
 ## Rehearsal record
 
@@ -37,7 +37,7 @@ What is not proven: visual fidelity. The rehearsal ran without reference capture
   numbers and current screenshots. The app itself did not change.
 - After the tags: drafts are stored while they are typed, and a refused write
   is reported ([ADR 0032](docs/decisions/0032-save-while-typing.md)).
-- What the 72 hours cost and taught: [the retrospective](docs/RETRO.md)
+- What the 72 hours taught: [the retrospective](docs/RETRO.md)
 - How the code fits together, and what each feature does: [module map, feature list and ten questions](NOTES.md)
 - Round 1 deck: [docs/deck.pdf](docs/deck.pdf), generated from `deck/kandungan.json` ([ADR 0019](docs/decisions/0019-round1-deck.md))
 
@@ -113,7 +113,8 @@ run: an item passes when every e2e test it names passed and our screenshot of
 it exists; code-quality items pass on gate measures (C01 console, C02 axe).
 Items without a reference are not counted, so the 15 visual items wait for
 captures. C04 (small, meaningful commits) is measured from git and does not
-pass: 17 commits of the rehearsal changed more than 400 hand-written lines
+pass: 17 commits of the rehearsal changed more than 400 hand-written lines.
+Counting every item without a reference as zero, parity is 43.3 %
 ([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md),
 [ADR 0031](docs/decisions/0031-measure-commit-size.md)).
 
