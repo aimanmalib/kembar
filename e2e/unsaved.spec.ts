@@ -18,23 +18,20 @@ async function diskThatFills(page: Page) {
 }
 const setFull = (page: Page, full: boolean) => page.evaluate((f) => void ((window as unknown as { full: boolean }).full = f), full);
 
-test('C05: a refused write shows an alert, keeps the note and is stored by Try again', async ({ page }, info) => {
+/** Adds a note that storage refuses and returns the alert about it. */
+async function refusedNote(page: Page) {
   await diskThatFills(page);
   await ready(page);
-  const alert = page.getByTestId('save-alert-page');
-  await expect(alert).toHaveCount(0);
+  await expect(page.getByTestId('save-alert-page')).toHaveCount(0);
   await setFull(page, true);
   await addNote(page, 'Refused note');
+  return page.getByTestId('save-alert-page');
+}
+
+test('C05: a refused write shows an alert, keeps the note and is stored by Try again', async ({ page }) => {
+  const alert = await refusedNote(page);
   await expect(alert).toHaveRole('alert');
   await expect(alert).toContainText(ui.status.unsaved);
-  await still(page);
-  await checkA11y(page, info, 'unsaved alert');
-  await shot(page, info, 'C05-unsaved');
-
-  await page.setViewportSize({ width: 320, height: 640 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
-  await page.mouse.wheel(0, 600).catch(() => page.evaluate(() => window.scrollBy(0, 600)));
-  await expect(alert).toBeInViewport({ ratio: 1 });
 
   await page.getByTestId('save-retry-page').click();
   await saved(page);
@@ -46,4 +43,27 @@ test('C05: a refused write shows an alert, keeps the note and is stored by Try a
   await expect(alert).toHaveCount(0);
   await reloadSaved(page);
   await expect(card(page, 'Refused note')).toHaveCount(1);
+});
+
+test('C05: the alert is accessible, fits 320 px, stays in view and shows in the editor', async ({ page }, info) => {
+  const alert = await refusedNote(page);
+  await still(page);
+  await checkA11y(page, info, 'unsaved alert');
+  await shot(page, info, 'C05-unsaved');
+
+  await page.setViewportSize({ width: 320, height: 640 });
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  // The cards glide to their new columns first.
+  await expect.poll(overflow).toBeLessThanOrEqual(0);
+  await page.evaluate(() => window.scrollBy(0, 600));
+  await expect(alert).toBeInViewport({ ratio: 1 });
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await card(page, 'Refused note').getByText('Refused note').click();
+  const inside = page.getByTestId('save-alert-editor');
+  await expect(inside).toContainText(ui.status.unsaved);
+  await still(page);
+  await shot(page, info, 'C05-unsaved-editor');
+  const box = await inside.boundingBox();
+  expect((box?.x ?? -1) >= 0 && (box?.x ?? 0) + (box?.width ?? 999) <= 320).toBe(true);
 });

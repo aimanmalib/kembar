@@ -51,19 +51,25 @@ step. The rules are pure functions, so they are unit tested without a browser.
 Files: `src/store/ops.ts`, [ADR 0011](docs/decisions/0011-store-operation-log.md).
 
 **2. What happens when two tabs edit the same note?**
-The last write wins, for the whole note. After each write a tab announces it and
+An open editor writes only the fields changed in its own tab, so one tab can
+change the title and the other the text. In the same field the last write wins. After each write a tab announces it and
 the others read storage again. There is no merging of text. That is acceptable
 for one person with two tabs, and it would not be enough for shared notes.
 
 **3. What if storage fails?**
 If IndexedDB cannot open, the app runs from memory and shows a banner. If a
-picture cannot be stored, a message says so. There is a gap: when a later write
-of a note fails, for example because the disk quota is full, the app does not
-tell the user. The note stays on screen and is gone after a reload.
+picture cannot be stored, a message says so. When a later write of a note is
+refused, for example because the disk quota is full, the change stays on screen
+and an alert offers "Try again". The next write that succeeds also stores it.
+Until then it lives only in memory, so closing the tab loses it.
+Files: `src/store/backlog.ts`, [ADR 0032](docs/decisions/0032-save-while-typing.md).
 
 **4. When is an edit saved?**
-When the editor closes: Close, Escape, Ctrl+Enter or a click outside. Closing
-the tab with the editor still open loses the edits made in it.
+While it is typed: at most 0.4 seconds after a change (`draftSaveMs` in
+`rules.json`), and at once when the page is hidden. A reload sooner than that
+can lose the last characters. Everything typed until the editor closes is one
+Undo step. The composer works the same way, and its note gets a card when it
+closes. Files: `src/store/drafts.ts`, `src/notes/useDraftSaving.ts`.
 
 **5. How does the masonry grid work, and what does a screen reader hear?**
 Each card goes into the shortest column so far (`src/notes/masonry.ts`). Cards are
@@ -103,6 +109,6 @@ Material Symbols, an open set Google publishes under Apache-2.0, installed from 
 
 - Commits are too large: 17 of the 32 rehearsal commits changed more than 400
   hand-written lines. The report now measures this.
-- The storage and unsaved-edit gaps in questions 3 and 4.
+- A refused write is kept in memory only (question 3).
 - Drawing, collaborators, place reminders and custom repeat rules are not built.
 - WebKit was tested as an emulated iPhone 13, not on a real phone.

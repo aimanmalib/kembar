@@ -363,7 +363,9 @@
         "e2e": [
           "e2e/workflows.spec.ts › W01: closing the composer saves the note; an empty draft is discarded",
           "e2e/composer.spec.ts › W01: the composer tools set colour, reminder, label and checkboxes on the new note",
-          "e2e/composer.spec.ts › W01: Archive in the composer files the new note; Undo brings it back to Notes"
+          "e2e/composer.spec.ts › W01: Archive in the composer files the new note; Undo brings it back to Notes",
+          "e2e/drafts.spec.ts › W01: a note typed in the open composer survives a reload and has no card before that",
+          "e2e/drafts.spec.ts › W01: hiding the page stores the draft without waiting for the timer"
         ],
         "kita": [
           "W01-saved-desktop.png",
@@ -414,6 +416,7 @@
       "bukti": {
         "e2e": [
           "e2e/workflows.spec.ts › W03: the editor opens from a card, saves edits on close and updates \"Edited\"",
+          "e2e/drafts.spec.ts › W03: an edit in the open editor survives a reload",
           "e2e/storage.spec.ts › phone › the editor opens full screen from a tap and saves on Close"
         ],
         "kita": [
@@ -657,7 +660,8 @@
       "bukti": {
         "e2e": [
           "e2e/storage.spec.ts › W14: notes persist after a reload and sync to a second tab",
-          "e2e/storage.spec.ts › IndexedDB v1 data survives the upgrade to v2 and is not reseeded"
+          "e2e/storage.spec.ts › IndexedDB v1 data survives the upgrade to v2 and is not reseeded",
+          "e2e/drafts.spec.ts › W14: two tabs editing one note keep both fields and stop writing"
         ],
         "kita": [
           "W14-second-tab-desktop.png"
@@ -961,7 +965,9 @@
       "bukti": {
         "e2e": [
           "e2e/storage.spec.ts › C05: memory mode shows a banner and still works when IndexedDB is unavailable",
-          "e2e/storage.spec.ts › C05: a loading skeleton shows while the database is still opening"
+          "e2e/storage.spec.ts › C05: a loading skeleton shows while the database is still opening",
+          "e2e/unsaved.spec.ts › C05: a refused write shows an alert, keeps the note and is stored by Try again",
+          "e2e/unsaved.spec.ts › C05: the alert is accessible, fits 320 px, stays in view and shows in the editor"
         ],
         "kita": [],
         "rujukan": []

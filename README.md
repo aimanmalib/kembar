@@ -119,9 +119,11 @@ trash, restore, delete forever and Empty Trash (Trash empties itself after 7
 days). Notes live in IndexedDB with an operation log, survive a reload and sync
 between tabs; layout and theme persist. Without IndexedDB (some private modes)
 the app runs from memory and says so
-([ADR 0011](docs/decisions/0011-store-operation-log.md)). Two gaps in saving:
-edits are stored when the editor closes, so closing the tab first loses them,
-and a note write that fails later (a full disk quota) is not reported. Labels can be
+([ADR 0011](docs/decisions/0011-store-operation-log.md)). Text is stored while it
+is typed, so a reload keeps an open draft (all but the last 0.4 seconds), and a
+write the browser refuses (a full disk) shows an alert with Try again
+([ADR 0032](docs/decisions/0032-save-while-typing.md)). A refused change lives
+only on screen until a retry works. Labels can be
 created, renamed and deleted (Edit labels) and added from a note's More menu;
 search finds notes by text, type, label or colour; trash and archive show an
 Undo snackbar, and the editor has Undo/Redo with Ctrl+Z and Ctrl+Shift+Z
