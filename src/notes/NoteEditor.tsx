@@ -1,10 +1,12 @@
-// W03 editor dialog: title and body (text or checklist) are edited as a draft
-// and saved when the dialog closes, which also moves the "Edited" time. Pin,
+// W03 editor dialog: title and body (text or checklist) are edited as a draft,
+// stored while typing (useDraftSaving), which also moves the "Edited" time. All
+// edits until the dialog closes are one Undo step on the page. Pin,
 // colour, archive and delete act at once, as on the card. W10: Undo and Redo
 // (buttons, Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y) step through the draft's history.
 import imageRules from '../data/images.json';
 import ui from '../data/ui.json';
 import { withImages, withoutImage } from '../store/images.ts';
+import { editSession, type Content } from '../store/drafts.ts';
 import type { Note, NoteBody, NoteImage, Reminder } from '../store/model.ts';
 import { reminderOf } from '../store/reminders.ts';
 import { actions, useNotes } from '../store/useNotes.ts';
@@ -20,6 +22,7 @@ import { ReminderPicker } from './ReminderPicker.tsx';
 import { DraftChips, UndoRedo } from './DraftParts.tsx';
 import { draftKeys } from './draftKeys.ts';
 import { toggledBody } from '../store/bulk.ts';
+import { useDraftSaving } from './useDraftSaving.ts';
 import { useHistory } from './useHistory.ts';
 import { useImagePicker } from './useImagePicker.tsx';
 import { ColorPicker } from './ColorPicker.tsx';
@@ -40,7 +43,7 @@ export function NoteEditor({ id, onClose }: Props) {
 }
 
 function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
-  const draft = useHistory<{ title: string; body: NoteBody; images: NoteImage[] | undefined }>({
+  const draft = useHistory<Content>({
     title: note.title,
     body: note.body,
     images: note.images,
@@ -56,9 +59,11 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
 
   const origin = cardBox(note.id);
   const { dialogRef, close: shut } = useClosing(origin, onClose);
+  const lastSave = useDraftSaving(draft.value, () => editSession(actions, note));
   const save = async () => {
+    const session = lastSave();
     const late = picker.late();
-    await actions().patch(note.id, { title, body, images: late ? add(await late) : images });
+    await session.finish({ title, body, images: late ? add(await late) : images });
   };
   const close = () => {
     void save();

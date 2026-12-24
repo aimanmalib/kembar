@@ -1,15 +1,17 @@
 // V03 composer, closed ("Take a note…") and open. W01: closing it (Close,
-// Escape or a click outside) saves the note; an empty draft is discarded.
+// Escape or a click outside) saves the note; an empty draft is discarded. What
+// is typed is already stored before that (useDraftSaving), without a card.
 // "New list" opens it as a checklist (W02). The toolbar works on the draft:
 // pin, reminder, colour, labels, checkboxes, undo and redo apply to the note
 // that closing creates; Archive creates it straight into the archive. In a
 // label view the new note starts with that label (H06). "New note with image"
 // asks for the picture first, then opens the composer with it (H11).
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import imageRules from '../data/images.json';
 import ui from '../data/ui.json';
 import { toggledBody } from '../store/bulk.ts';
 import { withImages, withoutImage } from '../store/images.ts';
+import { composeSession } from '../store/drafts.ts';
 import type { Label, NoteBody, NoteImage, Reminder } from '../store/model.ts';
 import { toastStore } from '../store/toast.ts';
 import { actions, useNotes } from '../store/useNotes.ts';
@@ -22,6 +24,7 @@ import { MoreMenu } from './MoreMenu.tsx';
 import { NoteImages } from './NoteImages.tsx';
 import { ReminderPicker } from './ReminderPicker.tsx';
 import { TextBody } from './TextBody.tsx';
+import { useDraftSaving } from './useDraftSaving.ts';
 import { useHistory } from './useHistory.ts';
 import { useImagePicker } from './useImagePicker.tsx';
 import styles from './Composer.module.css';
@@ -68,17 +71,19 @@ function OpenComposer({ start, viewLabel, onClose }: { start: Start; viewLabel?:
   const root = useRef<HTMLDivElement>(null);
   const saveRef = useRef<() => void>(() => undefined);
 
+  const whole = useMemo(() => ({ title, body, images, pinned, color, reminder, labelIds }), [title, body, images, pinned, color, reminder, labelIds]);
+  const lastSave = useDraftSaving(whole, () => composeSession(actions));
   const create = async (archived: boolean) => {
+    const session = lastSave();
     const late = picker.late();
-    const all = late ? add(await late) : images;
-    return actions().create({ title, body, images: all, pinned, color, reminder, labelIds, archived });
+    return session.finish(late ? { ...whole, images: add(await late) } : whole, archived);
   };
   const save = () => {
     void create(false);
     onClose();
   };
   const archive = () => {
-    void create(true).then((id) => id && toastStore.getState().show(ui.toast.archived));
+    void create(true).then((kept) => kept && toastStore.getState().show(ui.toast.archived));
     onClose();
   };
   const toggleLabel = (id: string) => setLabelIds((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));

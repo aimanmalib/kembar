@@ -6,6 +6,7 @@
   "labelMaxLength": 50,
   "undoLimit": 50,
   "toastMs": 6000,
+  "draftSaveMs": 400,
   "editorHistoryMs": 600,
   "editorHistoryLimit": 100
 }

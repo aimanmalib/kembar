@@ -62,11 +62,18 @@ export type NotesState = {
   /** Storage refused a change that is still on screen; retrySave() or the next good write stores it. */
   unsaved: boolean;
   history: History;
+  /** The note the open composer is writing: stored already, not shown in the grid yet. */
+  composing: string | null;
   init(): Promise<void>;
   /** Applies, stores and logs `op`; it joins the undo history unless `record` is false. */
   dispatch(op: Op | null, record?: boolean): Promise<void>;
+  /** Adds an operation that is already applied to the undo history (see drafts.ts); null does nothing. */
+  record(op: Op | null): void;
+  setComposing(id: string | null): void;
   undo(): Promise<boolean>;
   redo(): Promise<boolean>;
+  /** The note `draft` would become; stores nothing. */
+  build(draft: Draft): Note;
   create(draft: Draft): Promise<string | null>;
   patch(id: string, patch: NotePatch): Promise<void>;
   trash(id: string): Promise<void>;
@@ -157,6 +164,7 @@ export function createNotesStore(deps: Deps) {
       saving: 0,
       unsaved: false,
       history: { undo: [], redo: [] },
+      composing: null,
 
       async init() {
         let status: LoadStatus = 'ready';
@@ -190,17 +198,8 @@ export function createNotesStore(deps: Deps) {
         if (!op || !snapshot) return;
         const entry: LogEntry = { at: now().toISOString(), op };
         const next = apply(snapshot, op);
-        const history = record
-          ? {
-              undo: [...get().history.undo, op].slice(-rules.undoLimit),
-              redo: [],
-            }
-          : get().history;
-        set({
-          snapshot: next,
-          log: [...get().log, entry].slice(-rules.logLimit),
-          history,
-        });
+        set({ snapshot: next, log: [...get().log, entry].slice(-rules.logLimit) });
+        if (record) get().record(op);
         await write(entry, next);
       },
 
@@ -222,10 +221,9 @@ export function createNotesStore(deps: Deps) {
         return true;
       },
 
-      async create(draft) {
-        if (isEmptyNote(draft)) return null;
+      build(draft) {
         const at = now().toISOString();
-        const note: Note = {
+        return {
           id: newId(),
           title: draft.title,
           body: draft.body,
@@ -241,6 +239,19 @@ export function createNotesStore(deps: Deps) {
           createdAt: at,
           updatedAt: at,
         };
+      },
+
+      record(op) {
+        if (op) set({ history: { undo: [...get().history.undo, op].slice(-rules.undoLimit), redo: [] } });
+      },
+
+      setComposing(id) {
+        set({ composing: id });
+      },
+
+      async create(draft) {
+        if (isEmptyNote(draft)) return null;
+        const note = get().build(draft);
         // Both operations reach the snapshot before the first await, so an
         // archived note never flashes in the grid.
         const created = get().dispatch({ type: 'create', note });

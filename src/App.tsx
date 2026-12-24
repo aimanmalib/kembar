@@ -1,6 +1,6 @@
 // App frame: header, drawer and the routed views (H06 addresses: home,
 // reminders, archive, trash, label/<name>), plus the fixed K8 label pill.
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router';
 import label from './data/label.json';
 import ui from './data/ui.json';
@@ -37,7 +37,13 @@ export default function App() {
 function Frame() {
   useNotesInit();
   useShortcuts();
-  const snapshot = useNotes((s) => s.snapshot);
+  const stored = useNotes((s) => s.snapshot);
+  const composing = useNotes((s) => s.composing);
+  // A note the open composer is still writing is stored, but its card appears when the composer closes.
+  const snapshot = useMemo(
+    () => (stored && composing ? { ...stored, notes: stored.notes.filter((n) => n.id !== composing) } : stored),
+    [stored, composing],
+  );
   const status = useNotes((s) => s.status);
   const saving = useNotes((s) => s.saving > 0);
   const { layout: mode, theme } = usePrefs();
