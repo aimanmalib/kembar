@@ -32,6 +32,7 @@ click, key or drag
 | `src/label/` | The fixed event label, bottom left | `LabelPill.tsx` |
 | `src/data/` | Seed notes, shortcuts, interface text, layout numbers, limits (JSON) | `rules.json`, `layout.json` |
 | `src/styles/tokens.css` | Sizes, colours, fonts, durations for both themes | the whole file |
+| `src/styles/fonts.css` | Roboto 400 and 500, served by this site | the whole file |
 | `alat/` | The clone kit: checklist, gate, screenshots, side-by-side, finale seed | [README](README.md#clone-kit) |
 | `e2e/`, `tests/` | Browser tests, unit tests | `e2e/workflows.spec.ts` |
 
@@ -154,8 +155,10 @@ never arrived. Sizes and colours are estimates. Quote both numbers together.
 **10. How do we know nothing was copied?**
 No automated browser opened Google Keep and nothing was downloaded from it. The
 sources were eleven public help pages, text only, listed with dates in the
-[observation log](docs/OBSERVATION.md). Fonts come from the visitor's system. Icons are
-Material Symbols, an open set Google publishes under Apache-2.0, installed from npm. The rules are in [ADR 0002](docs/decisions/0002-clean-room.md).
+[observation log](docs/OBSERVATION.md). The font is
+Roboto (OFL-1.1), served by this site from the official `@fontsource/roboto`
+package. Icons are Material Symbols, an open set Google publishes under
+Apache-2.0, installed from npm. The rules are in [ADR 0002](docs/decisions/0002-clean-room.md).
 
 ## What is weak today
 

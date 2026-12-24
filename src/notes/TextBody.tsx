@@ -11,9 +11,11 @@ export function TextBody({ value, onChange, className, autoFocus }: Props) {
     if (ref.current) fitText(ref.current);
   }, [value]);
   useLayoutEffect(() => {
-    // A narrower window wraps the text into more lines.
+    // A narrower window, or the web font replacing the fallback, wraps the text differently.
     const refit = () => ref.current && fitText(ref.current);
     window.addEventListener('resize', refit);
+    // Each face, not the set's loadingdone: WebKit sends no such event for a font slower than its 3 s block period.
+    document.fonts.forEach((face) => void face.loaded.then(refit, () => undefined));
     return () => window.removeEventListener('resize', refit);
   }, []);
   useLayoutEffect(() => {

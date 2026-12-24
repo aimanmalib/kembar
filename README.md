@@ -133,9 +133,9 @@ What is built, feature by feature, is in [the feature list](NOTES.md#what-is-bui
   without the planned manual captures. The references are eleven public help
   pages, text only. Visual and most motion items have no reference yet, so the
   parity score covers documented behaviour and code quality ([ADR 0009](docs/decisions/0009-rehearsal-fallback-references.md)). All
-  sizes and colours are estimates, and the proprietary typeface is replaced by
-  Roboto/Arial from the visitor's system
-  ([ADR 0010](docs/decisions/0010-layout-frame-estimated-tokens.md)).
+  sizes and colours are estimates ([ADR 0010](docs/decisions/0010-layout-frame-estimated-tokens.md)),
+  and the proprietary typeface is replaced by Roboto, served by this site
+  ([ADR 0033](docs/decisions/0033-self-hosted-roboto.md)).
 - **Some controls do nothing.** Drawing, collaborators, place reminders and custom
   repeat rules are not built; those controls say "Not in this build"
   ([ADR 0025](docs/decisions/0025-repeating-reminders.md)).
