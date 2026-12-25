@@ -35,10 +35,16 @@ PRD K7 allows an open-licensed font served by us from its official package.
 
 ## Consequences
 
-- First load grows by 44,084 bytes of font (21,884 + 22,200) and about 240 bytes
-  of compressed CSS. The live site sent 187,647 bytes before this change, so a
-  first load is about 232,000 bytes. That total is a sum, not a measurement: the
-  live site has not been measured with the font yet.
+- A first load of https://kembar.sasateguh.com/ transfers 233,475 bytes in five
+  responses (measured in Chromium on 2026-12-25, headers included, empty cache).
+  The two font files are 44,630 of them. The site sent 187,647 bytes before
+  this change.
+- Cards appear once the font has arrived, so on a slow line the skeleton can
+  stay up to 1.5 s longer. After that the cards show in Arial and move when the
+  font arrives, as before.
+- In three first loads each in Chromium at 1440 px and WebKit as iPhone 13, the
+  live cards were placed once and did not move. Before the two fixes in item 5, 8 of
+  10 cards moved in all three WebKit loads.
 - Letters outside the Latin subset still use Arial or the system font.
 - Roboto stands in for the target's proprietary typeface. How close it is has
   not been measured, because there is no reference capture (ADR 0009).
