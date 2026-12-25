@@ -1,6 +1,6 @@
 // The app opens and saves without a connection after the first visit, a new
 // build replaces the old one, and the worker can be switched off (ADR 0042).
-import { copyFile, cp, mkdtemp, rm } from 'node:fs/promises';
+import { copyFile, cp, mkdtemp, readdir, rm, utimes } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -64,6 +64,15 @@ test.describe('from one build to the next', () => {
     await build({ configFile: false, logLevel: 'error', plugins: [mark, offline({ enabled })], build: { outDir: join(dir, name), emptyOutDir: true, minify: false, reportCompressedSize: false } });
   }
 
+  /**
+   * Dates every file of a build. The preview server's ETag is size and time, and
+   * these builds have files of equal size: two written in the same millisecond
+   * would be answered 304, and the browser would keep the worker of the old one.
+   */
+  async function date(name: string, at: Date) {
+    for (const entry of await readdir(join(dir, name), { recursive: true })) await utimes(join(dir, name, entry), at, at);
+  }
+
   async function stop() {
     await server?.close();
     server = undefined;
@@ -89,6 +98,8 @@ test.describe('from one build to the next', () => {
       });
     });
     await Promise.all([make('old'), make('new'), make('off', false)]);
+    // One minute apart, as builds of different deploys are.
+    await Promise.all(['old', 'new', 'off'].map((name, i) => date(name, new Date(Date.UTC(2026, 0, 1, 0, i)))));
   });
 
   test.beforeEach(() => test.slow());
