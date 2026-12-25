@@ -1,35 +1,15 @@
-// P1f motion and keyboard (M01-M10). Motion is checked through the Web
-// Animations API: which animations run, on what, and what reduced motion
-// leaves. Keyboard tests drive the app with keys only, from the shortcut list.
+// P1f motion and keyboard (M01-M10). Motion is recorded in the page as it
+// starts: which animations run, on what, and what reduced motion leaves. Keyboard tests drive the app with keys only, from the shortcut list.
 import type { Page } from '@playwright/test';
 import { checkA11y, expect, expectReducedMotion, test } from '../alat/gerbang/fixture.ts';
 import shortcuts from '../src/data/shortcuts.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
 import { addNote, card, ready, reloadSaved, settled, shot, still } from './support/app.ts';
+import { type Motion, motions, recordMotion } from './support/motion.ts';
 
-type Running = { target: string; props: string[]; name: string; duration: number };
-
-/** Animations running now: what they animate (keyframe properties) and where. */
-async function running(page: Page): Promise<Running[]> {
-  return page.evaluate(() =>
-    document.getAnimations().map((a) => {
-      const effect = a.effect as KeyframeEffect | null;
-      const el = effect?.target as Element | null;
-      const frames = effect?.getKeyframes() ?? [];
-      const props = new Set<string>();
-      for (const f of frames)
-        for (const k of Object.keys(f)) if (!['offset', 'easing', 'composite', 'computedOffset'].includes(k)) props.add(k);
-      const t = a as CSSTransition & CSSAnimation;
-      if (t.transitionProperty) props.add(t.transitionProperty);
-      return {
-        target: el?.getAttribute('data-testid') ?? el?.tagName.toLowerCase() ?? '',
-        props: [...props],
-        name: t.animationName ?? t.transitionProperty ?? 'waapi',
-        duration: Number(effect?.getComputedTiming().duration ?? 0),
-      };
-    }),
-  );
-}
+/** Waits for an animation that matches; the record keeps it after it has ended. */
+const expectMotion = (page: Page, match: (m: Motion) => boolean) => expect.poll(async () => (await motions(page)).some(match)).toBe(true);
+const editorMoves = (m: Motion) => m.target === 'note-editor' && m.props.includes('transform');
 
 const focusedNoteId = (page: Page) => page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.noteId ?? null);
 const cardIds = (page: Page) =>
@@ -38,9 +18,9 @@ const cardIds = (page: Page) =>
 test('M04 phone: the drawer slides in', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'phone only');
   await ready(page);
+  await recordMotion(page);
   await page.getByTestId('main-menu').click();
-  const names = (await running(page)).map((a) => a.name);
-  expect(names.some((n) => n.includes('k-slide-in'))).toBe(true);
+  await expectMotion(page, (m) => m.name.includes('k-slide-in') && m.props.includes('transform'));
   await expect(page.getByTestId('drawer')).toBeVisible();
 });
 
@@ -71,19 +51,19 @@ test.describe('desktop', () => {
   test('M01 + M08: a card grows into the editor, shrinks back, and focus returns to it', async ({ page }) => {
     await ready(page);
     const first = page.getByTestId('note-card').first();
+    await recordMotion(page);
     await first.click();
     const dialog = page.getByTestId('note-editor');
     await expect(dialog).toBeVisible();
-    const open = (await running(page)).filter((a) => a.target === 'note-editor');
-    expect(open.some((a) => a.props.includes('transform'))).toBe(true);
+    await expectMotion(page, editorMoves);
 
     // M08: Tab stays inside the modal.
     for (let i = 0; i < 12; i++) await page.keyboard.press('Tab');
     expect(await page.evaluate(() => document.activeElement?.closest('dialog') !== null)).toBe(true);
 
+    await recordMotion(page);
     await page.keyboard.press('Escape');
-    const close = (await running(page)).filter((a) => a.target === 'note-editor');
-    expect(close.some((a) => a.props.includes('transform'))).toBe(true);
+    await expectMotion(page, editorMoves);
     await expect(dialog).toHaveCount(0);
     await expect(first).toBeFocused();
   });
@@ -91,24 +71,27 @@ test.describe('desktop', () => {
   test('M10: under reduced motion the editor cross-fades and nothing moves at rest', async ({ page }, info) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await ready(page);
+    await recordMotion(page);
     await page.getByTestId('note-card').first().click();
-    const open = (await running(page)).filter((a) => a.target === 'note-editor');
-    expect(open.length).toBeGreaterThan(0);
-    for (const a of open) expect(a.props).toEqual(['opacity']);
+    await expectMotion(page, (m) => m.target === 'note-editor');
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('note-editor')).toHaveCount(0);
+    // Opening and closing: the editor fades, and nothing else about it moves.
+    for (const m of (await motions(page)).filter((m) => m.target === 'note-editor')) expect(m.props).toEqual(['opacity']);
 
     await page.getByTestId('composer-open').click();
-    const unfold = (await running(page)).filter((a) => a.props.includes('transform'));
-    expect(unfold).toEqual([]);
+    await expectMotion(page, (m) => m.name.includes('k-unfold-fade'));
+    expect((await motions(page)).filter((m) => m.props.includes('transform'))).toEqual([]);
     await page.keyboard.press('Escape');
     // Hover a card on purpose (from off-card) so its lift is checked every run,
     // not only when the pointer happens to land on one after the layout moves.
     await page.mouse.move(0, 0);
+    await still(page);
+    await recordMotion(page);
     await page.getByTestId('note-card').first().hover();
-    // The lift is 150 ms and can end before any timed read, so check its
-    // declared durations too: every transition on a card is 0 under reduce.
-    expect((await running(page)).filter((a) => a.target === 'note-card')).toEqual([]);
+    await still(page);
+    expect((await motions(page)).filter((m) => m.target === 'note-card')).toEqual([]);
+    // The declared durations too: every transition on a card is 0 under reduce.
     const durations = await page
       .getByTestId('note-card')
       .first()
@@ -119,9 +102,9 @@ test.describe('desktop', () => {
 
   test('M02: the composer unfolds when opened', async ({ page }) => {
     await ready(page);
+    await recordMotion(page);
     await page.getByTestId('composer-open').click();
-    const names = (await running(page)).map((a) => a.name);
-    expect(names.some((n) => n.includes('k-unfold'))).toBe(true);
+    await expectMotion(page, (m) => m.name.includes('k-unfold') && m.props.includes('transform'));
   });
 
   test('M03: keyboard focus shows the card tools and lift that hover shows', async ({ page }) => {
@@ -168,10 +151,11 @@ test.describe('desktop', () => {
     await addNote(page, 'Reflow probe');
     await settled(page);
     await expect(page.getByTestId('others-grid')).toHaveAttribute('data-settled', 'true');
+    const probe = await card(page, 'Reflow probe').getAttribute('data-note-id');
     await card(page, 'Reflow probe').hover();
+    await recordMotion(page);
     await card(page, 'Reflow probe').getByTestId('pin').click();
-    const moves = (await running(page)).filter((a) => a.target === 'note-card' && a.props.includes('transform'));
-    expect(moves.length).toBeGreaterThan(0);
+    await expectMotion(page, (m) => m.target === 'note-card' && m.noteId !== probe && m.props.includes('transform'));
   });
 
   test('M06: the toast leaves with an exit animation, then unmounts', async ({ page }) => {
