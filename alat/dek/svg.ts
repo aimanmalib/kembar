@@ -2,8 +2,12 @@
 // product's own colours and typeface. The result is one line per file.
 import { readFileSync } from 'node:fs';
 
-export const W = 1600;
-export const H = 900;
+// About the size a diagram has on a 1920 px slide (one-line title and lead, no
+// caption), so one unit is about one pixel there. e2e/deck.spec.ts measures it.
+export const W = 1424;
+export const H = 801;
+/** Smallest text a diagram may carry: 24 px on the slide, with room for rounding. */
+const MIN_TEXT = 24.5;
 
 const FONT = 'node_modules/@fontsource/roboto/files/roboto-latin-';
 
@@ -30,7 +34,8 @@ export function esc(s: string): string {
 
 export type TextStyle = { size?: number; bold?: boolean; fill?: string; anchor?: 'start' | 'middle' | 'end' };
 
-export function text(x: number, y: number, s: string, { size = 30, bold, fill, anchor }: TextStyle = {}): string {
+export function text(x: number, y: number, s: string, { size = 28, bold, fill, anchor }: TextStyle = {}): string {
+  if (size < MIN_TEXT) throw new Error(`dek: "${s}" is ${size} px, below ${MIN_TEXT}`);
   const extra = `${bold ? ' font-weight="500"' : ''}${fill ? ` fill="${fill}"` : ''}${anchor ? ` text-anchor="${anchor}"` : ''}`;
   return `<text x="${x}" y="${y}" font-size="${size}"${extra}>${esc(s)}</text>`;
 }

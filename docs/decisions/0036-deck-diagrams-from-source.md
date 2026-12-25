@@ -15,11 +15,17 @@ diagram. A diagram drawn by hand goes out of date without anyone noticing.
    reads routes from `App.tsx`, types from `model.ts`, operation names from
    `ops.ts`, the schema version from `db.ts`, tokens from `tokens.css` and
    breakpoints from `layout.json`. Cards are placed by the app's own
-   `masonry.ts`. Only wording lives in `deck/rajah.json`.
+   `masonry.ts`. `deck/rajah.json` holds the wording and the choices: which
+   components, tokens and edge cases to show, and the parent of each component.
+   The script stops when a parent's file does not render the child. The colours
+   of a component are not typed: they come from the hooks its own file calls.
 2. A unit test draws them again and compares. A changed token, route or type
    fails the test until the diagrams are drawn again.
 3. SVG, not screenshots, so the text stays sharp in the PDF. Roboto is
    embedded in each file, because an image cannot use the page's fonts.
+   Text is at least 24 px on the 1920 px slide. `e2e/deck.spec.ts` measures it
+   on the built deck, because a check of the page cannot see inside an image.
+   The title and lead of a diagram slide stay on one line to leave that room.
 4. The deck now uses Roboto too, like the app since
    [ADR 0033](0033-self-hosted-roboto.md).
 5. The slide order follows the four Round 1 criteria. Slide 2 says where each

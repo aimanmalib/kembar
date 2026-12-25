@@ -1,26 +1,26 @@
 {
-  "_nota": "Wording of the deck diagrams (alat/dek). Numbers, routes, types, tokens and durations are read from src/, not from here. `state` picks the colour of a component and matches a key of `states`.",
+  "_nota": "Wording of the deck diagrams (alat/dek). Numbers, routes, types, tokens and durations are read from src/, not from here. The colours of a component come from the state its file reads; `states` names them.",
   "states": {
     "address": { "color": "yellow", "label": "The address" },
     "store": { "color": "blue", "label": "A Zustand store" },
-    "prefs": { "color": "green", "label": "localStorage" },
+    "prefs": { "color": "green", "label": "Saved preferences" },
     "draft": { "color": "pink", "label": "An open draft" },
     "none": { "color": "default", "label": "Props, or short-lived" }
   },
   "tree": [
-    { "name": "App", "file": "src/App.tsx", "state": "address" },
-    { "name": "Header", "file": "src/app/Header.tsx", "parent": "App", "state": "none" },
-    { "name": "SearchBox", "file": "src/app/SearchBox.tsx", "parent": "Header", "state": "address" },
-    { "name": "SettingsMenu", "file": "src/app/SettingsMenu.tsx", "parent": "Header", "state": "prefs" },
-    { "name": "Drawer", "file": "src/app/Drawer.tsx", "parent": "App", "state": "address" },
-    { "name": "NotesPage", "file": "src/notes/NotesPage.tsx", "parent": "App", "state": "none" },
-    { "name": "Composer", "file": "src/notes/Composer.tsx", "parent": "NotesPage", "state": "draft" },
-    { "name": "NoteGrid", "file": "src/notes/NoteGrid.tsx", "parent": "NotesPage", "state": "none" },
-    { "name": "NoteCard", "file": "src/notes/NoteCard.tsx", "parent": "NoteGrid", "state": "store" },
-    { "name": "NoteEditor", "file": "src/notes/NoteEditor.tsx", "parent": "NotesPage", "state": "draft" },
-    { "name": "SelectionBar", "file": "src/notes/SelectionBar.tsx", "parent": "App", "state": "store" },
-    { "name": "ShortcutHelp", "file": "src/keys/ShortcutHelp.tsx", "parent": "App", "state": "none" },
-    { "name": "Toast, SaveAlert", "file": "src/ui/Toast.tsx", "parent": "App", "state": "store" }
+    { "name": "App", "file": "src/App.tsx" },
+    { "name": "Header", "file": "src/app/Header.tsx", "parent": "App" },
+    { "name": "SearchBox", "file": "src/app/SearchBox.tsx", "parent": "Header" },
+    { "name": "SettingsMenu", "file": "src/app/SettingsMenu.tsx", "parent": "Header" },
+    { "name": "Drawer", "file": "src/app/Drawer.tsx", "parent": "App" },
+    { "name": "NotesPage", "file": "src/notes/NotesPage.tsx", "parent": "App" },
+    { "name": "Composer", "file": "src/notes/Composer.tsx", "parent": "NotesPage" },
+    { "name": "NoteGrid", "file": "src/notes/NoteGrid.tsx", "parent": "NotesPage" },
+    { "name": "NoteCard", "file": "src/notes/NoteCard.tsx", "parent": "NoteGrid" },
+    { "name": "NoteEditor", "file": "src/notes/NoteEditor.tsx", "parent": "NotesPage" },
+    { "name": "SelectionBar", "file": "src/notes/SelectionBar.tsx", "parent": "App" },
+    { "name": "ShortcutHelp", "file": "src/keys/ShortcutHelp.tsx", "parent": "App" },
+    { "name": "Toast, SaveAlert", "file": "src/ui/Toast.tsx", "parent": "App" }
   ],
   "routes": {
     "/": "Notes, pinned first",
@@ -50,7 +50,7 @@
     { "width": 1440, "height": 900, "note": "drawer open" },
     { "width": 1024, "height": 768, "note": "icon rail" },
     { "width": 768, "height": 1024, "note": "icon rail" },
-    { "width": 390, "height": 844, "note": "drawer slides over" }
+    { "width": 390, "height": 844, "note": "drawer overlays" }
   ],
   "edges": [
     ["Loading", "A skeleton shows while storage opens.", "e2e/storage.spec.ts"],

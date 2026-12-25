@@ -2,11 +2,14 @@
 // the four states of a dragged card, and the edge cases with their tests.
 // Column counts and card places come from the app's own masonry functions.
 import { gridFor, place, type Grid } from '../../src/notes/masonry.ts';
-import { box, esc, figure, line, pick, text } from './svg.ts';
+import { box, figure, line, pick, text } from './svg.ts';
 import type { Input } from './figures.ts';
 
 const HEIGHTS = [150, 110, 130, 180, 120, 160, 100, 140, 130, 110, 150, 120];
 const COLORS = ['yellow', 'default', 'blue', 'green', 'default', 'purple', 'default', 'teal', 'orange', 'default', 'pink', 'default'];
+
+/** Type samples are enlarged by this, so the smallest stays readable on a slide. */
+const TYPE_SCALE = 2.25;
 
 /** The grid the app would lay out in a window of this width. */
 export function gridAt(width: number, { tokens, layout }: Pick<Input, 'tokens' | 'layout'>): { grid: Grid; side: number; pad: number } {
@@ -22,31 +25,35 @@ export function visualSystem(input: Input): string {
   const rule = pick(tokens, '--k-line');
   const muted = pick(tokens, '--k-muted');
   const t = (name: string) => pick(tokens, name);
-  const parts: string[] = [text(40, 60, `${Object.keys(tokens).length} tokens in one file`, { size: 36, bold: true })];
+  const parts: string[] = [text(24, 46, `${Object.keys(tokens).length} tokens in one file`, { size: 34, bold: true })];
   words.tokens.forEach(([name, use], i) => {
-    const y = 116 + i * 50;
-    parts.push(box(40, y - 30, 40, 40, { fill: t(name), stroke: muted, radius: 6 }));
-    parts.push(text(100, y, name), text(370, y, t(name)), text(530, y, use, { fill: muted }));
-    parts.push(line([[40, y + 17], [760, y + 17]], rule));
+    const y = 102 + i * 48;
+    parts.push(box(24, y - 27, 36, 36, { fill: t(name), stroke: muted, radius: 6 }));
+    parts.push(text(76, y, name), text(320, y, t(name)), text(470, y, use, { fill: muted }));
+    parts.push(line([[24, y + 16], [690, y + 16]], rule));
   });
-  parts.push(text(40, 476, 'Six type sizes', { size: 36, bold: true }));
-  words.type.forEach(([name, use], i) => {
+  const fonts = words.type.map(([name, use]) => {
     const m = /^(\d+) (\d+)px\/(\d+)px/.exec(t(name));
     if (!m) throw new Error(`dek: ${name} is not a font token`);
-    const [, weight, size, leading] = m as unknown as [string, string, string, string];
-    const y = 536 + i * 62;
-    // Drawn at twice the app's size, so the steps between sizes stay visible.
-    parts.push(text(40, y, use, { size: Number(size) * 2, bold: weight === '500' }));
-    parts.push(text(760, y, `${size}/${leading} px, weight ${weight}`, { size: 28, fill: muted, anchor: 'end' }));
+    return { use, weight: m[1] as string, size: Number(m[2]), leading: m[3] as string };
   });
-  const spots = [[840, 24], [1262, 24], [840, 440], [1262, 440]] as const;
+  parts.push(text(24, 424, `${fonts.length} type styles, drawn ${TYPE_SCALE} times larger`, { size: 34, bold: true }));
+  fonts.forEach(({ use, weight, size, leading }, i) => {
+    const y = 488 + i * 57;
+    parts.push(text(24, y, use, { size: size * TYPE_SCALE, bold: weight === '500' }));
+    parts.push(text(690, y, `${size}/${leading} px, weight ${weight}`, { size: 26, fill: muted, anchor: 'end' }));
+  });
+  // Two screens with the label above, two with the label beside them.
+  const spots = [[730, 100], [1134, 100], [730, 430], [1095, 430]] as const;
   words.screens.forEach((s, i) => {
     const { grid, side, pad } = gridAt(s.width, input);
-    const [x, top] = spots[i] as readonly [number, number];
-    const px = (n: number) => n * 0.27;
-    parts.push(text(x, top + 36, `${s.width} px`, { size: 34, bold: true }));
-    parts.push(text(x, top + 72, `${grid.columns} columns`, { size: 28 }), text(x, top + 104, s.note, { size: 28, fill: muted }));
-    const y = top + 122;
+    const [x, y] = spots[i] as readonly [number, number];
+    const px = (n: number) => n * 0.26;
+    const columns = `${grid.columns} columns`;
+    const [tx, lines] = i < 2 ? [x, [`${columns}, ${s.note}`]] : [x + px(s.width) + 20, [columns, s.note]];
+    const top = i < 2 ? 46 : y + 28;
+    parts.push(text(tx, top, `${s.width} px`, { size: 32, bold: true }));
+    lines.forEach((l, n) => parts.push(text(tx, top + 36 + n * 34, l, { size: 26, fill: muted })));
     const clip = `s${s.width}`;
     const head = 64;
     parts.push(`<clipPath id="${clip}"><rect x="${x}" y="${y}" width="${px(s.width)}" height="${px(s.height)}"/></clipPath><g clip-path="url(#${clip})">`);
@@ -85,10 +92,10 @@ export function dragStates(input: Input): string {
   const target = after[0] as { x: number; y: number };
   const parts: string[] = [];
   const frame = (n: number, title: string, lines: string[], draw: (x: number, y: number) => void) => {
-    const x = 40 + n * 392;
-    parts.push(text(x, 56, title, { size: 36, bold: true }));
-    draw(x, 84);
-    lines.forEach((l, i) => parts.push(text(x, 482 + i * 38, l, { size: 28 })));
+    const x = 24 + n * 352;
+    parts.push(text(x, 46, title, { size: 34, bold: true }));
+    draw(x, 66);
+    lines.forEach((l, i) => parts.push(text(x, 444 + i * 36, l)));
   };
   const one = (x: number, y: number, i: number, at: { x: number; y: number }, shadow = false) => {
     parts.push(box(x + at.x, y + at.y, 150, heights[i] as number, { fill: card(input, i), stroke: i === 0 ? blue : muted, shadow }));
@@ -115,11 +122,11 @@ export function dragStates(input: Input): string {
     one(x, y, 0, target);
   });
   const panel = (x: number, title: string, lines: string[], fill: string) => {
-    parts.push(box(x, 604, 744, 272, { fill }), text(x + 32, 660, title, { size: 36, bold: true }));
-    lines.forEach((l, i) => parts.push(text(x + 32, 714 + i * 44, l)));
+    parts.push(box(x, 562, 678, 216, { fill }), text(x + 28, 608, title, { size: 32, bold: true }));
+    lines.forEach((l, i) => parts.push(text(x + 28, 648 + i * 36, l)));
   };
-  panel(40, 'The bug my tests missed', ['The drop target was read from cards that', 'were still gliding. Tests passed, but on the', 'live site a note jumped back.'], t('--k-note-red'));
-  panel(816, 'The fix', ['The target comes from where cards rest. Tests', 'move the pointer frame by frame. Escape', 'cancels, and Shift+J and Shift+K make the', 'same move without a pointer.'], t('--k-note-green'));
+  panel(24, 'The bug my tests missed', ['The drop target was read from cards that', 'were still gliding. Tests passed, but on the', 'live site a note jumped back.'], t('--k-note-red'));
+  panel(722, 'The fix', ['The target comes from where cards rest. Tests', 'move the pointer frame by frame. Escape', 'cancels, and Shift+J and Shift+K make the', 'same move without a pointer.'], t('--k-note-green'));
   return figure('Reordering a card in a masonry grid', tokens, parts);
 }
 
@@ -127,27 +134,27 @@ export function edgeCases({ words, tokens, shortcuts }: Input): string {
   const rule = pick(tokens, '--k-line');
   const muted = pick(tokens, '--k-muted');
   const parts: string[] = [
-    text(40, 52, 'Case', { bold: true }), text(380, 52, 'What the visitor gets', { bold: true }), text(1560, 52, 'Browser test', { bold: true, anchor: 'end' }),
+    text(24, 44, 'Case', { bold: true }), text(310, 44, 'What the visitor gets', { bold: true }), text(1400, 44, 'Browser test', { bold: true, anchor: 'end' }),
   ];
   words.edges.forEach(([name, what, spec], i) => {
-    const y = 122 + i * 69;
-    parts.push(line([[40, y - 45], [1560, y - 45]], rule));
-    parts.push(text(40, y, name, { bold: true }), text(380, y, what), text(1560, y, spec.replace('e2e/', ''), { size: 28, fill: muted, anchor: 'end' }));
+    const y = 106 + i * 63;
+    parts.push(line([[24, y - 41], [1400, y - 41]], rule));
+    parts.push(text(24, y, name, { bold: true }), text(310, y, what), text(1400, y, spec.replace('e2e/', ''), { size: 26, fill: muted, anchor: 'end' }));
   });
   const all = shortcuts.groups.flatMap((g) => g.shortcuts);
-  parts.push(box(40, 690, 1520, 170, { fill: pick(tokens, '--k-search-bg') }));
-  parts.push(text(72, 750, `${all.length} shortcuts in one data file, read by the key handler and the help dialog`, { bold: true }));
-  let x = 72;
-  let y = 784;
+  parts.push(box(24, 604, 1376, 170, { fill: pick(tokens, '--k-search-bg') }));
+  parts.push(text(52, 654, `${all.length} shortcuts in one data file, read by the key handler and the help dialog`, { bold: true }));
+  let x = 52;
+  let y = 692;
   for (const [id, what] of words.keys) {
     const keys = all.find((s) => s.id === id)?.keys[0];
     if (!keys) throw new Error(`dek: shortcut ${id} is not in shortcuts.json`);
     const cap = keys.map((k) => (k.length === 1 ? k.toUpperCase() : k)).join('+');
     const w = 28 + cap.length * 18;
-    const total = w + 14 + what.length * 15 + 36;
-    if (x + total > 1550) [x, y] = [72, y + 58];
+    const total = w + 14 + what.length * 14 + 28;
+    if (x + total > 1424) [x, y] = [52, y + 58];
     parts.push(box(x, y, w, 44, { fill: pick(tokens, '--k-bg'), stroke: muted, radius: 6 }), text(x + w / 2, y + 33, cap, { bold: true, anchor: 'middle' }));
-    parts.push(`<text x="${x + w + 14}" y="${y + 33}" font-size="30">${esc(what)}</text>`);
+    parts.push(text(x + w + 14, y + 33, what));
     x += total;
   }
   return figure('Edge cases and keyboard', tokens, parts);

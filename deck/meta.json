@@ -34,27 +34,27 @@
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nCOMPONENT TREE\n\nEvery box is a file in the repository. Its colour says where its state lives.\n\nKembar's own modules",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nCOMPONENT TREE\n\nConnections and colours are checked against the code.",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nROUTES AND DATA MODEL\n\nSix routes and the two main types, read from the source when this slide is built.\n\nsrc/App.tsx and src/store/model.ts",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nROUTES AND DATA MODEL\n\nSix routes and the two main types, read from the source.",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nVISUAL SYSTEM AND BREAKPOINTS\n\nThe app's own layout function placed these cards. Sizes are estimates: the rehearsal had no pictures of the target.\n\nType is drawn at twice its size, screens to one scale",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nVISUAL SYSTEM\n\nSizes and breakpoints are estimates, made without pictures of the target.",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nSTATE AND PERSISTENCE\n\nEvery change is one operation. Undo, bulk actions and storage share that path.\n\nsrc/store/ops.ts, notesStore.ts and db.ts",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nSTATE AND PERSISTENCE\n\nUndo, bulk actions and storage share one path.",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nHARDEST WORKFLOW: REORDER A CARD\n\nCard heights differ, so one move shifts the others. Layout, order, focus and motion change together.\n\nPlaces from src/notes/masonry.ts, times from tokens.css",
+  "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nHARDEST WORKFLOW\n\nReorder a card: one move can shift every other card.",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nEDGE CASES AND KEYBOARD\n\nEach case names the browser test file that covers it.\n\nTests are in e2e/",
+  "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nEDGE CASES AND KEYS\n\nEach case names the test in e2e/ that covers it.",
   "links": []
  },
  {

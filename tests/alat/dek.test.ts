@@ -4,8 +4,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { figures, loadInput } from '../../alat/dek/figures.ts';
 import { gridAt } from '../../alat/dek/look.ts';
-import { readOps, readRoutes, readType } from '../../alat/dek/structure.ts';
-import { readTokens } from '../../alat/dek/svg.ts';
+import { readOps, readRoutes, readStates, readType } from '../../alat/dek/structure.ts';
+import { readTokens, text } from '../../alat/dek/svg.ts';
 
 const input = loadInput();
 
@@ -26,6 +26,10 @@ describe('deck diagrams', () => {
     for (const [, , spec] of input.words.edges) expect(existsSync(spec), spec).toBe(true);
   });
 
+  it('refuse text too small to read on a slide', () => {
+    expect(() => text(0, 0, 'tiny', { size: 24 })).toThrow('tiny');
+  });
+
   it('stop on a route, token or type the source does not have', () => {
     const routes = { ...input.words.routes };
     delete routes['/trash'];
@@ -34,6 +38,20 @@ describe('deck diagrams', () => {
     delete tokens['--k-focus'];
     expect(() => figures({ ...input, tokens })).toThrow('--k-focus');
     expect(() => readType(input.model, 'Missing')).toThrow('Missing');
+  });
+});
+
+describe('component tree', () => {
+  it('takes the state a component reads from its code', () => {
+    expect(readStates("const open = useStore(helpStore, (s) => s.open);")).toEqual(['store']);
+    expect(readStates('const { pathname } = useLocation(); const n = useNotes((s) => s.status); const p = usePrefs();')).toEqual(['address', 'store', 'prefs']);
+    expect(readStates('const last = useDraftSaving(value, start);')).toEqual(['draft']);
+    expect(readStates('actions().togglePin(id); const [open, setOpen] = useState(false);')).toEqual(['none']);
+  });
+
+  it('stops when a parent does not render the child drawn under it', () => {
+    const tree = input.words.tree.map((n) => (n.name === 'NoteCard' ? { ...n, parent: 'Header' } : n));
+    expect(() => figures({ ...input, words: { ...input.words, tree } })).toThrow('Header does not render NoteCard');
   });
 });
 

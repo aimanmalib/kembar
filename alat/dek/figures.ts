@@ -1,13 +1,14 @@
 // The six diagrams of the Round 1 deck (ADR 0036). Everything countable is
 // read from the source here, so a diagram cannot disagree with the code.
 import { readFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { dragStates, edgeCases, visualSystem } from './look.ts';
 import { componentTree, routesAndModel, stateFlow } from './structure.ts';
 import { readTokens } from './svg.ts';
 
 export type Words = {
   states: Record<string, { color: string; label: string }>;
-  tree: { name: string; file: string; parent?: string; state: string }[];
+  tree: { name: string; file: string; parent?: string }[];
   routes: Record<string, string>;
   tokens: [string, string][];
   type: [string, string][];
@@ -27,6 +28,8 @@ export type Input = {
     drag: { thresholdPx: number };
   };
   shortcuts: { groups: { shortcuts: { id: string; keys: string[][] }[] }[] };
+  /** Component name → its source; a box for two components has both. */
+  components: Record<string, string>;
   app: string;
   model: string;
   ops: string;
@@ -39,8 +42,11 @@ const read = (file: string) => readFileSync(file, 'utf8');
 export function loadInput(): Input {
   const version = /DB_VERSION = (\d+)/.exec(read('src/store/db.ts'))?.[1];
   if (!version) throw new Error('dek: DB_VERSION not found in db.ts');
+  const words = JSON.parse(read('deck/rajah.json')) as Words;
+  const source = (n: Words['tree'][number]) => n.name.split(', ').map((part) => read(`${dirname(n.file)}/${part}.tsx`)).join('\n');
   return {
-    words: JSON.parse(read('deck/rajah.json')) as Words,
+    words,
+    components: Object.fromEntries(words.tree.map((n) => [n.name, source(n)])),
     tokens: readTokens(read('src/styles/tokens.css')),
     layout: JSON.parse(read('src/data/layout.json')) as Input['layout'],
     shortcuts: JSON.parse(read('src/data/shortcuts.json')) as Input['shortcuts'],

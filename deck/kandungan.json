@@ -74,49 +74,43 @@
       "jenis": "gambar",
       "tajuk": "Component tree",
       "kriteria": "Architectural Clarity",
-      "lead": "Every box is a file in the repository. Its colour says where its state lives.",
-      "gambar": "img/component-tree.svg",
-      "kapsyen": "Kembar's own modules"
+      "lead": "Connections and colours are checked against the code.",
+      "gambar": "img/component-tree.svg"
     },
     {
       "jenis": "gambar",
       "tajuk": "Routes and data model",
       "kriteria": "Architectural Clarity",
-      "lead": "Six routes and the two main types, read from the source when this slide is built.",
-      "gambar": "img/routes-model.svg",
-      "kapsyen": "src/App.tsx and src/store/model.ts"
+      "lead": "Six routes and the two main types, read from the source.",
+      "gambar": "img/routes-model.svg"
     },
     {
       "jenis": "gambar",
-      "tajuk": "Visual system and breakpoints",
+      "tajuk": "Visual system",
       "kriteria": "Architectural Clarity",
-      "lead": "The app's own layout function placed these cards. Sizes are estimates: the rehearsal had no pictures of the target.",
-      "gambar": "img/visual-system.svg",
-      "kapsyen": "Type is drawn at twice its size, screens to one scale"
+      "lead": "Sizes and breakpoints are estimates, made without pictures of the target.",
+      "gambar": "img/visual-system.svg"
     },
     {
       "jenis": "gambar",
       "tajuk": "State and persistence",
       "kriteria": "Architectural Clarity",
-      "lead": "Every change is one operation. Undo, bulk actions and storage share that path.",
-      "gambar": "img/state-flow.svg",
-      "kapsyen": "src/store/ops.ts, notesStore.ts and db.ts"
+      "lead": "Undo, bulk actions and storage share one path.",
+      "gambar": "img/state-flow.svg"
     },
     {
       "jenis": "gambar",
-      "tajuk": "Hardest workflow: reorder a card",
+      "tajuk": "Hardest workflow",
       "kriteria": "Edge-Case Thinking",
-      "lead": "Card heights differ, so one move shifts the others. Layout, order, focus and motion change together.",
-      "gambar": "img/drag-states.svg",
-      "kapsyen": "Places from src/notes/masonry.ts, times from tokens.css"
+      "lead": "Reorder a card: one move can shift every other card.",
+      "gambar": "img/drag-states.svg"
     },
     {
       "jenis": "gambar",
-      "tajuk": "Edge cases and keyboard",
+      "tajuk": "Edge cases and keys",
       "kriteria": "Edge-Case Thinking",
-      "lead": "Each case names the browser test file that covers it.",
-      "gambar": "img/edge-cases.svg",
-      "kapsyen": "Tests are in e2e/"
+      "lead": "Each case names the test in e2e/ that covers it.",
+      "gambar": "img/edge-cases.svg"
     },
     {
       "jenis": "angka",
