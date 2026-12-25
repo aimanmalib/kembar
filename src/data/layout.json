@@ -17,6 +17,7 @@
     210,
     110
   ],
+  "fontWaitMs": 1500,
   "glideWindowMs": 300,
   "drag": {
     "thresholdPx": 6,

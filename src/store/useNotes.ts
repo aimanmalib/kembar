@@ -2,6 +2,7 @@
 // open, C05) and a BroadcastChannel for two-tab sync (W14).
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
+import { webFonts } from '../app/webFonts.ts';
 import rules from '../data/rules.json';
 import seedJson from '../data/seed.json';
 import type { Seed } from '../data/seed.ts';
@@ -18,7 +19,11 @@ function channel() {
 }
 
 export const notesStore = createNotesStore({
-  open: async () => idbStorage(await openKembarDb()),
+  // The font loads while the database opens, so the skeleton covers both.
+  open: async () => {
+    const [db] = await Promise.all([openKembarDb(), webFonts()]);
+    return idbStorage(db);
+  },
   memory: () => memoryStorage(),
   channel: channel(),
   seed: seedJson as Seed,

@@ -30,6 +30,32 @@ test('Roboto 400 and 500 load from this site only', async ({ page, baseURL }) =>
   expect([...hosts]).toEqual([new URL(baseURL!).origin]);
 });
 
+test('the first cards are drawn in Roboto and do not move, though the font is slower than the database', async ({ page }) => {
+  await page.route('**/*.woff2', async (r) => {
+    await new Promise((done) => setTimeout(done, 1000));
+    await r.continue();
+  });
+  // Every distinct set of card boxes from the first frame that has cards, and the fonts loaded at that frame.
+  await page.addInitScript(() => {
+    const seen = { layouts: [] as string[], fonts: '' };
+    Object.assign(window, { seen });
+    const look = () => {
+      const cards = [...document.querySelectorAll('[data-testid="note-card"]')];
+      const now = cards.map((el) => Object.values(el.getBoundingClientRect().toJSON()).map((n) => Math.round(Number(n))).join()).join(';');
+      if (now && !seen.fonts) seen.fonts = [...document.fonts].map((f) => f.status).join();
+      if (now && now !== seen.layouts.at(-1)) seen.layouts.push(now);
+      requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  });
+  await ready(page);
+  await expect.poll(() => loadedWeights(page)).toEqual(WEIGHTS);
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  const seen = await page.evaluate(() => (window as unknown as { seen: { layouts: string[]; fonts: string } }).seen);
+  expect(seen.fonts).toBe('loaded,loaded');
+  expect(seen.layouts).toHaveLength(1);
+});
+
 test('a long note fits its text again when the font arrives late', async ({ page }) => {
   test.slow(); // the app starts while its fonts are held back, on a shared host
   let release = () => {};

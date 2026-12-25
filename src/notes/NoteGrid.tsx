@@ -63,6 +63,11 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
   }
   const glide = settled && performance.now() < glideUntil.current;
 
+  const grid = gridFor(width, layout, compact);
+  const { cardWidth } = grid;
+
+  // Runs again when the card width changes: heights read at the old width would
+  // place the cards wrongly for a frame, which a first visit would show.
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -79,7 +84,7 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
     cards.current.forEach((c) => ro.observe(c));
     measure();
     return () => ro.disconnect();
-  }, [notes, mode]);
+  }, [notes, mode, cardWidth]);
 
   // M09 list view: the dragged card stays under the pointer while the list reorders around it.
   const listStart = useRef<{ id: string; top: number } | null>(null);
@@ -109,7 +114,6 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
     [touchRef],
   );
 
-  const grid = gridFor(width, layout, compact);
   const measured = mode === 'list' || (width > 0 && notes.every((n) => heights[n.id] !== undefined));
   const { at, height } = place(
     notes.map((n) => heights[n.id] ?? 0),

@@ -16,13 +16,22 @@ PRD K7 allows an open-licensed font served by us from its official package.
    Latin subset, woff2 only. Vite copies the files to `/assets/`, where nginx
    already sends a one-year immutable cache header.
 2. The package's licence ships at `/licenses/roboto-OFL.txt`.
-3. `font-display: swap`: text shows at once in Arial and changes when the font
-   arrives. No preload.
+3. `font-display: swap`: text outside the cards shows at once in Arial and
+   changes when the font arrives.
 4. Cards are measured again on their own, because the masonry grid watches card
    sizes. A note's text field was not, so `TextBody` now fits its height again
    when a font face has loaded. It waits for each face's `loaded` promise: in our
    WebKit runs the font set sent no `loadingdone` event for a late font.
-5. The Content Security Policy is unchanged. `default-src 'self'` covers fonts.
+5. The first cards wait for the font (added 2026-12-25). A browser requests a
+   font only when text uses it, so on every first visit the cards were drawn in
+   Arial and then moved; on a phone one note lost a line. `webFonts()` now asks
+   for both weights while the database opens, and the loading skeleton stays
+   until they arrive, or for `fontWaitMs` (1.5 s, `layout.json`) at most. We
+   tried `<link rel="preload">` first and dropped it: WebKit reported the
+   preloaded file as unused.
+   The same check found a second cause: the grid placed cards using heights read
+   before the card width was set. It now reads them again before drawing.
+6. The Content Security Policy is unchanged. `default-src 'self'` covers fonts.
 
 ## Consequences
 
