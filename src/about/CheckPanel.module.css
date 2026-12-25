@@ -1,0 +1,124 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 16px 0;
+}
+
+.run,
+.quiet {
+  min-height: var(--k-selbar-hit-compact);
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: var(--k-button-font);
+  cursor: pointer;
+}
+
+.run {
+  background: var(--k-focus);
+  color: var(--k-bg);
+}
+
+.run[aria-disabled='true'] {
+  opacity: var(--k-not-built-opacity);
+  cursor: default;
+}
+
+.quiet {
+  padding: 0 12px;
+  background: transparent;
+  color: var(--k-fg);
+}
+
+.quiet:hover {
+  background: var(--k-hover);
+}
+
+.run:focus-visible,
+.quiet:focus-visible,
+.seed input:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 2px;
+}
+
+.seed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--k-card-body-font);
+  color: var(--k-muted);
+}
+
+.seed input {
+  box-sizing: border-box;
+  width: 88px;
+  height: var(--k-selbar-hit-compact);
+  padding: 0 8px;
+  border: 1px solid var(--k-muted);
+  border-radius: 4px;
+  background: var(--k-bg);
+  color: var(--k-fg);
+  /* 16 px: a smaller field makes iPhone zoom in when it is tapped. */
+  font: var(--k-search-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  flex-basis: 100%;
+  font: var(--k-meta-font);
+  color: var(--k-muted);
+}
+
+/* The results are a checklist note, in the note colours. */
+.note {
+  padding: var(--k-card-pad);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-card-radius);
+  background: var(--k-bg);
+}
+
+.note[data-color='green'] {
+  border-color: transparent;
+  background: var(--k-note-green);
+}
+
+.note[data-color='red'] {
+  border-color: transparent;
+  background: var(--k-note-red);
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: 8px;
+  font: var(--k-card-body-font);
+}
+
+.item > svg {
+  flex: none;
+  color: var(--k-icon);
+}
+
+.item > span {
+  min-width: 0;
+}
+
+.detail {
+  display: block;
+  color: var(--k-muted);
+}
+
+.note .summary {
+  min-height: 20px;
+  margin: 12px 0 0;
+  font: var(--k-button-font);
+}

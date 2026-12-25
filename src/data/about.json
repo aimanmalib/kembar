@@ -1,0 +1,57 @@
+{
+  "title": "About this build",
+  "lead": "Kembar is a clean-room rehearsal for Clone Hackathon (haX.baby): a study of Google Keep on the web, rebuilt from an empty folder. It is not affiliated with Google.",
+  "try": {
+    "heading": "Try it in a minute",
+    "steps": [
+      "Go to [the notes](/) and press `?` for the shortcuts.",
+      "Press `c`, type a note, then press `Escape`.",
+      "Press `j` to reach a note and `e` to archive it, then choose Undo.",
+      "Reload the page. Open a second tab.",
+      "Narrow the window below {compact} px."
+    ]
+  },
+  "checks": {
+    "heading": "Check it yourself",
+    "text": "This replays {changes} random changes in your browser and undoes them all. The notes must come back exactly as they were. It works on a copy of the demo notes, so your own notes are not touched.",
+    "run": "Run the checks here",
+    "running": "Running the checks…",
+    "seed": "Random seed",
+    "seedHint": "The same seed repeats the same run.",
+    "newSeed": "New seed",
+    "items": {
+      "replay": "Undo {changes} random changes",
+      "layout": "Lay out {grids} random grids",
+      "storage": "Write, read and delete in a temporary database"
+    },
+    "passed": "All {total} checks passed in {seconds} s.",
+    "failed": "{count} of {total} checks failed.",
+    "outcomes": {
+      "replayPassed": "The notes matched at all {points} checkpoints on the way back.",
+      "replayFailed": "Failed: the notes differ after undoing changes {from} to {to}.",
+      "replayStill": "Failed: changes {from} to {to} left the notes as they were.",
+      "layoutPassed": "{cards} cards placed, none overlapping.",
+      "layoutFailed": "Failed: cards overlap or leave grid {grid}, {width} px wide.",
+      "storagePassed": "{notes} notes stored, one edited, one deleted, then the database removed.",
+      "storageFailed": "Failed: storage gave back different notes after the {step} step.",
+      "broke": "Failed: the check stopped ({reason})."
+    }
+  },
+  "checked": {
+    "heading": "What was checked",
+    "text": "{unit} unit tests and {e2e} browser tests pass, in Chromium and in WebKit as iPhone 13. {consoleProblems} console errors in those tests. {axeFindings} serious or critical axe findings in {axeViews} views."
+  },
+  "gap": {
+    "heading": "What is not proven",
+    "text": "Visual fidelity. The rehearsal had no reference captures, so every size here is an estimate."
+  },
+  "links": {
+    "heading": "Links",
+    "items": [
+      { "text": "Source code", "url": "https://github.com/aimanmalib/kembar" },
+      { "text": "Round 1 deck (PDF)", "url": "https://github.com/aimanmalib/kembar/blob/main/docs/deck.pdf" },
+      { "text": "Module map", "url": "https://github.com/aimanmalib/kembar/blob/main/NOTES.md" },
+      { "text": "AI disclosure", "url": "https://github.com/aimanmalib/kembar/blob/main/AI_USAGE.md" }
+    ]
+  }
+}

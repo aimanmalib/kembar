@@ -10,6 +10,7 @@
   "startAt": "2026-01-05T09:00:00.000Z",
   "seedMax": 999999,
   "sliceMs": 8,
+  "targetSeconds": 3,
   "database": "kembar-check",
   "storageTimeoutMs": 5000
 }
