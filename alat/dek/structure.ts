@@ -94,7 +94,7 @@ export function routesAndModel({ words, tokens, app, model }: Input): string {
   const head = (x: number, y: number, s: string, file: string, w: number) =>
     parts.push(text(x, y, s, { size: 34, bold: true }), text(x + w, y, file, { size: 25, fill: muted, anchor: 'end' }));
   head(24, 46, 'Routes', 'src/App.tsx', 666);
-  readRoutes(app).forEach((path, i) => {
+  readRoutes(app).filter((path) => !words.aside[path]).forEach((path, i) => {
     const what = words.routes[path];
     if (!what) throw new Error(`dek: route ${path} has no description in deck/rajah.json`);
     const y = 104 + i * 54;

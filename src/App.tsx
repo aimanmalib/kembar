@@ -8,7 +8,9 @@ import { actions, useNotes, useNotesInit } from './store/useNotes.ts';
 import { prefsStore } from './store/prefs.ts';
 import { usePrefs, useThemeAttribute } from './store/usePrefs.ts';
 import { LoadingSkeleton } from './notes/LoadingSkeleton.tsx';
-import { withLabel } from './app/title.ts';
+import { ABOUT, withLabel } from './app/title.ts';
+import about from './data/about.json';
+import { AboutPage } from './about/AboutPage.tsx';
 import { LabelPill } from './label/LabelPill.tsx';
 import { Header } from './app/Header.tsx';
 import { Drawer } from './app/Drawer.tsx';
@@ -59,16 +61,17 @@ function Frame() {
   const closePhone = useCallback(() => setPhoneOpen(false), []);
 
   useEffect(() => {
-    document.title = withLabel(label.appName, label.titleSuffix);
-  }, []);
-
-  useEffect(() => {
     document.documentElement.dataset.compact = String(compact);
   }, [compact]);
 
   // W11: a selection belongs to one view.
   const { pathname, search } = useLocation();
   useEffect(() => selection().clear(), [pathname, search]);
+
+  const onAbout = pathname === ABOUT;
+  useEffect(() => {
+    document.title = withLabel(onAbout ? `${about.title} · ${label.appName}` : label.appName, label.titleSuffix);
+  }, [onAbout]);
 
   async function onReset() {
     setResetting(true);
@@ -119,7 +122,7 @@ function Frame() {
             </p>
           )}
           <SaveAlert place="page" />
-          {status === 'loading' && <LoadingSkeleton />}
+          {status === 'loading' && !onAbout && <LoadingSkeleton />}
           <Routes>
             <Route index element={page({ kind: 'notes' })} />
             <Route path="reminders" element={page({ kind: 'reminders' })} />
@@ -127,6 +130,7 @@ function Frame() {
             <Route path="trash" element={page({ kind: 'trash' })} />
             <Route path="label/:name" element={<LabelPage snapshot={snapshot} mode={shown} compact={compact} />} />
             <Route path="search" element={<SearchPage snapshot={snapshot} mode={shown} compact={compact} />} />
+            <Route path="about" element={<AboutPage />} />
             <Route path="*" element={page({ kind: 'notes' })} />
           </Routes>
         </main>

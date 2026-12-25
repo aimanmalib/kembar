@@ -28,6 +28,7 @@ pages in the [observation log](docs/OBSERVATION.md).
 | Folder | What lives there | Start with |
 |---|---|---|
 | `src/App.tsx`, `src/app/` | Frame, routes, header, drawer, settings | `App.tsx` |
+| `src/about/`, `src/checks/` | The `/about` page, and the checks a visitor can run on it | `checks.ts` |
 | `src/store/` | Note model, operations, undo, IndexedDB, reminders, labels, order, selection | `ops.ts`, then `notesStore.ts` |
 | `src/notes/` | Composer, cards, masonry grid, editor, search, drag, pictures, links | `NotesPage.tsx` |
 | `src/labels/` | Edit labels dialog | `EditLabels.tsx` |

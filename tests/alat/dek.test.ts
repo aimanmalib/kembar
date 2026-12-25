@@ -26,6 +26,10 @@ describe('deck diagrams', () => {
     for (const [, , spec] of input.words.edges) expect(existsSync(spec), spec).toBe(true);
   });
 
+  it('leave out only routes that exist', () => {
+    for (const path of Object.keys(input.words.aside)) expect(readRoutes(input.app)).toContain(path);
+  });
+
   it('refuse text too small to read on a slide', () => {
     expect(() => text(0, 0, 'tiny', { size: 24 })).toThrow('tiny');
   });
@@ -34,6 +38,7 @@ describe('deck diagrams', () => {
     const routes = { ...input.words.routes };
     delete routes['/trash'];
     expect(() => figures({ ...input, words: { ...input.words, routes } })).toThrow('/trash');
+    expect(() => figures({ ...input, words: { ...input.words, aside: {} } })).toThrow('/about');
     const tokens = { ...input.tokens };
     delete tokens['--k-focus'];
     expect(() => figures({ ...input, tokens })).toThrow('--k-focus');

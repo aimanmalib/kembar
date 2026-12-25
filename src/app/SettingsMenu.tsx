@@ -2,10 +2,13 @@
 // element, which the site's CSP (style-src via default-src 'self') would block.
 import * as Menu from '@radix-ui/react-dropdown-menu';
 import { useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+import about from '../data/about.json';
 import ui from '../data/ui.json';
 import { prefsStore } from '../store/prefs.ts';
 import { usePrefs } from '../store/usePrefs.ts';
 import { helpStore } from '../keys/actions.ts';
+import { ABOUT } from './title.ts';
 import { SettingsDialog } from './SettingsDialog.tsx';
 import styles from './Shell.module.css';
 
@@ -16,6 +19,8 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
   const dark = theme === 'dark';
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const leaving = useRef(false);
   return (
     <>
       <Menu.Root modal={false}>
@@ -29,7 +34,16 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
           </svg>
         </Menu.Trigger>
         <Menu.Portal>
-          <Menu.Content className={styles.menu} align="end" sideOffset={4}>
+          <Menu.Content
+            className={styles.menu}
+            align="end"
+            sideOffset={4}
+            // The page about this build takes the focus itself; anything else returns it to the gear.
+            onCloseAutoFocus={(e) => {
+              if (leaving.current) e.preventDefault();
+              leaving.current = false;
+            }}
+          >
             <Menu.Item className={styles.menuItem} disabled={busy} onSelect={onResetDemo} data-testid="reset-demo">
               Reset demo
             </Menu.Item>
@@ -45,6 +59,16 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
             </Menu.Item>
             <Menu.Item className={styles.menuItem} onSelect={() => helpStore.getState().set(true)} data-testid="shortcuts-open">
               {ui.settings.shortcuts}
+            </Menu.Item>
+            <Menu.Item
+              className={styles.menuItem}
+              onSelect={() => {
+                leaving.current = true;
+                void navigate(ABOUT);
+              }}
+              data-testid="about-open"
+            >
+              {about.title}
             </Menu.Item>
           </Menu.Content>
         </Menu.Portal>

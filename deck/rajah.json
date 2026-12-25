@@ -30,6 +30,9 @@
     "/label/:name": "One label",
     "/search": "Text and filters in ?q="
   },
+  "aside": {
+    "/about": "A page about this build. It shows no notes, so it is not in the diagram of the note routes."
+  },
   "tokens": [
     ["--k-bg", "Page"],
     ["--k-fg", "Text"],

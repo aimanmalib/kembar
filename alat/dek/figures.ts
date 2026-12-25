@@ -10,6 +10,8 @@ export type Words = {
   states: Record<string, { color: string; label: string }>;
   tree: { name: string; file: string; parent?: string }[];
   routes: Record<string, string>;
+  /** Routes the diagram leaves out, with the reason. */
+  aside: Record<string, string>;
   tokens: [string, string][];
   type: [string, string][];
   screens: { width: number; height: number; note: string }[];

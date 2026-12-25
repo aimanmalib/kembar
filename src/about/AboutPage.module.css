@@ -1,0 +1,79 @@
+/* A page to read, in the app's own type and colours. Every value is a token. */
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--k-composer-w) + 2 * var(--k-card-pad-x));
+  margin: 0 auto;
+  padding: var(--k-page-pad);
+  color: var(--k-fg);
+  font: var(--k-search-font);
+  overflow-wrap: anywhere;
+}
+
+[data-compact='true'] .page {
+  /* The last line stays clear of the fixed event label. */
+  padding: 16px 16px 96px;
+}
+
+.title {
+  margin: 0;
+  font: var(--k-wordmark);
+  outline: none;
+}
+
+.page h2 {
+  margin: 32px 0 4px;
+  font: var(--k-composer-title-font);
+}
+
+.page p {
+  margin: 8px 0 0;
+}
+
+.steps,
+.links {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.steps ::marker {
+  color: var(--k-muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.links .link {
+  display: inline-block;
+  padding: 10px 0;
+}
+
+.key {
+  padding: 1px 6px;
+  border: 1px solid var(--k-line);
+  border-radius: 4px;
+  font: var(--k-card-body-font);
+  white-space: nowrap;
+}
+
+.link {
+  color: var(--k-focus);
+  text-underline-offset: 2px;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

@@ -1,3 +1,6 @@
+/** Address of the page about this build. */
+export const ABOUT = '/about';
+
 /**
  * Builds a document title that always ends with the rehearsal label suffix
  * (the event label must show in the tab title too). The suffix text itself lives

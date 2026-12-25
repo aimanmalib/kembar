@@ -1,10 +1,13 @@
 // M07 help: every shortcut from the official list, grouped as on the help
 // page, with the keys for this platform. Ones this build does not do yet stay
 // listed and say so, rather than vanishing.
+import { useNavigate } from 'react-router';
 import { useStore } from 'zustand';
+import about from '../data/about.json';
 import doc from '../data/shortcuts.json';
 import ui from '../data/ui.json';
 import { formatCombo, type ShortcutDoc } from '../data/shortcuts.ts';
+import { ABOUT } from '../app/title.ts';
 import { Modal } from '../ui/Modal.tsx';
 import { BUILT, helpStore } from './actions.ts';
 import shared from '../notes/Composer.module.css';
@@ -14,6 +17,7 @@ const platform = (): 'pc' | 'mac' => (/Mac|iPhone|iPad/.test(navigator.platform 
 
 export function ShortcutHelp() {
   const open = useStore(helpStore, (s) => s.open);
+  const navigate = useNavigate();
   if (!open) return null;
   const close = () => helpStore.getState().set(false);
   const os = platform();
@@ -50,6 +54,17 @@ export function ShortcutHelp() {
         ))}
       </div>
       <div className={styles.footer}>
+        <button
+          type="button"
+          className={shared.close}
+          onClick={() => {
+            close();
+            void navigate(ABOUT);
+          }}
+          data-testid="shortcut-help-about"
+        >
+          {about.title}
+        </button>
         <button type="button" className={shared.close} onClick={close} data-testid="shortcut-help-close" autoFocus>
           {ui.shortcuts.close}
         </button>
