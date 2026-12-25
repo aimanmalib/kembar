@@ -29,6 +29,7 @@ pages in the [observation log](docs/OBSERVATION.md).
 |---|---|---|
 | `src/App.tsx`, `src/app/` | Frame, routes, header, drawer, settings | `App.tsx` |
 | `src/about/`, `src/checks/` | The `/about` page, and the checks a visitor can run on it | `checks.ts` |
+| `src/parts/` | "Show the parts": names the components on the running page | `PartsOverlay.tsx` |
 | `src/store/` | Note model, operations, undo, IndexedDB, reminders, labels, order, selection | `ops.ts`, then `notesStore.ts` |
 | `src/notes/` | Composer, cards, masonry grid, editor, search, drag, pictures, links | `NotesPage.tsx` |
 | `src/labels/` | Edit labels dialog | `EditLabels.tsx` |
@@ -44,8 +45,9 @@ pages in the [observation log](docs/OBSERVATION.md).
 ## The parts on the page
 
 The main components, from [`src/data/parts.json`](src/data/parts.json). The deck
-diagram and "Show the parts" on the site read the same file, and a unit test
-compares it with the code. `npm run rajah` writes this table.
+diagram and "Show the parts" (settings menu, `/about`) read the same file, and a unit
+test compares it with the code ([ADR 0038](docs/decisions/0038-show-the-parts.md)).
+`npm run rajah` writes this table.
 
 <!-- parts:start -->
 | Component | Drawn by | State it reads |
