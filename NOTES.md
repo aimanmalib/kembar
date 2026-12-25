@@ -67,7 +67,7 @@ test compares it with the code ([ADR 0038](docs/decisions/0038-show-the-parts.md
 | [`Toast`](src/ui/Toast.tsx) | App | A Zustand store |
 | [`SaveAlert`](src/ui/SaveAlert.tsx) | App, NoteEditor | A Zustand store |
 | [`LabelPill`](src/label/LabelPill.tsx) | App | Props, or short-lived |
-| [`EditLabels`](src/labels/EditLabels.tsx) | App | The address |
+| [`EditLabels`](src/labels/EditLabels.tsx) | App | Props, or short-lived |
 | [`SettingsDialog`](src/app/SettingsDialog.tsx) | SettingsMenu | Props, or short-lived |
 | [`SearchFacets`](src/notes/SearchFacets.tsx) | NotesPage | Props, or short-lived |
 | [`ConfirmDialog`](src/notes/ConfirmDialog.tsx) | NotesPage, SelectionBar, EditLabels | Props, or short-lived |

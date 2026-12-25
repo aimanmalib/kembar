@@ -1,7 +1,7 @@
 // App frame: header, drawer and the routed views (H06 addresses: home,
 // reminders, archive, trash, label/<name>), plus the fixed event label pill.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router';
 import label from './data/label.json';
 import ui from './data/ui.json';
 import { actions, useNotes, useNotesInit } from './store/useNotes.ts';
@@ -16,7 +16,7 @@ import { Header } from './app/Header.tsx';
 import { Drawer } from './app/Drawer.tsx';
 import { useCompact, useRailWidth } from './app/useWidth.ts';
 import { NotesPage } from './notes/NotesPage.tsx';
-import type { View } from './notes/views.ts';
+import { labelPath, type View } from './notes/views.ts';
 import { readQuery } from './notes/search.ts';
 import { SaveAlert } from './ui/SaveAlert.tsx';
 import { Toast } from './ui/Toast.tsx';
@@ -132,7 +132,7 @@ function Frame() {
             <Route path="label/:name" element={<LabelPage snapshot={snapshot} mode={shown} compact={compact} />} />
             <Route path="search" element={<SearchPage snapshot={snapshot} mode={shown} compact={compact} />} />
             <Route path="about" element={<AboutPage />} />
-            <Route path="*" element={page({ kind: 'notes' })} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
       </div>
@@ -160,6 +160,14 @@ function Page({ view, snapshot, mode, compact }: PageProps) {
 
 function LabelPage({ snapshot, mode, compact }: Omit<PageProps, 'view'>) {
   const { name = '' } = useParams();
+  const label = snapshot?.labels.find((l) => l.name === name);
+  const [last, setLast] = useState(label);
+  if (label && label !== last) setLast(label);
+  if (snapshot && !label) {
+    // The label on screen was renamed (here or in another tab): follow it. Any other unknown name goes to Notes.
+    const renamed = last?.name === name ? snapshot.labels.find((l) => l.id === last.id) : undefined;
+    return <Navigate to={renamed ? labelPath(renamed.name) : '/'} replace />;
+  }
   return <Page view={{ kind: 'label', name }} snapshot={snapshot} mode={mode} compact={compact} />;
 }
 

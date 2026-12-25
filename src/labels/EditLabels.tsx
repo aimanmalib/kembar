@@ -1,9 +1,8 @@
 // W06 "Edit labels" dialog: create a label, rename one in place (saved on
 // Enter or when the field loses focus), delete one after a confirmation. A
 // clash with another label's name shows "Label already exists" and keeps the
-// old name. Renaming the label being viewed moves the page to its new address.
+// old name. The label view follows a rename itself (LabelPage in App.tsx).
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
 import rules from '../data/rules.json';
 import ui from '../data/ui.json';
 import type { Label } from '../store/model.ts';
@@ -21,8 +20,6 @@ export function EditLabels({ labels, onClose }: Props) {
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<Label | null>(null);
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
 
   const create = async () => {
     if (!cleanName(name)) return;
@@ -36,11 +33,7 @@ export function EditLabels({ labels, onClose }: Props) {
     const clash = findByName(labels, next);
     if (clash && clash.id !== label.id) return setError(ui.labels.exists);
     setError(null);
-    if (!(await actions().renameLabel(label.id, next))) return;
-    if (pathname === `/label/${encodeURIComponent(label.name)}`)
-      navigate(`/label/${encodeURIComponent(cleanName(next))}`, {
-        replace: true,
-      });
+    await actions().renameLabel(label.id, next);
   };
 
   return (
@@ -102,7 +95,6 @@ export function EditLabels({ labels, onClose }: Props) {
           onCancel={() => setDeleting(null)}
           onConfirm={() => {
             void actions().deleteLabel(deleting.id);
-            if (pathname === `/label/${encodeURIComponent(deleting.name)}`) navigate('/', { replace: true });
             setDeleting(null);
           }}
         />

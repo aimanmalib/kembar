@@ -10,6 +10,7 @@ import { NoteTools, PinButton } from './CardTools.tsx';
 import ui from '../data/ui.json';
 import type { Label, Note } from '../store/model.ts';
 import { reminderOf } from '../store/reminders.ts';
+import { labelPath } from './views.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { usePrefs } from '../store/usePrefs.ts';
 import { selection, useSelection } from '../store/selection.ts';
@@ -156,7 +157,7 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
           )}
           {onNote.map((l) => (
             <span key={l.id} className={`${styles.chip} ${styles.labelChip}`} data-testid="label-chip">
-              <Link to={`/label/${encodeURIComponent(l.name)}`} className={styles.chipLink} tabIndex={inTrash ? -1 : undefined}>
+              <Link to={labelPath(l.name)} className={styles.chipLink} tabIndex={inTrash ? -1 : undefined}>
                 {l.name}
               </Link>
               {!inTrash && (

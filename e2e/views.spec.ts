@@ -160,6 +160,12 @@ test.describe('desktop', () => {
   });
 
   test('V12 V13: Reminders, Archive, Trash and a label view show their empty states in light and dark', async ({ page }, info) => {
+    await ready(page);
+    await page.getByTestId('edit-labels').click();
+    await page.getByTestId('new-label').fill('zz-empty');
+    await page.getByTestId('new-label').press('Enter');
+    await expect(page.getByTestId('drawer').getByRole('link', { name: 'zz-empty' })).toHaveCount(1);
+    await saved(page);
     for (const theme of ['light', 'dark'] as const) {
       if (theme === 'dark') await dark(page);
       for (const [path, kind] of [

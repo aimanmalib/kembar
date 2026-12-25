@@ -12,6 +12,9 @@ export type View =
   | { kind: 'label'; name: string }
   | { kind: 'search'; query: Query };
 
+/** Address of a label's view. */
+export const labelPath = (name: string) => `/label/${encodeURIComponent(name)}`;
+
 export type Sections = { pinned: Note[]; others: Note[] };
 
 const live = (n: Note) => n.trashedAt === null;

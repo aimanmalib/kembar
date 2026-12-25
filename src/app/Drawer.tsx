@@ -8,6 +8,7 @@ import { NavLink } from 'react-router';
 import ui from '../data/ui.json';
 import type { Label } from '../store/model.ts';
 import { Icon, type IconName } from '../ui/Icon.tsx';
+import { labelPath } from '../notes/views.ts';
 import { durationMs } from '../ui/motion.ts';
 import styles from './Drawer.module.css';
 
@@ -41,7 +42,7 @@ export function Drawer({ open, compact, labels, onClose, onEditLabels }: Props) 
     { to: '/', icon: 'lightbulb', text: ui.nav.notes, end: true },
     { to: '/reminders', icon: 'notifications', text: ui.nav.reminders },
     ...labels.map((l): Item => ({
-      to: `/label/${encodeURIComponent(l.name)}`,
+      to: labelPath(l.name),
       icon: 'label',
       text: l.name,
     })),
