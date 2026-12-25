@@ -131,7 +131,7 @@ export function SelectionBar() {
           onCancel={() => setConfirm(false)}
           onConfirm={() => {
             setConfirm(false);
-            done(() => actions().dispatch({ type: 'batch', ops: notes.map((note) => ({ type: 'delete' as const, note })) }))();
+            done(() => actions().deleteForever(notes.map((note) => note.id)))();
           }}
         />
       )}

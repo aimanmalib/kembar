@@ -86,6 +86,14 @@ export function touched(op: Op): {
   return { put, del, labels };
 }
 
+/** `op` without its changes to the notes in `ids`; null when nothing is left. */
+export function without(op: Op, ids: ReadonlySet<string>): Op | null {
+  if (op.type === 'labels') return op;
+  if (op.type !== 'batch') return ids.has(op.type === 'update' ? op.id : op.note.id) ? null : op;
+  const ops = op.ops.map((o) => without(o, ids)).filter((o): o is Op => o !== null);
+  return ops.length ? { type: 'batch', ops } : null;
+}
+
 /** An update op for `patch`, recording only the fields that change; null when nothing does. */
 export function updateOp(note: Note, patch: NotePatch): Op | null {
   const before: NotePatch = {};

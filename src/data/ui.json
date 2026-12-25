@@ -234,6 +234,27 @@
     "confirmDelete": "Delete {n} notes forever?",
     "toolbar": "Selected notes"
   },
+  "history": {
+    "undone": "{what} undone",
+    "redone": "{what} redone",
+    "nothingToUndo": "Nothing to undo",
+    "nothingToRedo": "Nothing to redo",
+    "names": {
+      "create": "New note",
+      "edit": "Edit",
+      "archive": "Archive",
+      "unarchive": "Unarchive",
+      "trash": "Move to Trash",
+      "restore": "Restore",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "color": "Background change",
+      "labels": "Label change",
+      "reminder": "Reminder change",
+      "move": "Move",
+      "other": "Last change"
+    }
+  },
   "shortcuts": {
     "title": "Keyboard shortcuts",
     "close": "Close",

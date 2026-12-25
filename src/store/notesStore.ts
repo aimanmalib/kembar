@@ -11,7 +11,7 @@ import { imageUrls, usedImages, type Picture } from './images.ts';
 import type { Note, NoteBody, NoteImage, NoteStorage, Reminder, Snapshot } from './model.ts';
 import { copyNote, patchManyOp, pinTarget, toggledBody, toggleLabelManyOp } from './bulk.ts';
 import { createLabelOp, deleteLabelOp, findByName, renameLabelOp, toggleLabelOp } from './labels.ts';
-import { apply, expiredTrash, invert, isEmptyNote, touched, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
+import { apply, expiredTrash, invert, isEmptyNote, touched, without, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
 import { loadOrSeed, resetDemo } from './seeding.ts';
 import { moveOp, topOrder } from './order.ts';
 import { createBacklog } from './backlog.ts';
@@ -78,7 +78,8 @@ export type NotesState = {
   patch(id: string, patch: NotePatch): Promise<void>;
   trash(id: string): Promise<void>;
   restore(id: string): Promise<void>;
-  deleteForever(id: string): Promise<void>;
+  /** Removes the notes for good: Undo does not bring them back, so their steps leave the undo history too. */
+  deleteForever(ids: string[]): Promise<void>;
   emptyTrash(): Promise<void>;
   /** Creates a label (or finds the one with that name, any case) and returns its id; null for an empty name. */
   createLabel(name: string): Promise<string | null>;
@@ -283,14 +284,17 @@ export function createNotesStore(deps: Deps) {
         if (note) await get().dispatch(updateOp(note, { trashedAt: null }));
       },
 
-      async deleteForever(id) {
-        const note = find(id);
-        if (note) await get().dispatch({ type: 'delete', note });
+      async deleteForever(ids) {
+        const ops: Op[] = findAll(ids).map((note) => ({ type: 'delete', note }));
+        if (ops.length === 0) return;
+        const gone = new Set(ids);
+        const kept = (steps: Op[]) => steps.map((op) => without(op, gone)).filter((op): op is Op => op !== null);
+        set({ history: { undo: kept(get().history.undo), redo: kept(get().history.redo) } });
+        await get().dispatch(ops.length === 1 ? ops[0]! : { type: 'batch', ops }, false);
       },
 
       async emptyTrash() {
-        const ops: Op[] = (get().snapshot?.notes ?? []).filter((n) => n.trashedAt !== null).map((note) => ({ type: 'delete', note }));
-        if (ops.length) await get().dispatch({ type: 'batch', ops });
+        await get().deleteForever((get().snapshot?.notes ?? []).filter((n) => n.trashedAt !== null).map((n) => n.id));
       },
 
       async createLabel(name) {

@@ -56,7 +56,7 @@ describe('changes that storage refuses', () => {
     await s.getState().init();
     disk.refuse = 'all';
     await s.getState().patch('a', { title: 'Only here' });
-    await s.getState().deleteForever('b');
+    await s.getState().deleteForever(['b']);
     await base.commit([], [note('c')], []);
     await s.getState().refresh();
     expect(shown('a')?.title).toBe('Only here');
@@ -69,7 +69,7 @@ describe('changes that storage refuses', () => {
     await s.getState().init();
     disk.refuse = 'puts';
     await s.getState().patch('a', { title: 'Too big' });
-    const freed = s.getState().deleteForever('b');
+    const freed = s.getState().deleteForever(['b']);
     await Promise.resolve();
     disk.refuse = 'none';
     await freed;

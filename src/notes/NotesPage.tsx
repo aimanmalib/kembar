@@ -110,7 +110,7 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
           confirm={confirm.kind === 'empty' ? ui.trash.ok : ui.trash.okDelete}
           onCancel={() => setConfirm(null)}
           onConfirm={() => {
-            void (confirm.kind === 'empty' ? actions().emptyTrash() : actions().deleteForever(confirm.note.id));
+            void (confirm.kind === 'empty' ? actions().emptyTrash() : actions().deleteForever([confirm.note.id]));
             setConfirm(null);
           }}
         />

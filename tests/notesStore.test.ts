@@ -88,7 +88,7 @@ describe('notes store', () => {
     await s.getState().restore('a');
     expect((await storage.read()).notes.find((n) => n.id === 'a')?.trashedAt).toBeNull();
     await s.getState().trash('a');
-    await s.getState().deleteForever('a');
+    await s.getState().deleteForever(['a']);
     await s.getState().trash('b');
     await s.getState().trash('c');
     await s.getState().emptyTrash();
@@ -148,6 +148,27 @@ describe('notes store', () => {
     // Undo and redo are ordinary operations in the stored log.
     expect(storage.log.length).toBe(s.getState().log.length);
     expect((await storage.read()).notes.some((n) => n.id === id)).toBe(false);
+  });
+
+  it('W10: a note deleted for good leaves the undo history, so no undo or redo brings it back', async () => {
+    const storage = memoryStorage({ notes: [note('a'), note('b'), note('c')], labels: [] });
+    const { s } = store({ storage });
+    await s.getState().init();
+    const made = (await s.getState().create({ title: 'Made here', body: { kind: 'text', text: '' } }))!;
+    await s.getState().patchMany(['a', 'b'], { color: 'red' });
+    await s.getState().trashMany([made, 'a']);
+    await s.getState().deleteForever([made, 'a']);
+    while (await s.getState().undo());
+    const shown = () => s.getState().snapshot!.notes.map((n) => [n.id, n.color]).sort();
+    expect(shown()).toEqual([['b', 'default'], ['c', 'default']]);
+    while (await s.getState().redo());
+    expect(shown()).toEqual([['b', 'red'], ['c', 'default']]);
+    await s.getState().trash('c');
+    await s.getState().emptyTrash();
+    while (await s.getState().undo());
+    expect(shown().map(([id]) => id)).toEqual(['b']);
+    await s.getState().flushed();
+    expect((await storage.read()).notes.map((n) => n.id)).toEqual(['b']);
   });
 
   it('W06: labels are created once per name, stored, renamed, deleted off notes, and undoable', async () => {
