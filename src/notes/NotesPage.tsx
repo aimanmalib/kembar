@@ -56,7 +56,7 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
     );
   const facets = view.kind === 'search' && !isActive(view.query);
   return (
-    <div className={styles.page} data-testid="notes-page" data-view={view.kind}>
+    <div className={styles.page} data-part="NotesPage" data-testid="notes-page" data-view={view.kind}>
       <h1 className={styles.visuallyHidden}>{heading(view)}</h1>
       {view.kind === 'trash' && (
         <div className={styles.trashBar}>

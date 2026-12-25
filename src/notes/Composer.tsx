@@ -41,7 +41,7 @@ export function Composer({ viewLabel }: { viewLabel?: string }) {
   const picker = useImagePicker(0, (images) => setOpen({ kind: 'text', images }));
   if (open) return <OpenComposer start={open} viewLabel={viewLabel} onClose={() => setOpen(null)} />;
   return (
-    <div className={styles.composer} data-testid="composer" data-open="false">
+    <div className={styles.composer} data-part="Composer" data-testid="composer" data-open="false">
       <button type="button" className={styles.placeholder} onClick={() => setOpen({ kind: 'text' })} data-testid="composer-open">
         {ui.composer.placeholder}
       </button>
@@ -111,6 +111,7 @@ function OpenComposer({ start, viewLabel, onClose }: { start: Start; viewLabel?:
       ref={root}
       className={styles.composer}
       style={{ background: `var(--k-note-${color}, var(--k-bg))` }}
+      data-part="Composer"
       data-testid="composer"
       data-open="true"
       data-kind={body.kind}

@@ -22,7 +22,7 @@ export function SettingsDialog({ onClose, returnTo }: Props) {
   useEffect(() => () => returnTo.current?.focus(), [returnTo]);
 
   return (
-    <Modal label={ui.settings.title} onClose={onClose} className={styles.dialog} testId="settings-dialog">
+    <Modal label={ui.settings.title} onClose={onClose} className={styles.dialog} part="SettingsDialog" testId="settings-dialog">
       <form
         onSubmit={(e) => {
           e.preventDefault();

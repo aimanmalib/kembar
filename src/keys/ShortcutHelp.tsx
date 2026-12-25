@@ -22,7 +22,7 @@ export function ShortcutHelp() {
   const close = () => helpStore.getState().set(false);
   const os = platform();
   return (
-    <Modal label={ui.shortcuts.title} onClose={close} className={styles.dialog} testId="shortcut-help">
+    <Modal label={ui.shortcuts.title} onClose={close} className={styles.dialog} part="ShortcutHelp" testId="shortcut-help">
       <h2 className={styles.title}>{ui.shortcuts.title}</h2>
       <div className={styles.groups}>
         {(doc as ShortcutDoc).groups.map((g) => (

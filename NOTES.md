@@ -41,7 +41,43 @@ pages in the [observation log](docs/OBSERVATION.md).
 | `alat/` | The clone kit: checklist, gate, screenshots, side-by-side, finale seed | [README](README.md#clone-kit) |
 | `e2e/`, `tests/` | Browser tests, unit tests | `e2e/workflows.spec.ts` |
 
-Three changes and where they go:
+## The parts on the page
+
+The main components, from [`src/data/parts.json`](src/data/parts.json). The deck
+diagram and "Show the parts" on the site read the same file, and a unit test
+compares it with the code. `npm run rajah` writes this table.
+
+<!-- parts:start -->
+| Component | Drawn by | State it reads |
+|---|---|---|
+| [`App`](src/App.tsx) | The page | The address; A Zustand store; Saved preferences |
+| [`Header`](src/app/Header.tsx) | App | The address |
+| [`SearchBox`](src/app/SearchBox.tsx) | Header | The address |
+| [`SettingsMenu`](src/app/SettingsMenu.tsx) | Header | Saved preferences |
+| [`Drawer`](src/app/Drawer.tsx) | App | The address |
+| [`NotesPage`](src/notes/NotesPage.tsx) | App | Props, or short-lived |
+| [`Composer`](src/notes/Composer.tsx) | NotesPage | A Zustand store; An open draft |
+| [`NoteGrid`](src/notes/NoteGrid.tsx) | NotesPage | Props, or short-lived |
+| [`NoteCard`](src/notes/NoteCard.tsx) | NoteGrid | A Zustand store; Saved preferences |
+| [`NoteEditor`](src/notes/NoteEditor.tsx) | NotesPage | A Zustand store; An open draft |
+| [`SelectionBar`](src/notes/SelectionBar.tsx) | App | A Zustand store |
+| [`ShortcutHelp`](src/keys/ShortcutHelp.tsx) | App | A Zustand store |
+| [`Toast`](src/ui/Toast.tsx) | App | A Zustand store |
+| [`SaveAlert`](src/ui/SaveAlert.tsx) | App, NoteEditor | A Zustand store |
+| [`LabelPill`](src/label/LabelPill.tsx) | App | Props, or short-lived |
+| [`EditLabels`](src/labels/EditLabels.tsx) | App | The address |
+| [`SettingsDialog`](src/app/SettingsDialog.tsx) | SettingsMenu | Props, or short-lived |
+| [`SearchFacets`](src/notes/SearchFacets.tsx) | NotesPage | Props, or short-lived |
+| [`ConfirmDialog`](src/notes/ConfirmDialog.tsx) | NotesPage, SelectionBar, EditLabels | Props, or short-lived |
+| [`AboutPage`](src/about/AboutPage.tsx) | App | Props, or short-lived |
+| [`CheckPanel`](src/about/CheckPanel.tsx) | AboutPage | Props, or short-lived |
+| [`ColorPicker`](src/notes/ColorPicker.tsx) | NoteEditor, Composer, SelectionBar | Props, or short-lived |
+| [`ReminderPicker`](src/notes/ReminderPicker.tsx) | NoteEditor, Composer, SelectionBar | Props, or short-lived |
+| [`MoreMenu`](src/notes/MoreMenu.tsx) | NoteEditor, Composer | Props, or short-lived |
+| [`LabelPicker`](src/notes/LabelPicker.tsx) | MoreMenu, SelectionBar | Props, or short-lived |
+<!-- parts:end -->
+
+## Where a change goes
 
 - **A colour, size or duration:** `src/styles/tokens.css`.
 - **A limit** (trash days, undo steps, toast time): `src/data/rules.json`.

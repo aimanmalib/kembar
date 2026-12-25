@@ -27,7 +27,7 @@ export function Header({ compact, drawerOpen, onMenu, layout, onToggleLayout, on
   const navigate = useNavigate();
   const searching = useLocation().pathname === '/search';
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-part="Header">
       <div className={styles.start}>
         <IconButton
           icon="menu"

@@ -9,7 +9,7 @@ export function SaveAlert({ place }: { place: 'page' | 'editor' }) {
   const unsaved = useNotes((s) => s.unsaved);
   if (!unsaved) return null;
   return (
-    <div className={styles.alert} role="alert" data-place={place} data-testid={`save-alert-${place}`}>
+    <div className={styles.alert} role="alert" data-part="SaveAlert" data-place={place} data-testid={`save-alert-${place}`}>
       <p className={styles.text}>{ui.status.unsaved}</p>
       <button type="button" className={styles.retry} onClick={() => void actions().retrySave()} data-testid={`save-retry-${place}`}>
         {ui.status.retry}

@@ -80,7 +80,7 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
   };
 
   return (
-    <Modal label={ui.editor.dialog} onClose={close} className={styles.editor} testId="note-editor" origin={origin} dialogRef={dialogRef}>
+    <Modal label={ui.editor.dialog} onClose={close} className={styles.editor} part="NoteEditor" testId="note-editor" origin={origin} dialogRef={dialogRef}>
       <div
         onKeyDown={draftKeys({ finish: close, toggleChecks, undo: draft.undo, redo: draft.redo })}
         className={styles.sheet}

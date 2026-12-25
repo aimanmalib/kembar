@@ -33,7 +33,7 @@ export function LabelPicker({ labels, state, onToggle }: Props) {
   };
 
   return (
-    <div className={styles.picker} data-testid="label-picker">
+    <div className={styles.picker} data-part="LabelPicker" data-testid="label-picker">
       <p className={styles.heading}>{ui.picker.title}</p>
       <div className={styles.field}>
         <input

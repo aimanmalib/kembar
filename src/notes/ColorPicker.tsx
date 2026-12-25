@@ -16,7 +16,7 @@ type Props = {
 
 export function ColorPicker({ value, onChange, size = 'small', portal = true }: Props) {
   const content = (
-    <Popover.Content className={styles.panel} side="bottom" align="start" sideOffset={4} data-testid="color-panel">
+    <Popover.Content className={styles.panel} side="bottom" align="start" sideOffset={4} data-part="ColorPicker" data-testid="color-panel">
       <div role="radiogroup" aria-label={ui.card.color} className={styles.swatches}>
         {ui.colors.map(([name, label]) => (
           <button

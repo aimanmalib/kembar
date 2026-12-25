@@ -60,7 +60,7 @@ export function SelectionBar() {
   const reminder = common(notes, (x) => JSON.stringify(reminderOf(x))) ? reminderOf(notes[0]!) : null;
 
   return (
-    <div className={styles.bar} role="toolbar" aria-label={ui.selection.toolbar} data-testid="selection-bar">
+    <div className={styles.bar} role="toolbar" aria-label={ui.selection.toolbar} data-part="SelectionBar" data-testid="selection-bar">
       <IconButton icon="close" label={ui.selection.clear} onClick={() => selection().clear()} data-testid="selection-clear" />
       <p className={styles.count} aria-live="polite">
         <span className={styles.number} aria-hidden="true" data-testid="selection-number">

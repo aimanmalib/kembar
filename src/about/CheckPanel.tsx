@@ -55,7 +55,7 @@ export function CheckPanel() {
         : fill(words.passed, { total: CHECK_IDS.length, seconds: run.seconds ?? 0 });
 
   return (
-    <>
+    <div data-part="CheckPanel">
       <p>{fill(words.text, { changes: settings.changes })}</p>
       <form
         className={styles.controls}
@@ -105,6 +105,6 @@ export function CheckPanel() {
           {summary}
         </p>
       </div>
-    </>
+    </div>
   );
 }

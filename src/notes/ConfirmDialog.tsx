@@ -8,7 +8,7 @@ type Props = { message: string; confirm: string; onConfirm: () => void; onCancel
 
 export function ConfirmDialog({ message, confirm, onConfirm, onCancel }: Props) {
   return (
-    <Modal label={message} onClose={onCancel} className={styles.confirm} testId="confirm-dialog">
+    <Modal label={message} onClose={onCancel} className={styles.confirm} part="ConfirmDialog" testId="confirm-dialog">
       <p className={styles.confirmText}>{message}</p>
       <div className={styles.confirmActions}>
         <button type="button" className={shared.close} onClick={onCancel}>

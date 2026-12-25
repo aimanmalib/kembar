@@ -34,7 +34,7 @@ export function SearchBox({ autoFocus }: { autoFocus?: boolean }) {
   useEffect(() => setText(addressText()), [location]);
 
   return (
-    <div className={styles.search} role="search" data-testid="search-box">
+    <div className={styles.search} role="search" data-part="SearchBox" data-testid="search-box">
       <Icon name="search" />
       <input
         className={styles.searchInput}

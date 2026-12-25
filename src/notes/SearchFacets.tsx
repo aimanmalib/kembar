@@ -22,7 +22,7 @@ export function SearchFacets({ notes, labels }: { notes: Note[]; labels: Label[]
     return <p className={styles.nothing}>{ui.search.nothing}</p>;
   }
   return (
-    <div className={styles.facets} data-testid="search-facets">
+    <div className={styles.facets} data-part="SearchFacets" data-testid="search-facets">
       {f.types.length > 0 && (
         <section className={styles.group} aria-labelledby="facet-types">
           <h2 id="facet-types" className={styles.groupTitle}>

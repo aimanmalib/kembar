@@ -39,6 +39,7 @@ export function Toast() {
         <div
           key={shown.id}
           className={styles.toast}
+          data-part="Toast"
           data-testid="toast"
           data-leaving={leaving || undefined}
           inert={leaving || undefined}

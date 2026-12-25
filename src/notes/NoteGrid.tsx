@@ -194,6 +194,7 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
         <div
           ref={touchRef}
           className={styles.list}
+          data-part="NoteGrid"
           data-testid={testId}
           data-mode="list"
           data-laid-out="true"
@@ -215,6 +216,7 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
       <div
         ref={gridRef}
         className={styles.grid}
+        data-part="NoteGrid"
         data-testid={testId}
         data-mode="grid"
         data-columns={grid.columns}

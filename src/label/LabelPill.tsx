@@ -5,7 +5,7 @@ import styles from './LabelPill.module.css';
 
 export function LabelPill() {
   return (
-    <aside className={styles.pill} aria-label="About this site" data-testid="label-pill">
+    <aside className={styles.pill} aria-label="About this site" data-part="LabelPill" data-testid="label-pill">
       {label.text}
     </aside>
   );

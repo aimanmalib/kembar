@@ -13,13 +13,15 @@ type Props = {
   children: ReactNode;
   className?: string;
   testId?: string;
+  /** Name in parts.json of the component this dialog belongs to. */
+  part?: string;
   /** M01: where the dialog grows from (the card it opens); null = cross-fade. */
   origin?: () => Box | null;
   /** Lets the owner animate the close before unmounting (see useClosing). */
   dialogRef?: { current: HTMLDialogElement | null };
 };
 
-export function Modal({ label, onClose, children, className, testId, origin, dialogRef }: Props) {
+export function Modal({ label, onClose, children, className, testId, part, origin, dialogRef }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const from = useRef(origin);
   const close = useRef(onClose);
@@ -55,6 +57,7 @@ export function Modal({ label, onClose, children, className, testId, origin, dia
       ref={ref}
       aria-label={label}
       className={[styles.dialog, className ?? ''].join(' ')}
+      data-part={part}
       data-testid={testId}
       onClick={(e) => {
         // A click on the backdrop lands on the <dialog> itself.

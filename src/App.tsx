@@ -85,7 +85,7 @@ function Frame() {
   const shown = compact ? 'grid' : mode;
   const page = (view: View) => <Page view={view} snapshot={snapshot} mode={shown} compact={compact} />;
   return (
-    <>
+    <div data-part="App">
       <Header
         compact={compact}
         drawerOpen={open}
@@ -140,7 +140,7 @@ function Frame() {
       <ShortcutHelp />
       <Toast />
       <LabelPill />
-    </>
+    </div>
   );
 }
 

@@ -1,27 +1,6 @@
 {
-  "_nota": "Wording of the deck diagrams (alat/dek). Numbers, routes, types, tokens and durations are read from src/, not from here. The colours of a component come from the state its file reads; `states` names them.",
-  "states": {
-    "address": { "color": "yellow", "label": "The address" },
-    "store": { "color": "blue", "label": "A Zustand store" },
-    "prefs": { "color": "green", "label": "Saved preferences" },
-    "draft": { "color": "pink", "label": "An open draft" },
-    "none": { "color": "default", "label": "Props, or short-lived" }
-  },
-  "tree": [
-    { "name": "App", "file": "src/App.tsx" },
-    { "name": "Header", "file": "src/app/Header.tsx", "parent": "App" },
-    { "name": "SearchBox", "file": "src/app/SearchBox.tsx", "parent": "Header" },
-    { "name": "SettingsMenu", "file": "src/app/SettingsMenu.tsx", "parent": "Header" },
-    { "name": "Drawer", "file": "src/app/Drawer.tsx", "parent": "App" },
-    { "name": "NotesPage", "file": "src/notes/NotesPage.tsx", "parent": "App" },
-    { "name": "Composer", "file": "src/notes/Composer.tsx", "parent": "NotesPage" },
-    { "name": "NoteGrid", "file": "src/notes/NoteGrid.tsx", "parent": "NotesPage" },
-    { "name": "NoteCard", "file": "src/notes/NoteCard.tsx", "parent": "NoteGrid" },
-    { "name": "NoteEditor", "file": "src/notes/NoteEditor.tsx", "parent": "NotesPage" },
-    { "name": "SelectionBar", "file": "src/notes/SelectionBar.tsx", "parent": "App" },
-    { "name": "ShortcutHelp", "file": "src/keys/ShortcutHelp.tsx", "parent": "App" },
-    { "name": "Toast, SaveAlert", "file": "src/ui/Toast.tsx", "parent": "App" }
-  ],
+  "_nota": "Wording of the deck diagrams (alat/dek). Numbers, routes, types, tokens and durations are read from src/, not from here. `tree` picks the components to draw; src/data/parts.json says where each one is.",
+  "tree": ["App", "Header", "SearchBox", "SettingsMenu", "Drawer", "NotesPage", "Composer", "NoteGrid", "NoteCard", "NoteEditor", "SelectionBar", "ShortcutHelp", "Toast, SaveAlert"],
   "routes": {
     "/": "Notes, pinned first",
     "/reminders": "Notes with a reminder",

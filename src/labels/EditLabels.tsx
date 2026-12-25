@@ -45,7 +45,7 @@ export function EditLabels({ labels, onClose }: Props) {
 
   return (
     <>
-      <Modal label={ui.labels.title} onClose={onClose} className={styles.dialog} testId="edit-labels-dialog">
+      <Modal label={ui.labels.title} onClose={onClose} className={styles.dialog} part="EditLabels" testId="edit-labels-dialog">
         <h2 className={styles.title}>{ui.labels.title}</h2>
         <form
           className={styles.row}

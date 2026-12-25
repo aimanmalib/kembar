@@ -24,7 +24,7 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
   return (
     <>
       <Menu.Root modal={false}>
-        <Menu.Trigger ref={trigger} className={styles.iconButton} aria-label="Settings" data-testid="settings-trigger">
+        <Menu.Trigger ref={trigger} className={styles.iconButton} aria-label="Settings" data-part="SettingsMenu" data-testid="settings-trigger">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
             <path
               fill="currentColor"
@@ -38,6 +38,7 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
             className={styles.menu}
             align="end"
             sideOffset={4}
+            data-part="SettingsMenu"
             // The page about this build takes the focus itself; anything else returns it to the gear.
             onCloseAutoFocus={(e) => {
               if (leaving.current) e.preventDefault();

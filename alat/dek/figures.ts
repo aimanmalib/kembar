@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { dragStates, edgeCases, visualSystem } from './look.ts';
+import { readParts } from './parts.ts';
 import { componentTree, routesAndModel, stateFlow } from './structure.ts';
 import { readTokens } from './svg.ts';
 
@@ -44,7 +45,15 @@ const read = (file: string) => readFileSync(file, 'utf8');
 export function loadInput(): Input {
   const version = /DB_VERSION = (\d+)/.exec(read('src/store/db.ts'))?.[1];
   if (!version) throw new Error('dek: DB_VERSION not found in db.ts');
-  const words = JSON.parse(read('deck/rajah.json')) as Words;
+  const { states, parts } = readParts();
+  const chosen = JSON.parse(read('deck/rajah.json')) as Omit<Words, 'states' | 'tree'> & { tree: string[] };
+  // A box may hold two components; the first one places it.
+  const tree = chosen.tree.map((name) => {
+    const part = parts.find((p) => p.name === name.split(', ')[0]);
+    if (!part) throw new Error(`dek: ${name} is not in src/data/parts.json`);
+    return { name, file: part.file, ...(part.in[0] ? { parent: part.in[0] } : {}) };
+  });
+  const words: Words = { ...chosen, states, tree };
   const source = (n: Words['tree'][number]) => n.name.split(', ').map((part) => read(`${dirname(n.file)}/${part}.tsx`)).join('\n');
   return {
     words,

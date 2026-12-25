@@ -43,7 +43,7 @@ export function AboutPage() {
     title.current?.focus({ preventScroll: true });
   }, []);
   return (
-    <article className={styles.page} data-testid="about-page">
+    <article className={styles.page} data-part="AboutPage" data-testid="about-page">
       <h1 ref={title} tabIndex={-1} className={styles.title}>
         {about.title}
       </h1>

@@ -65,6 +65,7 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
         ...style,
         background: `var(--k-note-${note.color}, var(--k-note-default))`,
       }}
+      data-part="NoteCard"
       data-testid="note-card"
       data-note-id={note.id}
       data-color={note.color}

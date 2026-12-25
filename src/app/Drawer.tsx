@@ -75,6 +75,7 @@ export function Drawer({ open, compact, labels, onClose, onEditLabels }: Props) 
         className={styles.drawer}
         data-open={open}
         data-peek={peeking || undefined}
+        data-part="Drawer"
         data-testid="drawer"
         aria-label={ui.header.mainMenu}
         aria-hidden={hidden || undefined}

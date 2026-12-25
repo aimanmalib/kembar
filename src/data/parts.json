@@ -1,0 +1,37 @@
+{
+  "_nota": "The main components, one entry each. The deck diagram, the table in NOTES.md and \"Show the parts\" on the site all read this file; tests/alat/parts.test.ts compares it with the code. A component marks its own element with data-part. `in` lists the components that draw it, the main one first; `state` is the state its file reads.",
+  "states": {
+    "address": { "color": "yellow", "label": "The address" },
+    "store": { "color": "blue", "label": "A Zustand store" },
+    "prefs": { "color": "green", "label": "Saved preferences" },
+    "draft": { "color": "pink", "label": "An open draft" },
+    "none": { "color": "default", "label": "Props, or short-lived" }
+  },
+  "parts": [
+    { "name": "App", "file": "src/App.tsx", "in": [], "state": ["address", "store", "prefs"] },
+    { "name": "Header", "file": "src/app/Header.tsx", "in": ["App"], "state": ["address"] },
+    { "name": "SearchBox", "file": "src/app/SearchBox.tsx", "in": ["Header"], "state": ["address"] },
+    { "name": "SettingsMenu", "file": "src/app/SettingsMenu.tsx", "in": ["Header"], "state": ["prefs"] },
+    { "name": "Drawer", "file": "src/app/Drawer.tsx", "in": ["App"], "state": ["address"] },
+    { "name": "NotesPage", "file": "src/notes/NotesPage.tsx", "in": ["App"], "state": ["none"] },
+    { "name": "Composer", "file": "src/notes/Composer.tsx", "in": ["NotesPage"], "state": ["store", "draft"] },
+    { "name": "NoteGrid", "file": "src/notes/NoteGrid.tsx", "in": ["NotesPage"], "state": ["none"] },
+    { "name": "NoteCard", "file": "src/notes/NoteCard.tsx", "in": ["NoteGrid"], "state": ["store", "prefs"] },
+    { "name": "NoteEditor", "file": "src/notes/NoteEditor.tsx", "in": ["NotesPage"], "state": ["store", "draft"] },
+    { "name": "SelectionBar", "file": "src/notes/SelectionBar.tsx", "in": ["App"], "state": ["store"] },
+    { "name": "ShortcutHelp", "file": "src/keys/ShortcutHelp.tsx", "in": ["App"], "state": ["store"] },
+    { "name": "Toast", "file": "src/ui/Toast.tsx", "in": ["App"], "state": ["store"] },
+    { "name": "SaveAlert", "file": "src/ui/SaveAlert.tsx", "in": ["App", "NoteEditor"], "state": ["store"] },
+    { "name": "LabelPill", "file": "src/label/LabelPill.tsx", "in": ["App"], "state": ["none"] },
+    { "name": "EditLabels", "file": "src/labels/EditLabels.tsx", "in": ["App"], "state": ["address"] },
+    { "name": "SettingsDialog", "file": "src/app/SettingsDialog.tsx", "in": ["SettingsMenu"], "state": ["none"] },
+    { "name": "SearchFacets", "file": "src/notes/SearchFacets.tsx", "in": ["NotesPage"], "state": ["none"] },
+    { "name": "ConfirmDialog", "file": "src/notes/ConfirmDialog.tsx", "in": ["NotesPage", "SelectionBar", "EditLabels"], "state": ["none"] },
+    { "name": "AboutPage", "file": "src/about/AboutPage.tsx", "in": ["App"], "state": ["none"] },
+    { "name": "CheckPanel", "file": "src/about/CheckPanel.tsx", "in": ["AboutPage"], "state": ["none"] },
+    { "name": "ColorPicker", "file": "src/notes/ColorPicker.tsx", "in": ["NoteEditor", "Composer", "SelectionBar"], "state": ["none"] },
+    { "name": "ReminderPicker", "file": "src/notes/ReminderPicker.tsx", "in": ["NoteEditor", "Composer", "SelectionBar"], "state": ["none"] },
+    { "name": "MoreMenu", "file": "src/notes/MoreMenu.tsx", "in": ["NoteEditor", "Composer"], "state": ["none"] },
+    { "name": "LabelPicker", "file": "src/notes/LabelPicker.tsx", "in": ["MoreMenu", "SelectionBar"], "state": ["none"] }
+  ]
+}

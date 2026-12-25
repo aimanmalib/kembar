@@ -54,6 +54,7 @@ export function ReminderPicker({ onSet, current = null, size = 'small', portal =
       side="bottom"
       align="start"
       sideOffset={4}
+      data-part="ReminderPicker"
       data-testid="reminder-panel"
       aria-label={t.remindMe}
     >
