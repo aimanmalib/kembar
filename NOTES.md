@@ -34,6 +34,7 @@ pages in the [observation log](docs/OBSERVATION.md).
 | `src/notes/` | Composer, cards, masonry grid, editor, search, drag, pictures, links | `NotesPage.tsx` |
 | `src/labels/` | Edit labels dialog | `EditLabels.tsx` |
 | `src/keys/` | Key to shortcut to action, and the help dialog | `match.ts`, `actions.ts` |
+| `src/offline/` | The service worker: opens the app without a connection. `alat/offline/` builds it and holds its switch | `worker.ts` |
 | `src/ui/` | Dialog, toast, icon button, motion helpers | `Modal.tsx`, `motion.ts` |
 | `src/label/` | The fixed event label, bottom left | `LabelPill.tsx` |
 | `src/data/` | Seed notes, shortcuts, interface text, layout numbers, limits (JSON) | `rules.json`, `layout.json` |
@@ -102,7 +103,9 @@ test compares it with the code ([ADR 0038](docs/decisions/0038-show-the-parts.md
   ([ADR 0011](docs/decisions/0011-store-operation-log.md)). Text is stored while it is
   typed, and a refused write shows an alert with Try again
   ([ADR 0032](docs/decisions/0032-save-while-typing.md)). Refresh reads the notes from
-  storage again ([ADR 0024](docs/decisions/0024-pictures-and-refresh.md)).
+  storage again ([ADR 0024](docs/decisions/0024-pictures-and-refresh.md)). After the first
+  visit the app opens and saves without a connection
+  ([ADR 0042](docs/decisions/0042-open-without-a-connection.md)).
 - **Labels, search, undo.** Labels can be created, renamed and deleted (Edit labels)
   and added from a note's More menu. Search finds notes by text, type, label or
   colour. Trash and archive show an Undo snackbar, and the editor has Undo/Redo with

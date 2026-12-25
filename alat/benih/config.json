@@ -11,6 +11,8 @@
     "deploy/deploy.sh",
     "alat/gerbang",
     "alat/headers",
+    "alat/offline",
+    "src/offline",
     "src/label",
     "alat/pariti",
     "alat/shotlist",
