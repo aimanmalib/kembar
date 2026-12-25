@@ -9,6 +9,7 @@ import type { Seed } from '../data/seed.ts';
 import { closeKembarDb, idbStorage, openKembarDb } from './db.ts';
 import { memoryStorage } from './memory.ts';
 import { createNotesStore, type NotesState } from './notesStore.ts';
+import { toastStore } from './toast.ts';
 
 function channel() {
   try {
@@ -27,6 +28,13 @@ export const notesStore = createNotesStore({
   memory: () => memoryStorage(),
   channel: channel(),
   seed: seedJson as Seed,
+});
+
+// The Undo button of a toast undoes the newest step. When that step has left
+// the history (its note was deleted for good, maybe in another tab), the button
+// would undo an older change, so the toast goes too.
+notesStore.subscribe(({ history: { undo } }, { history: { undo: before } }) => {
+  if (undo.length < before.length && toastStore.getState().toast?.undo) toastStore.getState().hide();
 });
 
 // Back/forward cache: a hidden page must not keep the database open (it can

@@ -171,6 +171,42 @@ describe('notes store', () => {
     expect((await storage.read()).notes.map((n) => n.id)).toEqual(['b']);
   });
 
+  it('W10 + W14: a note deleted for good in another tab leaves the undo history of this one', async () => {
+    const storage = memoryStorage({ notes: [note('a'), note('b')], labels: [] });
+    const [c1, c2] = channelPair();
+    const t1 = store({ storage, channel: c1 }).s;
+    const t2 = store({ storage, channel: c2 }).s;
+    await t1.getState().init();
+    await t2.getState().init();
+    const made = (await t1.getState().create({ title: 'Made here', body: { kind: 'text', text: '' } }))!;
+    await t1.getState().patchMany([made, 'b'], { color: 'red' });
+    await t1.getState().trash(made);
+    await expect.poll(() => t2.getState().snapshot?.notes.find((n) => n.id === made)?.trashedAt).toBeTruthy();
+    await t2.getState().emptyTrash();
+    await expect.poll(() => t1.getState().snapshot?.notes.length).toBe(2);
+    // Only the other note's part of the shared step is left.
+    expect(t1.getState().history.undo).toHaveLength(1);
+    while (await t1.getState().undo());
+    while (await t1.getState().redo());
+    await t1.getState().flushed();
+    expect((await storage.read()).notes.map((n) => [n.id, n.color]).sort()).toEqual([['a', 'default'], ['b', 'red']]);
+  });
+
+  it('W10 + W14: a change in another tab leaves the redo of a note this tab took back', async () => {
+    const storage = memoryStorage({ notes: [note('a')], labels: [] });
+    const [c1, c2] = channelPair();
+    const t1 = store({ storage, channel: c1 }).s;
+    const t2 = store({ storage, channel: c2 }).s;
+    await t1.getState().init();
+    await t2.getState().init();
+    const made = (await t1.getState().create({ title: 'Made here', body: { kind: 'text', text: '' } }))!;
+    await t1.getState().undo();
+    await t2.getState().patch('a', { color: 'red' });
+    await expect.poll(() => t1.getState().snapshot?.notes.find((n) => n.id === 'a')?.color).toBe('red');
+    expect(await t1.getState().redo()).toBe(true);
+    expect(t1.getState().snapshot!.notes.some((n) => n.id === made)).toBe(true);
+  });
+
   it('W06: labels are created once per name, stored, renamed, deleted off notes, and undoable', async () => {
     const { s, storage } = store();
     await s.getState().init();

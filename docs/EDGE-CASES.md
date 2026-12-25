@@ -1,6 +1,6 @@
 # Edge cases
 
-41 cases that are easy to miss, what Kembar does in each, and the test that
+42 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -61,6 +61,7 @@ filled in by the test file, which runs that test once for each value.
 |---|---|---|
 | Ctrl+Z in the search box or the open editor | It undoes the typing there, not the last change to the notes. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `in the search field the key undoes typing, not notes`<br>[`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `in the open editor the key undoes the draft, not the last change to the notes` |
 | Ctrl+Z after Delete forever | The deleted note does not come back. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `a note deleted forever does not come back` |
+| A note this tab moved to Trash is deleted forever in another tab | Its steps leave the undo history here too, so neither Undo nor Redo brings it back, and a toast that offered to undo it goes away. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `a note deleted forever in another tab does not come back in this one` |
 | A letter is typed in the middle of the search text | It lands there and the caret stays with it. | [`e2e/search-typing.spec.ts`](../e2e/search-typing.spec.ts): `a letter typed in the middle lands there and the caret stays with it` |
 | Escape while an input method is composing, as in Japanese | Only the composition is cancelled; search stays open. | [`e2e/search-typing.spec.ts`](../e2e/search-typing.spec.ts): `an input method can compose in the box, and Escape there cancels only the composition` |
 | A link lies below the cut of a long card | Tab skips it, so the card does not scroll to hidden text. | [`e2e/links.spec.ts`](../e2e/links.spec.ts): `a link below the cut of a long note takes no focus and the note keeps showing its start` |
@@ -84,9 +85,3 @@ filled in by the test file, which runs that test once for each value.
 | The system asks for reduced motion | The editor only fades, and cards do not lift or slide. | [`e2e/motion-keys.spec.ts`](../e2e/motion-keys.spec.ts): `M10: under reduced motion the editor cross-fades and nothing moves at rest` |
 | The dragged card is held still while the others make room | The order changes once and does not flicker back. | [`e2e/touch-hold.spec.ts`](../e2e/touch-hold.spec.ts): `M09 touch: the order changes once and stays, while the cards are still gliding` |
 | Escape is pressed while a drag is scrolling the page | Scrolling stops and the note keeps its old place. | [`e2e/edge-scroll.spec.ts`](../e2e/edge-scroll.spec.ts): `M09 mouse, ${mode}: the edge scrolls, a wheel keeps the card under the pointer, Escape stops it` |
-
-## Known gap
-
-- A note in Trash is deleted forever in one tab. Another tab that moved it to
-  Trash can still bring it back with Ctrl+Z, because each tab has its own undo
-  history ([ADR 0041](decisions/0041-undo-from-the-grid.md)).

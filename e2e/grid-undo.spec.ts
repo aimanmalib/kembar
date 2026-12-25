@@ -1,7 +1,7 @@
 // Undo and redo from the grid (ADR 0041): Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z
 // outside the editor and outside text fields walk the store's history. Both
 // engines run it: WebKit is where Command+Z also belongs to the browser.
-import { expect, test } from '../alat/gerbang/fixture.ts';
+import { expect, openSecondTab, test } from '../alat/gerbang/fixture.ts';
 import ui from '../src/data/ui.json' with { type: 'json' };
 import { addNote, card, noteCount, ready, reloadSaved, saved, settled, shot, still } from './support/app.ts';
 
@@ -119,4 +119,39 @@ test('a note deleted forever does not come back', async ({ page }) => {
   await page.keyboard.press(UNDO);
   await expect(page.getByTestId('toast')).toContainText(ui.history.nothingToUndo);
   expect(await noteCount(page)).toBe(left);
+});
+
+test('a note deleted forever in another tab does not come back in this one', async ({ page }) => {
+  test.slow(); // two tabs
+  await ready(page);
+  await addNote(page, 'Undo stays');
+  await addNote(page, 'Gone elsewhere');
+  await card(page, 'Gone elsewhere').focus();
+  await page.keyboard.press('#');
+  await saved(page);
+  await page.getByTestId('toast').hover(); // the toast stays while the pointer is on it
+  await expect(page.getByTestId('toast-undo')).toBeVisible();
+  const before = await noteCount(page);
+
+  const other = await openSecondTab(page);
+  await ready(other, '/trash');
+  await card(other, 'Gone elsewhere').getByRole('button', { name: ui.card.deleteForever }).click();
+  await other.getByTestId('confirm-ok').click();
+  await expect.poll(() => noteCount(page)).toBe(before - 1);
+  // Its button would now undo the older note.
+  await expect(page.getByTestId('toast-undo')).toHaveCount(0);
+
+  await page.bringToFront();
+  await page.keyboard.press(UNDO);
+  await expect(page.getByTestId('toast')).toContainText(undone(names.create));
+  await page.keyboard.press(UNDO);
+  await expect(page.getByTestId('toast')).toContainText(ui.history.nothingToUndo);
+  await page.keyboard.press(REDO);
+  await page.keyboard.press(REDO);
+  await expect(page.getByTestId('toast')).toContainText(ui.history.nothingToRedo);
+  await saved(page);
+  await expect(card(page, 'Undo stays')).toHaveCount(1);
+  expect(await noteCount(page)).toBe(before - 1);
+  await reloadSaved(page);
+  expect(await noteCount(page)).toBe(before - 1);
 });

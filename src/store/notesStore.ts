@@ -131,6 +131,13 @@ export function createNotesStore(deps: Deps) {
     const find = (id: string) => get().snapshot?.notes.find((n) => n.id === id);
     const findAll = (ids: string[]) => ids.map(find).filter((n): n is Note => n !== undefined);
 
+    /** Takes the steps of notes that are gone for good out of the undo history. */
+    const forget = (gone: ReadonlySet<string>) => {
+      if (gone.size === 0) return;
+      const kept = (steps: Op[]) => steps.map((op) => without(op, gone)).filter((op): op is Op => op !== null);
+      set({ history: { undo: kept(get().history.undo), redo: kept(get().history.redo) } });
+    };
+
     const write = (entry: LogEntry, next: Snapshot) => {
       const { put, del, labels } = touched(entry.op);
       const notes = next.notes.filter((n) => put.has(n.id));
@@ -287,9 +294,7 @@ export function createNotesStore(deps: Deps) {
       async deleteForever(ids) {
         const ops: Op[] = findAll(ids).map((note) => ({ type: 'delete', note }));
         if (ops.length === 0) return;
-        const gone = new Set(ids);
-        const kept = (steps: Op[]) => steps.map((op) => without(op, gone)).filter((op): op is Op => op !== null);
-        set({ history: { undo: kept(get().history.undo), redo: kept(get().history.redo) } });
+        forget(new Set(ids));
         await get().dispatch(ops.length === 1 ? ops[0]! : { type: 'batch', ops }, false);
       },
 
@@ -397,7 +402,12 @@ export function createNotesStore(deps: Deps) {
           stored = await storage.read();
         } while (seen !== queue); // a change made during the read is not in it
         const shown = get().snapshot;
-        set({ snapshot: shown ? backlog.over(stored, shown) : stored });
+        const next = shown ? backlog.over(stored, shown) : stored;
+        // On screen here but no longer stored: another tab deleted it for good.
+        // A note this tab took away itself is not on screen, so its redo stays.
+        const left = new Set(next.notes.map((n) => n.id));
+        forget(new Set(shown?.notes.map((n) => n.id).filter((id) => !left.has(id))));
+        set({ snapshot: next });
       },
 
       retrySave() {

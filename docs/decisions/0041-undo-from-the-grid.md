@@ -17,7 +17,10 @@ already kept every change of the tab as an operation it can invert.
    another view. It has no Undo button. With nothing left the toast says so.
 3. Focus goes to the note that changed when it is on the page.
 4. A note deleted forever cannot be undone. The dialog says the notes are
-   permanently deleted, so their steps now leave the history.
+   permanently deleted, so their steps now leave the history. This also holds
+   when another tab deletes the note: a tab that reads storage again drops the
+   steps of every note it was showing that is no longer stored. A toast whose
+   Undo button meant such a step goes away.
 5. Both shortcuts are in `shortcuts.json`, marked `own`.
 
 ## Consequences
