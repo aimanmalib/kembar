@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-type Slide = { jenis: string; tajuk: string; gambar?: string };
+type Slide = { jenis: string; tajuk: string; gambar?: string; kriteria?: string; angka?: { nilai: string }[] };
 type Content = { sumber: string[]; slaid: Slide[] };
 
 const content = JSON.parse(
@@ -25,16 +25,25 @@ describe("round 1 deck", () => {
     expect(record.slaid).toBe(content.slaid.length);
   });
 
-  it("has at most 12 slides and ends with what comes next", () => {
+  it("has at most 12 slides and ends with the builder's proof", () => {
     expect(content.slaid.length).toBeLessThanOrEqual(12);
-    expect(content.slaid.at(-1)?.jenis).toBe("seterusnya");
+    expect(content.slaid.at(-1)?.kriteria).toBe("Builder Profile & Proof");
+  });
+
+  it("states the test numbers of the report", () => {
+    const report = JSON.parse(readFileSync("laporan/gerbang.json", "utf8")) as {
+      unit: { passed: number };
+      e2e: { passed: number; axe: { views: number } };
+    };
+    const shown = content.slaid.flatMap((s) => s.angka ?? []).map((a) => a.nilai);
+    for (const n of [report.unit.passed, report.e2e.passed, report.e2e.axe.views]) expect(shown).toContain(String(n));
   });
 
   it("only uses our own images that exist in deck/img", () => {
     const images = content.slaid.flatMap((s) => (s.gambar ? [s.gambar] : []));
     expect(images.length).toBeGreaterThan(0);
     for (const img of images) {
-      expect(img).toMatch(/^img\/[a-z0-9-]+\.(jpg|png)$/);
+      expect(img).toMatch(/^img\/[a-z0-9-]+\.(jpg|png|svg)$/);
       expect(img).not.toMatch(/clone-keep|rujukan|reference/);
       expect(existsSync(`deck/${img}`)).toBe(true);
     }

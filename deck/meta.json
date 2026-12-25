@@ -1,80 +1,115 @@
 [
  {
-  "text": "CLONE HACKATHON\nKEMBAR\n\nA clean-room rebuild of the Google Keep web app, made as the Clone Hackathon rehearsal: observe, build, compare, gate, deploy.\n\nhttps://kembar.sasateguh.com\n\nAiman Malib (Malaysia). Solo. Not affiliated with Google.",
+  "text": "CLONE HACKATHON\nKEMBAR\n\nA notes workspace rebuilt clean-room from the public description of Google Keep. It is live, tested and open to use without an account.\n\nDemo: https://kembar.sasateguh.com\n\nCode: https://github.com/aimanmalib/kembar\n\nProfile: https://github.com/aimanmalib\n\nAiman Malib, Malaysia. Solo. Not affiliated with Google.",
   "links": [
    {
     "href": "https://kembar.sasateguh.com/",
-    "x": 136,
-    "y": 864.21875,
-    "w": 448,
-    "h": 37
+    "x": 218,
+    "y": 777.4375,
+    "w": 357,
+    "h": 33
+   },
+   {
+    "href": "https://github.com/aimanmalib/kembar",
+    "x": 210,
+    "y": 821.828125,
+    "w": 464,
+    "h": 33
+   },
+   {
+    "href": "https://github.com/aimanmalib",
+    "x": 226,
+    "y": 866.21875,
+    "w": 365,
+    "h": 33
    }
   ]
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nREFERENCE APPLICATION DISSECTED\nCapture notes, checklists and pictures.\nEdit in a dialog with Undo and Redo.\nMasonry grid with Pinned and Others, or a single list.\nLabels; search by text, type, label or colour.\nArchive and Trash can be undone; delete forever asks first.\nReminders with their own view.\nOur clone at 1440 px, demo seed",
+  "text": "CLONE HACKATHON\nSCORING MAP\n3 to 7\nArchitectural Clarity: what was studied, component tree, routes and data model, visual system, state.\n8, 9\nEdge-Case Thinking: the hardest workflow, then eight edge cases with their tests.\n11\nStack & Squad Fit: the 72-hour plan, tools, deploy and passes.\n10, 12\nBuilder Profile & Proof: test results, then three wins with sources.\n\nThe numbers above are slide numbers.",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nVISUAL SYSTEM & RESPONSIVE STRATEGY\n\nAll sizes and colours live in one token file; components read tokens, never literals. Columns follow the viewport width; on a phone the drawer slides over and the editor fills the screen. Twelve note colours pass 4.5:1 text contrast in both themes.\n\nSame build on WebKit iPhone 13 (390 px)",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nREFERENCE APPLICATION DISSECTED\nQuick capture of a note, a checklist or a picture.\nAn editor that opens from the card and returns to it.\nA masonry grid, pinned first, or a list.\nLabels; search by text, type or colour.\nArchive and trash with undo. Delete forever asks first.\nReminders with their own view.\nKembar at 1440 px with its demo notes",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nSTATE MACHINE & PERSISTENCE MODEL\nEntities: Note (text or checklist body), ListItem, Label, reminder time, order.\nNo IndexedDB (some private modes): the app runs from memory and says so.\nOperation\nEvery change is one operation: create, update, delete, labels or a batch.\nApply and invert\nA pure apply plus an inverse gives Undo and Redo from the same log.\nIndexedDB and tabs\nNotes and log commit together; the schema upgrades step by version; BroadcastChannel keeps tabs in sync.",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nCOMPONENT TREE\n\nEvery box is a file in the repository. Its colour says where its state lives.\n\nKembar's own modules",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nSHORTCUTS, MOTION & EDGE CASES\n\nShortcuts come from the public help page, scoped to grid, editor or text input. A card grows into the editor and back; with reduced motion it cross-fades instead. Notes move by drag, by touch or by Shift+J / Shift+K, and focus roves the grid with arrow keys.\n\nKeyboard shortcut help, our clone",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nROUTES AND DATA MODEL\n\nSix routes and the two main types, read from the source when this slide is built.\n\nsrc/App.tsx and src/store/model.ts",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nEDGE CASES WE GATE ON\nEmpty views for Notes, Reminders, labels, Archive and Trash; Trash empties itself after 7 days.\nDelete forever and Empty Trash ask first; trash and archive can be undone.\nA reload keeps every note; two tabs stay in sync; layout and theme persist.\nEvery browser test fails on any console error or warning, and on serious or critical axe findings in each view.\nKeyboard-only and reduced-motion runs in Chromium 1440 px and WebKit iPhone 13.",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nVISUAL SYSTEM AND BREAKPOINTS\n\nThe app's own layout function placed these cards. Sizes are estimates: the rehearsal had no pictures of the target.\n\nType is drawn at twice its size, screens to one scale",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nREHEARSAL RESULTS\n96.2 %\nweighted parity over 65 % of the rubric weight\n0\nconsole errors and warnings in 212 checked tests\n0\nserious or critical axe findings across 51 views\n156\ne2e tests passed, Chromium and WebKit\n\nGenerated by npm run laporan (laporan/pariti.json, laporan/gerbang.json). Visual items have no reference captures yet. With every uncounted item at zero: 43.3 %.",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nSTATE AND PERSISTENCE\n\nEvery change is one operation. Undo, bulk actions and storage share that path.\n\nsrc/store/ops.ts, notesStore.ts and db.ts",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nCLEAN-ROOM PROTOCOL\n\nManual screenshots taken by the owner and public help pages read by hand. Screenshots never enter git, the image, the deck or the video.\n\nWHAT WE LOOK AT\n\nCode, styles and icons written here. No automated browser opens the target and nothing is downloaded from its servers.\n\nWHAT WE SHIP",
+  "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nHARDEST WORKFLOW: REORDER A CARD\n\nCard heights differ, so one move shifts the others. Layout, order, focus and motion change together.\n\nPlaces from src/notes/masonry.ts, times from tokens.css",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nSTACK & SQUAD FIT\n72-HOUR FINALE PLAN\nOne written finale runbook with a gate at every phase. By T+2 the target is captured and a labelled URL is live.\nT+24\nClickable end to end, else cut scope.\nT+60\nFeature freeze: console 0, axe 0.\nT+72\nNo commit, push or deploy after this.",
+  "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nEDGE CASES AND KEYBOARD\n\nEach case names the browser test file that covers it.\n\nTests are in e2e/",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nSTACK & SQUAD FIT\nSTACK & SQUAD FIT\nVite, React 19, TypeScript (strict), CSS Modules with tokens, Radix UI, Zustand, IndexedDB via idb, React Router.\nVitest and Playwright; the same gate runs locally and in CI.\nSolo. The owner observes the target, takes captures and submits.\nAI: Claude Code running Claude Opus 5.5 and 5.6 writes the code, tests and docs one slice at a time, each one gated (AI_USAGE.md).",
+  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nVERIFICATION\n276\nunit tests passed\n156\nbrowser tests passed: 101 in Chromium at 1440 px, 55 in WebKit as iPhone 13\n0\nconsole errors or warnings in the browser tests\n51\nviews checked with axe, with no serious or critical finding\n\nClean room: the target was studied only as the text of Google's public help pages, read through web search. No automated browser opens it, and nothing is downloaded from it.",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nSHIPPED PROOF & TEAM ROLES\nKembar, this rehearsal: https://kembar.sasateguh.com\nUnderstudy, an earlier hackathon entry: https://understudy.sasateguh.com\nSistem Tempahan, a live booking product (closed source): https://sistemtempahan.my\nAll three by the same solo builder, with an AI coding agent under tests.\nKembar, dark theme",
+  "text": "CLONE HACKATHON\nSTACK & SQUAD FIT\nSTACK & SQUAD FIT: THE 72 HOURS\n0 to 2 h\nCaptures, checklist, live URL.\n2 to 6 h\nTokens and layout at 1440 and 390 px.\n6 to 24 h\nCore flows, storage, or cut scope.\n24 to 48 h\nUndo, shortcuts, motion, errors.\n48 to 60 h\nPolish, then feature freeze.\n60 to 72 h\nFixes, setup guide, video, submission.\nTOOLS AND DEPLOY\nReact 19, TypeScript, Vite, Zustand, IndexedDB\nVitest and Playwright on every slice\nDocker and nginx, checked live, with rollback\nSOLO, SPLIT BY PASS\nLayout first, then state, then QA\nA second review on the live site\nAI: Claude Code, Opus 5.5 and 5.6 (AI_USAGE.md)",
+  "links": []
+ },
+ {
+  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nBUILDER PROFILE & PROOF\nKekal: 1st in Malaysia, 7th of 551 ranked projects, Dev3pack Global Hackathon. https://app.dev3pack.xyz/hackathon/leaderboard\nTerkini: Tavily track winner, Global AI Hackathon. https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/\nKawal: Best Student Team, QIE Mainnet Hackathon 3.0. https://hackathon.qie.digital/\nRangka: one skeleton, two school apps. The live demo needs no sign-up. https://tempah-rangka.sasateguh.com/en/masuk?demo=1\n\nCode of all four: https://github.com/aimanmalib\n\nPortfolio: https://aimanmalib.com/en/work",
   "links": [
    {
-    "href": "https://kembar.sasateguh.com/",
+    "href": "https://app.dev3pack.xyz/hackathon/leaderboard",
     "x": 188,
-    "y": 382.875,
-    "w": 549,
-    "h": 51
+    "y": 376.484375,
+    "w": 885,
+    "h": 50
    },
    {
-    "href": "https://understudy.sasateguh.com/",
+    "href": "https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
     "x": 188,
-    "y": 518.875,
-    "w": 616,
-    "h": 51
+    "y": 512.484375,
+    "w": 1400,
+    "h": 50
    },
    {
-    "href": "https://sistemtempahan.my/",
+    "href": "https://hackathon.qie.digital/",
+    "x": 1183,
+    "y": 596.484375,
+    "w": 520,
+    "h": 50
+   },
+   {
+    "href": "https://tempah-rangka.sasateguh.com/en/masuk?demo=1",
     "x": 188,
-    "y": 706.875,
-    "w": 495,
-    "h": 51
+    "y": 680.484375,
+    "w": 1582,
+    "h": 102
+   },
+   {
+    "href": "https://github.com/aimanmalib",
+    "x": 327,
+    "y": 866.21875,
+    "w": 365,
+    "h": 33
+   },
+   {
+    "href": "https://aimanmalib.com/en/work",
+    "x": 253,
+    "y": 910.609375,
+    "w": 386,
+    "h": 33
    }
   ]
- },
- {
-  "text": "CLONE HACKATHON\nWHAT'S NEXT\nCommit smaller\n17 of 32 rehearsal commits changed over 400 lines. The report now measures every commit.\nMeasure the look\nRe-point tokens from manual captures and score the visual items.\nFinale\nGenerate the finale repo from this kit when the target is revealed.\nWORKS\nNotes, checklists, labels, search, reminders, archive and trash, with undo.\nOffline storage that survives reloads and syncs tabs.\nShortcuts, drag to reorder, reduced motion.\nKNOWN LIMITS\nSizes and colours are estimates until reference captures arrive.\nDrawing, collaborators and place reminders are not built.",
-  "links": []
  }
 ]

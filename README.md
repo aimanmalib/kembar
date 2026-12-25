@@ -39,7 +39,7 @@ Not proven yet: visual fidelity. The rehearsal had no reference captures, so siz
   is reported ([ADR 0032](docs/decisions/0032-save-while-typing.md)).
 - What the 72 hours taught: [the retrospective](docs/RETRO.md)
 - How the code fits together, and what each feature does: [module map, feature list and ten questions](NOTES.md)
-- Round 1 deck: [docs/deck.pdf](docs/deck.pdf), generated from `deck/kandungan.json` ([ADR 0019](docs/decisions/0019-round1-deck.md))
+- Round 1 deck: [docs/deck.pdf](docs/deck.pdf), generated from `deck/kandungan.json`, with diagrams drawn from the source ([ADR 0036](docs/decisions/0036-deck-diagrams-from-source.md)); its results link to [their sources](docs/PROOF.md)
 
 ## Quick start
 

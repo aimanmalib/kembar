@@ -1,10 +1,28 @@
-/* Deck theme: values copied from src/styles/tokens.css (light theme) so the
-   deck wears the product's own colours. No fonts: the product uses system
-   faces, so the deck tool embeds its bundled open fonts. */
+/* Deck theme: colours copied from src/styles/tokens.css (light theme) and the
+   product's typeface, so the deck wears the product's own look. The files come
+   from the official @fontsource/roboto package; run npm ci before the deck tool. */
+@font-face {
+  font-family: Roboto;
+  font-weight: 400;
+  src: url('../node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Roboto;
+  font-weight: 500;
+  src: url('../node_modules/@fontsource/roboto/files/roboto-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Roboto;
+  font-weight: 900;
+  src: url('../node_modules/@fontsource/roboto/files/roboto-latin-900-normal.woff2') format('woff2');
+}
 :root {
   --paper: #ffffff;
   --ink: #202124;
   --muted: #5f6368;
   --accent: #1a73e8;
   --line: #e0e0e0;
+  --font: Roboto, Arial, sans-serif;
+  --font-display: Roboto, Arial, sans-serif;
+  --font-mono: Roboto, Arial, sans-serif;
 }

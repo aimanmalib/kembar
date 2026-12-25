@@ -1,6 +1,7 @@
 # 0019 — Round 1 deck is generated from repo sources and our own screenshots
 
-Status: accepted (2026-12-21)
+Status: accepted (2026-12-21). Points 3 to 5 changed by
+[ADR 0036](0036-deck-diagrams-from-source.md).
 
 ## Context
 

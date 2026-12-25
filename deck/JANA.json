@@ -2,25 +2,26 @@
   "enjin": "pakej-juri",
   "versi": "855a7dd15cd9",
   "rupa": "studio",
-  "masa": "2026-12-24T02:27:43Z",
+  "masa": "2026-12-25T01:11:57Z",
   "pdf": "docs/deck.pdf",
-  "sha256_pdf": "94d9e690815046f2e5b141312226a1a677fead87eba2e3f87f0fec3b4c163b1a",
-  "bait_pdf": 584023,
+  "sha256_pdf": "35717edd1cf251d1b9c03eb5603487d6d9d3caea3bd6233f86c3d2d8204bfc73",
+  "bait_pdf": 427707,
   "html": "deck/index.html",
   "slaid": 12,
   "pptx": null,
   "kandungan": {
     "fail": "deck/kandungan.json",
-    "sha256": "344f671bc61dcca4a8b08b01c08c4f880e0bc4623e197338a15cd51593dbce40"
+    "sha256": "746becceb379e790e59b569c6d20c7e6cfa96c6ebf55b542e4fee327e0a5ac5f"
   },
   "sumber": [
     "README.md",
-    "laporan/gerbang.json",
-    "laporan/pariti.json",
+    "NOTES.md",
+    "docs/ROUND-1.md",
+    "docs/PROOF.md",
     "docs/FINALE.md",
-    "src/store/db.ts",
     "AI_USAGE.md",
-    "docs/RETRO.md"
+    "laporan/gerbang.json",
+    "src/store/db.ts"
   ],
   "tema": {
     "fail": [
@@ -32,9 +33,9 @@
       "aksen": "--accent",
       "lembut": "--muted",
       "garis": "--line",
-      "fon_teks": "sandaran",
-      "fon_paparan": "sandaran",
-      "fon_mono": "sandaran"
+      "fon_teks": "--font",
+      "fon_paparan": "--font-display",
+      "fon_mono": "--font-mono"
     },
     "fon_dibuang": []
   }
