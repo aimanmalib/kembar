@@ -19,7 +19,8 @@
     "shotlist": "node alat/shotlist/cli.ts",
     "sebelah": "node alat/sebelah/cli.ts",
     "video": "node alat/video/cli.ts",
-    "benih": "node alat/benih/cli.ts"
+    "benih": "node alat/benih/cli.ts",
+    "rajah": "node alat/dek/cli.ts"
   },
   "dependencies": {
     "@fontsource/roboto": "^5.3.1",

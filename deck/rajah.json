@@ -1,0 +1,74 @@
+{
+  "_nota": "Wording of the deck diagrams (alat/dek). Numbers, routes, types, tokens and durations are read from src/, not from here. `state` picks the colour of a component and matches a key of `states`.",
+  "states": {
+    "address": { "color": "yellow", "label": "The address" },
+    "store": { "color": "blue", "label": "A Zustand store" },
+    "prefs": { "color": "green", "label": "localStorage" },
+    "draft": { "color": "pink", "label": "An open draft" },
+    "none": { "color": "default", "label": "Props, or short-lived" }
+  },
+  "tree": [
+    { "name": "App", "file": "src/App.tsx", "state": "address" },
+    { "name": "Header", "file": "src/app/Header.tsx", "parent": "App", "state": "none" },
+    { "name": "SearchBox", "file": "src/app/SearchBox.tsx", "parent": "Header", "state": "address" },
+    { "name": "SettingsMenu", "file": "src/app/SettingsMenu.tsx", "parent": "Header", "state": "prefs" },
+    { "name": "Drawer", "file": "src/app/Drawer.tsx", "parent": "App", "state": "address" },
+    { "name": "NotesPage", "file": "src/notes/NotesPage.tsx", "parent": "App", "state": "none" },
+    { "name": "Composer", "file": "src/notes/Composer.tsx", "parent": "NotesPage", "state": "draft" },
+    { "name": "NoteGrid", "file": "src/notes/NoteGrid.tsx", "parent": "NotesPage", "state": "none" },
+    { "name": "NoteCard", "file": "src/notes/NoteCard.tsx", "parent": "NoteGrid", "state": "store" },
+    { "name": "NoteEditor", "file": "src/notes/NoteEditor.tsx", "parent": "NotesPage", "state": "draft" },
+    { "name": "SelectionBar", "file": "src/notes/SelectionBar.tsx", "parent": "App", "state": "store" },
+    { "name": "ShortcutHelp", "file": "src/keys/ShortcutHelp.tsx", "parent": "App", "state": "none" },
+    { "name": "Toast, SaveAlert", "file": "src/ui/Toast.tsx", "parent": "App", "state": "store" }
+  ],
+  "routes": {
+    "/": "Notes, pinned first",
+    "/reminders": "Notes with a reminder",
+    "/archive": "Archived notes",
+    "/trash": "Trash, with restore",
+    "/label/:name": "One label",
+    "/search": "Text and filters in ?q="
+  },
+  "tokens": [
+    ["--k-bg", "Page"],
+    ["--k-fg", "Text"],
+    ["--k-muted", "Secondary text"],
+    ["--k-line", "Card outline"],
+    ["--k-focus", "Focus ring"],
+    ["--k-note-yellow", "Yellow note"]
+  ],
+  "type": [
+    ["--k-editor-title-font", "Editor title"],
+    ["--k-card-title-font", "Card title"],
+    ["--k-card-body-font", "Card text"],
+    ["--k-facet-font", "Search filter"],
+    ["--k-chip-font", "Label chip"],
+    ["--k-section-font", "Section label"]
+  ],
+  "screens": [
+    { "width": 1440, "height": 900, "note": "drawer open" },
+    { "width": 1024, "height": 768, "note": "icon rail" },
+    { "width": 768, "height": 1024, "note": "icon rail" },
+    { "width": 390, "height": 844, "note": "drawer slides over" }
+  ],
+  "edges": [
+    ["Loading", "A skeleton shows while storage opens.", "e2e/storage.spec.ts"],
+    ["Empty", "Every view has its own message.", "e2e/views.spec.ts"],
+    ["Inline error", "A label name in use is refused under its field.", "e2e/labels-search.spec.ts"],
+    ["Storage blocked", "The app runs from memory, and a banner says so.", "e2e/storage.spec.ts"],
+    ["Write refused", "The change stays on screen, with Try again.", "e2e/unsaved.spec.ts"],
+    ["Reload while typing", "The open draft is stored as you type.", "e2e/drafts.spec.ts"],
+    ["Two tabs", "Both edits of one note are kept, field by field.", "e2e/drafts.spec.ts"],
+    ["Reduced motion", "The editor cross-fades and nothing slides.", "e2e/motion-keys.spec.ts"]
+  ],
+  "keys": [
+    ["note-next", "next note"],
+    ["note-move-next", "move note"],
+    ["archive", "archive"],
+    ["pin", "pin"],
+    ["select", "select"],
+    ["search", "search"],
+    ["help", "help"]
+  ]
+}
