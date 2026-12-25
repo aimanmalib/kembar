@@ -1,6 +1,7 @@
-// The diagrams of the Round 1 deck. Everything countable is
+// The six diagrams of the Round 1 deck (ADR 0036). Everything countable is
 // read from the source here, so a diagram cannot disagree with the code.
 import { readFileSync } from 'node:fs';
+import { dragStates, edgeCases, visualSystem } from './look.ts';
 import { componentTree, routesAndModel, stateFlow } from './structure.ts';
 import { readTokens } from './svg.ts';
 
@@ -55,6 +56,9 @@ export function figures(input: Input): Record<string, string> {
   return {
     'component-tree.svg': componentTree(input),
     'routes-model.svg': routesAndModel(input),
+    'visual-system.svg': visualSystem(input),
     'state-flow.svg': stateFlow(input),
+    'drag-states.svg': dragStates(input),
+    'edge-cases.svg': edgeCases(input),
   };
 }

@@ -1,0 +1,62 @@
+// Deck diagrams (ADR 0036): drawn from the source, current, and pointing at
+// files and tests that exist.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { figures, loadInput } from '../../alat/dek/figures.ts';
+import { gridAt } from '../../alat/dek/look.ts';
+import { readOps, readRoutes, readType } from '../../alat/dek/structure.ts';
+import { readTokens } from '../../alat/dek/svg.ts';
+
+const input = loadInput();
+
+describe('deck diagrams', () => {
+  it('are the ones the current source gives (npm run rajah after a change)', () => {
+    const drawn = figures(input);
+    expect(readdirSync('deck/img').filter((f) => f.endsWith('.svg')).sort()).toEqual(Object.keys(drawn).sort());
+    for (const [name, svg] of Object.entries(drawn)) {
+      expect(readFileSync(`deck/img/${name}`, 'utf8') === svg, `deck/img/${name} is out of date`).toBe(true);
+    }
+  });
+
+  it('name components, files and tests that exist', () => {
+    for (const { name, file } of input.words.tree) {
+      expect(existsSync(file), file).toBe(true);
+      for (const part of name.split(', ')) expect(readFileSync(`${file.slice(0, file.lastIndexOf('/'))}/${part}.tsx`, 'utf8')).toContain(`function ${part}`);
+    }
+    for (const [, , spec] of input.words.edges) expect(existsSync(spec), spec).toBe(true);
+  });
+
+  it('stop on a route, token or type the source does not have', () => {
+    const routes = { ...input.words.routes };
+    delete routes['/trash'];
+    expect(() => figures({ ...input, words: { ...input.words, routes } })).toThrow('/trash');
+    const tokens = { ...input.tokens };
+    delete tokens['--k-focus'];
+    expect(() => figures({ ...input, tokens })).toThrow('--k-focus');
+    expect(() => readType(input.model, 'Missing')).toThrow('Missing');
+  });
+});
+
+describe('source readers', () => {
+  it('read routes without the catch-all', () => {
+    expect(readRoutes('<Route index element={a} /><Route path="x/:id" element={b} /><Route path="*" element={a} />')).toEqual(['/', '/x/:id']);
+  });
+
+  it('read fields and leave comments and "| undefined" out', () => {
+    expect(readType('export type A = {\n  a: string;\n  /** b: no */\n  b?: B[] | undefined;\n  c: string | null;\n};', 'A')).toEqual([
+      ['a', 'string'],
+      ['b?', 'B[]'],
+      ['c', 'string | null'],
+    ]);
+  });
+
+  it('read operation names and resolve tokens of the light theme only', () => {
+    expect(readOps("export type Op =\n  | { type: 'one' }\n  | { type: 'two' };\n\ntype: 'three'")).toEqual(['one', 'two']);
+    expect(readTokens(":root { --a: 1px; --b: var(--a) 2px; } :root[data-theme='dark'] { --a: 9px; }")).toEqual({ '--a': '1px', '--b': '1px 2px' });
+  });
+
+  it('lay out each width as the app does', () => {
+    const settings = { tokens: { '--k-rail-w': '80px', '--k-drawer-w': '280px', '--k-page-pad': '32px 16px 64px', '--k-page-pad-compact': '16px 8px 64px' }, layout: { ...input.layout, compactMaxWidth: 600, railMaxWidth: 1024, card: { width: 240, gutter: 16 }, compact: { columns: 2, gutter: 8 } } };
+    expect([1440, 1024, 768, 390].map((w) => gridAt(w, settings).grid.columns)).toEqual([4, 3, 2, 2]);
+  });
+});
