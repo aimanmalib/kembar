@@ -60,8 +60,10 @@ test('works from the keyboard alone', async ({ page, browserName }) => {
   await ready(page);
   await page.getByTestId('settings-trigger').focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('menu')).toBeVisible();
+  // The menu is drawn a moment before it takes the focus; a key pressed in between goes to the gear.
+  await expect(page.getByTestId('reset-demo')).toBeFocused();
   await page.keyboard.press('End');
+  await expect(page.getByTestId('about-open')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(heading(page)).toBeFocused();
   await page.keyboard.press('Tab');
