@@ -1,0 +1,15 @@
+{
+  "changes": 2000,
+  "checkpointEvery": 100,
+  "notes": { "min": 5, "max": 40 },
+  "batch": { "min": 2, "max": 5 },
+  "grids": 500,
+  "cards": { "min": 1, "max": 40 },
+  "cardHeight": { "min": 40, "max": 600 },
+  "gridWidth": { "min": 280, "max": 1900 },
+  "startAt": "2026-01-05T09:00:00.000Z",
+  "seedMax": 999999,
+  "sliceMs": 8,
+  "database": "kembar-check",
+  "storageTimeoutMs": 5000
+}

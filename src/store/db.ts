@@ -20,7 +20,8 @@ interface KembarDB extends DBSchema {
 
 export type KembarDb = IDBPDatabase<KembarDB>;
 
-export function openKembarDb(name = DB_NAME, onBlocked?: () => void): Promise<KembarDb> {
+/** Opens a database with this schema; `yieldTo` runs when another tab needs it closed. */
+export function connect(name: string, yieldTo?: () => void): Promise<KembarDb> {
   return openDB<KembarDB>(name, DB_VERSION, {
     async upgrade(db, oldVersion, _newVersion, tx) {
       if (oldVersion < 1) {
@@ -38,13 +39,16 @@ export function openKembarDb(name = DB_NAME, onBlocked?: () => void): Promise<Ke
         }
       }
     },
-    blocked: onBlocked,
-    // Another tab is upgrading: let it, rather than holding it blocked.
-    blocking: closeKembarDb,
-  }).then((db) => {
-    dbRef.current = db;
-    return db;
+    blocking: yieldTo,
   });
+}
+
+/** The visitor's own database: the one connection the app keeps open. */
+export async function openKembarDb(): Promise<KembarDb> {
+  // Another tab is upgrading: let it, rather than holding it blocked.
+  const db = await connect(DB_NAME, closeKembarDb);
+  dbRef.current = db;
+  return db;
 }
 
 const dbRef: { current: KembarDb | null } = { current: null };
