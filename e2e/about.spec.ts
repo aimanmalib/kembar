@@ -136,7 +136,9 @@ for (const theme of ['light', 'dark'] as const) {
     await shot(page, info, `about-${theme}`);
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 800 });
-      expect(await fits(page), `${width} px`).toBe(true);
+      // The phone frame replaces the desktop one a moment after the window narrows; what stays must fit.
+      await expect(page.locator('html')).toHaveAttribute('data-compact', 'true');
+      await expect.poll(() => fits(page), { message: `${width} px` }).toBe(true);
     }
     // At the end of the page the event label covers none of the links.
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -145,6 +147,6 @@ for (const theme of ['light', 'dark'] as const) {
     expect(last.y + last.height).toBeLessThanOrEqual(pill.y);
     await page.getByTestId('settings-trigger').click();
     await expect(page.getByTestId('about-open')).toBeInViewport({ ratio: 1 });
-    expect(await fits(page), 'menu at 320 px').toBe(true);
+    await expect.poll(() => fits(page), { message: 'menu at 320 px' }).toBe(true);
   });
 }
