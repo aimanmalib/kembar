@@ -7,6 +7,7 @@ import { Link } from 'react-router';
 import about from '../data/about.json';
 import checks from '../data/checks.json';
 import layout from '../data/layout.json';
+import { PartsButton } from '../parts/PartsToggle.tsx';
 import { CheckPanel } from './CheckPanel.tsx';
 import { countOrNo, fill, pieces, type Values } from './text.ts';
 import styles from './AboutPage.module.css';
@@ -57,6 +58,12 @@ export function AboutPage() {
           </li>
         ))}
       </ul>
+
+      <h2>{about.parts.heading}</h2>
+      <p>
+        <Sentence text={about.parts.text} />
+      </p>
+      <PartsButton className={styles.toggle} />
 
       <h2>{about.checks.heading}</h2>
       <CheckPanel />

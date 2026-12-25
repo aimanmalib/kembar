@@ -61,6 +61,8 @@
   "settings": {
     "darkOn": "Enable dark theme",
     "darkOff": "Disable dark theme",
+    "partsOn": "Show the parts",
+    "partsOff": "Hide the parts",
     "shortcuts": "Keyboard shortcuts",
     "open": "Settings",
     "title": "Settings",

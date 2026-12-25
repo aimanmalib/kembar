@@ -26,6 +26,7 @@ import { selection } from './store/selection.ts';
 import type { Snapshot } from './store/model.ts';
 import { useShortcuts } from './keys/useShortcuts.ts';
 import { ShortcutHelp } from './keys/ShortcutHelp.tsx';
+import { PartsOverlay } from './parts/PartsOverlay.tsx';
 import styles from './app/Shell.module.css';
 
 export default function App() {
@@ -140,6 +141,7 @@ function Frame() {
       <ShortcutHelp />
       <Toast />
       <LabelPill />
+      <PartsOverlay />
     </div>
   );
 }

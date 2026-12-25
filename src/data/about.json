@@ -11,6 +11,10 @@
       "Narrow the window below {compact} px."
     ]
   },
+  "parts": {
+    "heading": "See how it is built",
+    "text": "This draws a line around each main component on the page, with its file and the state it reads. It stays on while you look around. `Escape` or the settings menu turns it off."
+  },
   "checks": {
     "heading": "Check it yourself",
     "text": "This replays {changes} random changes in your browser and undoes them all. The notes must come back exactly as they were. It works on a copy of the demo notes, so your own notes are not touched.",

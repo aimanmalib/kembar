@@ -77,3 +77,24 @@
   outline-offset: 2px;
   border-radius: 2px;
 }
+
+.toggle {
+  min-height: var(--k-selbar-hit-compact);
+  margin-top: 16px;
+  padding: 0 24px;
+  border: 1px solid var(--k-muted);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--k-fg);
+  font: var(--k-button-font);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--k-hover);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 2px;
+}

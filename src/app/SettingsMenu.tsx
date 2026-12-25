@@ -8,6 +8,7 @@ import ui from '../data/ui.json';
 import { prefsStore } from '../store/prefs.ts';
 import { usePrefs } from '../store/usePrefs.ts';
 import { helpStore } from '../keys/actions.ts';
+import { PartsMenuItem } from '../parts/PartsToggle.tsx';
 import { ABOUT } from './title.ts';
 import { SettingsDialog } from './SettingsDialog.tsx';
 import styles from './Shell.module.css';
@@ -61,6 +62,7 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
             <Menu.Item className={styles.menuItem} onSelect={() => helpStore.getState().set(true)} data-testid="shortcuts-open">
               {ui.settings.shortcuts}
             </Menu.Item>
+            <PartsMenuItem className={styles.menuItem} />
             <Menu.Item
               className={styles.menuItem}
               onSelect={() => {

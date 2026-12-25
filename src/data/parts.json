@@ -1,5 +1,11 @@
 {
   "_nota": "The main components, one entry each. The deck diagram, the table in NOTES.md and \"Show the parts\" on the site all read this file; tests/alat/parts.test.ts compares it with the code. A component marks its own element with data-part. `in` lists the components that draw it, the main one first; `state` is the state its file reads.",
+  "overlay": {
+    "minPx": 8,
+    "linePx": 2,
+    "gapPx": 2,
+    "stepPx": 12
+  },
   "states": {
     "address": { "color": "yellow", "label": "The address" },
     "store": { "color": "blue", "label": "A Zustand store" },
