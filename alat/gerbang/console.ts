@@ -3,15 +3,30 @@
 import type { BrowserContext, Page } from '@playwright/test';
 import { gate } from './settings.ts';
 
-// Pages inside a kit screenshot. WebKit's Playwright screenshot injects its own
-// <style>, which a strict CSP refuses with one console error; that exact
-// message is ignored only while a kit screenshot runs on that page.
-const inToolScreenshot = new WeakSet<Page>();
-const toolNoise = new RegExp(gate.console.toolScreenshotNoise);
+// Pages inside a kit screenshot. Playwright's WebKit screenshot adds its own
+// <style> ("body {}") to the page, which a strict CSP refuses (ADR 0039). Each
+// message that refusal makes is ignored once per screenshot, on that page only;
+// a second one is the app's.
+const inToolScreenshot = new WeakMap<Page, RegExp[]>();
+
+function isToolNoise(page: Page, text: string): boolean {
+  const expected = inToolScreenshot.get(page);
+  const at = expected?.findIndex((noise) => noise.test(text)) ?? -1;
+  if (at < 0) return false;
+  expected!.splice(at, 1);
+  return true;
+}
+
+/** Runs in the page: reports what the policy refused, which the browser's own message does not always say. */
+function reportViolations(prefix: string) {
+  document.addEventListener('securitypolicyviolation', (e) => {
+    console.error(`${prefix} ${e.effectiveDirective} refused ${e.blockedURI || 'inline'}${e.sourceFile ? ` from ${e.sourceFile}:${e.lineNumber}` : ''}`);
+  });
+}
 
 /** Screenshot for kit checks: the browser tool's own CSP refusal is not counted as an app error. */
 export async function toolScreenshot(page: Page, path?: string): Promise<Buffer> {
-  inToolScreenshot.add(page);
+  inToolScreenshot.set(page, gate.console.toolScreenshotNoise.map((noise) => new RegExp(noise)));
   try {
     const shot = await page.screenshot(path ? { path } : {});
     // Console events arrive asynchronously; let them land before the window closes.
@@ -35,7 +50,7 @@ export class ConsoleLog {
     page.on('console', (msg) => {
       const type = msg.type();
       if (!gate.console.failTypes.includes(type)) return;
-      if (inToolScreenshot.has(page) && toolNoise.test(msg.text())) return;
+      if (isToolNoise(page, msg.text())) return;
       if (type === 'error') this.counts.errors += 1;
       else this.counts.warnings += 1;
       this.problems.push(`${type}: ${msg.text()}`);
@@ -49,7 +64,8 @@ export class ConsoleLog {
   }
 
   /** Guards every page the context has now and every page it opens later (second tabs). */
-  attachContext(context: BrowserContext): void {
+  async attachContext(context: BrowserContext): Promise<void> {
+    await context.addInitScript(reportViolations, gate.console.violationPrefix);
     for (const page of context.pages()) this.attach(page);
     context.on('page', (page) => this.attach(page));
   }

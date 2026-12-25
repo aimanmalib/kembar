@@ -2,7 +2,11 @@
   "console": {
     "failTypes": ["error", "warning"],
     "pageErrors": true,
-    "toolScreenshotNoise": "^Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' appears in neither the style-src directive nor the default-src directive of the Content Security Policy\\.$"
+    "violationPrefix": "CSP violation:",
+    "toolScreenshotNoise": [
+      "^Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' appears in neither the style-src directive nor the default-src directive of the Content Security Policy\\.$",
+      "^CSP violation: style-src-elem refused inline$"
+    ]
   },
   "axe": {
     "failImpacts": ["serious", "critical"],

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import type { CommitRules } from './commits.ts';
 
 export interface GateConfig {
-  console: { failTypes: string[]; pageErrors: boolean; toolScreenshotNoise: string };
+  console: { failTypes: string[]; pageErrors: boolean; violationPrefix: string; toolScreenshotNoise: string[] };
   axe: { failImpacts: string[]; tags: string[] };
   keyboard: { maxTabs: number };
   reducedMotion: { maxRunningMs: number };

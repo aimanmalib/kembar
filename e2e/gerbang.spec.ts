@@ -2,7 +2,8 @@
 // built to break it, and stay green on a page that satisfies it.
 
 import type { Browser, Page } from '@playwright/test';
-import { ConsoleLog } from '../alat/gerbang/console.ts';
+import { ConsoleLog, toolScreenshot } from '../alat/gerbang/console.ts';
+import { gate } from '../alat/gerbang/settings.ts';
 import {
   axeFindings,
   checkA11y,
@@ -35,6 +36,34 @@ test.describe('gate kit self-test', () => {
 
     await page.evaluate(() => setTimeout(() => { throw new Error('deliberate crash'); }));
     await expect.poll(() => log.counts.errors).toBe(1);
+    await page.context().close();
+  });
+
+  test('console guard reports what the site policy refuses, and forgives a kit screenshot once', async ({ browser }) => {
+    const page = await unguardedPage(browser);
+    const log = new ConsoleLog();
+    await log.attachContext(page.context());
+    const violations = () => log.problems.filter((p) => p.includes(gate.console.violationPrefix));
+    const addStyle = () =>
+      page.evaluate(() => {
+        const style = document.createElement('style');
+        style.textContent = 'body {}';
+        document.head.append(style);
+        style.remove();
+      });
+    await page.goto('/');
+    await addStyle();
+    await expect.poll(violations).toEqual([`error: ${gate.console.violationPrefix} style-src-elem refused inline`]);
+    expect(() => log.assertClean()).toThrow(/style-src-elem/);
+
+    // Two refusals while a screenshot runs: one is the browser tool's, the other must count.
+    page.screenshot = async () => {
+      await addStyle();
+      await addStyle();
+      return Buffer.alloc(0);
+    };
+    await toolScreenshot(page);
+    await expect.poll(violations).toHaveLength(2);
     await page.context().close();
   });
 
