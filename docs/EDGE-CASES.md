@@ -1,0 +1,92 @@
+# Edge cases
+
+41 cases that are easy to miss, what Kembar does in each, and the test that
+shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
+renamed, moved or removed.
+
+Files under `e2e/` run in a real browser: Chromium at 1440 px, WebKit as
+iPhone 13, or both. A test that needs a mouse, a finger or one browser says so
+in its own file. Files under `tests/` are unit tests. A `${…}` in a name is
+filled in by the test file, which runs that test once for each value.
+
+## Loading
+
+| Case | What happens | Test |
+|---|---|---|
+| The database is slow to open or blocked by an older tab | Skeleton cards show and the page is marked busy. | [`e2e/storage.spec.ts`](../e2e/storage.spec.ts): `C05: a loading skeleton shows while the database is still opening` |
+| The font arrives after the notes are ready to draw | The first cards wait for it, so they do not move when it arrives. | [`e2e/fonts.spec.ts`](../e2e/fonts.spec.ts): `the first cards are drawn in Roboto and do not move, though the font is slower than the database` |
+| The font arrives even later, while a long note is open | The text field measures its height again. | [`e2e/fonts.spec.ts`](../e2e/fonts.spec.ts): `a long note fits its text again when the font arrives late` |
+| The page is reloaded with no connection | The app opens from its own copy, and edits made offline are stored. | [`e2e/offline.spec.ts`](../e2e/offline.spec.ts): `without a connection the app reloads, keeps its notes and saves new ones` |
+| A new version is published after a visit | The first load online shows it, the old copy is removed and the notes stay. | [`e2e/offline.spec.ts`](../e2e/offline.spec.ts): `the first load online shows the new build, and only its copy is kept` |
+| A deploy is caught halfway: new worker, old page | The worker does not install, so no copy mixes the two versions. | [`e2e/offline.spec.ts`](../e2e/offline.spec.ts): `a worker that meets the page of another build does not install` |
+| The address does not exist | Notes opens, and Back goes to the page before the bad address. | [`e2e/addresses.spec.ts`](../e2e/addresses.spec.ts): `${what} opens Notes, and Back goes to the page before it` |
+
+## Empty
+
+| Case | What happens | Test |
+|---|---|---|
+| The composer is closed with nothing typed | No note is made. | [`e2e/workflows.spec.ts`](../e2e/workflows.spec.ts): `W01: closing the composer saves the note; an empty draft is discarded` |
+| A new note is typed, then emptied again | The draft that was already stored is removed, and Undo has no step for it. | [`tests/drafts.test.ts`](../tests/drafts.test.ts): `a draft emptied again leaves nothing behind` |
+| Trash is emptied, or a search finds nothing | A message says so instead of a blank page. | [`e2e/workflows.spec.ts`](../e2e/workflows.spec.ts): `W09: trash, restore, delete forever and Empty Trash (confirmed); old trash is purged on load`<br>[`e2e/labels-search.spec.ts`](../e2e/labels-search.spec.ts): `W07: search by text and by type, label and colour chips; no-results state` |
+| Undo or redo with no step left | A toast says there is nothing to undo or redo, and the notes stay. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `with nothing to undo or redo the toast says so and the notes stay` |
+| A label is given an empty name, or one that exists in other capitals | The name is refused. | [`tests/labels.test.ts`](../tests/labels.test.ts): `cleans names and refuses empty or duplicate (any case) names` |
+
+## Errors
+
+| Case | What happens | Test |
+|---|---|---|
+| The browser refuses IndexedDB | The app runs from memory and a banner says so. | [`e2e/storage.spec.ts`](../e2e/storage.spec.ts): `C05: memory mode shows a banner and still works when IndexedDB is unavailable` |
+| A write is refused, for example because the disk is full | The note stays on screen, an alert offers Try again, and the retry stores it. | [`e2e/unsaved.spec.ts`](../e2e/unsaved.spec.ts): `C05: a refused write shows an alert, keeps the note and is stored by Try again` |
+| A refused note is changed again before the retry | The retry stores the newest text, not the text that was refused. | [`tests/unsaved.test.ts`](../tests/unsaved.test.ts): `are reported, stay on screen and are stored by a retry as they are by then` |
+| Another tab makes this one read storage again while a change is still unsaved | The unsaved change is kept. | [`tests/unsaved.test.ts`](../tests/unsaved.test.ts): `survive a re-read of storage, which another tab can trigger` |
+| A file named .png is not a picture | It is refused with a reason, and no note is made. | [`e2e/images.spec.ts`](../e2e/images.spec.ts): `a file that is not a picture is refused with a reason and no note is made` |
+| A note holds `javascript:`, `data:` or half an address | It stays plain text; only web addresses become links. | [`tests/links.test.ts`](../tests/links.test.ts): `links nothing that is not a web address` |
+
+## Storage
+
+| Case | What happens | Test |
+|---|---|---|
+| The page is reloaded while a note is still being typed | The draft was stored while typing and comes back as a note. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W01: a note typed in the open composer survives a reload and has no card before that` |
+| The tab is hidden before the save timer fires | The draft is stored at once. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W01: hiding the page stores the draft without waiting for the timer` |
+| Two tabs edit the title and the text of one note | Both edits are kept, and the tabs do not answer each other with endless writes. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W14: two tabs editing one note keep both fields and stop writing` |
+| A label is renamed in one tab while another tab shows it | The other tab moves to the new address. | [`e2e/addresses.spec.ts`](../e2e/addresses.spec.ts): `a label view follows a rename in another tab; its old address and a deleted label open Notes` |
+| The database was made by an older version | It is upgraded, and the notes keep their text and places. | [`e2e/storage.spec.ts`](../e2e/storage.spec.ts): `IndexedDB v1 data survives the upgrade to v2 and is not reseeded`<br>[`e2e/reorder.spec.ts`](../e2e/reorder.spec.ts): `IndexedDB v2 notes gain an order on the upgrade to v3 and keep their newest-first places` |
+| Notes have been in Trash for seven days | They are deleted on the next load; newer ones stay. | [`tests/notesStore.test.ts`](../tests/notesStore.test.ts): `W09: notes in Trash for the configured days are deleted on load` |
+| The composer closes while a picture is still being read | The note is saved and gets its picture. | [`e2e/images.spec.ts`](../e2e/images.spec.ts): `closing at once keeps a picture that is still being read` |
+| A monthly reminder is set on the 31st | A shorter month uses its last day; the next long month goes back to the 31st. | [`tests/reminders.test.ts`](../tests/reminders.test.ts): `uses the last day of a short month, then returns to the first day chosen` |
+
+## Keyboard
+
+| Case | What happens | Test |
+|---|---|---|
+| Ctrl+Z in the search box or the open editor | It undoes the typing there, not the last change to the notes. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `in the search field the key undoes typing, not notes`<br>[`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `in the open editor the key undoes the draft, not the last change to the notes` |
+| Ctrl+Z after Delete forever | The deleted note does not come back. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `a note deleted forever does not come back` |
+| A letter is typed in the middle of the search text | It lands there and the caret stays with it. | [`e2e/search-typing.spec.ts`](../e2e/search-typing.spec.ts): `a letter typed in the middle lands there and the caret stays with it` |
+| Escape while an input method is composing, as in Japanese | Only the composition is cancelled; search stays open. | [`e2e/search-typing.spec.ts`](../e2e/search-typing.spec.ts): `an input method can compose in the box, and Escape there cancels only the composition` |
+| A link lies below the cut of a long card | Tab skips it, so the card does not scroll to hidden text. | [`e2e/links.spec.ts`](../e2e/links.spec.ts): `a link below the cut of a long note takes no focus and the note keeps showing its start` |
+| The editor is closed | Focus stayed inside it while it was open, and returns to the card. | [`e2e/motion-keys.spec.ts`](../e2e/motion-keys.spec.ts): `M01 + M08: a card grows into the editor, shrinks back, and focus returns to it` |
+
+## Phone and pointer
+
+| Case | What happens | Test |
+|---|---|---|
+| A finger moves at once instead of holding | The page scrolls; nothing is selected or dragged. | [`e2e/touch-hold.spec.ts`](../e2e/touch-hold.spec.ts): `W11 touch: a finger that moves at once scrolls and selects nothing` |
+| A finger holds a card and then moves | The card is dragged and the selection it started is cleared. | [`e2e/touch-hold.spec.ts`](../e2e/touch-hold.spec.ts): `M09 touch: hold and move drags the note to a new place and leaves nothing selected` |
+| A drag ends on the card it started from | The note does not open, and the next click does open it. | [`e2e/reorder.spec.ts`](../e2e/reorder.spec.ts): `M09: a drag that comes back to its own card and drops there does not open the note` |
+| A drag starts next to the edge of the window | The page does not start to scroll by itself. | [`e2e/edge-scroll.spec.ts`](../e2e/edge-scroll.spec.ts): `M09 mouse: a note picked up inside the edge zone does not start scrolling` |
+| The window is 320 px wide | Nothing overlaps or runs off the side, in the grid and in the editor. | [`e2e/layout.spec.ts`](../e2e/layout.spec.ts): `V14: two columns, overlay drawer, no horizontal overflow at 390 and 320 px`<br>[`e2e/views.spec.ts`](../e2e/views.spec.ts): `V14: the editor fills the screen; menus fit after scrolling; light and dark` |
+| The event label wraps to more lines on a narrow screen | The toast stays above it. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `the toast stays clear of the event label, also where the label wraps` |
+
+## Motion
+
+| Case | What happens | Test |
+|---|---|---|
+| The system asks for reduced motion | The editor only fades, and cards do not lift or slide. | [`e2e/motion-keys.spec.ts`](../e2e/motion-keys.spec.ts): `M10: under reduced motion the editor cross-fades and nothing moves at rest` |
+| The dragged card is held still while the others make room | The order changes once and does not flicker back. | [`e2e/touch-hold.spec.ts`](../e2e/touch-hold.spec.ts): `M09 touch: the order changes once and stays, while the cards are still gliding` |
+| Escape is pressed while a drag is scrolling the page | Scrolling stops and the note keeps its old place. | [`e2e/edge-scroll.spec.ts`](../e2e/edge-scroll.spec.ts): `M09 mouse, ${mode}: the edge scrolls, a wheel keeps the card under the pointer, Escape stops it` |
+
+## Known gap
+
+- A note in Trash is deleted forever in one tab. Another tab that moved it to
+  Trash can still bring it back with Ctrl+Z, because each tab has its own undo
+  history ([ADR 0041](decisions/0041-undo-from-the-grid.md)).
