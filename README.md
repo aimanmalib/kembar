@@ -94,6 +94,9 @@ Reusable tools for any clone target, in `alat/`:
   spec, axe per view (serious/critical fail), keyboard-only, reduced-motion,
   reload and two-tab checks. `npm run laporan` writes `laporan/gerbang.json`
   and `laporan/pariti.json`. Rules: [docs/decisions/0004-gate-kit.md](docs/decisions/0004-gate-kit.md).
+- `npm run hidup`: after a deploy, runs the About, address, undo and offline
+  browser tests against the live site in both engines and checks the headers of
+  `/sw.js` ([ADR 0045](docs/decisions/0045-check-the-deployed-site.md)).
 - `node alat/tangkap/cli.ts [base-url]`: screenshots of this clone per parity
   item, viewport and state; any host outside its allowlist is refused.
 - `npm run sebelah -- <reference-folder>`: side-by-side page (ours, reference,

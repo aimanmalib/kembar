@@ -3,6 +3,9 @@ import { openSecondTab, expect, test } from '../alat/gerbang/fixture.ts';
 import ui from '../src/data/ui.json' with { type: 'json' };
 import { ready, saved, settled } from './support/app.ts';
 
+/** The address of Notes on any host, with or without a port. */
+const NOTES = /^https?:\/\/[^/]+\/$/;
+
 for (const [what, path] of [
   ['an unknown address', '/no-such-page'],
   ['an unknown address with parts', '/archive/no/such?page=1#x'],
@@ -11,7 +14,7 @@ for (const [what, path] of [
   test(`${what} opens Notes, and Back goes to the page before it`, async ({ page }) => {
     await ready(page, '/archive');
     await ready(page, path);
-    await expect(page).toHaveURL(/:\d+\/$/);
+    await expect(page).toHaveURL(NOTES);
     await expect(page.getByTestId('composer-open')).toBeVisible();
     await page.goBack();
     await expect(page).toHaveURL(/\/archive$/);
@@ -59,11 +62,11 @@ test.describe('desktop', () => {
     await expect(page).toHaveURL(/\/label\/Kitchen$/);
     await dialog.getByTestId('edit-labels-done').click();
     await page.goBack();
-    await expect(page).toHaveURL(/:\d+\/$/);
+    await expect(page).toHaveURL(NOTES);
 
     await drawer.getByTestId('edit-labels').click();
     await dialog.getByRole('button', { name: `${ui.labels.delete}: Yard` }).click();
     await page.getByTestId('confirm-ok').click();
-    await expect(other).toHaveURL(/:\d+\/$/);
+    await expect(other).toHaveURL(NOTES);
   });
 });

@@ -14,6 +14,7 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "hidup": "playwright test -c alat/hidup/playwright.config.ts",
     "laporan": "node alat/gerbang/cli.ts",
     "saiz": "node alat/gerbang/saiz.ts",
     "pariti": "node alat/pariti/cli.ts",
