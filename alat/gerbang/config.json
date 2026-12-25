@@ -16,6 +16,7 @@
     "e2eJson": "test-results/e2e.json",
     "unitJson": "node_modules/.tmp/unit.json",
     "outDir": "laporan",
+    "siteJson": "src/data/checks.json",
     "projects": ["chromium-1440", "webkit-iphone13"],
     "testDir": "e2e",
     "kitaDir": "laporan/kita",

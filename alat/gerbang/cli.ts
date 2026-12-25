@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // `npm run laporan` (PRD K11). Usage:
-//   node alat/gerbang/cli.ts [--e2e test-results/e2e.json[,more.json]] [--unit node_modules/.tmp/unit.json] [--out laporan] [--doc alat/pariti/latihan.json] [--readme README.md]
+//   node alat/gerbang/cli.ts [--e2e test-results/e2e.json[,more.json]] [--unit node_modules/.tmp/unit.json] [--out laporan] [--doc alat/pariti/latihan.json] [--readme README.md] [--site src/data/checks.json]
 // Writes <out>/gerbang.json and <out>/pariti.json, and the parity table between
 // the README markers. A missing e2e report is not an error: C01/C02 are written
 // as null so nobody reads them as zero, and no e2e-based item passes. A missing
@@ -15,7 +15,7 @@ import { DEFAULT_DOC, loadConfig, loadDoc } from '../pariti/io.ts';
 import { SIZE_LOG_ARGS, commitsHold, measureCommits, parseSizes } from './commits.ts';
 import type { CommitMeasure } from './commits.ts';
 import { between, readmeHolds, renderParityTable, replaceBetween } from './readme.ts';
-import { buildGateReport, buildParityReport, mergeReports, parseCommits } from './report.ts';
+import { buildGateReport, buildParityReport, mergeReports, parseCommits, siteChecks } from './report.ts';
 import type { CommitRange, PwReport, VitestReport } from './report.ts';
 import { gate } from './settings.ts';
 import { e2eOutcomes, everyItemE2ePasses } from './status.ts';
@@ -108,6 +108,11 @@ function main(argv: string[]): number {
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'gerbang.json'), `${JSON.stringify(gateReport, null, 2)}\n`);
   writeFileSync(join(outDir, 'pariti.json'), `${JSON.stringify(parity, null, 2)}\n`);
+  // A report written elsewhere (a test, a trial) leaves the site's numbers alone unless it names a file.
+  const site = flag(argv, '--site', outDir === resolve(ROOT, gate.report.outDir) ? gate.report.siteJson : '');
+  const shown = siteChecks(gateReport);
+  if (site && shown && existsSync(dirname(resolve(ROOT, site)))) writeFileSync(resolve(ROOT, site), `${JSON.stringify(shown, null, 2)}\n`);
+  else if (site && !shown) console.error(`laporan: ${site} left as it was (a report is missing)`);
   const table = renderParityTable(parity);
   const updated = replaceBetween(readme, rm.tableStart, rm.tableEnd, table);
   if (updated === null) console.error(`laporan: parity table markers not found in ${relative(ROOT, readmePath)}`);

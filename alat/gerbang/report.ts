@@ -179,6 +179,19 @@ export interface GateReport {
   C04: CommitMeasure | null;
 }
 
+/** The results the site states on /about, or null when a report is missing. */
+export function siteChecks(r: Pick<GateReport, 'unit' | 'e2e'>) {
+  if (!r.unit || !r.e2e) return null;
+  const { console: log, axe } = r.e2e;
+  return {
+    unit: r.unit.passed,
+    e2e: r.e2e.passed,
+    consoleProblems: log.errors + log.warnings,
+    axeFindings: axe.serious + axe.critical,
+    axeViews: axe.views,
+  };
+}
+
 export function buildGateReport(input: {
   now: string;
   unit: VitestReport | null;

@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildGateReport, mergeReports, parseCommits, summarizeE2e } from '../../alat/gerbang/report.ts';
+import { buildGateReport, mergeReports, parseCommits, summarizeE2e, siteChecks } from '../../alat/gerbang/report.ts';
 import type { PwReport } from '../../alat/gerbang/report.ts';
 import { gate } from '../../alat/gerbang/settings.ts';
 
@@ -147,13 +147,15 @@ describe('npm run laporan (cli)', { timeout: 60_000 }, () => {
     const out = join(dir, 'out');
     const readme = join(dir, 'README.md');
     writeFileSync(readme, `# x\n${gate.report.readme.tableStart}\nold\n${gate.report.readme.tableEnd}\nrest\n`);
-    const res = spawnSync(process.execPath, ['alat/gerbang/cli.ts', '--e2e', e2e, '--unit', unit, '--out', out, '--readme', readme], { encoding: 'utf8', env: cleanEnv() });
+    const site = join(dir, 'checks.json');
+    const res = spawnSync(process.execPath, ['alat/gerbang/cli.ts', '--e2e', e2e, '--unit', unit, '--out', out, '--readme', readme, '--site', site], { encoding: 'utf8', env: cleanEnv() });
     expect(res.status, res.stderr).toBe(0);
     const g = JSON.parse(readFileSync(join(out, 'gerbang.json'), 'utf8'));
     const p = JSON.parse(readFileSync(join(out, 'pariti.json'), 'utf8'));
     expect(g.C01).toBe(3);
     expect(g.C02).toBe(2);
     expect(g.unit).toEqual({ files: 2, passed: 7, failed: 1, skipped: 3 });
+    expect(JSON.parse(readFileSync(site, 'utf8'))).toEqual(siteChecks(g));
     expect(p.items).toBeGreaterThan(0);
     expect(p.categories.map((c: { id: string }) => c.id)).toEqual(['V', 'W', 'M', 'C']);
     // Status comes from the run: C01 is 3 here, so C01 fails; nothing named in the fake report passes.

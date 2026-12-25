@@ -15,6 +15,8 @@ export interface GateConfig {
     /** Vitest JSON report. Not in test-results/: Playwright empties that folder when it starts. */
     unitJson: string;
     outDir: string;
+    /** Where the results shown on /about are written. */
+    siteJson: string;
     projects: string[];
     /** Playwright testDir; prefixes test names as latihan.json writes them. */
     testDir: string;
