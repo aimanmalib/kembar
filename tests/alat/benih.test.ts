@@ -81,6 +81,11 @@ describe('finale project plan', () => {
     expect(text('.gitignore').split('\n')).toContain('deploy/CURRENT_TAG');
   });
 
+  it('ships the health check deploy.sh waits for (ADR 0030)', () => {
+    expect(text('deploy/deploy.sh')).toContain('.State.Health.Status');
+    expect(text('deploy/Dockerfile')).toMatch(/^HEALTHCHECK /m);
+  });
+
   it('refuses deploy and rollback while deploy/KUNCI exists (closing lock, PRD §10)', () => {
     const dir = mk();
     mkdirSync(join(dir, 'deploy'));

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Measures the commits again before they leave: --amend and --no-verify pass by pre-commit.
+exec node alat/gerbang/saiz.ts HEAD

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuses a commit over the C04 line limit (ADR 0044 in the kit). Turned on by `git config core.hooksPath scripts/hooks`.
+exec node alat/gerbang/saiz.ts --staged

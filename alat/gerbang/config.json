@@ -35,7 +35,7 @@
       "since": "2026-12-19T20:49:00Z",
       "maxLines": 400,
       "minSubjectWords": 4,
-      "generated": ["laporan/", "package-lock.json", "deck/index.html", "deck/meta.json", "deck/JANA.json", "docs/deck.pdf"]
+      "generated": ["laporan/", "package-lock.json", "alat/pariti/pariti.json", "deck/index.html", "deck/meta.json", "deck/JANA.json", "docs/deck.pdf"]
     },
     "unitTests": ["tests/notesStore.test.ts", "tests/ops.test.ts"]
   }

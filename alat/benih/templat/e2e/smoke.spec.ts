@@ -8,3 +8,14 @@ test('shell shows the Clone Hackathon label, title suffix and noindex', async ({
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await checkA11y(page, testInfo, 'shell');
 });
+
+// The kit's offline copy (alat/offline) has to work in the new project before any screen exists.
+test('opens again without a connection after the first visit', async ({ page, context }) => {
+  await page.goto('/');
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe('activated');
+  await context.setOffline(true);
+  const again = await page.reload();
+  expect(again?.fromServiceWorker()).toBe(true);
+  await expect(page.getByTestId('label-pill')).toHaveText(label.text);
+  await context.setOffline(false);
+});

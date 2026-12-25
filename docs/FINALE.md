@@ -11,4 +11,6 @@ The finale target is announced on Sunday 3 January 2027 at 11:47 UTC. Nothing fo
 | 48 to 60 | side-by-side polish, accessibility, clean console | 0 console errors, 0 serious axe findings |
 | 60 to 72 | fixes, setup guide, video, submission | submitted 30 minutes before the end |
 
+Every commit after the generated first one changes at most 400 hand-written lines. A git hook in the starter refuses a larger one ([ADR 0044](decisions/0044-commit-size-limit.md)).
+
 Clean room: no automated browser, `curl` or download touches the target ([ADR 0002](decisions/0002-clean-room.md)). Controls that are not built say so and are listed under known gaps.

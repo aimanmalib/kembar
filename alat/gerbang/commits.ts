@@ -1,6 +1,7 @@
 // C04 (small, meaningful commits) measured from git (ADR 0031). A commit is
 // small when it changes at most `maxLines` hand-written lines, and meaningful
-// when its subject has at least `minSubjectWords` words. Pure functions; cli.ts runs git.
+// when its subject has at least `minSubjectWords` words. Pure functions; cli.ts
+// (report) and saiz.ts (refusal) run git.
 
 export interface CommitRules {
   /** ISO time the measured work starts; null = everything after the root commit. */
@@ -34,6 +35,21 @@ export interface CommitMeasure {
 /** `git log` arguments whose output parseSizes reads. */
 export const SIZE_LOG_ARGS = ['log', '--reverse', '--no-merges', '--no-renames', '--numstat', '--format=%x01%H%x09%cI%x09%P%x09%s'];
 
+/** `git diff` arguments for the size of the commit about to be made. */
+export const STAGED_ARGS = ['diff', '--cached', '--no-renames', '--numstat'];
+
+/** Lines added + removed in hand-written files, from `--numstat` rows. */
+export function handWritten(rows: string[], generated: string[]): number {
+  let lines = 0;
+  for (const row of rows) {
+    const [added, removed, path] = row.split('\t');
+    if (path === undefined || generated.some((g) => path.startsWith(g))) continue;
+    // Binary files print "-" and have no lines.
+    lines += (Number(added) || 0) + (Number(removed) || 0);
+  }
+  return lines;
+}
+
 /** The commits in scope. The root commit is a generated scaffold, so it is never measured. */
 export function parseSizes(log: string, rules: CommitRules): CommitSize[] {
   const from = rules.since === null ? -Infinity : Date.parse(rules.since);
@@ -42,14 +58,7 @@ export function parseSizes(log: string, rules: CommitRules): CommitSize[] {
     const [head = '', ...stat] = block.split('\n');
     const [sha = '', date = '', parents = '', ...subject] = head.split('\t');
     if (parents === '' || Date.parse(date) < from) continue;
-    let lines = 0;
-    for (const row of stat) {
-      const [added, removed, path] = row.split('\t');
-      if (path === undefined || rules.generated.some((g) => path.startsWith(g))) continue;
-      // Binary files print "-" and have no lines.
-      lines += (Number(added) || 0) + (Number(removed) || 0);
-    }
-    out.push({ sha: sha.slice(0, 7), date, subject: subject.join('\t'), lines });
+    out.push({ sha: sha.slice(0, 7), date, subject: subject.join('\t'), lines: handWritten(stat, rules.generated) });
   }
   return out;
 }
