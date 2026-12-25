@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test';
 import { checkA11y, expect, expectReducedMotion, test } from '../alat/gerbang/fixture.ts';
 import shortcuts from '../src/data/shortcuts.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, ready, settled, shot, still } from './support/app.ts';
+import { addNote, card, ready, reloadSaved, settled, shot, still } from './support/app.ts';
 
 type Running = { target: string; props: string[]; name: string; duration: number };
 
@@ -42,6 +42,27 @@ test('M04 phone: the drawer slides in', async ({ page, isMobile }) => {
   const names = (await running(page)).map((a) => a.name);
   expect(names.some((n) => n.includes('k-slide-in'))).toBe(true);
   await expect(page.getByTestId('drawer')).toBeVisible();
+});
+
+test('M01: the editor closes, with its edit stored, also when its animation never moves', async ({ page }) => {
+  await ready(page);
+  await addNote(page, 'Frozen');
+  await card(page, 'Frozen').click();
+  const dialog = page.getByTestId('note-editor');
+  await dialog.getByRole('textbox', { name: ui.composer.title }).fill('Closed anyway');
+  // As in a browser that is too busy to draw: every animation started from here stays at its first frame.
+  await page.evaluate(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (...args) {
+      const animation = animate.apply(this, args);
+      animation.pause();
+      return animation;
+    };
+  });
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await reloadSaved(page);
+  await expect(card(page, 'Closed anyway')).toHaveCount(1);
 });
 
 test.describe('desktop', () => {

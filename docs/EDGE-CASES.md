@@ -1,6 +1,6 @@
 # Edge cases
 
-42 cases that are easy to miss, what Kembar does in each, and the test that
+43 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -82,6 +82,7 @@ filled in by the test file, which runs that test once for each value.
 
 | Case | What happens | Test |
 |---|---|---|
+| The browser is too busy to draw while the editor closes | The editor closes anyway after a short wait, and the edit is stored. | [`e2e/motion-keys.spec.ts`](../e2e/motion-keys.spec.ts): `M01: the editor closes, with its edit stored, also when its animation never moves` |
 | The system asks for reduced motion | The editor only fades, and cards do not lift or slide. | [`e2e/motion-keys.spec.ts`](../e2e/motion-keys.spec.ts): `M10: under reduced motion the editor cross-fades and nothing moves at rest` |
 | The dragged card is held still while the others make room | The order changes once and does not flicker back. | [`e2e/touch-hold.spec.ts`](../e2e/touch-hold.spec.ts): `M09 touch: the order changes once and stays, while the cards are still gliding` |
 | Escape is pressed while a drag is scrolling the page | Scrolling stops and the note keeps its old place. | [`e2e/edge-scroll.spec.ts`](../e2e/edge-scroll.spec.ts): `M09 mouse, ${mode}: the edge scrolls, a wheel keeps the card under the pointer, Escape stops it` |

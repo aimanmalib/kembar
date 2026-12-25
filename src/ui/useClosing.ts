@@ -15,7 +15,9 @@ export function useClosing(origin: () => Box | null, onClose: () => void) {
     if (!anim) return onClose();
     // The page stays inert while the dialog shrinks; it must not take input.
     el?.setAttribute('inert', '');
-    anim.finished.then(onClose, onClose);
+    // A browser that draws no frames never finishes the animation; the dialog must still close.
+    const late = new Promise((done) => setTimeout(done, Number(anim.effect?.getComputedTiming().endTime ?? 0) + 100));
+    Promise.race([anim.finished, late]).then(onClose, onClose);
   };
   return { dialogRef, close };
 }

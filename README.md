@@ -22,7 +22,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 3. Reload the page, or open a second tab: the notes are still there and both tabs agree.
 4. Narrow the window below 600 px, or open it on a phone: two columns, a drawer, a full-screen editor.
 5. Code: `src/store/` (one store, one operation log, one storage layer), `src/notes/masonry.ts` (the grid as a pure function), [the module map and ten questions](NOTES.md). The full [Round 1 dossier](docs/ROUND-1.md) is here too.
-6. What happens when something goes wrong: [42 edge cases](docs/EDGE-CASES.md), each with the test that shows it.
+6. What happens when something goes wrong: [43 edge cases](docs/EDGE-CASES.md), each with the test that shows it.
 
 | Check | Result |
 |---|---|
