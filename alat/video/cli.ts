@@ -3,7 +3,7 @@
 // Usage: node alat/video/cli.ts [base-url] [--out laporan/video] [--config alat/video/config.json] [--rancang]
 //   --rancang  plan only: validate, write captions + pakej drafts, no browser.
 // Output: <phase>.webm per recorded phase, marks.json (where each scene starts in
-// it), sari.srt, sari.vtt, skrip-draf.json + filem-draf.json (input for `pakej video`). Our clone only (K6).
+// it), gif.sh when the config has a "gif" block, sari.srt, sari.vtt, skrip-draf.json + filem-draf.json (input for `pakej video`). Our clone only (K6).
 
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -14,6 +14,7 @@ import type { CaptureConfig } from '../tangkap/plan.ts';
 import { blockForeignHosts } from '../tangkap/steps.ts';
 import { act, showPointer } from './act.ts';
 import type { Mark } from './film.ts';
+import { gifCommand } from './gif.ts';
 import { timeline, validateVideo } from './plan.ts';
 import type { PhaseConfig, TimedScene, VideoConfig } from './plan.ts';
 import { toPakejDraft, toSrt, toVtt } from './sari.ts';
@@ -118,6 +119,7 @@ async function main(argv: string[]): Promise<number> {
   }
   const marks = await record(config, capture, scenes, outDir);
   writeFileSync(join(outDir, 'marks.json'), json(marks));
+  if (config.gif) writeFileSync(join(outDir, 'gif.sh'), `#!/bin/sh\n${gifCommand(config.gif, marks)}\n`);
   console.log(`video: recorded ${marks.length} scene(s) of ${scenes.length}, film ${scenes.at(-1)?.end ?? 0} s -> ${outDir}`);
   return 0;
 }

@@ -10,6 +10,9 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href
 
 Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal for **Clone Hackathon** (haX.baby): 72 hours on the clock, then repairs.
 
+<p align="center"><img src="docs/images/drag-reorder.gif" width="760" alt="The Meeting notes card is dragged to the front of the grid while the other notes make room, then Shift+J moves it on one place, twice"><br>
+<sub>Recorded on the live demo. The recorder draws the pointer and the key names.</sub></p>
+
 <p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="Kembar on desktop: pinned and other notes in a grid"> <img src="docs/images/screenshot-mobile.png" width="180" alt="Kembar on iPhone: notes in two columns"></p>
 
 ## For judges: two minutes
@@ -100,6 +103,9 @@ Reusable tools for any clone target, in `alat/`:
   and draft narration JSON in `laporan/video/`. The film made from it is
   described in [video/README.md](video/README.md)
   ([ADR 0022](docs/decisions/0022-walkthrough-film.md)).
+  With `--config alat/video/drag-reorder.json` it records the clip at the top of
+  this page and writes the ffmpeg command that turns it into a GIF
+  ([ADR 0043](docs/decisions/0043-readme-animation.md)).
 - `npm run benih -- <folder> --nama … --tajuk … --sasaran … --domain …`:
   generates the finale project: same locked stack, this kit, nginx/Docker,
   the finale label and a README skeleton. `--uji-kering` builds a throwaway

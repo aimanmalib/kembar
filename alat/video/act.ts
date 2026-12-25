@@ -64,6 +64,33 @@ export async function showPointer(context: BrowserContext, touch: boolean, colou
   );
 }
 
+/** Names the pressed key at the foot of the recording: a viewer cannot see a keyboard. */
+async function showKey(page: Page, key: string, ms: number): Promise<void> {
+  await page.evaluate(
+    ([text, time]) => {
+      const badge = document.createElement('div');
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = text;
+      Object.assign(badge.style, {
+        position: 'fixed',
+        left: '50%',
+        bottom: '72px',
+        transform: 'translateX(-50%)',
+        padding: '10px 20px',
+        borderRadius: '8px',
+        background: '#202124',
+        color: '#fff',
+        font: '500 20px/1.2 system-ui, sans-serif',
+        zIndex: '2147483646',
+        pointerEvents: 'none',
+      });
+      document.documentElement.append(badge);
+      setTimeout(() => badge.remove(), time);
+    },
+    [key.replaceAll('+', ' + '), ms] as const,
+  );
+}
+
 async function centre(page: Page, selector: string): Promise<{ x: number; y: number }> {
   const target = page.locator(selector).first();
   await target.scrollIntoViewIfNeeded();
@@ -75,7 +102,10 @@ async function centre(page: Page, selector: string): Promise<{ x: number; y: num
 export async function act(page: Page, step: VideoStep, cfg: ActConfig, touch: boolean): Promise<void> {
   if ('jeda' in step) return page.waitForTimeout(step.jeda);
   if ('tunggu' in step) return void (await page.waitForSelector(step.tunggu));
-  if ('tekan' in step) return page.keyboard.press(step.tekan);
+  if ('tekan' in step) {
+    if (cfg.keyMs) await showKey(page, step.tekan, cfg.keyMs);
+    return page.keyboard.press(step.tekan);
+  }
   if ('taip' in step) return page.keyboard.type(step.taip, { delay: cfg.typeMs });
   if ('muat' in step) return void (await page.reload({ waitUntil: 'networkidle' }));
   if (touch && 'klik' in step) return page.locator(step.klik).first().tap();
@@ -85,7 +115,8 @@ export async function act(page: Page, step: VideoStep, cfg: ActConfig, touch: bo
   if ('klik' in step) await page.mouse.click(to.x, to.y);
   if ('seret' in step) {
     await page.mouse.down();
-    await page.mouse.move(to.x + step.dx, to.y, { steps: cfg.moveSteps });
+    const end = 'ke' in step ? await centre(page, step.ke) : { x: to.x + step.dx, y: to.y };
+    await page.mouse.move(end.x, end.y, { steps: cfg.moveSteps });
     await page.waitForTimeout(cfg.dropMs);
     await page.mouse.up();
   }

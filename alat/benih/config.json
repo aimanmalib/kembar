@@ -20,7 +20,7 @@
     "alat/sebelah",
     "alat/video"
   ],
-  "skip": ["alat/pariti/latihan.json"],
+  "skip": ["alat/pariti/latihan.json", "alat/video/drag-reorder.json"],
   "renames": { "gitignore": ".gitignore" },
   "dropScripts": ["benih"],
   "parityDoc": "pariti.json",

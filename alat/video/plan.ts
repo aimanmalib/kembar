@@ -5,8 +5,15 @@
 import { shotUrl } from '../tangkap/plan.ts';
 import type { CaptureConfig, Step } from '../tangkap/plan.ts';
 
-/** Capture steps plus the ones only a film needs: hover, typing, a pause, a sideways drag, a reload. */
-export type VideoStep = Step | { arah: string } | { taip: string } | { jeda: number } | { seret: string; dx: number } | { muat: true };
+/** Capture steps plus the ones only a film needs: hover, typing, a pause, a drag (sideways or onto a target), a reload. */
+export type VideoStep =
+  | Step
+  | { arah: string }
+  | { taip: string }
+  | { jeda: number }
+  | { seret: string; dx: number }
+  | { seret: string; ke: string }
+  | { muat: true };
 
 export interface ActConfig {
   /** Delay between typed characters, ms. */
@@ -17,6 +24,18 @@ export interface ActConfig {
   dropMs: number;
   /** Colour of the touch dot on the phone. */
   touchColour: string;
+  /** Draws each pressed key on the recording for this long, ms; absent = not drawn. */
+  keyMs?: number;
+}
+
+/** Turns the recording into a looping GIF for the README. */
+export interface GifConfig {
+  /** Path from the repo root. */
+  file: string;
+  fps: number;
+  width: number;
+  colours: number;
+  maxBytes: number;
 }
 
 export interface PhaseConfig {
@@ -52,6 +71,7 @@ export interface VideoConfig {
   noteColours: string[];
   phases: Record<string, PhaseConfig>;
   scenes: Scene[];
+  gif?: GifConfig;
 }
 
 export interface TimedScene extends Scene {
