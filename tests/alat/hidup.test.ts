@@ -7,7 +7,7 @@ describe('alat/hidup', () => {
   it('opens only our own hosts', () => {
     expect(siteUrl(undefined, settings)).toBe(settings.defaultUrl);
     expect(siteUrl('http://127.0.0.1:4173/x', settings)).toBe('http://127.0.0.1:4173');
-    expect(() => siteUrl('https://keep.google.com', settings)).toThrow('not one of our hosts');
+    expect(() => siteUrl('https://example.org', settings)).toThrow('not one of our hosts');
     expect(() => siteUrl('https://kembar.sasateguh.com.example.org', settings)).toThrow('not one of our hosts');
   });
 
