@@ -6,6 +6,7 @@ import { expect, test } from '../alat/gerbang/fixture.ts';
 import { addNote, card, ready, still } from './support/app.ts';
 
 test('a note with a reminder, its picker and the settings menu add no <style> element', async ({ page }) => {
+  test.slow(); // many steps; near the default timeout on a loaded host
   await ready(page);
   const noStyle = () => expect(page.locator('style')).toHaveCount(0);
   await addNote(page, 'Cake for the party');

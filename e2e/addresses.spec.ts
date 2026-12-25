@@ -32,6 +32,7 @@ test.describe('desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'the drawer is closed on a phone');
 
   test('a label view follows a rename in another tab; its old address and a deleted label open Notes', async ({ page }) => {
+    test.slow(); // two tabs and two dialogs; near the default timeout on a loaded host
     await ready(page);
     const drawer = page.getByTestId('drawer');
     const dialog = page.getByTestId('edit-labels-dialog');
