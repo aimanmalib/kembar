@@ -35,6 +35,11 @@ describe('shortcuts.json', () => {
     expect(JSON.stringify(doc)).not.toMatch(/https?:|\.google\./i);
   });
 
+  it('marks exactly the shortcuts that are not on the help page (ADR 0041)', () => {
+    const own = doc.groups.flatMap((g) => g.shortcuts).filter((s) => s.own);
+    expect(own.map((s) => s.id)).toEqual(['undo', 'redo']);
+  });
+
   it('keeps every shortcut in a named group', () => {
     expect(doc.groups.length).toBeGreaterThan(0);
     for (const g of doc.groups) {

@@ -99,7 +99,7 @@ Changes. Every change is one operation: create, update (with before and after), 
 
 Storage. Notes and the operation log are written in one IndexedDB transaction. The schema is at version 4 and upgrades step by step, so notes from an older build survive. After a write, a BroadcastChannel message tells other tabs to read storage again. The last write wins per note. If IndexedDB cannot open, the app runs from memory and says so.
 
-Keyboard. The 24 shortcuts are one data file, read by the key handler and by the help dialog.
+Keyboard. The 26 shortcuts are one data file, read by the key handler and by the help dialog.
 - Grid: J and K move between notes, Shift+J and Shift+K reorder, E archives, F pins, X selects, / searches, ? opens help.
 - Editor: Escape or Ctrl+Enter finishes. Ctrl+Z and Ctrl+Shift+Z undo and redo.
 - Text fields: global keys are ignored, also while a dialog is open or an input method composes a character.

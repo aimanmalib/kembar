@@ -15,7 +15,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 ## For judges: two minutes
 
 1. Open https://kembar.sasateguh.com. It starts with ten demo notes and needs no sign-in.
-2. Press `?` for the 24 shortcuts. Try `c` to write a note, `j` and `k` to move, `e` to archive, then Undo in the toast.
+2. Press `?` for the 26 shortcuts. Try `c` to write a note, `j` and `k` to move, `e` to archive, then Undo in the toast.
 3. Reload the page, or open a second tab: the notes are still there and both tabs agree.
 4. Narrow the window below 600 px, or open it on a phone: two columns, a drawer, a full-screen editor.
 5. Code: `src/store/` (one store, one operation log, one storage layer), `src/notes/masonry.ts` (the grid as a pure function), [the module map and ten questions](NOTES.md). The full [Round 1 dossier](docs/ROUND-1.md) is here too.

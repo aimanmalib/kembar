@@ -2,7 +2,8 @@
 .region {
   position: fixed;
   left: 16px;
-  bottom: var(--k-toast-offset);
+  /* 12px is the pill's own distance from the edge, 8px the gap above it. */
+  bottom: max(var(--k-toast-offset), calc(var(--pill-h, 0px) + 20px));
   z-index: 40;
   max-width: calc(100vw - 32px);
 }

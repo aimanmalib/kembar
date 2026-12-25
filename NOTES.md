@@ -185,6 +185,8 @@ See [ADR 0026](docs/decisions/0026-touch-hold.md).
 One listener handles the global keys. It ignores a key when the focus is in a text field, when
 a dialog or menu is open, or while an input method is composing a character.
 The list is data (`src/data/shortcuts.json`), and the help dialog reads the same list.
+Ctrl+Z in a text field undoes typing there. Anywhere else it undoes the last change to the notes
+([ADR 0041](docs/decisions/0041-undo-from-the-grid.md)).
 
 **8. What does reduced motion change?**
 Movement durations become zero in `tokens.css`, and the editor cross-fades

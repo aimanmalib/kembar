@@ -4,7 +4,11 @@
 import { createStore } from 'zustand/vanilla';
 import type { Note } from '../store/model.ts';
 import { actions } from '../store/useNotes.ts';
+import { opName } from '../store/opName.ts';
+import { touched } from '../store/ops.ts';
 import { selection } from '../store/selection.ts';
+import { toastStore } from '../store/toast.ts';
+import ui from '../data/ui.json';
 import { toggleArchive, trashNote } from '../notes/CardTools.tsx';
 
 /** Whether the shortcut help dialog is open (the "?" key or the settings menu). */
@@ -87,6 +91,38 @@ function onNote(act: (n: Note) => unknown): boolean {
   return true;
 }
 
+/**
+ * Undo or redo the last change made in this tab, and say what it was: the note
+ * may be in another view. The key is ours even with nothing to undo; the
+ * browser would otherwise undo typing in a field that no longer has the focus.
+ */
+function walkHistory(way: 'undo' | 'redo'): boolean {
+  const words = ui.history;
+  // No Undo button here: the button always undoes the newest step, which is now a different one.
+  const say = (text: string) => toastStore.getState().show(text, false);
+  const op = actions().history[way].at(-1);
+  if (!op) {
+    say(way === 'undo' ? words.nothingToUndo : words.nothingToRedo);
+    return true;
+  }
+  const el = document.activeElement;
+  const at = cards().indexOf(focusedCard() as HTMLElement);
+  const free = at >= 0 || el === null || el === document.body;
+  void actions()[way]();
+  say((way === 'undo' ? words.undone : words.redone).replace('{what}', words.names[opName(op)]));
+  // Focus goes to the note that changed, or else stays where it was in the grid.
+  requestAnimationFrame(() => {
+    if (!free) return;
+    const { put } = touched(op);
+    const now = cards();
+    const changed = now.find((c) => put.has(c.dataset.noteId ?? ''));
+    const next = changed ?? (at >= 0 && !focusedCard() ? now[Math.min(at, now.length - 1)] : undefined);
+    if (next && next !== document.activeElement) next.focus();
+    next?.scrollIntoView({ block: 'nearest' });
+  });
+  return true;
+}
+
 /** Shortcut id → handler; returns false when it does not apply here. */
 export const GLOBAL: Record<string, () => boolean> = {
   'note-next': () => step(1),
@@ -125,6 +161,8 @@ export const GLOBAL: Record<string, () => boolean> = {
     return true;
   },
   'toggle-view': () => press('layout-toggle'),
+  undo: () => walkHistory('undo'),
+  redo: () => walkHistory('redo'),
 };
 
 /** Shortcuts handled inside a component rather than globally. */

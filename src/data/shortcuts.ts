@@ -4,7 +4,8 @@
 // the shape and renders key combos for a platform; it never fetches anything.
 
 export type Combo = string[];
-export type Shortcut = { id: string; action: string; keys: Combo[] };
+/** `own` marks a shortcut that is not on the help page: our addition (ADR 0041). */
+export type Shortcut = { id: string; action: string; keys: Combo[]; own?: boolean };
 export type ShortcutGroup = { name: string; shortcuts: Shortcut[] };
 export type ShortcutDoc = {
   source: { title: string; ref: string; read: string; note?: string };

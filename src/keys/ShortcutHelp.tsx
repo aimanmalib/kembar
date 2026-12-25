@@ -1,5 +1,5 @@
 // M07 help: every shortcut from the official list, grouped as on the help
-// page, with the keys for this platform. Ones this build does not do yet stay
+// page, and our own two for undo and redo, with the keys for this platform. Ones this build does not do yet stay
 // listed and say so, rather than vanishing.
 import { useNavigate } from 'react-router';
 import { useStore } from 'zustand';
