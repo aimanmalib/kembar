@@ -95,10 +95,19 @@ test('the checks pass, repeat with the same seed and leave the notes alone', asy
   expect(await stored(page)).toBe(before);
   expect(await page.evaluate(async () => (await indexedDB.databases()).map((d) => d.name))).toEqual(['kembar']);
 
+  // Another seed gives another run, and the first seed gives the first run again.
+  await page.getByTestId('check-seed').fill('77');
   await page.getByTestId('run-checks').click();
-  await expect(page.getByTestId('check-results')).toHaveAttribute('data-state', 'open');
-  await expect(page.getByTestId('check-results')).toHaveAttribute('data-state', 'passed', { timeout: 20_000 });
-  expect(await page.getByTestId('check-layout').innerText()).toBe(layout);
+  const other = async () => {
+    const text = await page.getByTestId('check-layout').innerText();
+    return text.includes('cards placed') && text !== layout;
+  };
+  await expect.poll(other, { timeout: 20_000 }).toBe(true);
+  await expect(summary(page)).toContainText('passed', { timeout: 20_000 });
+  await page.getByTestId('check-seed').fill('4821');
+  await page.getByTestId('run-checks').click();
+  await expect.poll(() => page.getByTestId('check-layout').innerText(), { timeout: 20_000 }).toBe(layout);
+  await expect(summary(page)).toContainText('passed', { timeout: 20_000 });
 
   await page.getByTestId('new-seed').click();
   await expect(page.getByTestId('check-seed')).not.toHaveValue('4821');
