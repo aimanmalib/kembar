@@ -19,7 +19,9 @@ exists ([ADR 0049](0049-side-by-side-numbers.md)); it needs a reference.
    notice next to the PNG files. The target's screens come with no such permission,
    and [ADR 0002](0002-clean-room.md) keeps them out of git, the image, the deck and
    the film. A test fails if anything but the listed files enters the folder.
-3. **The rebuild sees pictures only.** Nobody reads the source, page structure,
+3. **The rebuild sees pictures only, except for the icon shapes.** Those are paths of
+   the Lucide icon library (ISC), written by the AI model from memory, with the notice in
+   `alat/latihan-visual/bina/LICENSE-lucide.txt`. Every text about the drill says so. Nobody reads the source, page structure,
    styles or design documentation of Memos. `rakam.ts` clicks by position and asks
    the page for nothing but pictures.
 4. **One screen and one movement:** the home screen at 1440 and 390 px, and the side

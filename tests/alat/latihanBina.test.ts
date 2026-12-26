@@ -11,7 +11,7 @@ const text = html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '\n').
 
 describe('the page rebuilt from pictures', () => {
   it('is drawn by its own code: no picture, no script, nothing from the network', () => {
-    expect(readdirSync(folder).sort()).toEqual(['HALAMAN.md', 'gaya.css', 'index.html']);
+    expect(readdirSync(folder).sort()).toEqual(['HALAMAN.md', 'LICENSE-lucide.txt', 'gaya.css', 'index.html']);
     expect(html).not.toMatch(/<(script|img|image|picture|video|iframe|object|embed|style)\b|\sstyle=/i);
     expect(html + css).not.toMatch(/https?:|\/\/\w|url\(|@import|@font-face|base64/i);
     expect([...html.matchAll(/<link [^>]*href="([^"]+)"/g)].map((m) => m[1])).toEqual(['data:,', 'gaya.css']);
@@ -32,6 +32,31 @@ describe('the page rebuilt from pictures', () => {
     expect(used.size).toBeGreaterThan(10);
     expect([...used].filter((id) => !drawn.has(id))).toEqual([]);
     expect([...drawn].filter((id) => !used.has(id))).toEqual([]);
+  });
+
+  it('says that its icon shapes are Lucide, and carries both notices', () => {
+    const notice = readFileSync(`${folder}/LICENSE-lucide.txt`, 'utf8');
+    expect(notice).toMatch(/^ISC License/);
+    expect(notice).toContain('Lucide Contributors');
+    expect(notice).toMatch(/The MIT License \(MIT\) \(for portions derived from Feather\)\s+Copyright \(c\) 2013-2023 Cole Bemis/);
+
+    const icons = readFileSync(`${folder}/HALAMAN.md`, 'utf8').split(/^## /m).find((part) => part.startsWith('Icons\n'));
+    expect(icons).toContain('](LICENSE-lucide.txt)');
+    const ids = [...html.matchAll(/<symbol id="([\w-]+)"/g)].map((m) => m[1]!);
+    expect(ids.filter((id) => !icons!.includes(`\`${id}\``))).toEqual([]);
+    expect(icons).toContain(`The ${ids.length - 1} line icons`);
+  });
+
+  it('is never described as made from pictures alone', () => {
+    const docs = readdirSync('docs', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`);
+    const about = ['README.md', 'AI_USAGE.md', 'NOTES.md', `${folder}/HALAMAN.md`, ...docs]
+      .map((file) => ({ file, words: readFileSync(file, 'utf8').replace(/\s+/g, ' ') }))
+      .filter(({ file, words }) => file.startsWith(folder) || words.includes('latihan-visual/'));
+    expect(about.map((d) => d.file)).toEqual(expect.arrayContaining(['README.md', 'docs/decisions/0050-visual-drill-reference.md']));
+    for (const { file, words } of about) {
+      expect(words, file).toContain('Lucide');
+      expect(words, file).not.toMatch(/pictures alone|drawn by hand/i);
+    }
   });
 
   it('moves with CSS only, and not at all under reduced motion', () => {

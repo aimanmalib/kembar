@@ -115,7 +115,8 @@ Reusable tools for any clone target, in `alat/`. Some folder names are Malay: `a
   [Memos](https://github.com/usememos/memos), an MIT-licensed notes app, taken on my
   own machine ([source and licence](alat/latihan-visual/acuan/SOURCE.md),
   [ADR 0050](docs/decisions/0050-visual-drill-reference.md)). The page rebuilt from
-  them is in [`bina/`](alat/latihan-visual/bina/HALAMAN.md) and its numbers are in
+  them, with icon shapes from the Lucide library, is in
+  [`bina/`](alat/latihan-visual/bina/HALAMAN.md) and its numbers are in
   [`laporan/sebelah.json`](laporan/sebelah.json).
 - `npm run video -- [base-url] [--rancang]`: acts out and records the 55–60 s
   walkthrough of this clone (desktop, then 390 px) plus `.srt`/`.vtt` captions
@@ -210,5 +211,7 @@ Playwright. Reasons: [docs/decisions/0001-stack.md](docs/decisions/0001-stack.md
 ## License
 
 MIT for our code. See [LICENSE](LICENSE). The pictures in `alat/latihan-visual/acuan/`
-show Memos, under its own MIT licence next to them. Google Keep is a trademark of
+show Memos, under its own MIT licence next to them. The icons of the page in
+`alat/latihan-visual/bina/` are from Lucide (ISC, parts from Feather under MIT;
+[notice](alat/latihan-visual/bina/LICENSE-lucide.txt)). Google Keep is a trademark of
 Google LLC; this project is not affiliated with or endorsed by Google.
