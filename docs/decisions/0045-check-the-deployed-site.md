@@ -14,7 +14,7 @@ scripts written for one deploy and not kept in the repository.
 1. `npm run hidup` runs a chosen part of the browser tests against the deployed
    site, in Chromium at 1440 px and WebKit as an iPhone 13. The list is in
    `alat/hidup/config.json`: the About page and its checks, unknown addresses,
-   undo from the grid, and a reload without a connection. They are the same test
+   undo from the grid, a drag while the list changes, and a reload without a connection. They are the same test
    files, with the same console and CSP guard, not copies.
 2. `alat/hidup/live.spec.ts` adds what a preview cannot show: `/sw.js` arrives as
    JavaScript with `no-store`, and the help lists as many shortcuts as the README
