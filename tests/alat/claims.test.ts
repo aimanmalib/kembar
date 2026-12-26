@@ -38,6 +38,10 @@ describe('what a judge can run or open', () => {
       expect(page).toMatch(/HARDEST-WORKFLOW\.md/);
     }
     expect(dossier).toContain('](HARDEST-WORKFLOW.md)');
+    // The link sits in the introduction: the answers stay word for word as the form has them.
+    const answers = dossier.slice(dossier.indexOf('## Entry'));
+    expect(answers).toContain('(each names its test in docs/HARDEST-WORKFLOW.md)');
+    expect(answers).not.toContain('](');
   });
 
   it('comes in the amounts the source gives', () => {

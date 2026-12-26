@@ -2,6 +2,7 @@
 
 The written answers of this entry's Round 1 dossier for Clone Hackathon (haX.baby),
 under the form's own questions. The profile, portfolio and repository links are left out.
+The table of states that the hardest workflow names is [docs/HARDEST-WORKFLOW.md](HARDEST-WORKFLOW.md).
 
 ## Entry
 
@@ -112,7 +113,7 @@ If the target needs accounts or shared data, I add a small API behind the same s
 
 Hardest: reordering a card in a masonry grid. Heights differ, so one move shifts the others, and layout, stored order, focus and motion change together. My first version read the drop target from cards that were still gliding, and a note jumped back. The target now comes from where cards rest. A later review found that a note saved during the drag shifted every position, and the wrong card moved. A drag now follows the note's id.
 
-States of a drag (each names its test in [docs/HARDEST-WORKFLOW.md](HARDEST-WORKFLOW.md)):
+States of a drag (each names its test in docs/HARDEST-WORKFLOW.md):
 - Pressed: a mouse starts dragging after 6 px. A finger holds for 500 ms first, so a swipe still scrolls.
 - Dragging: the order changes once per slot crossed.
 - Dropped: one move, one undo step.
