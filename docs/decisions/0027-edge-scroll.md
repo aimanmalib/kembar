@@ -1,7 +1,8 @@
 # 0027: Holding a drag at the edge scrolls the page
 
 Status: accepted (2026-12-22). Replaces the limit "A drag does not scroll the
-page when it reaches an edge" in [ADR 0026](0026-touch-hold.md).
+page when it reaches an edge" in [ADR 0026](0026-touch-hold.md). Decision 3 is
+replaced by [ADR 0046](0046-drag-holds-the-note-id.md).
 
 ## Context
 

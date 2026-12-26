@@ -30,11 +30,12 @@ export function topOrder(notes: Pick<Note, 'order'>[], at: string): number {
 }
 
 /**
- * Moves `section[from]` to index `to`, as one undoable operation. The section
+ * Moves the note `id` to index `to` of `section`, as one undoable operation. The section
  * keeps its own order values, handed out again by position, so notes outside
  * it (other views, the other section) do not move. Null when nothing changes.
  */
-export function moveOp(section: Note[], from: number, to: number): Op | null {
+export function moveOp(section: Note[], id: string, to: number): Op | null {
+  const from = section.findIndex((n) => n.id === id);
   if (from === to || from < 0 || to < 0 || from >= section.length || to >= section.length) return null;
   const values = section.map((n) => n.order);
   // Equal values (two records from the same millisecond) would make the move a

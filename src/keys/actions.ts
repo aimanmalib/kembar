@@ -53,10 +53,9 @@ function moveFocused(by: 1 | -1): boolean {
   const section = card?.parentElement?.closest<HTMLElement>('[data-mode]');
   if (!id || !section || card.dataset.trashed === 'true') return false;
   const ids = [...section.querySelectorAll<HTMLElement>(CARD)].map((c) => c.dataset.noteId ?? '');
-  const from = ids.indexOf(id);
-  const to = from + by;
+  const to = ids.indexOf(id) + by;
   if (to < 0 || to >= ids.length) return true; // already at the end: nothing to do, but the key is ours
-  void actions().move(ids, from, to);
+  void actions().move(ids, id, to);
   // React may re-insert the card to its new place, which drops focus.
   requestAnimationFrame(() => {
     const again = document.querySelector<HTMLElement>(`#app ${CARD}[data-note-id="${CSS.escape(id)}"]`);

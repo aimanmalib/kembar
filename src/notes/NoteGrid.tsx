@@ -24,8 +24,8 @@ type Props = {
   span: number;
   onOpen: (id: string) => void;
   onDeleteForever: (note: Note) => void;
-  /** M09: moves the card at `from` to `to`; without it cards cannot be dragged. */
-  onMove?: (from: number, to: number) => void;
+  /** M09: moves the note `id` to the index `to`; without it cards cannot be dragged. */
+  onMove?: (id: string, to: number) => void;
 };
 
 export function NoteGrid({ notes: given, labels, mode, compact, testId, heading, span, onOpen, onDeleteForever, onMove }: Props) {
@@ -37,7 +37,7 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
     onHold: (id) => selection().toggle(id),
   });
   // While dragging, the other cards show the order the drop would give.
-  const notes = drag ? arrayMove(given, drag.from, drag.to) : given;
+  const notes = drag ? arrayMove(given, ids.indexOf(drag.id), drag.to) : given;
   const box = useRef<HTMLDivElement>(null);
   const cards = useRef(new Map<string, HTMLElement>());
   const [width, setWidth] = useState(0);
@@ -87,16 +87,12 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
   }, [notes, mode, cardWidth]);
 
   // M09 list view: the dragged card stays under the pointer while the list reorders around it.
-  const listStart = useRef<{ id: string; top: number } | null>(null);
   useLayoutEffect(() => {
-    if (mode !== 'list' || !drag) {
-      listStart.current = null;
-      return;
-    }
+    if (mode !== 'list' || !drag) return;
     const el = cards.current.get(drag.id);
-    if (!el) return;
-    if (listStart.current?.id !== drag.id) listStart.current = { id: drag.id, top: el.offsetTop };
-    el.style.transform = `translate(${drag.dx}px, ${drag.dy + listStart.current.top - el.offsetTop}px)`;
+    const list = el?.parentElement;
+    if (!el || !list) return;
+    el.style.transform = `translate(${drag.x + list.offsetLeft - el.offsetLeft}px, ${drag.y + list.offsetTop - el.offsetTop}px)`;
     return () => {
       el.style.transform = '';
     };
@@ -119,28 +115,16 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
     notes.map((n) => heights[n.id] ?? 0),
     grid,
   );
-  // The dragged card starts from its place in the order before the drag.
-  const origin = drag
-    ? place(
-        given.map((n) => heights[n.id] ?? 0),
-        grid,
-      ).at[drag.from]
-    : undefined;
   const offset = blockLeft(width, grid, span, compact);
-  // M09: read once as a drag begins. In the grid these come from place(), not
-  // from the cards, which may still be gliding from the last drop.
-  slots.current = (el) =>
-    given.map((n, i) => {
-      const c = cards.current.get(n.id);
-      if (mode === 'list')
-        return {
-          left: (c?.offsetLeft ?? 0) - el.offsetLeft,
-          top: (c?.offsetTop ?? 0) - el.offsetTop,
-          width: c?.offsetWidth ?? 0,
-          height: c?.offsetHeight ?? 0,
-        };
-      return { left: offset + (at[i]?.x ?? 0), top: at[i]?.y ?? 0, width: grid.cardWidth, height: heights[n.id] ?? 0 };
-    });
+  // M09: read as a drag begins and when the notes change during one. The places
+  // come from place() in the order before the drag, not from the cards on screen,
+  // which show the new order and may still be gliding.
+  slots.current = (el) => {
+    const tall = given.map((n) => cards.current.get(n.id)?.offsetHeight ?? 0);
+    const list = mode === 'list';
+    const g = list ? { columns: 1, cardWidth: el.clientWidth, gutter: parseFloat(getComputedStyle(el).rowGap) || 0 } : grid;
+    return place(tall, g).at.map((p, i) => ({ left: (list ? 0 : offset) + p.x, top: p.y, width: g.cardWidth, height: tall[i] ?? 0 }));
+  };
 
   useEffect(() => {
     if (!measured) return;
@@ -229,14 +213,14 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
       >
         <div className={styles.stage} style={{ height, visibility: measured ? 'visible' : 'hidden' }}>
           {notes.map((n, i) => {
-            const followed = drag?.id === n.id && origin;
-            const x = followed ? origin.x + drag.dx : (at[i]?.x ?? 0);
-            const y = followed ? origin.y + drag.dy : (at[i]?.y ?? 0);
+            const followed = drag?.id === n.id;
+            const x = followed ? drag.x : offset + (at[i]?.x ?? 0);
+            const y = followed ? drag.y : (at[i]?.y ?? 0);
             return (
               <NoteCard
                 key={n.id}
                 {...card(n)}
-                style={{ position: 'absolute', width: grid.cardWidth, transform: `translate(${offset + x}px, ${y}px)` }}
+                style={{ position: 'absolute', width: grid.cardWidth, transform: `translate(${x}px, ${y}px)` }}
               />
             );
           })}

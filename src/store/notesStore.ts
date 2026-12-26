@@ -99,8 +99,8 @@ export type NotesState = {
   copyMany(ids: string[]): Promise<string[]>;
   /** W15 Show (`list`) or hide (`text`) checkboxes. */
   setBodyKind(id: string, kind: NoteBody['kind']): Promise<void>;
-  /** M09: moves the note at `from` to `to` within `section` (note ids in display order); one undo step. */
-  move(section: string[], from: number, to: number): Promise<void>;
+  /** M09: moves the note `id` to the index `to` within `section` (note ids in display order); one undo step. */
+  move(section: string[], id: string, to: number): Promise<void>;
   /** Stores a picture; the caller then puts the returned reference on a note. */
   addImage(picture: Picture): Promise<NoteImage>;
   /** An object URL for a stored picture, or null when it is gone. */
@@ -369,10 +369,10 @@ export function createNotesStore(deps: Deps) {
         if (body) await get().patch(id, { body });
       },
 
-      async move(section, from, to) {
+      async move(section, id, to) {
         const notes = findAll(section);
         if (notes.length !== section.length) return;
-        await get().dispatch(moveOp(notes, from, to));
+        await get().dispatch(moveOp(notes, id, to));
       },
 
       async addImage(picture) {

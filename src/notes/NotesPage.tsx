@@ -48,10 +48,10 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
   };
   // M09: cards move within their own section; Trash keeps its order.
   const movable = view.kind !== 'trash';
-  const moveIn = (section: Note[]) => (from: number, to: number) =>
+  const moveIn = (section: Note[]) => (id: string, to: number) =>
     void actions().move(
       section.map((n) => n.id),
-      from,
+      id,
       to,
     );
   const facets = view.kind === 'search' && !isActive(view.query);

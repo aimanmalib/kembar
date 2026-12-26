@@ -36,27 +36,27 @@ describe('note order (M09)', () => {
   it('moves a note down and up within its section, and the inverse undoes it', () => {
     const section = [note('a', { order: 30 }), note('b', { order: 20 }), note('c', { order: 10 })];
     const snap = { notes: [...section, note('elsewhere', { order: 15, archived: true })], labels: [] };
-    const down = moveOp(section, 0, 2)!;
+    const down = moveOp(section, 'a', 2)!;
     const after = apply(snap, down);
     expect(ids(notesFor({ kind: 'notes' }, after.notes, []))).toEqual(['b', 'c', 'a']);
     // Notes outside the section keep their order.
     expect(after.notes.find((n) => n.id === 'elsewhere')?.order).toBe(15);
     expect(ids(notesFor({ kind: 'notes' }, apply(after, invert(down)).notes, []))).toEqual(['a', 'b', 'c']);
-    const up = moveOp(section, 2, 1)!;
+    const up = moveOp(section, 'c', 1)!;
     expect(ids(notesFor({ kind: 'notes' }, apply(snap, up).notes, []))).toEqual(['a', 'c', 'b']);
   });
 
   it('still moves notes whose orders are equal', () => {
     const section = [note('a', { order: 5 }), note('b', { order: 5 })];
-    const moved = apply({ notes: section, labels: [] }, moveOp(section, 0, 1)!);
+    const moved = apply({ notes: section, labels: [] }, moveOp(section, 'a', 1)!);
     expect(ids(notesFor({ kind: 'notes' }, moved.notes, []))).toEqual(['b', 'a']);
   });
 
   it('returns null for a move that changes nothing or is out of range', () => {
     const section = [note('a', { order: 2 }), note('b', { order: 1 })];
-    expect(moveOp(section, 1, 1)).toBeNull();
-    expect(moveOp(section, 0, 2)).toBeNull();
-    expect(moveOp(section, -1, 0)).toBeNull();
+    expect(moveOp(section, 'b', 1)).toBeNull();
+    expect(moveOp(section, 'a', 2)).toBeNull();
+    expect(moveOp(section, 'gone', 0)).toBeNull();
   });
 });
 
@@ -94,7 +94,7 @@ describe('notes store moves', () => {
     await b.getState().init();
     expect(shown(a)).toEqual(['One', 'Two', 'Three']);
     const section = notesFor({ kind: 'notes' }, a.getState().snapshot!.notes, []).map((n) => n.id);
-    await a.getState().move(section, 0, 2);
+    await a.getState().move(section, section[0]!, 2);
     await a.getState().flushed();
     expect(shown(a)).toEqual(['Two', 'Three', 'One']);
     await b.getState().flushed();
@@ -111,7 +111,7 @@ describe('notes store moves', () => {
     const s = make(memoryStorage());
     await s.getState().init();
     const section = notesFor({ kind: 'notes' }, s.getState().snapshot!.notes, []).map((n) => n.id);
-    await s.getState().move(section, 2, 0);
+    await s.getState().move(section, section[2]!, 0);
     await s.getState().create({ title: 'New', body: { kind: 'text', text: 'n' } });
     expect(shown(s)).toEqual(['New', 'Three', 'One', 'Two']);
     const [one, two] = ['One', 'Two'].map((t) => s.getState().snapshot!.notes.find((n) => n.title === t)!.id);

@@ -5,7 +5,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, ready, shot, still } from './support/app.ts';
+import { addNote, card, ready, reloadSaved, shot, still } from './support/app.ts';
 import { liveDrag } from './support/drag.ts';
 import { finger, HOLD, middle, type Finger } from './support/finger.ts';
 
@@ -122,6 +122,56 @@ test('M09 touch: hold and move drags the note to a new place and leaves nothing 
   expect(await order()).toEqual(['Touch B', 'Touch A', 'Touch C']);
   expect(await page.evaluate(() => window.scrollY)).toBe(scroll);
   await expect(page.getByTestId('note-editor')).toHaveCount(0);
+});
+
+/** Holds Touch C and drags it over Touch A; returns where the finger is. */
+async function dragOverA(page: Page, f: Finger) {
+  await ready(page);
+  for (const t of ['Touch A', 'Touch B', 'Touch C']) await addNote(page, t);
+  await still(page);
+  const from = await middle(card(page, 'Touch C'));
+  const to = await middle(card(page, 'Touch A'));
+  await f.down(from);
+  await page.waitForTimeout(HOLD);
+  for (let i = 1; i <= 6; i++) await f.move({ x: from.x + ((to.x - from.x) * i) / 6, y: from.y + ((to.y - from.y) * i) / 6 });
+  await expect(card(page, 'Touch C')).toHaveAttribute('data-dragging', 'true');
+  await expect.poll(() => firstThree(page)).toEqual(['Touch B', 'Touch A', 'Touch C']);
+  return to;
+}
+
+const firstThree = (page: Page) =>
+  page
+    .getByTestId('others-grid')
+    .getByTestId('note-card')
+    .evaluateAll((els) => els.slice(0, 3).map((e) => e.getAttribute('aria-label')));
+
+/** Every card is back, now and after a reload. */
+async function nothingMoved(page: Page) {
+  await expect(page.locator('[data-dragging]')).toHaveCount(0);
+  expect(await firstThree(page)).toEqual(['Touch C', 'Touch B', 'Touch A']);
+}
+
+test('M09 touch: the browser cancels the touch during a drag and every card goes back', async ({ page }) => {
+  test.slow();
+  const f = await finger(page);
+  await dragOverA(page, f);
+  await f.cancel();
+  await nothingMoved(page);
+  await reloadSaved(page);
+  await nothingMoved(page);
+});
+
+test('M09 touch: a second finger lands during a drag and every card goes back', async ({ page }) => {
+  test.slow();
+  const f = await finger(page);
+  const at = await dragOverA(page, f);
+  await f.second(at, await middle(card(page, 'Touch B')));
+  await nothingMoved(page);
+  await f.up();
+  await nothingMoved(page);
+  await expect(page.getByTestId('note-editor')).toHaveCount(0);
+  await reloadSaved(page);
+  await nothingMoved(page);
 });
 
 test('M09 touch: the order changes once and stays, while the cards are still gliding', async ({ page }) => {

@@ -1,6 +1,6 @@
 # Edge cases
 
-43 cases that are easy to miss, what Kembar does in each, and the test that
+48 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -75,6 +75,11 @@ filled in by the test file, which runs that test once for each value.
 | A finger holds a card and then moves | The card is dragged and the selection it started is cleared. | [`e2e/touch-hold.spec.ts`](../e2e/touch-hold.spec.ts): `M09 touch: hold and move drags the note to a new place and leaves nothing selected` |
 | A drag ends on the card it started from | The note does not open, and the next click does open it. | [`e2e/reorder.spec.ts`](../e2e/reorder.spec.ts): `M09: a drag that comes back to its own card and drops there does not open the note` |
 | A drag starts next to the edge of the window | The page does not start to scroll by itself. | [`e2e/edge-scroll.spec.ts`](../e2e/edge-scroll.spec.ts): `M09 mouse: a note picked up inside the edge zone does not start scrolling` |
+| A note is written, and another card is dragged at once | The new note is saved and the card under the pointer is the one that moves. | [`e2e/drag-list-changes.spec.ts`](../e2e/drag-list-changes.spec.ts): `M09: a note is being written when another card is dragged, and the dragged card is the one that moves` |
+| Undo brings a note back during a drag | The dragged card keeps its place under the pointer. | [`e2e/drag-list-changes.spec.ts`](../e2e/drag-list-changes.spec.ts): `M09, ${mode}: undo brings a note back during a drag, and the held card stays under the pointer and moves` |
+| Another tab archives a note during a drag | The dragged card is still the one that moves. | [`e2e/drag-list-changes.spec.ts`](../e2e/drag-list-changes.spec.ts): `M09: another tab archives a note during a drag, and the held card is still the one that moves` |
+| Another tab archives the note being dragged | The drag ends and nothing is stored. | [`e2e/drag-list-changes.spec.ts`](../e2e/drag-list-changes.spec.ts): `M09: another tab archives the note being dragged, the drag ends and nothing is stored` |
+| The browser cancels a touch, or a second finger lands, during a drag | Every card goes back. | [`e2e/touch-hold.spec.ts`](../e2e/touch-hold.spec.ts): `M09 touch: the browser cancels the touch during a drag and every card goes back`<br>[`e2e/touch-hold.spec.ts`](../e2e/touch-hold.spec.ts): `M09 touch: a second finger lands during a drag and every card goes back` |
 | The window is 320 px wide | Nothing overlaps or runs off the side, in the grid and in the editor. | [`e2e/layout.spec.ts`](../e2e/layout.spec.ts): `V14: two columns, overlay drawer, no horizontal overflow at 390 and 320 px`<br>[`e2e/views.spec.ts`](../e2e/views.spec.ts): `V14: the editor fills the screen; menus fit after scrolling; light and dark` |
 | The event label wraps to more lines on a narrow screen | The toast stays above it. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `the toast stays clear of the event label, also where the label wraps` |
 
