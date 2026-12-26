@@ -1,63 +1,63 @@
 {
   "versi": 1,
-  "dijana": "2026-12-24T18:03:36.486Z",
+  "dijana": "2026-12-26T11:11:14.591Z",
   "C01": 0,
   "C02": 0,
   "unit": {
-    "files": 36,
-    "passed": 276,
+    "files": 52,
+    "passed": 396,
     "failed": 0,
     "skipped": 0
   },
   "e2e": {
     "projects": {
       "chromium-1440": {
-        "passed": 101,
+        "passed": 169,
         "failed": 0,
         "flaky": 0,
         "skipped": 6
       },
       "webkit-iphone13": {
-        "passed": 55,
+        "passed": 120,
         "failed": 0,
         "flaky": 0,
-        "skipped": 52
+        "skipped": 55
       }
     },
-    "passed": 156,
-    "total": 214,
+    "passed": 289,
+    "total": 350,
     "expectedFailures": 2,
     "console": {
       "errors": 0,
       "warnings": 0,
-      "testsChecked": 212
+      "testsChecked": 344
     },
     "axe": {
       "serious": 0,
       "critical": 0,
-      "views": 51
+      "views": 77
     }
   },
-  "e2eSource": "test-results/r/c.json,test-results/r/w.json",
+  "e2eSource": "test-results/r/chromium1.json,test-results/r/chromium2.json,test-results/r/webkit1.json,test-results/r/webkit2.json",
   "komit": {
-    "count": 64,
+    "count": 123,
     "shallow": false,
     "first": {
       "sha": "aa9cb1487345e7d1f3c8415e85f7576670558f3c",
       "date": "2026-12-02T19:01:56+00:00"
     },
     "last": {
-      "sha": "7fd69347bae808a88053d211c1daa35d9be5be72",
-      "date": "2026-12-24T18:01:24+00:00"
+      "sha": "181a82d5d4786ca8ec6e833df6d201da8688c7d3",
+      "date": "2026-12-26T11:02:39+00:00"
     }
   },
   "C04": {
     "since": "2026-12-19T20:49:00Z",
     "maxLines": 400,
-    "measured": 44,
-    "small": 27,
-    "meaningful": 44,
-    "medianLines": 263.5,
+    "measured": 103,
+    "small": 83,
+    "meaningful": 103,
+    "medianLines": 156,
     "largest": {
       "sha": "258f4b8",
       "lines": 2112
@@ -130,6 +130,18 @@
       {
         "sha": "bddec24",
         "lines": 460
+      },
+      {
+        "sha": "81c459a",
+        "lines": 425
+      },
+      {
+        "sha": "2e49328",
+        "lines": 481
+      },
+      {
+        "sha": "b274b74",
+        "lines": 528
       }
     ]
   }

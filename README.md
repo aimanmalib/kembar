@@ -8,7 +8,7 @@
 <a href="https://kembar.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">Round 1 deck (PDF)</a> · <a href="#quick-start">Quick start</a> · <a href="#known-gaps-and-limitations">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-<p align="center">276 unit tests and 156 browser tests pass. The browser tests run in Chromium and in WebKit as iPhone 13. <a href="https://kembar.sasateguh.com/about">Rerun the core checks in your own browser</a>.</p>
+<p align="center">396 unit tests and 289 browser tests pass. The browser tests run in Chromium and in WebKit as iPhone 13. <a href="https://kembar.sasateguh.com/about">Rerun the core checks in your own browser</a>.</p>
 
 Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal for **Clone Hackathon** (haX.baby): 72 hours on the clock, then additions and repairs.
 
@@ -29,10 +29,10 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 
 | Check | Result |
 |---|---|
-| Unit tests | 276 pass |
-| Browser tests | 156 pass (101 in Chromium at 1440 px, 55 in WebKit as iPhone 13) |
+| Unit tests | 396 pass |
+| Browser tests | 289 pass (169 in Chromium at 1440 px, 120 in WebKit as iPhone 13) |
 | Console errors or warnings in those tests | 0 |
-| Serious or critical axe findings | 0 in 51 views |
+| Serious or critical axe findings | 0 in 77 views |
 
 Not proven yet: visual fidelity. The rehearsal had no reference captures, so sizes are estimates and the 15 visual checklist items are unscored. The numbers are in the [parity report](#parity-report). The finale starts with captures taken by hand.
 
@@ -129,7 +129,8 @@ run: an item passes when every e2e test it names passed and our screenshot of
 it exists; code-quality items pass on gate measures (C01 console, C02 axe).
 Items without a reference are not counted, so the 15 visual items wait for
 captures. C04 (small, meaningful commits) is measured from git and does not
-pass: 17 commits of the rehearsal changed more than 400 hand-written lines.
+pass: 17 of the 32 commits inside the 72 hours changed more than 400
+hand-written lines, and so did 3 of the commits after them.
 Counting every item without a reference as zero, parity is 43.3 %
 ([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md),
 [ADR 0031](docs/decisions/0031-measure-commit-size.md)).
@@ -142,7 +143,7 @@ Counting every item without a reference as zero, parity is 43.3 %
 | M Motion and input | 25 | 10 | 3 | 3 | 100 % |
 | C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
 
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-24 18:03 UTC.
+Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-26 11:11 UTC.
 <!-- pariti:tamat -->
 
 ## Known gaps and limitations

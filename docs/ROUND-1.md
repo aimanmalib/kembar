@@ -25,7 +25,7 @@ The question under each project: WHAT DOES THIS PROVE?
 
 Live deployed app: https://kembar.sasateguh.com
 
-My rehearsal for this event: a notes app built from an empty folder. Open /about and press Run the checks here: your browser makes 2,000 random changes, then undoes them all. 276 unit tests and 156 browser tests pass. It works offline after one visit and needs no sign-in. Press ? for the shortcuts.
+My rehearsal for this event: a notes app built from an empty folder. Open /about and press Run the checks here: your browser makes 2,000 random changes, then undoes them all. 396 unit tests and 289 browser tests pass. It works offline after one visit and needs no sign-in. Press ? for the shortcuts.
 
 ### Kekal, a warranty that outlives the shop
 
@@ -129,7 +129,7 @@ Edge cases:
 - Offline: after one visit the app opens and saves without a connection.
 - Reduced motion: the editor cross-fades and nothing slides.
 
-Verification. 276 unit tests and 156 browser tests pass: 101 in Chromium at 1440 px, 55 in WebKit as iPhone 13. Any console error fails them. No serious or critical axe findings in 51 views. You can rerun the core checks at kembar.sasateguh.com/about.
+Verification. 396 unit tests and 289 browser tests pass: 169 in Chromium at 1440 px, 120 in WebKit as iPhone 13. Any console error fails them. No serious or critical axe findings in 77 views. You can rerun the core checks at kembar.sasateguh.com/about.
 
 72-hour plan, with three nights of sleep in it:
 - 0 to 6 h: captures by hand, checklist, labelled live URL, tokens and layout.
