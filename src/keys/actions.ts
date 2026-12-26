@@ -4,11 +4,9 @@
 import { createStore } from 'zustand/vanilla';
 import type { Note } from '../store/model.ts';
 import { actions } from '../store/useNotes.ts';
-import { opName } from '../store/opName.ts';
 import { touched } from '../store/ops.ts';
 import { selection } from '../store/selection.ts';
-import { toastStore } from '../store/toast.ts';
-import ui from '../data/ui.json';
+import { walkHistory } from '../store/walkHistory.ts';
 import { archiveNotes, onSelection, outOfTrash, pinNotes, selectedNotes, trashNotes } from '../notes/noteActions.ts';
 
 /** Whether the shortcut help dialog is open (the "?" key or the settings menu). */
@@ -106,24 +104,16 @@ function onNotes(name: keyof typeof onSelection, one: (notes: Note[]) => unknown
  * may be in another view. The key is ours even with nothing to undo; the
  * browser would otherwise undo typing in a field that no longer has the focus.
  */
-function walkHistory(way: 'undo' | 'redo'): boolean {
-  const words = ui.history;
-  // No Undo button here: the button always undoes the newest step, which is now a different one.
-  const say = (text: string) => toastStore.getState().show(text, false);
-  const op = actions().history[way].at(-1);
-  if (!op) {
-    say(way === 'undo' ? words.nothingToUndo : words.nothingToRedo);
-    return true;
-  }
+function stepHistory(way: 'undo' | 'redo'): boolean {
   const el = document.activeElement;
   const at = cards().indexOf(focusedCard() as HTMLElement);
   const free = at >= 0 || el === null || el === document.body;
-  void actions()[way]();
-  say((way === 'undo' ? words.undone : words.redone).replace('{what}', words.names[opName(op)]));
+  const ran = walkHistory(way)?.ran;
+  if (!ran) return true;
   // Focus goes to the note that changed, or else stays where it was in the grid.
   requestAnimationFrame(() => {
     if (!free) return;
-    const { put } = touched(op);
+    const { put } = touched(ran);
     const now = cards();
     const changed = now.find((c) => put.has(c.dataset.noteId ?? ''));
     const next = changed ?? (at >= 0 && !focusedCard() ? now[Math.min(at, now.length - 1)] : undefined);
@@ -171,8 +161,8 @@ export const GLOBAL: Record<string, () => boolean> = {
     return true;
   },
   'toggle-view': () => press('layout-toggle'),
-  undo: () => walkHistory('undo'),
-  redo: () => walkHistory('redo'),
+  undo: () => stepHistory('undo'),
+  redo: () => stepHistory('redo'),
 };
 
 /** Shortcuts handled inside a component rather than globally. */

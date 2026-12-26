@@ -6,7 +6,7 @@ import rules from '../data/rules.json';
 import ui from '../data/ui.json';
 import { toastStore, type Toast as ToastData } from '../store/toast.ts';
 import { durationMs, reducedMotion } from './motion.ts';
-import { actions } from '../store/useNotes.ts';
+import { walkHistory } from '../store/walkHistory.ts';
 import { IconButton } from './IconButton.tsx';
 import styles from './Toast.module.css';
 
@@ -60,7 +60,7 @@ export function Toast() {
               onClick={() => {
                 toastStore.getState().hide(shown.id);
                 setHeld(false);
-                void actions().undo();
+                walkHistory('undo', true);
               }}
             >
               {ui.toast.undo}

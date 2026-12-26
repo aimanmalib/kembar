@@ -237,6 +237,10 @@
   "history": {
     "undone": "{what} undone",
     "redone": "{what} redone",
+    "undoneKept": "{what} undone. A change from another tab was kept.",
+    "redoneKept": "{what} redone. A change from another tab was kept.",
+    "undoOvertaken": "Nothing to undo here: another tab changed this since.",
+    "redoOvertaken": "Nothing to redo here: another tab changed this since.",
     "nothingToUndo": "Nothing to undo",
     "nothingToRedo": "Nothing to redo",
     "names": {

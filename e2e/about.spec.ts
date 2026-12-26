@@ -87,7 +87,7 @@ test('the checks pass, repeat with the same seed and leave the notes alone', asy
 
   await page.getByTestId('check-seed').fill('4821');
   await page.getByTestId('run-checks').click();
-  await expect(summary(page)).toContainText(/All 3 checks passed in [\d.]+ s/, { timeout: 20_000 });
+  await expect(summary(page)).toContainText(/All 4 checks passed in [\d.]+ s/, { timeout: 20_000 });
   await expect(page.getByTestId('check-results')).toHaveAttribute('data-state', 'passed');
   // Timed on the test machine only: a busy desktop says nothing about the page.
   const seconds = Number(/in ([\d.]+) s/.exec(await summary(page).innerText())?.[1]);
@@ -128,7 +128,7 @@ test('a check that cannot finish is reported as failed, not passed', async ({ pa
   }, settings.database);
   await open(page);
   await page.getByTestId('run-checks').click();
-  await expect(summary(page)).toHaveText('1 of 3 checks failed.', { timeout: 20_000 });
+  await expect(summary(page)).toHaveText('1 of 4 checks failed.', { timeout: 20_000 });
   await expect(page.getByTestId('check-storage')).toContainText('refused for this test');
   await expect(page.getByTestId('check-replay')).toHaveAttribute('data-ok', 'true');
   await expect(page.getByTestId('check-results')).toHaveAttribute('data-state', 'failed');

@@ -11,7 +11,7 @@ import { imageUrls, usedImages, type Picture } from './images.ts';
 import type { Note, NoteBody, NoteImage, NoteStorage, Reminder, Snapshot } from './model.ts';
 import { copyNote, patchManyOp, pinTarget, toggledBody, toggleLabelManyOp } from './bulk.ts';
 import { createLabelOp, deleteLabelOp, findByName, renameLabelOp, toggleLabelOp } from './labels.ts';
-import { apply, expiredTrash, invert, isEmptyNote, touched, without, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
+import { apply, expiredTrash, invert, isEmptyNote, onlyMine, touched, without, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
 import { loadOrSeed, resetDemo } from './seeding.ts';
 import { moveOp, topOrder } from './order.ts';
 import { createBacklog } from './backlog.ts';
@@ -53,6 +53,9 @@ export type Deps = {
 /** Operations this tab can undo and redo (session only; the stored log is the record). */
 export type History = { undo: Op[]; redo: Op[] };
 
+/** One step of undo or redo: the step, the part of it that ran, and how many changes of another tab stayed. */
+export type Walked = { step: Op; ran: Op | null; kept: number; stored: Promise<void> };
+
 export type NotesState = {
   snapshot: Snapshot | null;
   status: LoadStatus;
@@ -70,6 +73,11 @@ export type NotesState = {
   /** Adds an operation that is already applied to the undo history (see drafts.ts); null does nothing. */
   record(op: Op | null): void;
   setComposing(id: string | null): void;
+  /**
+   * Takes the newest step back (or does it again), leaving alone what another
+   * tab has changed since (ADR 0052). On screen at once; null with no step left.
+   */
+  walk(way: 'undo' | 'redo'): Walked | null;
   undo(): Promise<boolean>;
   redo(): Promise<boolean>;
   /** The note `draft` would become; stores nothing. */
@@ -211,22 +219,29 @@ export function createNotesStore(deps: Deps) {
         await write(entry, next);
       },
 
+      walk(way) {
+        const { history, snapshot } = get();
+        const step = history[way].at(-1);
+        if (!step || !snapshot) return null;
+        const { op: ran, kept } = onlyMine(way === 'undo' ? invert(step) : step, snapshot);
+        // The way back holds only what ran, so it cannot touch the rest either.
+        const back = ran && (way === 'undo' ? invert(ran) : ran);
+        const other = way === 'undo' ? 'redo' : 'undo';
+        const left = { [way]: history[way].slice(0, -1), [other]: back ? [...history[other], back] : history[other] };
+        set({ history: { ...history, ...left } });
+        return { step, ran, kept, stored: get().dispatch(ran, false) };
+      },
+
       async undo() {
-        const { undo, redo } = get().history;
-        const op = undo.at(-1);
-        if (!op) return false;
-        set({ history: { undo: undo.slice(0, -1), redo: [...redo, op] } });
-        await get().dispatch(invert(op), false);
-        return true;
+        const walked = get().walk('undo');
+        await walked?.stored;
+        return walked !== null;
       },
 
       async redo() {
-        const { undo, redo } = get().history;
-        const op = redo.at(-1);
-        if (!op) return false;
-        set({ history: { undo: [...undo, op], redo: redo.slice(0, -1) } });
-        await get().dispatch(op, false);
-        return true;
+        const walked = get().walk('redo');
+        await walked?.stored;
+        return walked !== null;
       },
 
       build(draft) {

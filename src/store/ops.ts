@@ -58,6 +58,127 @@ export function invert(op: Op): Op {
   }
 }
 
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/** Fields that say when and where, not what: a note with a newer one still has this tab's change. */
+const BOOKKEEPING: readonly string[] = ['updatedAt', 'order'];
+
+/** The time and the repeat of a reminder are one setting: both go back, or neither. */
+const REMINDER: readonly string[] = ['reminder', 'repeat'];
+
+/** What onlyMine() leaves of an operation: null when nothing, and how many changes of another tab it kept. */
+export type Mine = { op: Op | null; kept: number };
+
+/** The note's labels with only this step's own ones put back or taken off. */
+function myLabelIds(note: Note, before: string[], after: string[], labels: Label[]): { ids: string[]; kept: number } {
+  const back = after.filter((id) => !before.includes(id) && !note.labelIds.includes(id));
+  const exists = back.filter((id) => labels.some((l) => l.id === id));
+  const kept = back.length - exists.length;
+  if (kept === 0 && same(note.labelIds, before)) return { ids: after, kept };
+  const off = before.filter((id) => !after.includes(id));
+  return { ids: [...note.labelIds.filter((id) => !off.includes(id)), ...exists], kept };
+}
+
+function myUpdate(op: Extract<Op, { type: 'update' }>, snapshot: Snapshot): Mine {
+  const note = snapshot.notes.find((n) => n.id === op.id);
+  if (!note) return { op: null, kept: 1 };
+  const keys = Object.keys(op.after) as (keyof NotePatch)[];
+  const theirs = (key: keyof NotePatch) => !same(note[key], op.before[key]);
+  const reminderTheirs = keys.some((key) => REMINDER.includes(key) && theirs(key));
+  const before: NotePatch = {};
+  const after: NotePatch = {};
+  let kept = 0;
+  let reminderKept = false;
+  for (const key of keys) {
+    let value: unknown = op.after[key];
+    if (key === 'labelIds') {
+      const mine = myLabelIds(note, op.before.labelIds ?? [], op.after.labelIds ?? [], snapshot.labels);
+      kept += mine.kept;
+      value = mine.ids;
+      if (same(note.labelIds, value)) continue;
+    } else if (REMINDER.includes(key) ? reminderTheirs : theirs(key)) {
+      if (same(note[key], value) || BOOKKEEPING.includes(key)) continue;
+      if (!REMINDER.includes(key) || !reminderKept) kept += 1;
+      reminderKept ||= REMINDER.includes(key);
+      continue;
+    }
+    Object.assign(before, { [key]: note[key] });
+    Object.assign(after, { [key]: value });
+  }
+  const left = Object.keys(after);
+  // A time or place on its own is no change to undo, unless it was all the step did.
+  const onlyBookkeeping = left.every((key) => BOOKKEEPING.includes(key)) && left.length < keys.length;
+  return { op: left.length && !onlyBookkeeping ? { type: 'update', id: op.id, before, after } : null, kept };
+}
+
+function myLabels(op: Extract<Op, { type: 'labels' }>, { notes, labels: now }: Snapshot): Mine {
+  const nameTaken = (name: string, id: string) => now.some((l) => l.id !== id && l.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+  let next = now;
+  let kept = 0;
+  for (const old of op.before) {
+    const target = op.after.find((l) => l.id === old.id);
+    const current = now.find((l) => l.id === old.id);
+    if (target?.name === old.name) continue;
+    if (!target) {
+      if (!current) continue;
+      // Renamed, or put on a note, in the other tab: taking it away would undo that too.
+      if (current.name !== old.name || notes.some((n) => n.labelIds.includes(old.id))) kept += 1;
+      else next = next.filter((l) => l.id !== old.id);
+    } else if (current?.name !== target.name) {
+      if (current?.name !== old.name || nameTaken(target.name, old.id)) kept += 1;
+      else next = next.map((l) => (l.id === old.id ? { ...l, name: target.name } : l));
+    }
+  }
+  op.after.forEach((label, at) => {
+    if (op.before.some((l) => l.id === label.id) || now.some((l) => l.id === label.id)) return;
+    if (nameTaken(label.name, label.id)) kept += 1;
+    else next = [...next.slice(0, at), label, ...next.slice(at)];
+  });
+  if (kept === 0 && same(now, op.before)) return { op, kept };
+  return { op: same(now, next) ? null : { type: 'labels', before: now, after: next }, kept };
+}
+
+/** Whether another tab has written to the note since `made`; its place in the grid does not count. */
+function rewritten(now: Note, made: Note): boolean {
+  const keys = new Set([...Object.keys(now), ...Object.keys(made)]) as Set<keyof Note>;
+  return [...keys].some((key) => key !== 'order' && !same(now[key], made[key]));
+}
+
+/**
+ * The part of `op` (an undo or a redo about to run) that is still this tab's to
+ * change (ADR 0052). A value that is no longer what the step left there was
+ * changed in another tab: it stays, and counts in `kept`. A batch must not change
+ * one note twice: no bulk action does (tests/twoTabs.test.ts).
+ */
+export function onlyMine(op: Op, snapshot: Snapshot): Mine {
+  switch (op.type) {
+    case 'update':
+      return myUpdate(op, snapshot);
+    case 'labels':
+      return myLabels(op, snapshot);
+    case 'create':
+      return { op: snapshot.notes.some((n) => n.id === op.note.id) ? null : op, kept: 0 };
+    case 'delete': {
+      const now = snapshot.notes.find((n) => n.id === op.note.id);
+      if (!now) return { op: null, kept: 0 };
+      return rewritten(now, op.note) ? { op: null, kept: 1 } : { op, kept: 0 };
+    }
+    case 'batch': {
+      const ops: Op[] = [];
+      let kept = 0;
+      let now = snapshot;
+      for (const part of op.ops) {
+        const mine = onlyMine(part, now);
+        kept += mine.kept;
+        if (!mine.op) continue;
+        ops.push(mine.op);
+        now = apply(now, mine.op);
+      }
+      return { op: ops.length ? { type: 'batch', ops } : null, kept };
+    }
+  }
+}
+
 /** Ids an operation writes, split into notes to put and notes to delete (applied in order), and whether it rewrites the labels. */
 export function touched(op: Op): {
   put: Set<string>;
@@ -99,7 +220,7 @@ export function updateOp(note: Note, patch: NotePatch): Op | null {
   const before: NotePatch = {};
   const after: NotePatch = {};
   for (const key of Object.keys(patch) as (keyof NotePatch)[]) {
-    if (JSON.stringify(note[key]) === JSON.stringify(patch[key])) continue;
+    if (same(note[key], patch[key])) continue;
     (before as Record<string, unknown>)[key] = note[key];
     (after as Record<string, unknown>)[key] = patch[key];
   }

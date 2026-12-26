@@ -1,11 +1,12 @@
 // Random changes for the replay check: one maker for every kind of operation in
 // store/ops.ts. The Record type makes a new kind of operation a compile error here.
 import type { Label, Note, Snapshot } from '../store/model.ts';
-import { updateOp, type NotePatch, type Op } from '../store/ops.ts';
+import { deleteLabelOp } from '../store/labels.ts';
+import { touched, updateOp, type NotePatch, type Op } from '../store/ops.ts';
 import type { Random, Range } from './random.ts';
 
 export type Engine = { apply(s: Snapshot, op: Op): Snapshot; invert(op: Op): Op };
-export type ChangeSettings = { notes: Range; batch: Range };
+export type ChangeSettings = { notes: Range; labels: Range; batch: Range; /** A batch changes no note twice, as every bulk action in the app. */ onceEach?: boolean };
 
 type Context = { snapshot: Snapshot; rnd: Random; n: number; settings: ChangeSettings; engine: Engine };
 
@@ -56,16 +57,20 @@ const MAKE: Record<Op['type'], (c: Context) => Op | null> = {
   update: (c) => updateOp(c.rnd.pick(c.snapshot.notes), { ...c.rnd.pick(PATCHES)(c), updatedAt: stamp(c.n) }),
   labels: (c) => {
     const before = c.snapshot.labels;
+    // As in the app: a label that goes is taken off its notes in the same step.
+    if (before.length > c.settings.labels.min && (before.length >= c.settings.labels.max || c.rnd.next() < 0.5)) return deleteLabelOp(c.snapshot, c.rnd.pick(before).id);
     const fresh: Label = { id: `label-${c.n}`, name: `Label ${c.n}` };
-    const gone = before.length > 1 ? c.rnd.pick(before) : null;
-    return { type: 'labels', before, after: gone && c.rnd.next() < 0.5 ? before.filter((l) => l !== gone) : [...before.slice(-5), fresh] };
+    return { type: 'labels', before, after: [...before, fresh] };
   },
   batch: (c) => {
     const ops: Op[] = [];
     let snapshot = c.snapshot;
+    const done = new Set<string>();
     for (let left = c.rnd.int(c.settings.batch); left > 0; left--) {
-      const op = MAKE[c.rnd.pick(['create', 'update', 'delete'] as const)]({ ...c, snapshot });
+      const free = c.settings.onceEach ? { ...snapshot, notes: snapshot.notes.filter((note) => !done.has(note.id)) } : snapshot;
+      const op = MAKE[free.notes.length ? c.rnd.pick(['create', 'update', 'delete'] as const) : 'create']({ ...c, snapshot: free });
       if (!op) continue;
+      for (const id of [...touched(op).put, ...touched(op).del]) done.add(id);
       ops.push(op);
       snapshot = c.engine.apply(snapshot, op);
     }

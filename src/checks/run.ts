@@ -5,9 +5,10 @@ import settings from '../data/checkRun.json';
 import { materialize, type Seed } from '../data/seed.ts';
 import { layouts, replay, type Check, type Outcome } from './checks.ts';
 import { random } from './random.ts';
+import { tabs } from './tabs.ts';
 import { storageCheck } from './storageCheck.ts';
 
-export const CHECK_IDS = ['replay', 'layout', 'storage'] as const;
+export const CHECK_IDS = ['replay', 'layout', 'storage', 'tabs'] as const;
 export type CheckId = (typeof CHECK_IDS)[number];
 export type Results = Partial<Record<CheckId, Outcome>>;
 
@@ -41,6 +42,7 @@ export async function runChecks(seed: number, onResult: (id: CheckId, outcome: O
     replay: () => inSlices(replay(start, random(seed), settings), settings.sliceMs, stopped),
     layout: () => inSlices(layouts(random(seed), settings, layout), settings.sliceMs, stopped),
     storage: () => withLimit(storageCheck(settings.database, start), settings.storageTimeoutMs),
+    tabs: () => inSlices(tabs(start, random(seed), settings), settings.sliceMs, stopped),
   };
   for (const id of CHECK_IDS) {
     const outcome = await work[id]().catch((e: unknown): Outcome => ({ ok: false, key: 'broke', values: { reason: e instanceof Error ? e.message : String(e) } }));

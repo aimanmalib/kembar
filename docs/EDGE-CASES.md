@@ -1,6 +1,6 @@
 # Edge cases
 
-49 cases that are easy to miss, what Kembar does in each, and the test that
+53 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -49,6 +49,10 @@ filled in by the test file, which runs that test once for each value.
 | The page is reloaded while a note is still being typed | The draft was stored while typing and comes back as a note. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W01: a note typed in the open composer survives a reload and has no card before that` |
 | The tab is hidden before the save timer fires | The draft is stored at once. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W01: hiding the page stores the draft without waiting for the timer` |
 | Two tabs edit the title and the text of one note | Both edits are kept, and the tabs do not answer each other with endless writes. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W14: two tabs editing one note keep both fields and stop writing` |
+| Two tabs change the same text or the same colour, and the first undoes | The newer change stays, and a toast says why nothing was undone. | [`e2e/two-tabs-undo.spec.ts`](../e2e/two-tabs-undo.spec.ts): `the same ${what} in two tabs: undo leaves the newer one and says so` |
+| Each tab makes a label, and one undoes | Only its own label goes. | [`e2e/two-tabs-undo.spec.ts`](../e2e/two-tabs-undo.spec.ts): `a label made in each tab: undo takes back only its own` |
+| A bulk change is undone after another tab changed one of its notes | The other notes go back, that one stays, and the toast says a change was kept. | [`e2e/two-tabs-undo.spec.ts`](../e2e/two-tabs-undo.spec.ts): `a bulk change: undo brings back the rest and keeps what the other tab did` |
+| The other tab writes on a note this tab has just made, and this tab undoes | The note is not deleted. | [`tests/twoTabs.test.ts`](../tests/twoTabs.test.ts): `a new note the other tab has written on is not deleted by undo` |
 | A label is renamed in one tab while another tab shows it | The other tab moves to the new address. | [`e2e/addresses.spec.ts`](../e2e/addresses.spec.ts): `a label view follows a rename in another tab; its old address and a deleted label open Notes` |
 | The database was made by an older version | It is upgraded, and the notes keep their text and places. | [`e2e/storage.spec.ts`](../e2e/storage.spec.ts): `IndexedDB v1 data survives the upgrade to v2 and is not reseeded`<br>[`e2e/reorder.spec.ts`](../e2e/reorder.spec.ts): `IndexedDB v2 notes gain an order on the upgrade to v3 and keep their newest-first places` |
 | Notes have been in Trash for seven days | They are deleted on the next load; newer ones stay. | [`tests/notesStore.test.ts`](../tests/notesStore.test.ts): `W09: notes in Trash for the configured days are deleted on load` |

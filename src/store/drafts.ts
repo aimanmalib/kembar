@@ -26,6 +26,8 @@ export function editSession(state: State, note: Note, now: () => Date = () => ne
   let last: Content = { title: note.title, body: note.body, images: note.images };
   /** The edited fields, and the "Edited" time, as they were before this session. */
   let before: NotePatch | null = null;
+  /** The same fields as this tab last wrote them: another tab may have written since. */
+  let mine: NotePatch = {};
 
   const save = (next: Content): Promise<void> => {
     const patch: NotePatch = changed(last, next);
@@ -37,6 +39,7 @@ export function editSession(state: State, note: Note, now: () => Date = () => ne
     // Typing and then taking it all back is not an edit: the old time returns.
     const undone = CONTENT.every((key) => !(key in start) || same({ ...current, ...patch }[key], start[key]));
     const updatedAt = undone ? start.updatedAt! : now().toISOString();
+    mine = { ...mine, ...patch, updatedAt };
     return state().dispatch(updateOp(current, { ...patch, updatedAt }), false);
   };
 
@@ -46,10 +49,10 @@ export function editSession(state: State, note: Note, now: () => Date = () => ne
       const done = save(next);
       const current = find(state, id);
       if (before && current) {
-        const after = Object.fromEntries(Object.keys(before).map((k) => [k, current[k as keyof Note]])) as NotePatch;
-        state().record(updateOp({ ...current, ...before }, after));
+        state().record(updateOp({ ...current, ...before }, mine));
       }
       before = null;
+      mine = {};
       return done;
     },
   };
@@ -59,6 +62,8 @@ export function editSession(state: State, note: Note, now: () => Date = () => ne
 export function composeSession(state: State, now: () => Date = () => new Date()) {
   let id: string | null = null;
   let last: Draft | null = null;
+  /** The note as this tab last wrote it, without what another tab changed since. */
+  let mine: Note | null = null;
 
   const save = (next: Draft): Promise<void> => {
     const patch = last ? changed(last, next) : next;
@@ -72,12 +77,14 @@ export function composeSession(state: State, now: () => Date = () => new Date())
     const whole = state().build(next);
     if (!current) {
       id = whole.id;
+      mine = whole;
       state().setComposing(id);
       return state().dispatch({ type: 'create', note: whole }, false);
     }
     const fields: NotePatch = Object.fromEntries(Object.keys(patch).map((k) => [k, whole[k as keyof Note]]));
     if ('reminder' in patch) fields.repeat = whole.repeat;
     if (CONTENT.some((key) => key in patch)) fields.updatedAt = now().toISOString();
+    if (mine) mine = { ...mine, ...fields };
     return state().dispatch(updateOp(current, fields), false);
   };
 
@@ -88,13 +95,14 @@ export function composeSession(state: State, now: () => Date = () => new Date())
       const writes = [save(next)];
       const note = find(state, id);
       if (note) {
-        state().record({ type: 'create', note });
+        state().record({ type: 'create', note: mine ?? note });
         // Its own step, so Undo leaves the note in Notes; before the grid shows it, so it never flashes there.
         if (archived) writes.push(state().dispatch(updateOp(note, { archived: true, pinned: false })));
       }
       state().setComposing(null);
       id = null;
       last = null;
+      mine = null;
       await Promise.all(writes);
       return note !== undefined;
     },

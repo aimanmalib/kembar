@@ -26,7 +26,8 @@
     "items": {
       "replay": "Undo {changes} random changes",
       "layout": "Lay out {grids} random grids",
-      "storage": "Write, read and delete in a temporary database"
+      "storage": "Write, read and delete in a temporary database",
+      "tabs": "Undo in one of two tabs, {pairs} times"
     },
     "passed": "All {total} checks passed in {seconds} s.",
     "failed": "{count} of {total} checks failed.",
@@ -38,6 +39,9 @@
       "layoutFailed": "Failed: cards overlap or leave grid {grid}, {width} px wide.",
       "storagePassed": "{notes} notes stored, one edited, one deleted, then the database removed.",
       "storageFailed": "Failed: storage gave back different notes after the {step} step.",
+      "tabsPassed": "{pairs} pairs of changes. Undoing one never removed the other.",
+      "tabsFailed": "Failed: undoing one change removed the other in pair {n}.",
+      "tabsStill": "Failed: undoing one change did not take it back in pair {n}.",
       "broke": "Failed: the check stopped ({reason})."
     }
   },
