@@ -81,6 +81,11 @@ describe('index.html link preview', () => {
     expect(meta('name', 'robots')).toBe('noindex');
   });
 
+  it('uses the logo of the header as the tab icon', () => {
+    expect(html).toContain('href="/favicon.svg"');
+    expect(read('public/favicon.svg')).toBe(read('brand/logo.svg'));
+  });
+
   it('ends the static title with the event label suffix', () => {
     expect(/<title>([^<]+)<\/title>/.exec(html)?.[1]).toMatch(new RegExp(` · ${label.titleSuffix}$`));
   });
