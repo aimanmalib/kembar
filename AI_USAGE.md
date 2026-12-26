@@ -5,6 +5,7 @@ updated when a new tool or model is used; it is not a template.
 
 | Tool | Model | Used for |
 |---|---|---|
+| Claude Code (Anthropic CLI agent) | A Claude Fable model | The first project brief, 2 December 2026, before any code |
 | Claude Code (Anthropic CLI agent) | Claude Opus 5.5 (`claude-opus-5-5`) | Planning, scaffolding, writing code, tests, docs and commits |
 | Claude Code (Anthropic CLI agent) | Claude Opus 5.6 (`claude-opus-5-6`) | Same work, from 2026-12-22 on |
 | ElevenLabs text to speech | `eleven_v3`, a clone of the owner's own voice | Narration of the rehearsal walkthrough film (`video/`), which is not part of the Round 1 submission |
@@ -23,4 +24,4 @@ How it is used:
 - The rehearsal had no reference screenshots. In the finale the owner takes them
   by hand, and they stay off git.
 
-The model list comes from the agent's session logs, not from memory.
+The Opus rows come from the agent's session logs. The Fable row comes from the settings of the planning step. One early commit, `df60e90`, was made by a setup script and its trailer names Claude Fable 5.1; it only adds two files of quality limits.

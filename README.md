@@ -8,7 +8,7 @@
 <a href="https://kembar.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">Round 1 deck (PDF)</a> · <a href="#quick-start">Quick start</a> · <a href="#known-gaps-and-limitations">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal for **Clone Hackathon** (haX.baby): 72 hours on the clock, then repairs.
+Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal for **Clone Hackathon** (haX.baby): 72 hours on the clock, then additions and repairs.
 
 <p align="center"><img src="docs/images/drag-reorder.gif" width="760" alt="The Meeting notes card is dragged to the front of the grid while the other notes make room, then Shift+J moves it on one place, twice"><br>
 <sub>Recorded on the live demo. The recorder draws the pointer and the key names.</sub></p>
@@ -39,8 +39,7 @@ Not proven yet: visual fidelity. The rehearsal had no reference captures, so siz
   `latihan-akhir` (the repairs after it). Between them: the retrospective,
   a script that measures commit size (C04), and a deck with the final
   numbers and current screenshots. The app itself did not change.
-- After the tags: drafts are stored while they are typed, and a refused write
-  is reported ([ADR 0032](docs/decisions/0032-save-while-typing.md)).
+- More commits came after the 72 hours than inside them: drafts stored while they are typed, a tablet layout, `/about` with checks that run in your browser, Show the parts, undo from the grid, and use without a connection. To see only the 72 hours, check out `latihan-72j`.
 - What the 72 hours taught: [the retrospective](docs/RETRO.md)
 - How the code fits together, and what each feature does: [module map, feature list and ten questions](NOTES.md)
 - Round 1 deck: [docs/deck.pdf](docs/deck.pdf), generated from `deck/kandungan.json`, with diagrams drawn from the source ([ADR 0036](docs/decisions/0036-deck-diagrams-from-source.md)); its results link to [their sources](docs/PROOF.md)
@@ -65,7 +64,7 @@ production build, and fails if no tests ran.
 
 ## AI disclosure
 
-Built with Claude Code running Claude Opus 5.5 and Opus 5.6. Full list and how it is used:
+Built with Claude Code running Claude Opus 5.5 and Opus 5.6. A Claude Fable model drafted the first project brief. Full list and how it is used:
 [AI_USAGE.md](AI_USAGE.md).
 
 ## Clean-room method
