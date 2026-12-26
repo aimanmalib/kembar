@@ -25,7 +25,7 @@ The question under each project: WHAT DOES THIS PROVE?
 
 Live deployed app: https://kembar.sasateguh.com
 
-My rehearsal for this event: a notes app built from an empty folder. Undo and redo, storage that survives a reload, two-tab sync, drag and keyboard reordering, dark theme, 390 px layout. 276 unit tests and 156 browser tests pass. Opens with demo notes, no sign-in. Press ? for the shortcuts.
+My rehearsal for this event: a notes app built from an empty folder. Open /about and press Run the checks here: your browser makes 2,000 random changes, then undoes them all. 276 unit tests and 156 browser tests pass. It works offline after one visit and needs no sign-in. Press ? for the shortcuts.
 
 ### Kekal, a warranty that outlives the shop
 
@@ -69,7 +69,7 @@ The rehearsal had no pictures of the target, so its sizes are estimates. In the 
 
 ### COMPONENT TREE, STATE PERSISTENCE & KEYBOARD SHORTCUTS
 
-Component tree. The names are the modules in src/.  
+Component tree. The names are the modules in src/. On kembar.sasateguh.com/about, Show the parts labels them on the running app.  
 App
 - Header: menu button, SearchBox, view switch, SettingsMenu
 - Drawer: Notes, Reminders, labels, Archive, Trash
@@ -80,7 +80,7 @@ App
 - NoteEditor in a native dialog, opened from a card
 - SelectionBar, ShortcutHelp, Toast, SaveAlert
 
-Routes: /, /reminders, /archive, /trash, /label/:name and /search?q=. Reload and Back work on each.
+Routes: /, /reminders, /archive, /trash, /label/:name, /search?q= and /about. Reload and Back work on each.
 
 Data model.  
 Note { id, title, body: text | checklist items, pinned, archived, trashedAt, color, labelIds, images, reminder, repeat, order, createdAt, updatedAt }  
@@ -100,7 +100,7 @@ Changes. Every change is one operation: create, update (with before and after), 
 Storage. Notes and the operation log are written in one IndexedDB transaction. The schema is at version 4 and upgrades step by step, so notes from an older build survive. After a write, a BroadcastChannel message tells other tabs to read storage again. The last write wins per note. If IndexedDB cannot open, the app runs from memory and says so.
 
 Keyboard. The 26 shortcuts are one data file, read by the key handler and by the help dialog.
-- Grid: J and K move between notes, Shift+J and Shift+K reorder, E archives, F pins, X selects, / searches, ? opens help.
+- Grid: J and K move between notes, Shift+J and Shift+K reorder, E archives, F pins, X selects, / searches, ? opens help. Ctrl+Z undoes there too.
 - Editor: Escape or Ctrl+Enter finishes. Ctrl+Z and Ctrl+Shift+Z undo and redo.
 - Text fields: global keys are ignored, also while a dialog is open or an input method composes a character.
 
@@ -110,31 +110,39 @@ If the target needs accounts or shared data, I add a small API behind the same s
 
 ### HARDEST WORKFLOW, EDGE CASES & VERIFICATION PLAN
 
-Hardest: reordering a card in a masonry grid. Card heights differ, so one move shifts the others, and layout, stored order, focus and motion change together. My first version read the drop target from cards that were still gliding. Its tests passed, but on the live site a note jumped back. Now the target comes from where cards rest, tests move the pointer frame by frame, Escape cancels, and Shift+J and Shift+K do the same move without a pointer.
+Hardest: reordering a card in a masonry grid. Heights differ, so one move shifts the others, and layout, stored order, focus and motion change together. My first version read the drop target from cards that were still gliding, and a note jumped back. The target now comes from where cards rest. A later review found that a note saved during the drag shifted every position, and the wrong card moved. A drag now follows the note's id.
+
+States of a drag (each names its test in [docs/HARDEST-WORKFLOW.md](HARDEST-WORKFLOW.md)):
+- Pressed: a mouse starts dragging after 6 px. A finger holds for 500 ms first, so a swipe still scrolls.
+- Dragging: the order changes once per slot crossed.
+- Dropped: one move, one undo step.
+- Cancelled by Escape, a second finger or a lost pointer: every card goes back.
+
+Shift+J and Shift+K make the same move from the keyboard.
 
 Edge cases:
 - Loading: a skeleton while storage opens.
-- Empty: every view has its own message, and an empty draft is discarded.
-- Inline errors: a duplicate label name is refused under its field. A picture that cannot be read gets a message with the allowed types and size.
-- Storage: a banner when IndexedDB is blocked. When the browser refuses a write, the change stays on screen and an alert offers Try again.
-- Drafts: text is stored while it is typed, so a reload keeps all but about the last 0.4 seconds.
+- Empty: every view has its own message.
+- Inline errors: a duplicate label name is refused under its field.
+- Storage: a banner when IndexedDB is blocked. When a write is refused, the change stays on screen and an alert offers Try again.
+- Drafts: a reload keeps all but about the last 0.4 seconds.
+- Offline: after one visit the app opens and saves without a connection.
 - Reduced motion: the editor cross-fades and nothing slides.
 
-Verification. 276 unit tests and 156 browser tests pass: 101 in Chromium at 1440 px, 55 in WebKit as iPhone 13. Every browser test also fails on a console error or warning. No serious or critical axe findings in 51 views.
+Verification. 276 unit tests and 156 browser tests pass: 101 in Chromium at 1440 px, 55 in WebKit as iPhone 13. Any console error fails them. No serious or critical axe findings in 51 views. You can rerun the core checks at kembar.sasateguh.com/about.
 
 72-hour plan, with three nights of sleep in it:
-- 0 to 2 h: captures by hand, the checklist, a labelled live URL.
-- 2 to 6 h: tokens and layout at 1440 and 390 px.
-- 6 to 24 h: core flows and storage, clickable end to end, or I cut scope.
-- 24 to 48 h: undo, shortcuts, dialogs, motion, empty and error states.
+- 0 to 6 h: captures by hand, checklist, labelled live URL, tokens and layout.
+- 6 to 24 h: core flows and storage, clickable end to end.
+- 24 to 48 h: undo, shortcuts, motion, empty and error states.
 - 48 to 60 h: side-by-side polish, then feature freeze.
 - 60 to 70 h: fixes, setup guide, video. The last 2 h are spare.
 
 If I fall behind, settings and secondary views go first.
 
-Roles. I am solo, so the split is by pass. Layout: tokens and shell, then one screen at a time. State: store, operation log and storage, each under unit tests. QA: type checks, unit and browser tests on every slice, then a second review on the live site.
+Roles. I am solo, so the split is by pass: layout, then state, then QA with a second review on the live site.
 
-Finishing on a clock. I built Terkini on 20 and 21 November and it won the Tavily track of the Global AI Hackathon. Kekal came 1st in Malaysia and 7th overall at the Dev3pack Global Hackathon. Kawal was Best Student Team at QIE Mainnet Hackathon 3.0. The code of all three is public.
+Finishing on a clock. Terkini took two days and won the Tavily track of the Global AI Hackathon. Kekal came 1st in Malaysia, 7th overall, at the Dev3pack Global Hackathon. Kawal was Best Student Team at QIE Mainnet Hackathon 3.0.
 
 GitHub: github.com/aimanmalib  
 Portfolio: aimanmalib.com/en/work

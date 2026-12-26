@@ -134,12 +134,12 @@ export function edgeCases({ words, tokens, shortcuts }: Input): string {
   const rule = pick(tokens, '--k-line');
   const muted = pick(tokens, '--k-muted');
   const parts: string[] = [
-    text(24, 44, 'Case', { bold: true }), text(310, 44, 'What the visitor gets', { bold: true }), text(1400, 44, 'Browser test', { bold: true, anchor: 'end' }),
+    text(24, 44, 'Case', { bold: true }), text(460, 44, 'What the visitor gets', { bold: true }), text(1400, 44, 'Browser test', { bold: true, anchor: 'end' }),
   ];
   words.edges.forEach(([name, what, spec], i) => {
-    const y = 106 + i * 63;
-    parts.push(line([[24, y - 41], [1400, y - 41]], rule));
-    parts.push(text(24, y, name, { bold: true }), text(310, y, what), text(1400, y, spec.replace('e2e/', ''), { size: 26, fill: muted, anchor: 'end' }));
+    const y = 96 + i * 52;
+    parts.push(line([[24, y - 35], [1400, y - 35]], rule));
+    parts.push(text(24, y, name, { bold: true }), text(460, y, what), text(1400, y, spec.replace('e2e/', ''), { size: 26, fill: muted, anchor: 'end' }));
   });
   const all = shortcuts.groups.flatMap((g) => g.shortcuts);
   parts.push(box(24, 604, 1376, 170, { fill: pick(tokens, '--k-search-bg') }));

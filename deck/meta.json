@@ -26,7 +26,7 @@
   ]
  },
  {
-  "text": "CLONE HACKATHON\nSCORING MAP\n3 to 7\nArchitectural Clarity: what was studied, component tree, routes and data model, visual system, state.\n8, 9\nEdge-Case Thinking: the hardest workflow, then eight edge cases with their tests.\n11\nStack & Squad Fit: the 72-hour plan, tools, deploy and passes.\n10, 12\nBuilder Profile & Proof: test results, then three wins with sources.\n\nThe numbers above are slide numbers.",
+  "text": "CLONE HACKATHON\nSCORING MAP\n3 to 7\nArchitectural Clarity: what was studied, component tree, routes and data model, visual system, state.\n8, 9\nEdge-Case Thinking: the hardest workflow, then ten edge cases with their tests.\n11\nStack & Squad Fit: the 72-hour plan, tools, deploy and passes.\n10, 12\nBuilder Profile & Proof: test results, then three wins with sources.\n\nThe numbers above are slide numbers.",
   "links": []
  },
  {
@@ -34,11 +34,11 @@
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nCOMPONENT TREE\n\nConnections and colours are checked against the code.",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nCOMPONENT TREE\n\nConnections and colours are checked against the code. On /about, Show the parts puts these names on the running app.",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nROUTES AND DATA MODEL\n\nSix routes and the two main types, read from the source.",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nROUTES AND DATA MODEL\n\nSix routes that hold notes, and the two main types, read from the source. /about is where you rerun the checks.",
   "links": []
  },
  {
@@ -50,16 +50,32 @@
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nHARDEST WORKFLOW\n\nReorder a card: one move can shift every other card.",
-  "links": []
+  "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nHARDEST WORKFLOW\n\nReorder a card: one move can shift every other card. Each change of state names its test in docs/HARDEST-WORKFLOW.md.\n\nTable of states: https://github.com/aimanmalib/kembar/blob/main/docs/HARDEST-WORKFLOW.md",
+  "links": [
+   {
+    "href": "https://github.com/aimanmalib/kembar/blob/main/docs/HARDEST-WORKFLOW.md",
+    "x": 321,
+    "y": 950.609375,
+    "w": 976,
+    "h": 33
+   }
+  ]
  },
  {
   "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nEDGE CASES AND KEYS\n\nEach case names the test in e2e/ that covers it.",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nVERIFICATION\n276\nunit tests passed\n156\nbrowser tests passed: 101 in Chromium at 1440 px, 55 in WebKit as iPhone 13\n0\nconsole errors or warnings in the browser tests\n51\nviews checked with axe, with no serious or critical finding\n\nClean room: the target was studied only as the text of Google's public help pages, read through web search. No automated browser opens it, and nothing is downloaded from it.",
-  "links": []
+  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nVERIFICATION\n276\nunit tests passed\n156\nbrowser tests passed: 101 in Chromium at 1440 px, 55 in WebKit as iPhone 13\n0\nconsole errors or warnings in the browser tests\n51\nviews checked with axe, with no serious or critical finding\n\nRerun the core checks in your own browser: https://kembar.sasateguh.com/about\n\nClean room: the target was studied only as the text of Google's public help pages, read through web search. No automated browser opens it, and nothing is downloaded from it.",
+  "links": [
+   {
+    "href": "https://kembar.sasateguh.com/about",
+    "x": 644,
+    "y": 829.828125,
+    "w": 434,
+    "h": 33
+   }
+  ]
  },
  {
   "text": "CLONE HACKATHON\nSTACK & SQUAD FIT\nSTACK & SQUAD FIT: THE 72 HOURS\n0 to 2 h\nCaptures, checklist, live URL.\n2 to 6 h\nTokens and layout at 1440 and 390 px.\n6 to 24 h\nCore flows, storage, or cut scope.\n24 to 48 h\nUndo, shortcuts, motion, errors.\n48 to 60 h\nPolish, then feature freeze.\n60 to 70 h\nFixes, setup guide, video. The last 2 h are spare.\nTOOLS AND DEPLOY\nReact 19, TypeScript, Vite, Zustand, IndexedDB\nVitest and Playwright on every slice\nDocker and nginx, checked live, with rollback\nSOLO, SPLIT BY PASS\nThree nights of sleep are in the plan\nBehind? Settings and secondary views go first\nAI: Claude Code, models listed in AI_USAGE.md",

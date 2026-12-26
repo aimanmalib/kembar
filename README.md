@@ -8,6 +8,8 @@
 <a href="https://kembar.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">Round 1 deck (PDF)</a> · <a href="#quick-start">Quick start</a> · <a href="#known-gaps-and-limitations">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
+<p align="center">276 unit tests and 156 browser tests pass. The browser tests run in Chromium and in WebKit as iPhone 13. <a href="https://kembar.sasateguh.com/about">Rerun the core checks in your own browser</a>.</p>
+
 Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal for **Clone Hackathon** (haX.baby): 72 hours on the clock, then additions and repairs.
 
 <p align="center"><img src="docs/images/drag-reorder.gif" width="760" alt="The Meeting notes card is dragged to the front of the grid while the other notes make room, then Shift+J moves it on one place, twice"><br>
@@ -18,11 +20,12 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 ## For judges: two minutes
 
 1. Open https://kembar.sasateguh.com. It starts with ten demo notes and needs no sign-in.
-2. Press `?` for the 26 shortcuts. Try `c` to write a note, `j` and `k` to move, `e` to archive, then Undo in the toast.
-3. Reload the page, or open a second tab: the notes are still there and both tabs agree.
-4. Narrow the window below 600 px, or open it on a phone: two columns, a drawer, a full-screen editor.
-5. Code: `src/store/` (one store, one operation log, one storage layer), `src/notes/masonry.ts` (the grid as a pure function), [the module map and ten questions](NOTES.md). The full [Round 1 dossier](docs/ROUND-1.md) is here too.
-6. What happens when something goes wrong: [48 edge cases](docs/EDGE-CASES.md), each with the test that shows it. The hardest workflow, dragging a card, is [a table of states](docs/HARDEST-WORKFLOW.md).
+2. Press `?` for the 26 shortcuts. Try `c` to write a note, `j` and `k` to move, `e` to archive, then `Ctrl+Z` to bring it back.
+3. Open [/about](https://kembar.sasateguh.com/about) and press **Run the checks here**. Your browser makes 2,000 random changes, undoes them all and compares the notes.
+4. On the same page, **Show the parts** draws a line around each main component of the running app, with its file and the state it reads.
+5. Reload, open a second tab, or turn the network off: the notes are still there, and both tabs agree.
+6. Narrow the window below 600 px, or open it on a phone: two columns, a drawer, a full-screen editor.
+7. Read the code from [the module map and ten questions](NOTES.md). The hardest workflow is [a table of states](docs/HARDEST-WORKFLOW.md), and [48 edge cases](docs/EDGE-CASES.md) each name their test. The full [Round 1 dossier](docs/ROUND-1.md) is here too.
 
 | Check | Result |
 |---|---|

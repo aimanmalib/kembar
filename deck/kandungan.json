@@ -39,7 +39,7 @@
         },
         {
           "nilai": "8, 9",
-          "label": "Edge-Case Thinking: the hardest workflow, then eight edge cases with their tests."
+          "label": "Edge-Case Thinking: the hardest workflow, then ten edge cases with their tests."
         },
         {
           "nilai": "11",
@@ -74,14 +74,14 @@
       "jenis": "gambar",
       "tajuk": "Component tree",
       "kriteria": "Architectural Clarity",
-      "lead": "Connections and colours are checked against the code.",
+      "lead": "Connections and colours are checked against the code. On /about, Show the parts puts these names on the running app.",
       "gambar": "img/component-tree.svg"
     },
     {
       "jenis": "gambar",
       "tajuk": "Routes and data model",
       "kriteria": "Architectural Clarity",
-      "lead": "Six routes and the two main types, read from the source.",
+      "lead": "Six routes that hold notes, and the two main types, read from the source. /about is where you rerun the checks.",
       "gambar": "img/routes-model.svg"
     },
     {
@@ -102,8 +102,11 @@
       "jenis": "gambar",
       "tajuk": "Hardest workflow",
       "kriteria": "Edge-Case Thinking",
-      "lead": "Reorder a card: one move can shift every other card.",
-      "gambar": "img/drag-states.svg"
+      "lead": "Reorder a card: one move can shift every other card. Each change of state names its test in docs/HARDEST-WORKFLOW.md.",
+      "gambar": "img/drag-states.svg",
+      "kaki": [
+        "Table of states: https://github.com/aimanmalib/kembar/blob/main/docs/HARDEST-WORKFLOW.md"
+      ]
     },
     {
       "jenis": "gambar",
@@ -136,6 +139,7 @@
         }
       ],
       "kaki": [
+        "Rerun the core checks in your own browser: https://kembar.sasateguh.com/about",
         "Clean room: the target was studied only as the text of Google's public help pages, read through web search. No automated browser opens it, and nothing is downloaded from it."
       ]
     },

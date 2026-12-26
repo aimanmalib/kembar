@@ -28,6 +28,28 @@ function said(page: string, pattern: RegExp): number[] {
   return [...new Set(found)];
 }
 
+describe('what a judge can run or open', () => {
+  it('is named where the judge reads: the checks page and the table of drag states', () => {
+    const { checks } = json<{ checks: { run: string } }>('src/data/about.json');
+    for (const page of [readme, dossier]) expect(page).toContain(checks.run);
+    for (const page of [readme, dossier, deck]) {
+      expect(page).toContain('kembar.sasateguh.com/about');
+      expect(page).toContain('Show the parts');
+      expect(page).toMatch(/HARDEST-WORKFLOW\.md/);
+    }
+    expect(dossier).toContain('](HARDEST-WORKFLOW.md)');
+  });
+
+  it('comes in the amounts the source gives', () => {
+    const { changes } = json<{ changes: number }>('src/data/checkRun.json');
+    const cases = readFileSync('docs/EDGE-CASES.md', 'utf8').match(/^\| .*`(?:e2e|tests)\//gm)?.length;
+    const amounts = (page: string) => new Set([...page.matchAll(/([\d,]+) random changes/g)].map((m) => Number(m[1]?.replace(',', ''))));
+    for (const page of [readme, dossier]) expect([...amounts(page)]).toEqual([changes]);
+    expect(said(readme, /\[(\d+) edge cases\]/g)).toEqual([cases]);
+    expect(said(read('docs/EDGE-CASES.md'), /(\d+) cases that are easy/g)).toEqual([cases]);
+  });
+});
+
 describe('numbers a judge reads', () => {
   it('state the test results of the report', () => {
     expect(said(readme, /Unit tests \| (\d+) pass/g)).toEqual([unit.passed]);
@@ -36,6 +58,9 @@ describe('numbers a judge reads', () => {
     expect(said(readme, /axe findings \| (\d+) in/g)).toEqual([e2e.axe.serious + e2e.axe.critical]);
     expect(said(dossier, /(\d+) unit tests/g)).toEqual([unit.passed]);
     expect(said(dossier, /(\d+) browser tests/g)).toEqual([e2e.passed]);
+    // The line under the demo link, before the table.
+    expect(said(readme, /(\d+) unit tests and \d+ browser tests pass/g)).toEqual([unit.passed]);
+    expect(said(readme, /\d+ unit tests and (\d+) browser tests pass/g)).toEqual([e2e.passed]);
     for (const page of [readme, dossier, deck]) {
       expect(said(page, /(\d+) in Chromium at 1440 px/g)).toEqual([chromium]);
       expect(said(page, /(\d+) in WebKit as iPhone 13/g)).toEqual([webkit]);

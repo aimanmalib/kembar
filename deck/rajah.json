@@ -40,8 +40,10 @@
     ["Inline error", "A label name in use is refused under its field.", "e2e/labels-search.spec.ts"],
     ["Storage blocked", "The app runs from memory, and a banner says so.", "e2e/storage.spec.ts"],
     ["Write refused", "The change stays on screen, with Try again.", "e2e/unsaved.spec.ts"],
+    ["No connection", "After one visit the app opens and saves.", "e2e/offline.spec.ts"],
     ["Reload while typing", "The open draft is stored as you type.", "e2e/drafts.spec.ts"],
     ["Two tabs", "Both edits of one note are kept, field by field.", "e2e/drafts.spec.ts"],
+    ["The list changes during a drag", "The held card is still the one that moves.", "e2e/drag-list-changes.spec.ts"],
     ["Reduced motion", "The editor cross-fades and nothing slides.", "e2e/motion-keys.spec.ts"]
   ],
   "keys": [
