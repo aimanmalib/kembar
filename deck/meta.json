@@ -62,7 +62,7 @@
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nSTACK & SQUAD FIT\nSTACK & SQUAD FIT: THE 72 HOURS\n0 to 2 h\nCaptures, checklist, live URL.\n2 to 6 h\nTokens and layout at 1440 and 390 px.\n6 to 24 h\nCore flows, storage, or cut scope.\n24 to 48 h\nUndo, shortcuts, motion, errors.\n48 to 60 h\nPolish, then feature freeze.\n60 to 72 h\nFixes, setup guide, video, submission.\nTOOLS AND DEPLOY\nReact 19, TypeScript, Vite, Zustand, IndexedDB\nVitest and Playwright on every slice\nDocker and nginx, checked live, with rollback\nSOLO, SPLIT BY PASS\nLayout first, then state, then QA\nA second review on the live site\nAI: Claude Code, Opus 5.5 and 5.6 (AI_USAGE.md)",
+  "text": "CLONE HACKATHON\nSTACK & SQUAD FIT\nSTACK & SQUAD FIT: THE 72 HOURS\n0 to 2 h\nCaptures, checklist, live URL.\n2 to 6 h\nTokens and layout at 1440 and 390 px.\n6 to 24 h\nCore flows, storage, or cut scope.\n24 to 48 h\nUndo, shortcuts, motion, errors.\n48 to 60 h\nPolish, then feature freeze.\n60 to 70 h\nFixes, setup guide, video. The last 2 h are spare.\nTOOLS AND DEPLOY\nReact 19, TypeScript, Vite, Zustand, IndexedDB\nVitest and Playwright on every slice\nDocker and nginx, checked live, with rollback\nSOLO, SPLIT BY PASS\nThree nights of sleep are in the plan\nBehind? Settings and secondary views go first\nAI: Claude Code, models listed in AI_USAGE.md",
   "links": []
  },
  {

@@ -43,7 +43,7 @@ Choose Try as admin, then press X: the app labels the shared parts it is built f
 
 ### VISUAL SYSTEM, DESIGN TOKENS & RESPONSIVE PLAN (DESKTOP → 390PX)
 
-The rehearsal was built from the text of Google Keep's public help pages. The 72-hour window started from a labelled shell with demo notes, and a few fixes came after it. Six behaviours shape the product:
+The rehearsal was built from the text of Google Keep's public help pages. The 72-hour window started from a labelled shell with demo notes. Work went on after it: offline use, undo from the grid, a tablet layout and an /about page came later. Six behaviours shape the product:
 1. Quick capture of a note, a checklist or a picture.
 2. An editor that opens from the card and returns to it.
 3. A masonry grid, pinned notes first, or a single list.
@@ -122,13 +122,15 @@ Edge cases:
 
 Verification. 276 unit tests and 156 browser tests pass: 101 in Chromium at 1440 px, 55 in WebKit as iPhone 13. Every browser test also fails on a console error or warning. No serious or critical axe findings in 51 views.
 
-72-hour plan:
+72-hour plan, with three nights of sleep in it:
 - 0 to 2 h: captures by hand, the checklist, a labelled live URL.
 - 2 to 6 h: tokens and layout at 1440 and 390 px.
 - 6 to 24 h: core flows and storage, clickable end to end, or I cut scope.
 - 24 to 48 h: undo, shortcuts, dialogs, motion, empty and error states.
 - 48 to 60 h: side-by-side polish, then feature freeze.
-- 60 to 72 h: fixes, setup guide, video, submission.
+- 60 to 70 h: fixes, setup guide, video. The last 2 h are spare.
+
+If I fall behind, settings and secondary views go first.
 
 Roles. I am solo, so the split is by pass. Layout: tokens and shell, then one screen at a time. State: store, operation log and storage, each under unit tests. QA: type checks, unit and browser tests on every slice, then a second review on the live site.
 
@@ -145,9 +147,9 @@ React 19, TypeScript (strict), Vite, CSS Modules with tokens, Radix UI, Zustand,
 
 ### AI TOOLS PLAN & DISCLOSURE
 
-Tool: Claude Code, running Claude Opus 5.5 and Claude Opus 5.6.
+Tool: Claude Code, running Claude Opus 5.5 and Claude Opus 5.6. A Claude Fable model drafted the first project brief.
 
-What it does. It writes the code, tests, docs and commits, one slice at a time from a written plan. A slice is accepted only after type checks, unit tests and browser tests pass in Chromium and WebKit. A separate agent session then reviews it and tries it on the live site. In the rehearsal that review rejected four slices.
+What it does. It writes the code, tests, docs and commits, one slice at a time from a written plan. A slice is accepted only after type checks, unit tests and browser tests pass in Chromium and WebKit. A separate agent session then reviews it. In the rehearsal that review rejected four slices.
 
 What I do. I set the scope and decide what to cut. In the finale I capture the target by hand.
 

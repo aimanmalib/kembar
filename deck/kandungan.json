@@ -166,8 +166,8 @@
           "buka": "Polish, then feature freeze."
         },
         {
-          "nama": "60 to 72 h",
-          "buka": "Fixes, setup guide, video, submission."
+          "nama": "60 to 70 h",
+          "buka": "Fixes, setup guide, video. The last 2 h are spare."
         }
       ],
       "jalan_tajuk": "Tools and deploy",
@@ -178,9 +178,9 @@
       ],
       "had_tajuk": "Solo, split by pass",
       "had": [
-        "Layout first, then state, then QA",
-        "A second review on the live site",
-        "AI: Claude Code, Opus 5.5 and 5.6 (AI_USAGE.md)"
+        "Three nights of sleep are in the plan",
+        "Behind? Settings and secondary views go first",
+        "AI: Claude Code, models listed in AI_USAGE.md"
       ]
     },
     {

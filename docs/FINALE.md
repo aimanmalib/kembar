@@ -5,11 +5,14 @@ The finale target is announced on Sunday 3 January 2027 at 11:47 UTC. Nothing fo
 | Hours | Work | Done when |
 |---|---|---|
 | 0 to 2 | captures by hand, checklist, first labelled deploy | the live URL opens |
-| 2 to 6 | tokens measured from the captures, layout at 1440 and 390 px | side by side with the captures |
-| 6 to 24 | core flows and storage | clickable end to end, or scope is cut |
+| 2 to 6 | tokens measured from the captures, layout at 1440 and 390 px | side by side with the captures, with a pixel match |
+| 6 to 24 | core flows and storage | clickable end to end |
 | 24 to 48 | undo, shortcuts, dialogs, motion, empty and error states | a parity report every 6 hours |
-| 48 to 60 | side-by-side polish, accessibility, clean console | 0 console errors, 0 serious axe findings |
-| 60 to 72 | fixes, setup guide, video, submission | submitted 30 minutes before the end |
+| 48 to 60 | side-by-side polish, accessibility, clean console | 0 console errors, 0 serious axe findings, then feature freeze |
+| 60 to 70 | fixes, setup guide, video, submission | submitted |
+| 70 to 72 | spare | nothing is planned here |
+
+Three nights of about five hours are inside these blocks. If a block runs over, things go in this order: settings, secondary views, extra shortcuts. The core flow, its error states and the event label always stay.
 
 Every commit after the generated first one changes at most 400 hand-written lines. A git hook in the starter refuses a larger one ([ADR 0044](decisions/0044-commit-size-limit.md)).
 
