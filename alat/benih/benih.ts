@@ -95,6 +95,10 @@ export function planProject(kitRoot: string, templateDir: string, o: BenihOption
   const local = tangkap.allowedHosts.filter((h) => h === 'localhost' || h === '127.0.0.1');
   add('alat/tangkap/config.json', json({ ...tangkap, allowedHosts: [...local, o.domain], items: {} }));
 
+  // Side by side: the finale's references are captures of the target, so none may be tracked.
+  const sebelah = JSON.parse(readFileSync(join(kitRoot, 'alat/sebelah/config.json'), 'utf8')) as object;
+  add('alat/sebelah/config.json', json({ ...sebelah, openLicenceReferences: [] }));
+
   // C04 in the new repo measures its own commits: everything after the generated root commit.
   const gerbang = JSON.parse(readFileSync(join(kitRoot, 'alat/gerbang/config.json'), 'utf8')) as { report: { commits: object } };
   add('alat/gerbang/config.json', json({ ...gerbang, report: { ...gerbang.report, commits: { ...gerbang.report.commits, since: null } } }));

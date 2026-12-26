@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 // Side-by-side review of OUR captures against the owner's LOCAL reference captures.
 // Usage: node alat/sebelah/cli.ts <reference-folder> [--ours laporan/kita] [--out laporan/sebelah] [--doc alat/pariti/latihan.json]
-// The reference folder must be outside the repo or git-ignored, because it holds third-party images; so must the output folder.
+//        … --ukur [--json laporan/sebelah.json] measures the pairs instead of building the page (ADR 0049).
+// The reference folder must be outside the repo or git-ignored, because it holds third-party images (one exception: guard.ts); so must the output folder.
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_DOC, loadConfig, loadDoc } from '../pariti/io.ts';
-import { assertPrivate } from './guard.ts';
+import { assertPrivate, assertReference } from './guard.ts';
 import { renderSebelah } from './html.ts';
 import { pairShots } from './pair.ts';
 import type { SebelahConfig } from './pair.ts';
+import { measureFolders, summary } from './ukur.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..');
@@ -28,15 +30,17 @@ export function main(argv: string[], root: string = ROOT): number {
   const oursDir = resolve(root, flag(args, '--ours') ?? config.oursDir);
   const outDir = resolve(root, flag(args, '--out') ?? config.outDir);
   const docPath = resolve(root, flag(args, '--doc') ?? DEFAULT_DOC);
-  const refArg = args[0];
+  const numbersPath = resolve(root, flag(args, '--json') ?? config.numbersFile);
+  const measuring = args.includes('--ukur');
+  const refArg = args.find((a) => !a.startsWith('--'));
   if (!refArg) {
-    console.error('usage: node alat/sebelah/cli.ts <reference-folder> [--ours DIR] [--out DIR] [--doc FILE]');
+    console.error('usage: node alat/sebelah/cli.ts <reference-folder> [--ours DIR] [--out DIR] [--doc FILE] [--ukur [--json FILE]]');
     return 2;
   }
   const refDir = resolve(refArg);
   try {
-    assertPrivate(root, refDir, 'reference folder');
-    assertPrivate(root, outDir, 'output folder');
+    assertReference(root, refDir, config.openLicenceReferences);
+    if (!measuring) assertPrivate(root, outDir, 'output folder');
   } catch (error) {
     console.error((error as Error).message);
     return 2;
@@ -49,6 +53,17 @@ export function main(argv: string[], root: string = ROOT): number {
   if (!doc) {
     for (const e of errors) console.error(e);
     return 1;
+  }
+  if (measuring) {
+    try {
+      const report = measureFolders(oursDir, refDir, doc, config, new Date().toISOString());
+      writeFileSync(numbersPath, `${JSON.stringify(report, null, 2)}\n`);
+      console.log(`${summary(report)}\nsebelah: numbers -> ${numbersPath}`);
+      return 0;
+    } catch (error) {
+      console.error(`sebelah: ${(error as Error).message}`);
+      return 1;
+    }
   }
   const pairs = pairShots(readdirSync(oursDir), readdirSync(refDir), doc, config);
   mkdirSync(join(outDir, 'kita'), { recursive: true });

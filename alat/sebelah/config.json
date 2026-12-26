@@ -1,6 +1,15 @@
 {
   "oursDir": "laporan/kita",
   "outDir": "laporan/sebelah",
+  "numbersFile": "laporan/sebelah.json",
+  "openLicenceReferences": ["alat/latihan-visual/acuan"],
+  "measure": {
+    "pixelTolerance": 4,
+    "edgeStep": 16,
+    "boxPx": 40,
+    "boxes": 10,
+    "motion": { "framesPerSecond": 25, "minChangedPixels": 4, "maxStillFrames": 2 }
+  },
   "imageExtensions": ["png", "jpg", "jpeg", "webp"],
   "referenceViewportByPrefix": { "D": "desktop", "M": "mobile" },
   "gridPx": 8,

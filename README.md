@@ -108,6 +108,9 @@ Reusable tools for any clone target, in `alat/`. Some folder names are Malay: `a
 - `npm run sebelah -- <reference-folder>`: side-by-side page (ours, reference,
   overlay with opacity slider and 8 px grid) in `laporan/sebelah/`. The
   reference folder must be outside the repo or git-ignored; it is refused otherwise.
+  With `--ukur` it writes numbers to `laporan/sebelah.json` instead: pixels and
+  edges that match, the boxes that differ most, and the length of a movement in ms
+  ([ADR 0049](docs/decisions/0049-side-by-side-numbers.md)).
 - `npm run video -- [base-url] [--rancang]`: acts out and records the 55–60 s
   walkthrough of this clone (desktop, then 390 px) plus `.srt`/`.vtt` captions
   and draft narration JSON in `laporan/video/`. The film made from it is

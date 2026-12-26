@@ -4,10 +4,16 @@
 // without extension is the ID or ends in "-<ID>" (clone-keep-D01.png).
 
 import type { ParityDoc } from '../pariti/schema.ts';
+import type { MeasureConfig } from './measure.ts';
 
 export interface SebelahConfig {
   oursDir: string;
   outDir: string;
+  /** Where --ukur writes its numbers; tracked by git, unlike outDir. */
+  numbersFile: string;
+  /** Tracked folders that may be used as references because an open licence allows it (ADR 0049). */
+  openLicenceReferences: string[];
+  measure: MeasureConfig;
   imageExtensions: string[];
   referenceViewportByPrefix: Record<string, string>;
   gridPx: number;

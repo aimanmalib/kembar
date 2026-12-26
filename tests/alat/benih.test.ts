@@ -109,6 +109,13 @@ describe('finale project plan', () => {
     expect(JSON.parse(text('alat/tangkap/config.json')).allowedHosts).toEqual(['localhost', '127.0.0.1', SAMPLE.domain]);
   });
 
+  it('measures side by side like the kit, but trusts no tracked reference folder (ADR 0049)', () => {
+    const kit = JSON.parse(readFileSync('alat/sebelah/config.json', 'utf8'));
+    expect(kit.openLicenceReferences.length).toBeGreaterThan(0);
+    expect(JSON.parse(text('alat/sebelah/config.json'))).toEqual({ ...kit, openLicenceReferences: [] });
+    for (const f of ['measure.ts', 'ukur.ts', 'pngjs.d.ts']) expect(plan.has(`alat/sebelah/${f}`), f).toBe(true);
+  });
+
   it('measures commit size over its own history, not from the rehearsal start (C04)', () => {
     expect(JSON.parse(text('alat/gerbang/config.json')).report.commits).toMatchObject({ since: null, maxLines: 400 });
   });

@@ -5,7 +5,7 @@
 
 import { spawnSync } from 'node:child_process';
 import { existsSync, realpathSync } from 'node:fs';
-import { isAbsolute, relative, resolve } from 'node:path';
+import { isAbsolute, join, relative, resolve } from 'node:path';
 
 export type GitRunner = (root: string, args: string[]) => { status: number | null; stdout: string };
 
@@ -42,4 +42,17 @@ export function assertPrivate(root: string, target: string, what: string, git: G
   if (git(root, ['ls-files', '--', rel]).stdout.trim() !== '') {
     throw new Error(`sebelah: ${what} ${target} holds files tracked by git — reference captures never enter git`);
   }
+}
+
+/**
+ * The same rule for a reference folder, with one exception (ADR 0049): a folder named exactly
+ * in `openLicence` that carries its LICENSE file. A capture of the event's target never qualifies.
+ */
+export function assertReference(root: string, target: string, openLicence: string[], git: GitRunner = runGit): void {
+  const rel = insideRoot(root, target);
+  if (rel !== null && openLicence.includes(rel)) {
+    if (existsSync(join(target, 'LICENSE'))) return;
+    throw new Error(`sebelah: reference folder ${target} is listed as openly licensed but holds no LICENSE file`);
+  }
+  assertPrivate(root, target, 'reference folder', git);
 }
