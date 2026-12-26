@@ -1,4 +1,4 @@
-// PRD K9: the seed loads only into an empty database; "Reset demo" restores it.
+// The seed loads only into an empty database, so it never overwrites notes; "Reset demo" restores it.
 import type { Page } from '@playwright/test';
 import { checkA11y, expect, expectPersistsAfterReload, test } from '../alat/gerbang/fixture.ts';
 import seed from '../src/data/seed.json' with { type: 'json' };

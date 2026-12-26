@@ -90,7 +90,7 @@ describe("score", () => {
     expect(s.percent).toBe(75);
   });
 
-  // PRD §6.3: a pass needs an e2e test name AND our capture AND a reference id.
+  // A pass needs an e2e test name AND our capture AND a reference id.
   // Each leg is dropped on its own so removing any one check turns a case red.
   it.each([
     // An item without a reference is not counted at all, hence a null percent.
@@ -184,7 +184,7 @@ describe("latihan.json", () => {
     expect(errors).toEqual([]);
   });
 
-  it("holds exactly the 46 PRD §6.3 items with IDs V01–V15, W01–W15, M01–M10, C01–C06", () => {
+  it("holds exactly the 46 checklist items with IDs V01–V15, W01–W15, M01–M10, C01–C06", () => {
     const range = (p: string, n: number) =>
       Array.from(
         { length: n },

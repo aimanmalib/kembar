@@ -26,7 +26,7 @@ describe('finale project plan', () => {
     for (const [path, file] of plan) expect(file.content, path).not.toMatch(/\{\{[A-Z_]+\}\}/);
   });
 
-  it('carries the K8 finale label into label.json, README line 3 and the title', () => {
+  it('carries the finale label into label.json, README line 3 and the title', () => {
     const label = labelFor(SAMPLE, config);
     expect(label).toBe('Clone Hackathon build · haX.baby · not affiliated with Sample Target');
     expect(JSON.parse(text('src/data/label.json')).text).toBe(label);
@@ -35,14 +35,14 @@ describe('finale project plan', () => {
     expect(text('index.html')).toContain('<meta name="robots" content="noindex" />');
   });
 
-  it('has the K15 README sections and an empty tokens.css', () => {
+  it('has the required README sections and an empty tokens.css', () => {
     for (const h of ['## AI disclosure', '## Clean-room method', '## Parity report', '## Known gaps', '## Built during Clone Hackathon', '## License']) {
       expect(text('README.md')).toContain(h);
     }
     expect(text('src/styles/tokens.css')).not.toMatch(/--[a-z]/);
   });
 
-  it('meets K5: dist-only nginx image, shared headers in every location, SPA fallback', () => {
+  it('serves safely: dist-only nginx image, shared headers in every location, SPA fallback', () => {
     const nginx = text('deploy/nginx.conf');
     const locations = nginx.split('location ').slice(1);
     expect(locations.length).toBeGreaterThan(1);
@@ -55,7 +55,7 @@ describe('finale project plan', () => {
     expect(text('public/robots.txt')).toContain('Allow: /');
   });
 
-  it('meets K16 .gitignore and leaves the Keep rehearsal data behind', () => {
+  it('keeps private folders out of git and leaves the Keep rehearsal data behind', () => {
     const ignore = text('.gitignore').split('\n');
     for (const p of ['/dalaman/', '/NEXT.md', '/PELAN-*.md', '/PASTE-*.md', 'laporan/tangkapan-rujukan/']) expect(ignore).toContain(p);
     expect(plan.has('alat/pariti/latihan.json')).toBe(false);
@@ -64,7 +64,7 @@ describe('finale project plan', () => {
     expect(JSON.parse(text(`alat/pariti/${config.parityDoc}`)).item).toEqual([]);
   });
 
-  it('ships a working deploy: site-agnostic deploy.sh, finale site.env and route (K5)', () => {
+  it('ships a working deploy: site-agnostic deploy.sh, finale site.env and route', () => {
     const kitSite = parseSiteEnv(readFileSync('deploy/site.env', 'utf8'));
     // The kit's own route is the generator's output, so the finale route is the same shape.
     expect(readFileSync(`deploy/${kitSite.SITE_NAME}.traefik.yaml`, 'utf8')).toBe(traefikRoute(kitSite.SITE_NAME, kitSite.SITE_HOST));
@@ -86,7 +86,7 @@ describe('finale project plan', () => {
     expect(text('deploy/Dockerfile')).toMatch(/^HEALTHCHECK /m);
   });
 
-  it('refuses deploy and rollback while deploy/KUNCI exists (closing lock, PRD §10)', () => {
+  it('refuses deploy and rollback while deploy/KUNCI exists (closing lock)', () => {
     const dir = mk();
     mkdirSync(join(dir, 'deploy'));
     for (const f of ['deploy/deploy.sh', 'deploy/site.env']) writeFileSync(join(dir, f), text(f));
@@ -105,7 +105,7 @@ describe('finale project plan', () => {
     expect(() => parseSiteEnv('SITE_NAME=x\nSITE_HOST=x.example.com\n')).toThrow(/SITE_ENTRI/);
   });
 
-  it('allows captures of local hosts and the finale domain only (K6)', () => {
+  it('allows captures of local hosts and the finale domain only', () => {
     expect(JSON.parse(text('alat/tangkap/config.json')).allowedHosts).toEqual(['localhost', '127.0.0.1', SAMPLE.domain]);
   });
 

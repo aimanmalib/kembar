@@ -1,4 +1,4 @@
-// P1f motion and keyboard (M01-M10). Motion is recorded in the page as it
+// Motion and keyboard (M01-M10). Motion is recorded in the page as it
 // starts: which animations run, on what, and what reduced motion leaves. Keyboard tests drive the app with keys only, from the shortcut list.
 import type { Page } from '@playwright/test';
 import { checkA11y, expect, expectReducedMotion, test } from '../alat/gerbang/fixture.ts';
@@ -225,7 +225,7 @@ test.describe('desktop', () => {
     await expect(help).toBeVisible();
     const total = shortcuts.groups.reduce((n, g) => n + g.shortcuts.length, 0);
     await expect(help.getByTestId('shortcut-row')).toHaveCount(total);
-    // Every shortcut is listed; those not built say so (K19).
+    // Every shortcut is listed; those not built say so, so no key fails silently.
     const unbuilt = help.locator('[data-testid="shortcut-row"][data-built="false"]');
     for (const row of await unbuilt.all()) await expect(row).toContainText(ui.shortcuts.notBuilt);
     await expect(help.locator('[data-id="help"]')).toHaveAttribute('data-built', 'true');

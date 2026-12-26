@@ -1,4 +1,4 @@
-// K7: the web font is the official package's file, shipped with its licence,
+// The web font is the official package's file, shipped with its licence,
 // in every weight the tokens ask for.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

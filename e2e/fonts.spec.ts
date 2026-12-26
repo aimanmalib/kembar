@@ -1,4 +1,4 @@
-// K7: Roboto 400 and 500 are served by this site, never by a font host, and
+// Fonts (ADR 0033): Roboto 400 and 500 are served by this site, never by a font host, and
 // text fields fit their text again when the font replaces the fallback.
 import type { Page } from '@playwright/test';
 import { expect, test } from '../alat/gerbang/fixture.ts';

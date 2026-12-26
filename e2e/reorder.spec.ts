@@ -1,4 +1,4 @@
-// P1f2 M09: drag notes into a new order (pointer) or move them with Shift+J /
+// M09: drag notes into a new order (pointer) or move them with Shift+J /
 // Shift+K; the order is stored (IndexedDB v3), survives a reload and reaches a
 // second tab. M07: n / p / Shift+N / Shift+P in a checklist.
 import type { Locator, Page } from '@playwright/test';

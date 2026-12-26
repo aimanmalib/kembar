@@ -1,7 +1,7 @@
-// P1b layout: header (V01), drawer (V02), composer (V03), cards (V04), masonry
+// Layout: header (V01), drawer (V02), composer (V03), cards (V04), masonry
 // with PINNED / OTHERS (V05), list view (V06), phone frame (V14), and the
 // routed views. Captures of OUR clone go to laporan/kita/<ID>-<viewport>-<state>.png
-// for alat/sebelah; reference captures never enter this repo (K6).
+// for alat/sebelah; reference captures never enter this repo.
 import type { Page } from '@playwright/test';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import seed from '../src/data/seed.json' with { type: 'json' };

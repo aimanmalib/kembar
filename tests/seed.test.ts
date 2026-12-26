@@ -81,7 +81,7 @@ describe('materialize', () => {
   });
 });
 
-describe('seeding (K9)', () => {
+describe('seeding', () => {
   it('seeds an empty store', async () => {
     const t = memoryTarget();
     const out = await loadOrSeed(t, fixture, now);

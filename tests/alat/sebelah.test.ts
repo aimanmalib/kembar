@@ -71,7 +71,7 @@ describe('side-by-side page', () => {
   });
 });
 
-describe('reference folder guard (K6)', () => {
+describe('reference folder guard', () => {
   const fake = (ignored: boolean, tracked: string, repo = true): GitRunner => (_root, args) => {
     if (args[0] === 'rev-parse') return { status: repo ? 0 : 128, stdout: '' };
     if (args[0] === 'check-ignore') return { status: ignored ? 0 : 1, stdout: '' };

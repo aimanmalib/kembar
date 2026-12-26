@@ -1,8 +1,8 @@
-// P1e views: the editor modal (V07), palette light and dark (V08), menus and
+// Views: the editor modal (V07), palette light and dark (V08), menus and
 // popovers (V09), dialogs (V10), search with chips (V11), empty states
 // (V12), the dark theme on every view (V13), the full phone frame (V14) and
 // the snackbar (V15). Every toolbar control either acts or says "Not in this
-// build" (K19). Captures of OUR clone go to laporan/kita/ (K6).
+// build". Captures of OUR clone go to laporan/kita/.
 import type { Locator, Page } from '@playwright/test';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import rules from '../src/data/rules.json' with { type: 'json' };
@@ -204,7 +204,7 @@ test.describe('desktop', () => {
     await expect(card(page, firstTitle)).toBeVisible();
   });
 
-  test('K19: every composer, card and editor tool either acts or is marked "Not in this build"', async ({ page }) => {
+  test('no dead controls: every composer, card and editor tool either acts or is marked "Not in this build"', async ({ page }) => {
     test.setTimeout(180_000); // one reload per tool press
     await ready(page);
     const notBuilt = page.locator('[data-not-built]');

@@ -5,7 +5,7 @@ import icons from '../../src/data/icons.json' with { type: 'json' };
 import config from '../../alat/ikon/config.json' with { type: 'json' };
 import { buildSet, pathOf } from '../../alat/ikon/ikon.ts';
 
-describe('icon subset (K7)', () => {
+describe('icon subset', () => {
   it('holds exactly the configured Material Symbols, each one path', () => {
     expect(Object.keys(icons.paths).sort()).toEqual([...config.names].sort());
     for (const d of Object.values(icons.paths)) expect(d).toMatch(/^[Mm][-\d.]/);

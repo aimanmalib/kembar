@@ -1,4 +1,4 @@
-// PRD K5/K8 deploy contract, read from the committed files.
+// Deploy contract (headers, image, label), read from the committed files.
 import { readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseHeaders, readHeaders } from '../../alat/headers/headers.ts';
@@ -81,7 +81,7 @@ describe('index.html link preview', () => {
     expect(meta('name', 'robots')).toBe('noindex');
   });
 
-  it('ends the static title with the K8 label suffix', () => {
+  it('ends the static title with the event label suffix', () => {
     expect(/<title>([^<]+)<\/title>/.exec(html)?.[1]).toMatch(new RegExp(` · ${label.titleSuffix}$`));
   });
 });

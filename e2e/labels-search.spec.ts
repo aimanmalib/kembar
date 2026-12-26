@@ -1,4 +1,4 @@
-// P1d on desktop: W06 labels, W07 search, W10 undo/redo. Labels and notes are
+// Desktop: W06 labels, W07 search, W10 undo/redo. Labels and notes are
 // created by the test itself, so the owner's seed can change freely.
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import ui from '../src/data/ui.json' with { type: 'json' };

@@ -8,7 +8,7 @@ import { loadBenihConfig, SAMPLE } from '../../alat/benih/cli.ts';
 
 // The generated finale project in a real git repo, with its hooks turned on the way the finale plan does it.
 const config = loadBenihConfig();
-const max = 400; // PRD C04; the shipped config must say the same (first test)
+const max = 400; // checklist item C04; the shipped config must say the same (first test)
 let root: string;
 let repo: string;
 const env = {
@@ -40,7 +40,7 @@ beforeAll(() => {
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 describe('commit size in the finale repo', { timeout: 60_000 }, () => {
-  it('ships the PRD limit and leaves the imported checklist out of the count', () => {
+  it('ships the 400-line limit and leaves the imported checklist out of the count', () => {
     const rules = JSON.parse(ok('show', 'HEAD:alat/gerbang/config.json')).report.commits;
     expect(rules.maxLines).toBe(max);
     expect(rules.generated).toContain(`alat/pariti/${config.parityDoc}`);

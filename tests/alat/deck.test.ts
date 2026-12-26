@@ -1,4 +1,4 @@
-// Round 1 deck guard (PRD K11, K12; ADR 0019): the committed PDF is the one
+// Round 1 deck guard (ADR 0019): the committed PDF is the one
 // the tool generated from deck/kandungan.json, it stays within 12 slides, and
 // it only uses our own screenshots from deck/img/.
 import { createHash } from "node:crypto";

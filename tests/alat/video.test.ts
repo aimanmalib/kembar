@@ -24,7 +24,7 @@ const config: VideoConfig = {
   ],
 };
 
-describe('video plan (K17)', () => {
+describe('video plan', () => {
   it('accepts 55–60 s with desktop scenes before mobile ones', () => {
     expect(validateVideo(config)).toEqual([]);
   });
@@ -51,7 +51,7 @@ describe('video plan (K17)', () => {
     expect(errors).toMatch(/total 10 s outside 55–60 s/);
   });
 
-  it('times scenes back to back and refuses a host that is not ours (K6)', () => {
+  it('times scenes back to back and refuses a host that is not ours', () => {
     const t = timeline(config, 'http://127.0.0.1:4173', capture);
     expect(t.map((s) => [s.start, s.end, s.url])).toEqual([
       [0, 20, 'http://127.0.0.1:4173/'],

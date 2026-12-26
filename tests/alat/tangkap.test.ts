@@ -17,7 +17,7 @@ const item = (id: string, over: Partial<ParityItem> = {}): ParityItem => ({
 });
 const doc = (items: ParityItem[]): ParityDoc => ({ versi: 1, sumber: 'test', item: items });
 
-describe('host allowlist (clean room, K6)', () => {
+describe('host allowlist (clean room)', () => {
   it('refuses a host that is not ours', () => {
     expect(() => assertAllowed('https://example.com', config)).toThrow(/example\.com refused/);
     expect(() => assertAllowed('https://clone.test.example.com/', config)).toThrow(/refused/);

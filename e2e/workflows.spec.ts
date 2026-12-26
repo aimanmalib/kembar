@@ -1,4 +1,4 @@
-// P1c workflows on desktop: W01 create, W02 checklist, W03 editor, W04 pin,
+// Workflows on desktop: W01 create, W02 checklist, W03 editor, W04 pin,
 // W05 colour, W08 archive, W09 trash. Each test writes through the UI and reads
 // back after a reload, so it proves the IndexedDB write too.
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';

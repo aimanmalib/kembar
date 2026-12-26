@@ -1,4 +1,4 @@
-// P1c storage: W13 layout and theme persist, W14 reload + two-tab sync, C05
+// Storage: W13 layout and theme persist, W14 reload + two-tab sync, C05
 // loading skeleton and memory mode, the IndexedDB v1 -> v2 migration, and the
 // phone editor (V14 full-screen sheet).
 import { checkA11y, expect, expectSyncedAcrossTabs, openSecondTab, test } from '../alat/gerbang/fixture.ts';

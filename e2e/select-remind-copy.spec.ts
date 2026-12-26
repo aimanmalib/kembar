@@ -1,4 +1,4 @@
-// P1d part 2 on desktop: W11 multi-select and bulk actions, W12 reminders,
+// Desktop: W11 multi-select and bulk actions, W12 reminders,
 // W15 Make a copy and show / hide checkboxes. Notes are created by the test
 // itself, so the owner's seed can change freely.
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
