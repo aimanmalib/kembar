@@ -6,6 +6,7 @@ import * as Popover from '@radix-ui/react-popover';
 import { useState, type ReactNode } from 'react';
 import config from '../data/reminders.json';
 import ui from '../data/ui.json';
+import { aboveLabel } from '../label/labelHeight.ts';
 import type { Reminder, Repeat } from '../store/model.ts';
 import { dueAt, fromInputs, pickDefault, presets, toInputs } from '../store/reminders.ts';
 import { Icon } from '../ui/Icon.tsx';
@@ -54,6 +55,7 @@ export function ReminderPicker({ onSet, current = null, size = 'small', portal =
       side="bottom"
       align="start"
       sideOffset={4}
+      collisionPadding={aboveLabel()}
       data-part="ReminderPicker"
       data-testid="reminder-panel"
       aria-label={t.remindMe}

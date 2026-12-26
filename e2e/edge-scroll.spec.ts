@@ -136,7 +136,8 @@ test.describe('mouse', () => {
   test('M09 mouse: a note picked up inside the edge zone does not start scrolling', async ({ page }) => {
     await manyNotes(page);
     const { height, y } = await view(page);
-    const inZone = height - layout.drag.edge.zonePx / 2;
+    const label = (await page.getByTestId('event-label').boundingBox())!.height;
+    const inZone = height - label - layout.drag.edge.zonePx / 2;
     const x = await cards(page).evaluateAll((els, at) => {
       const hit = els.map((e) => e.getBoundingClientRect()).find((r) => r.top < at - 20 && r.bottom > at + 45);
       return hit ? hit.left + hit.width / 2 : null;

@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import about from '../data/about.json';
 import ui from '../data/ui.json';
+import { aboveLabel } from '../label/labelHeight.ts';
 import { prefsStore } from '../store/prefs.ts';
 import { usePrefs } from '../store/usePrefs.ts';
 import { helpStore } from '../keys/actions.ts';
@@ -39,6 +40,7 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
             className={styles.menu}
             align="end"
             sideOffset={4}
+            collisionPadding={aboveLabel()}
             data-part="SettingsMenu"
             // The page about this build takes the focus itself; anything else returns it to the gear.
             onCloseAutoFocus={(e) => {

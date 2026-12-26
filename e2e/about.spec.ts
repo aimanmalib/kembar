@@ -43,7 +43,7 @@ test('opens from the settings menu and from the shortcut help, and Back returns'
   await expect(heading(page)).toBeFocused();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page).toHaveTitle(/^About this build · Kembar · Clone Hackathon/);
-  await expect(page.getByTestId('label-pill')).toBeVisible();
+  await expect(page.getByTestId('event-label')).toBeVisible();
   await page.goBack();
   await expect(page.getByTestId('notes-page')).toBeVisible();
   await expect(page).toHaveTitle(/^Kembar · /);
@@ -154,8 +154,8 @@ for (const theme of ['light', 'dark'] as const) {
     // At the end of the page the event label covers none of the links.
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const last = (await page.getByRole('link', { name: 'AI disclosure' }).boundingBox())!;
-    const pill = (await page.getByTestId('label-pill').boundingBox())!;
-    expect(last.y + last.height).toBeLessThanOrEqual(pill.y);
+    const bar = (await page.getByTestId('event-label').boundingBox())!;
+    expect(last.y + last.height).toBeLessThanOrEqual(bar.y);
     await page.getByTestId('settings-trigger').click();
     await expect(page.getByTestId('about-open')).toBeInViewport({ ratio: 1 });
     await expect.poll(() => fits(page), { message: 'menu at 320 px' }).toBe(true);

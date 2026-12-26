@@ -85,7 +85,7 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
         onKeyDown={draftKeys({ finish: close, toggleChecks, undo: draft.undo, redo: draft.redo })}
         className={styles.sheet}
         data-color={note.color}
-        style={{ background: `var(--k-note-${note.color}, var(--k-bg))` }}
+        style={{ background: note.color === 'default' ? 'var(--k-bg)' : `var(--k-note-${note.color})` }}
       >
         <NoteImages images={images} place="draft" onRemove={(x) => draft.setStep({ ...draft.value, images: withoutImage(images, x) })} />
         <div className={shared.titleRow}>
@@ -121,7 +121,7 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
           {editedLabel(note.updatedAt, new Date())}
         </p>
         <SaveAlert place="editor" />
-        <div className={shared.toolbar}>
+        <div className={`${shared.toolbar} ${styles.toolbar}`}>
           <div className={shared.tools}>
             <ReminderPicker onSet={setReminder} current={reminderOf(note)} portal={false} />
             <ColorPicker value={note.color} onChange={(color) => void actions().patch(note.id, { color })} portal={false} />

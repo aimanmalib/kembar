@@ -2,6 +2,7 @@
 // colours come from tokens.css (`--k-note-<name>`), the names from ui.json.
 import * as Popover from '@radix-ui/react-popover';
 import ui from '../data/ui.json';
+import { aboveLabel } from '../label/labelHeight.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { IconButton } from '../ui/IconButton.tsx';
 import styles from './ColorPicker.module.css';
@@ -16,7 +17,7 @@ type Props = {
 
 export function ColorPicker({ value, onChange, size = 'small', portal = true }: Props) {
   const content = (
-    <Popover.Content className={styles.panel} side="bottom" align="start" sideOffset={4} data-part="ColorPicker" data-testid="color-panel">
+    <Popover.Content className={styles.panel} side="bottom" align="start" sideOffset={4} collisionPadding={aboveLabel()} data-part="ColorPicker" data-testid="color-panel">
       <div role="radiogroup" aria-label={ui.card.color} className={styles.swatches}>
         {ui.colors.map(([name, label]) => (
           <button

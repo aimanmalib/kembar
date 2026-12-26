@@ -9,7 +9,7 @@
   flex-direction: column;
   flex: 1;
   min-width: 0;
-  min-height: calc(100dvh - var(--shell-header-h));
+  min-height: calc(100dvh - var(--shell-header-h) - var(--label-h));
   background: var(--shell-bg);
 }
 

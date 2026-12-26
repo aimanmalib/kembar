@@ -1,8 +1,9 @@
-// V01 header: main menu, wordmark (our own, never the target's logo), search bar,
+// V01 header: main menu, our own logo and wordmark (never the target's), search bar,
 // refresh, grid/list toggle, settings. Search is W07; on a phone the search
 // icon opens the search page, where the box takes the wordmark's place.
 import { useRef, useState, type CSSProperties } from 'react';
 import { useLocation, useNavigate } from 'react-router';
+import logo from '../../brand/logo.svg';
 import label from '../data/label.json';
 import ui from '../data/ui.json';
 import { toastStore } from '../store/toast.ts';
@@ -37,7 +38,12 @@ export function Header({ compact, drawerOpen, onMenu, layout, onToggleLayout, on
           onClick={onMenu}
           data-testid="main-menu"
         />
-        {!(compact && searching) && <span className={styles.wordmark}>{label.appName}</span>}
+        {!(compact && searching) && (
+          <span className={styles.brand}>
+            <img className={styles.logo} src={logo} alt="" data-testid="logo" />
+            <span className={styles.wordmark}>{label.appName}</span>
+          </span>
+        )}
       </div>
       {compact ? (
         <>

@@ -8,7 +8,7 @@
   gap: 8px;
   box-sizing: border-box;
   height: var(--k-header-h);
-  padding: 0 var(--k-header-pad);
+  padding: 0 max(var(--k-header-pad), env(safe-area-inset-right, 0px)) 0 max(var(--k-header-pad), env(safe-area-inset-left, 0px));
   background: var(--k-bg);
   color: var(--k-fg);
   box-shadow: var(--k-shadow-1);

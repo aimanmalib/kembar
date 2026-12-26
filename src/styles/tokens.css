@@ -34,6 +34,7 @@
   --k-header-pad: 8px;
   --k-icon-hit: 48px;
   --k-icon-hit-small: 34px;
+  --k-logo: 28px;
   --k-wordmark: 400 22px/26px var(--k-font);
   --k-search-max: 720px;
   --k-search-h: 46px;
@@ -154,7 +155,7 @@
   --k-toast-action: #fbbc04;
   --k-toast-font: 400 14px/20px var(--k-font-body);
   --k-toast-w: 344px;
-  --k-toast-offset: 56px;
+  --k-toast-offset: 16px; /* above the event label */
   --k-picker-w: 225px;
   --k-labels-w: 300px;
   --k-settings-w: 400px;
@@ -207,6 +208,9 @@
 
 body {
   margin: 0;
+  /* viewport-fit=cover: keep the page clear of the notch when the phone is turned. */
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
   font-family: var(--k-font-body);
   background: var(--shell-bg);
   color: var(--shell-fg);

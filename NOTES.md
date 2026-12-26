@@ -36,7 +36,7 @@ pages in the [observation log](docs/OBSERVATION.md).
 | `src/keys/` | Key to shortcut to action, and the help dialog | `match.ts`, `actions.ts` |
 | `src/offline/` | The service worker: opens the app without a connection. `alat/offline/` builds it and holds its switch | `worker.ts` |
 | `src/ui/` | Dialog, toast, icon button, motion helpers | `Modal.tsx`, `motion.ts` |
-| `src/label/` | The fixed event label, bottom left | `LabelPill.tsx` |
+| `src/label/` | The event label: a bar along the bottom edge that everything else ends above | `LabelBar.tsx` |
 | `src/data/` | Seed notes, shortcuts, interface text, layout numbers, limits (JSON) | `rules.json`, `layout.json` |
 | `src/styles/tokens.css` | Sizes, colours, fonts, durations for both themes | the whole file |
 | `src/styles/fonts.css` | Roboto 400 and 500, served by this site | the whole file |
@@ -67,7 +67,7 @@ test compares it with the code ([ADR 0038](docs/decisions/0038-show-the-parts.md
 | [`ShortcutHelp`](src/keys/ShortcutHelp.tsx) | App | A Zustand store |
 | [`Toast`](src/ui/Toast.tsx) | App | A Zustand store |
 | [`SaveAlert`](src/ui/SaveAlert.tsx) | App, NoteEditor | A Zustand store |
-| [`LabelPill`](src/label/LabelPill.tsx) | App | Props, or short-lived |
+| [`LabelBar`](src/label/LabelBar.tsx) | App | Props, or short-lived |
 | [`EditLabels`](src/labels/EditLabels.tsx) | App | Props, or short-lived |
 | [`SettingsDialog`](src/app/SettingsDialog.tsx) | SettingsMenu | Props, or short-lived |
 | [`SearchFacets`](src/notes/SearchFacets.tsx) | NotesPage | Props, or short-lived |

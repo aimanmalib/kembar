@@ -9,7 +9,7 @@
 }
 
 .body {
-  max-height: 60dvh;
+  max-height: calc(60dvh - var(--label-h));
   padding-top: 4px;
   overflow: auto;
 }
@@ -20,6 +20,20 @@
   font: var(--k-meta-font);
   color: var(--k-muted);
   text-align: right;
+}
+
+/* The tools stay in sight at the bottom of the dialog while a long note, a list
+   or its pictures scroll behind them. */
+.toolbar {
+  position: sticky;
+  bottom: 0;
+  background: inherit;
+  border-radius: 0 0 var(--k-dialog-radius) var(--k-dialog-radius);
+}
+
+.editor {
+  /* The line being written is scrolled to above the tools. */
+  scroll-padding-bottom: calc(var(--k-icon-hit) + 8px);
 }
 
 .confirm {
@@ -39,23 +53,27 @@
   padding: 8px;
 }
 
-/* V14 phone: the editor fills the screen. */
+/* V14 phone: the editor fills the screen above the event label. */
 @media (max-width: 600px) {
   .editor {
     width: 100vw;
     max-width: 100vw;
-    height: 100dvh;
-    max-height: 100dvh;
+    height: calc(100dvh - var(--label-h));
+    max-height: none;
     margin: 0;
     border-radius: 0;
   }
 
-  /* Title and body scroll; "Edited …" and the toolbar stay at the bottom. */
+  /* A short note: "Edited …" and the toolbar are at the bottom of the screen. */
   .editor .sheet {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
     min-height: 100%;
+    border-radius: 0;
+  }
+
+  .editor .toolbar {
     border-radius: 0;
   }
 

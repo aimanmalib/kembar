@@ -3,7 +3,7 @@ import label from '../src/data/label.json' with { type: 'json' };
 
 test('shell shows the Clone Hackathon label, title suffix and noindex', async ({ page }, testInfo) => {
   await page.goto('/');
-  await expect(page.getByTestId('label-pill')).toHaveText(label.text);
+  await expect(page.getByTestId('event-label')).toHaveText(label.text);
   await expect(page).toHaveTitle(new RegExp(`${label.titleSuffix}$`));
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await checkA11y(page, testInfo, 'shell');
@@ -16,6 +16,6 @@ test('opens again without a connection after the first visit', async ({ page, co
   await context.setOffline(true);
   const again = await page.reload();
   expect(again?.fromServiceWorker()).toBe(true);
-  await expect(page.getByTestId('label-pill')).toHaveText(label.text);
+  await expect(page.getByTestId('event-label')).toHaveText(label.text);
   await context.setOffline(false);
 });

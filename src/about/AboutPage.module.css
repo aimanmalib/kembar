@@ -11,8 +11,7 @@
 }
 
 [data-compact='true'] .page {
-  /* The last line stays clear of the fixed event label. */
-  padding: 16px 16px 96px;
+  padding: 16px 16px 64px;
 }
 
 .title {

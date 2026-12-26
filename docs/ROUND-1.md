@@ -57,7 +57,7 @@ Grid. Cards are 240 px wide with a 16 px gap. Each card goes into the shortest c
 
 Breakpoints. 1440 px holds the drawer and four columns. With the icon rail, 1024 px holds three and 768 px two. At 600 px and below there are two narrower columns with an 8 px gap, a drawer that slides over the page, and a full-screen editor with its toolbar at the bottom. On touch screens the editor carries the tools that cards show on hover. Tests check 390 and 320 px for sideways scrolling.
 
-Tokens. One CSS file holds every size, colour, font, shadow and duration: 135 custom properties, with light and dark values. A new measurement changes one line. Twelve note colours are checked for 4.5:1 text contrast in both themes.
+Tokens. One CSS file holds every size, colour, font, shadow and duration: 136 custom properties, with light and dark values. A new measurement changes one line. Twelve note colours are checked for 4.5:1 text contrast in both themes.
 
 Type. Six sizes, 22 to 11 px: 22/28 for the editor title, 16/24 for card titles and search, 14/20 for body text and menus, 13/16 for search filters, 12/16 for chips, 11/16 for section labels. Two weights, 400 and 500.
 

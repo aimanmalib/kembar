@@ -3,8 +3,9 @@
   top: var(--k-header-h);
   align-self: flex-start;
   flex: none;
+  box-sizing: border-box;
   width: var(--k-rail-w);
-  height: calc(100dvh - var(--k-header-h));
+  height: calc(100dvh - var(--k-header-h) - var(--label-h));
   padding-top: 8px;
   overflow: hidden auto;
   background: var(--k-bg);
@@ -125,7 +126,7 @@
 
 .scrim {
   position: fixed;
-  inset: var(--k-header-h) 0 0 0;
+  inset: var(--k-header-h) 0 var(--label-h) 0;
   z-index: 4;
   background: var(--k-scrim);
 }

@@ -1,5 +1,5 @@
 // App frame: header, drawer and the routed views (H06 addresses: home,
-// reminders, archive, trash, label/<name>), plus the fixed event label pill.
+// reminders, archive, trash, label/<name>), plus the fixed event label.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router';
 import label from './data/label.json';
@@ -11,7 +11,7 @@ import { LoadingSkeleton } from './notes/LoadingSkeleton.tsx';
 import { ABOUT, withLabel } from './app/title.ts';
 import about from './data/about.json';
 import { AboutPage } from './about/AboutPage.tsx';
-import { LabelPill } from './label/LabelPill.tsx';
+import { LabelBar } from './label/LabelBar.tsx';
 import { Header } from './app/Header.tsx';
 import { Drawer } from './app/Drawer.tsx';
 import { useCompact, useRailWidth } from './app/useWidth.ts';
@@ -140,7 +140,7 @@ function Frame() {
       <SelectionBar />
       <ShortcutHelp />
       <Toast />
-      <LabelPill />
+      <LabelBar />
       <PartsOverlay />
     </div>
   );

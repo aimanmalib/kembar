@@ -6,6 +6,7 @@
 import * as Popover from '@radix-ui/react-popover';
 import { useState } from 'react';
 import ui from '../data/ui.json';
+import { aboveLabel } from '../label/labelHeight.ts';
 import type { Label, NoteBody } from '../store/model.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { LabelPicker } from './LabelPicker.tsx';
@@ -34,7 +35,7 @@ export function MoreMenu({ labelIds, labels, onToggleLabel, onTrash, onCopy, bod
   };
   const toList = bodyKind === 'text';
   const content = (
-    <Popover.Content className={styles.panel} side="bottom" align="start" sideOffset={4} data-part="MoreMenu" data-testid="more-panel" aria-label={ui.card.more}>
+    <Popover.Content className={styles.panel} side="bottom" align="start" sideOffset={4} collisionPadding={aboveLabel()} data-part="MoreMenu" data-testid="more-panel" aria-label={ui.card.more}>
       {page === 'labels' ? (
         <LabelPicker labels={labels} state={(id) => labelIds.includes(id)} onToggle={onToggleLabel} />
       ) : (

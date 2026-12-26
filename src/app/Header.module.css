@@ -5,6 +5,8 @@
   display: flex;
   align-items: center;
   gap: var(--shell-gap);
+  /* The line under it is part of its height: the drawer and the page count on --k-header-h. */
+  box-sizing: border-box;
   height: var(--k-header-h);
   padding: 0 var(--k-header-pad);
   background: var(--k-bg);
@@ -20,8 +22,20 @@
   gap: 4px;
 }
 
-.wordmark {
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding-left: 4px;
+}
+
+.logo {
+  flex: none;
+  width: var(--k-logo);
+  height: var(--k-logo);
+}
+
+.wordmark {
   font: var(--k-wordmark);
   color: var(--k-muted);
 }

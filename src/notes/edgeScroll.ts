@@ -28,6 +28,8 @@ type Options = {
   settings: EdgeSettings;
   /** Bottom of whatever covers the top of the window (the header). */
   top: () => number;
+  /** Height of whatever covers the bottom of the window (the event label). */
+  foot: () => number;
   /** Where the pointer is and where it was pressed, in window coordinates. */
   pointer: () => { y: number; from: number };
   /** Called after the page scrolled, by us or by a wheel, so the card stays under the pointer. */
@@ -35,7 +37,7 @@ type Options = {
 };
 
 /** Runs until the returned function is called. */
-export function startEdgeScroll({ settings, top, pointer, onScroll }: Options): () => void {
+export function startEdgeScroll({ settings, top, foot, pointer, onScroll }: Options): () => void {
   const page = document.documentElement;
   // Read once: the dragged card hangs below the last row and makes the page
   // taller, so a limit read during the drag would never be reached.
@@ -48,7 +50,7 @@ export function startEdgeScroll({ settings, top, pointer, onScroll }: Options): 
     const dt = Math.min(Math.max(now - last, 0), settings.maxFrameMs);
     last = now;
     const { y, from } = pointer();
-    const speed = edgeSpeed(y, from, { top: top(), bottom: page.clientHeight }, settings);
+    const speed = edgeSpeed(y, from, { top: top(), bottom: page.clientHeight - foot() }, settings);
     rest = speed === 0 ? 0 : rest + (speed * dt) / 1000;
     const step = Math.trunc(rest);
     rest -= step;

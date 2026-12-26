@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import data from '../data/parts.json';
 import { isTyping } from '../keys/match.ts';
+import { labelHeight } from '../label/labelHeight.ts';
 import { partsStore } from './partsStore.ts';
 import { clip, placeLabels, type Box } from './place.ts';
 import styles from './PartsOverlay.module.css';
@@ -24,8 +25,8 @@ const DRAWER = '[data-part="Drawer"][data-over]';
 /** Things Escape closes or cancels first. */
 const BUSY = `${FRONT}, ${DRAWER}, [data-part="Composer"][data-open="true"], [data-part="SelectionBar"], [data-dragging]`;
 /** Never covered by a name: the event label and the two controls that turn this off. */
-const PILL = '[data-part="LabelPill"]';
-const CLEAR = `${PILL}, [data-testid="parts-toggle"], [data-part="SettingsMenu"]`;
+const LABEL = '[data-part="LabelBar"]';
+const CLEAR = `${LABEL}, [data-testid="parts-toggle"], [data-part="SettingsMenu"]`;
 
 const boxOf = (el: Element): Box => {
   const r = el.getBoundingClientRect();
@@ -47,9 +48,9 @@ function look(): Seen {
   const front = [...document.querySelectorAll(FRONT)].at(-1) ?? null;
   const screen = windowBox();
   const frontBox = front && clip(boxOf(front), screen, 0);
-  // The page scrolls under the header, and the selection bar covers it.
+  // The page scrolls between the header and the event label, and the selection bar covers the header.
   const top = boxOf(document.querySelector('[data-part="Header"]') ?? document.body);
-  const under = { ...screen, y: top.y + top.h, h: screen.h - top.y - top.h };
+  const under = { ...screen, y: top.y + top.h, h: screen.h - top.y - top.h - labelHeight() };
   const main = document.getElementById('app');
   const dimmed = document.querySelector(DRAWER) !== null;
   const bar = front ? null : document.querySelector('[data-part="SelectionBar"]');
@@ -70,10 +71,10 @@ function look(): Seen {
 }
 
 /** Everything but the inside of the event label, so that no line runs through its words. */
-function aroundPill(): string | undefined {
-  const pill = document.querySelector(PILL);
-  if (!pill) return undefined;
-  const { x, y, w, h } = boxOf(pill);
+function aroundLabel(): string | undefined {
+  const bar = document.querySelector(LABEL);
+  if (!bar) return undefined;
+  const { x, y, w, h } = boxOf(bar);
   const all = windowBox();
   return `path(evenodd, "M0 0H${all.w}V${all.h}H0Z M${x + LINE} ${y + LINE}h${w - 2 * LINE}v${h - 2 * LINE}h${2 * LINE - w}Z")`;
 }
@@ -115,7 +116,7 @@ function Layer() {
 
   useLayoutEffect(() => {
     const names = [...(layer.current?.querySelectorAll<HTMLElement>('[data-part-name]') ?? [])];
-    const clear = front ? [] : [...document.querySelectorAll(CLEAR)].map(boxOf);
+    const clear = [...document.querySelectorAll(front ? LABEL : CLEAR)].map(boxOf);
     const parts = marks.map(({ box }, i) => ({ box, size: sizeOf(names[i]) }));
     placeLabels(parts, windowBox(), clear, data.overlay).forEach((at, i) => {
       const el = names[i];
@@ -137,7 +138,7 @@ function Layer() {
 
   return (
     <div ref={layer} popover="manual" className={styles.layer} aria-hidden="true" data-testid="parts">
-      <div className={styles.lines} style={{ clipPath: aroundPill() }}>
+      <div className={styles.lines} style={{ clipPath: aroundLabel() }}>
         {marks.map(({ name, box }, i) => (
           <div
             key={i}

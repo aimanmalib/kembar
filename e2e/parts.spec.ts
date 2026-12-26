@@ -26,7 +26,7 @@ const reading = (page: Page) =>
     const labels = [...document.querySelectorAll<HTMLElement>('[data-part-name]')].filter((e) => e.style.visibility === 'visible');
     const boxes = labels.map(rect);
     const hits = (a: (typeof boxes)[0], b: (typeof boxes)[0]) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-    const pill = rect(document.querySelector('[data-testid="label-pill"]')!);
+    const bar = rect(document.querySelector('[data-testid="event-label"]')!);
     const gear = rect(document.querySelector('[data-testid="settings-trigger"]')!);
     const front = [...document.querySelectorAll('dialog[open], [data-radix-popper-content-wrapper]')].at(-1);
     // Parts whose middle can be hit are in sight, whatever the layer thinks.
@@ -44,8 +44,8 @@ const reading = (page: Page) =>
       lines: [...document.querySelectorAll<HTMLElement>('[data-line]')].map((e) => e.dataset.line as string).sort(),
       outside: boxes.filter((b) => b.x < 0 || b.y < 0 || b.x + b.w > area.w || b.y + b.h > area.h).length,
       crossing: boxes.filter((a, i) => boxes.some((b, j) => j > i && hits(a, b))).length,
-      // Behind a dialog they cannot be used anyway.
-      onControls: front ? 0 : boxes.filter((b) => hits(b, pill) || hits(b, gear)).length,
+      // Behind a dialog the gear cannot be used anyway; the label is never covered.
+      onControls: boxes.filter((b) => hits(b, bar) || (!front && hits(b, gear))).length,
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     };
   });
@@ -85,7 +85,7 @@ test('off until asked for; then each part in sight is named, with its file and s
   await ready(page);
   await expect(layer(page)).toHaveCount(0);
   await show(page);
-  await labelled(page, 'App', 'Header', 'SettingsMenu', 'NotesPage', 'Composer', 'NoteGrid', 'NoteCard', 'LabelPill');
+  await labelled(page, 'App', 'Header', 'SettingsMenu', 'NotesPage', 'Composer', 'NoteGrid', 'NoteCard', 'LabelBar');
   const first = page.locator('[data-part-name="NoteCard"]').first();
   const part = data.parts.find((p) => p.name === 'NoteCard')!;
   await expect(first).toContainText(part.file);

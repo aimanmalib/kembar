@@ -13,6 +13,7 @@
 // Near the top or bottom edge the page scrolls (ADR 0027, edgeScroll.ts).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
 import layout from '../data/layout.json';
+import { labelHeight } from '../label/labelHeight.ts';
 import { startEdgeScroll } from './edgeScroll.ts';
 import { slotAt, type Slot } from './masonry.ts';
 
@@ -159,6 +160,7 @@ export function useCardDrag(ids: string[], { slots, onMove, onHold }: Options) {
         stopScroll.current = startEdgeScroll({
           settings: layout.drag.edge,
           top: () => header?.getBoundingClientRect().bottom ?? 0,
+          foot: labelHeight,
           pointer: () => ({ y: s.now.y, from: s.y }),
           onScroll: follow,
         });

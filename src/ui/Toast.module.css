@@ -1,9 +1,8 @@
-/* Bottom-left like the target's snackbar, raised above the event label pill. */
+/* Bottom-left like the target's snackbar, above the event label. */
 .region {
   position: fixed;
-  left: 16px;
-  /* 12px is the pill's own distance from the edge, 8px the gap above it. */
-  bottom: max(var(--k-toast-offset), calc(var(--pill-h, 0px) + 20px));
+  left: max(16px, env(safe-area-inset-left, 0px));
+  bottom: calc(var(--label-h) + var(--k-toast-offset));
   z-index: 40;
   max-width: calc(100vw - 32px);
 }

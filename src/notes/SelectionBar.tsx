@@ -4,6 +4,7 @@
 import * as Popover from '@radix-ui/react-popover';
 import { useEffect, useState } from 'react';
 import ui from '../data/ui.json';
+import { aboveLabel } from '../label/labelHeight.ts';
 import { labelState } from '../store/bulk.ts';
 import type { Label, Note } from '../store/model.ts';
 import { reminderOf } from '../store/reminders.ts';
@@ -176,6 +177,7 @@ function SelectionMore({ notes, onTrash, onCopy }: { notes: Note[]; onTrash: () 
           side="bottom"
           align="end"
           sideOffset={4}
+          collisionPadding={aboveLabel()}
           aria-label={ui.card.more}
           data-testid="selection-more-panel"
         >

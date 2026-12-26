@@ -1,7 +1,9 @@
 .dialog {
   box-sizing: border-box;
   width: min(var(--k-dialog-w), calc(100vw - 32px));
-  max-height: calc(100dvh - 64px);
+  /* Centred in the window above the event label, which stays readable. */
+  bottom: var(--label-h);
+  max-height: calc(100dvh - var(--label-h) - 64px);
   padding: 0;
   border: 0;
   border-radius: var(--k-dialog-radius);
@@ -12,5 +14,7 @@
 }
 
 .dialog::backdrop {
+  /* The 0px is for browsers where a backdrop does not see the page's variables. */
+  bottom: var(--label-h, 0px);
   background: var(--k-scrim);
 }

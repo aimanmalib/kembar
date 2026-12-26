@@ -28,7 +28,7 @@
     { "name": "ShortcutHelp", "file": "src/keys/ShortcutHelp.tsx", "in": ["App"], "state": ["store"] },
     { "name": "Toast", "file": "src/ui/Toast.tsx", "in": ["App"], "state": ["store"] },
     { "name": "SaveAlert", "file": "src/ui/SaveAlert.tsx", "in": ["App", "NoteEditor"], "state": ["store"] },
-    { "name": "LabelPill", "file": "src/label/LabelPill.tsx", "in": ["App"], "state": ["none"] },
+    { "name": "LabelBar", "file": "src/label/LabelBar.tsx", "in": ["App"], "state": ["none"] },
     { "name": "EditLabels", "file": "src/labels/EditLabels.tsx", "in": ["App"], "state": ["none"] },
     { "name": "SettingsDialog", "file": "src/app/SettingsDialog.tsx", "in": ["SettingsMenu"], "state": ["none"] },
     { "name": "SearchFacets", "file": "src/notes/SearchFacets.tsx", "in": ["NotesPage"], "state": ["none"] },

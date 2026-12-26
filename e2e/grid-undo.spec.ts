@@ -47,8 +47,8 @@ test('the toast stays clear of the event label, also where the label wraps', asy
     await expect(page.getByTestId('toast')).toBeVisible();
     await still(page);
     const toast = (await page.getByTestId('toast').boundingBox())!;
-    const pill = (await page.getByTestId('label-pill').boundingBox())!;
-    expect(toast.y + toast.height, `at ${width} px`).toBeLessThanOrEqual(pill.y);
+    const bar = (await page.getByTestId('event-label').boundingBox())!;
+    expect(toast.y + toast.height, `at ${width} px`).toBeLessThanOrEqual(bar.y);
   }
 });
 
