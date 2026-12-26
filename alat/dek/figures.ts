@@ -1,9 +1,10 @@
-// The six diagrams of the Round 1 deck (ADR 0036). Everything countable is
-// read from the source here, so a diagram cannot disagree with the code.
+// The diagrams of the Round 1 deck (ADR 0036). Everything countable is read
+// from the source here, so a diagram cannot disagree with the code.
 import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { dragStates, edgeCases, visualSystem } from './look.ts';
 import { readParts } from './parts.ts';
+import { planTable } from './plan.ts';
 import { componentTree, routesAndModel, stateFlow } from './structure.ts';
 import { readTokens } from './svg.ts';
 
@@ -18,6 +19,8 @@ export type Words = {
   screens: { width: number; height: number; note: string }[];
   edges: [string, string, string][];
   keys: [string, string][];
+  /** The 72-hour plan, the same table as docs/FINALE.md. */
+  plan: { columns: string[]; rows: string[][] };
 };
 
 export type Input = {
@@ -77,5 +80,6 @@ export function figures(input: Input): Record<string, string> {
     'state-flow.svg': stateFlow(input),
     'drag-states.svg': dragStates(input),
     'edge-cases.svg': edgeCases(input),
+    'plan-72h.svg': planTable(input),
   };
 }

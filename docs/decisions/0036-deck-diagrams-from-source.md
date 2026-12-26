@@ -32,6 +32,17 @@ diagram. A diagram drawn by hand goes out of date without anyone noticing.
    is answered, and the last slide is the builder's proof. Sources for the
    three results are in [PROOF.md](../PROOF.md).
 
+## Amendment (2026-12-26)
+
+- Point 5: the builder's proof is now slide 2, the cover says where each
+  criterion is answered, and slides 11 and 12 are the 72-hour plan and the
+  stack. A unit test compares the cover's list with the slides.
+- `alat/dek` also draws the 72-hour plan as a table, split into frontend craft
+  and system logic. Its words are `plan` in `deck/rajah.json`. A unit test
+  compares them with the table in [FINALE.md](../FINALE.md).
+- The diagrams turn joined letters off. The PDF gave a joined "fi" no letters,
+  so "first" was copied as "rst". A unit test reads the PDF for such glyphs.
+
 ## Consequences
 
 - Order of work: `npm run rajah`, then the deck tool, then commit both.

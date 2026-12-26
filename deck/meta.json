@@ -1,33 +1,76 @@
 [
  {
-  "text": "CLONE HACKATHON\nKEMBAR\n\nA notes workspace rebuilt clean-room from the public description of Google Keep. It is live, tested and open to use without an account.\n\nDemo: https://kembar.sasateguh.com\n\nCode: https://github.com/aimanmalib/kembar\n\nProfile: https://github.com/aimanmalib\n\nAiman Malib, Malaysia. Solo. Not affiliated with Google.",
+  "text": "CLONE HACKATHON\nKEMBAR\n\nA notes workspace rebuilt clean-room from the public description of Google Keep. It is live, tested and open to use without an account.\n\nDemo: https://kembar.sasateguh.com\n\nCode: https://github.com/aimanmalib/kembar\n\nProfile: https://github.com/aimanmalib\n\nAiman Malib, Malaysia. Solo. Not affiliated with Google.\n\nWhere to look. Architectural Clarity: 3 to 7. Edge-Case Thinking: 8, 9. Builder Profile & Proof: 2, 10. Stack & Squad Fit: 11, 12.",
   "links": [
    {
     "href": "https://kembar.sasateguh.com/",
     "x": 218,
-    "y": 777.4375,
+    "y": 733.046875,
     "w": 357,
     "h": 33
    },
    {
     "href": "https://github.com/aimanmalib/kembar",
     "x": 210,
-    "y": 821.828125,
+    "y": 777.4375,
     "w": 464,
     "h": 33
    },
    {
     "href": "https://github.com/aimanmalib",
     "x": 226,
-    "y": 866.21875,
+    "y": 821.828125,
     "w": 365,
     "h": 33
    }
   ]
  },
  {
-  "text": "CLONE HACKATHON\nSCORING MAP\n3 to 7\nArchitectural Clarity: what was studied, component tree, routes and data model, visual system, state.\n8, 9\nEdge-Case Thinking: the hardest workflow, then ten edge cases with their tests.\n11\nStack & Squad Fit: the 72-hour plan, tools, deploy and passes.\n10, 12\nBuilder Profile & Proof: test results, then three wins with sources.\n\nThe numbers above are slide numbers.",
-  "links": []
+  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nBUILDER PROFILE & PROOF\nKekal: 1st in Malaysia, 7th of 551 ranked projects, Dev3pack Global Hackathon. https://app.dev3pack.xyz/hackathon/leaderboard\nTerkini: Tavily track winner, Global AI Hackathon. https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/\nKawal: Best Student Team, QIE Mainnet Hackathon 3.0. https://hackathon.qie.digital/\nRangka: one skeleton, two school apps. The live demo needs no sign-up. https://tempah-rangka.sasateguh.com/en/masuk?demo=1\n\nCode of all four: https://github.com/aimanmalib\n\nPortfolio: https://aimanmalib.com/en/work",
+  "links": [
+   {
+    "href": "https://app.dev3pack.xyz/hackathon/leaderboard",
+    "x": 188,
+    "y": 376.484375,
+    "w": 885,
+    "h": 50
+   },
+   {
+    "href": "https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
+    "x": 188,
+    "y": 512.484375,
+    "w": 1400,
+    "h": 50
+   },
+   {
+    "href": "https://hackathon.qie.digital/",
+    "x": 1183,
+    "y": 596.484375,
+    "w": 520,
+    "h": 50
+   },
+   {
+    "href": "https://tempah-rangka.sasateguh.com/en/masuk?demo=1",
+    "x": 188,
+    "y": 680.484375,
+    "w": 1582,
+    "h": 102
+   },
+   {
+    "href": "https://github.com/aimanmalib",
+    "x": 327,
+    "y": 866.21875,
+    "w": 365,
+    "h": 33
+   },
+   {
+    "href": "https://aimanmalib.com/en/work",
+    "x": 253,
+    "y": 910.609375,
+    "w": 386,
+    "h": 33
+   }
+  ]
  },
  {
   "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nREFERENCE APPLICATION DISSECTED\nQuick capture of a note, a checklist or a picture.\nAn editor that opens from the card and returns to it.\nA masonry grid, pinned first, or a list.\nLabels; search by text, type or colour.\nArchive and trash with undo. Delete forever asks first.\nReminders with their own view.\nKembar at 1440 px with its demo notes",
@@ -78,54 +121,11 @@
   ]
  },
  {
-  "text": "CLONE HACKATHON\nSTACK & SQUAD FIT\nSTACK & SQUAD FIT: THE 72 HOURS\n0 to 2 h\nCaptures, checklist, live URL.\n2 to 6 h\nTokens and layout at 1440 and 390 px.\n6 to 24 h\nCore flows, storage, or cut scope.\n24 to 48 h\nUndo, shortcuts, motion, errors.\n48 to 60 h\nPolish, then feature freeze.\n60 to 70 h\nFixes, setup guide, video. The last 2 h are spare.\nTOOLS AND DEPLOY\nReact 19, TypeScript, Vite, Zustand, IndexedDB\nVitest and Playwright on every slice\nDocker and nginx, checked live, with rollback\nSOLO, SPLIT BY PASS\nThree nights of sleep are in the plan\nBehind? Settings and secondary views go first\nAI: Claude Code, models listed in AI_USAGE.md",
+  "text": "CLONE HACKATHON\nSTACK & SQUAD FIT\nSTACK & SQUAD FIT: THE 72 HOURS\n\nSolo, split by pass. Three nights of sleep are in the plan. Behind? Settings go first, then secondary views.",
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nBUILDER PROFILE & PROOF\nKekal: 1st in Malaysia, 7th of 551 ranked projects, Dev3pack Global Hackathon. https://app.dev3pack.xyz/hackathon/leaderboard\nTerkini: Tavily track winner, Global AI Hackathon. https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/\nKawal: Best Student Team, QIE Mainnet Hackathon 3.0. https://hackathon.qie.digital/\nRangka: one skeleton, two school apps. The live demo needs no sign-up. https://tempah-rangka.sasateguh.com/en/masuk?demo=1\n\nCode of all four: https://github.com/aimanmalib\n\nPortfolio: https://aimanmalib.com/en/work",
-  "links": [
-   {
-    "href": "https://app.dev3pack.xyz/hackathon/leaderboard",
-    "x": 188,
-    "y": 376.484375,
-    "w": 885,
-    "h": 50
-   },
-   {
-    "href": "https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
-    "x": 188,
-    "y": 512.484375,
-    "w": 1400,
-    "h": 50
-   },
-   {
-    "href": "https://hackathon.qie.digital/",
-    "x": 1183,
-    "y": 596.484375,
-    "w": 520,
-    "h": 50
-   },
-   {
-    "href": "https://tempah-rangka.sasateguh.com/en/masuk?demo=1",
-    "x": 188,
-    "y": 680.484375,
-    "w": 1582,
-    "h": 102
-   },
-   {
-    "href": "https://github.com/aimanmalib",
-    "x": 327,
-    "y": 866.21875,
-    "w": 365,
-    "h": 33
-   },
-   {
-    "href": "https://aimanmalib.com/en/work",
-    "x": 253,
-    "y": 910.609375,
-    "w": 386,
-    "h": 33
-   }
-  ]
+  "text": "CLONE HACKATHON\nSTACK & SQUAD FIT\nSTACK, CHOSEN FOR 72 HOURS\nReact 19, TypeScript (strict)\nA wrong field fails the build, not the demo.\nCSS Modules, one token file\nValues go in straight from the measurements. A correction is one line.\nRadix UI, unstyled\nFocus and keyboard behaviour for menus and dialogs. The look is mine.\nSTATE AND STORAGE\nZustand, one operation log: undo, bulk actions and storage share one path.\nIndexedDB: no server to build or run. If the target needs shared data, a small API goes behind the same interface.\nTESTS AND DEPLOY\nVitest, Playwright: Chromium at 1440 px and WebKit as iPhone 13, on every slice.\nDocker, nginx: one image, checked live after each deploy, with a way back.\n\nAI: Claude Code with Claude Opus 5.5 and 5.6 writes the code, tests and docs, and a Claude Fable model drafted the first brief.",
+  "links": []
  }
 ]

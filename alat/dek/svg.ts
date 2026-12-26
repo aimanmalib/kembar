@@ -62,12 +62,24 @@ export function line(points: [number, number][], stroke: string, arrow = false):
   return `${path}<path d="M0 0L-16 -9L-16 9Z" fill="${stroke}" transform="translate(${x2} ${y2}) rotate(${angle})"/>`;
 }
 
+/** Words broken into lines of at most `max` characters. */
+export function wrap(s: string, max: number): string[] {
+  const lines: string[] = [];
+  for (const word of s.split(' ')) {
+    const last = lines.at(-1);
+    if (last !== undefined && last.length + 1 + word.length <= max) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return lines;
+}
+
 /** A whole figure with Roboto inside it: an image cannot use the page's fonts. */
 export function figure(title: string, tokens: Record<string, string>, parts: string[]): string {
   const face = (weight: number) =>
     `@font-face{font-family:Roboto;font-weight:${weight};src:url(data:font/woff2;base64,${readFileSync(`${FONT}${weight}-normal.woff2`).toString('base64')}) format('woff2')}`;
+  // No ligatures: Chromium's PDF gives a joined "fi" no letters, so "first" is copied as "\0rst".
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Roboto" fill="${pick(tokens, '--k-fg')}">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Roboto" fill="${pick(tokens, '--k-fg')}" style="font-variant-ligatures:none">` +
     `<title>${esc(title)}</title><style>${face(400)}${face(500)}</style>` +
     `<rect width="${W}" height="${H}" fill="${pick(tokens, '--k-bg')}"/>${parts.join('')}</svg>\n`
   );

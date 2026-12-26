@@ -25,33 +25,24 @@
         "Demo: https://kembar.sasateguh.com",
         "Code: https://github.com/aimanmalib/kembar",
         "Profile: https://github.com/aimanmalib",
-        "Aiman Malib, Malaysia. Solo. Not affiliated with Google."
+        "Aiman Malib, Malaysia. Solo. Not affiliated with Google.",
+        "Where to look. Architectural Clarity: 3 to 7. Edge-Case Thinking: 8, 9. Builder Profile & Proof: 2, 10. Stack & Squad Fit: 11, 12."
       ]
     },
     {
-      "jenis": "angka",
-      "tajuk": "Scoring map",
+      "jenis": "biasa",
+      "tajuk": "Builder profile & proof",
+      "kriteria": "Builder Profile & Proof",
       "permukaan": "cerah",
-      "angka": [
-        {
-          "nilai": "3 to 7",
-          "label": "Architectural Clarity: what was studied, component tree, routes and data model, visual system, state."
-        },
-        {
-          "nilai": "8, 9",
-          "label": "Edge-Case Thinking: the hardest workflow, then ten edge cases with their tests."
-        },
-        {
-          "nilai": "11",
-          "label": "Stack & Squad Fit: the 72-hour plan, tools, deploy and passes."
-        },
-        {
-          "nilai": "10, 12",
-          "label": "Builder Profile & Proof: test results, then three wins with sources."
-        }
+      "poin": [
+        "Kekal: 1st in Malaysia, 7th of 551 ranked projects, Dev3pack Global Hackathon. https://app.dev3pack.xyz/hackathon/leaderboard",
+        "Terkini: Tavily track winner, Global AI Hackathon. https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
+        "Kawal: Best Student Team, QIE Mainnet Hackathon 3.0. https://hackathon.qie.digital/",
+        "Rangka: one skeleton, two school apps. The live demo needs no sign-up. https://tempah-rangka.sasateguh.com/en/masuk?demo=1"
       ],
       "kaki": [
-        "The numbers above are slide numbers."
+        "Code of all four: https://github.com/aimanmalib",
+        "Portfolio: https://aimanmalib.com/en/work"
       ]
     },
     {
@@ -144,63 +135,44 @@
       ]
     },
     {
-      "jenis": "seterusnya",
+      "jenis": "gambar",
       "tajuk": "Stack & squad fit: the 72 hours",
+      "kriteria": "Stack & Squad Fit",
+      "permukaan": "cerah",
+      "lead": "Solo, split by pass. Three nights of sleep are in the plan. Behind? Settings go first, then secondary views.",
+      "gambar": "img/plan-72h.svg"
+    },
+    {
+      "jenis": "seterusnya",
+      "tajuk": "Stack, chosen for 72 hours",
       "kriteria": "Stack & Squad Fit",
       "permukaan": "gelap",
       "langkah": [
         {
-          "nama": "0 to 2 h",
-          "buka": "Captures, checklist, live URL."
+          "nama": "React 19, TypeScript (strict)",
+          "buka": "A wrong field fails the build, not the demo."
         },
         {
-          "nama": "2 to 6 h",
-          "buka": "Tokens and layout at 1440 and 390 px."
+          "nama": "CSS Modules, one token file",
+          "buka": "Values go in straight from the measurements. A correction is one line."
         },
         {
-          "nama": "6 to 24 h",
-          "buka": "Core flows, storage, or cut scope."
-        },
-        {
-          "nama": "24 to 48 h",
-          "buka": "Undo, shortcuts, motion, errors."
-        },
-        {
-          "nama": "48 to 60 h",
-          "buka": "Polish, then feature freeze."
-        },
-        {
-          "nama": "60 to 70 h",
-          "buka": "Fixes, setup guide, video. The last 2 h are spare."
+          "nama": "Radix UI, unstyled",
+          "buka": "Focus and keyboard behaviour for menus and dialogs. The look is mine."
         }
       ],
-      "jalan_tajuk": "Tools and deploy",
+      "jalan_tajuk": "State and storage",
       "jalan": [
-        "React 19, TypeScript, Vite, Zustand, IndexedDB",
-        "Vitest and Playwright on every slice",
-        "Docker and nginx, checked live, with rollback"
+        "Zustand, one operation log: undo, bulk actions and storage share one path.",
+        "IndexedDB: no server to build or run. If the target needs shared data, a small API goes behind the same interface."
       ],
-      "had_tajuk": "Solo, split by pass",
+      "had_tajuk": "Tests and deploy",
       "had": [
-        "Three nights of sleep are in the plan",
-        "Behind? Settings and secondary views go first",
-        "AI: Claude Code, models listed in AI_USAGE.md"
-      ]
-    },
-    {
-      "jenis": "biasa",
-      "tajuk": "Builder profile & proof",
-      "kriteria": "Builder Profile & Proof",
-      "permukaan": "cerah",
-      "poin": [
-        "Kekal: 1st in Malaysia, 7th of 551 ranked projects, Dev3pack Global Hackathon. https://app.dev3pack.xyz/hackathon/leaderboard",
-        "Terkini: Tavily track winner, Global AI Hackathon. https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
-        "Kawal: Best Student Team, QIE Mainnet Hackathon 3.0. https://hackathon.qie.digital/",
-        "Rangka: one skeleton, two school apps. The live demo needs no sign-up. https://tempah-rangka.sasateguh.com/en/masuk?demo=1"
+        "Vitest, Playwright: Chromium at 1440 px and WebKit as iPhone 13, on every slice.",
+        "Docker, nginx: one image, checked live after each deploy, with a way back."
       ],
       "kaki": [
-        "Code of all four: https://github.com/aimanmalib",
-        "Portfolio: https://aimanmalib.com/en/work"
+        "AI: Claude Code with Claude Opus 5.5 and 5.6 writes the code, tests and docs, and a Claude Fable model drafted the first brief."
       ]
     }
   ]

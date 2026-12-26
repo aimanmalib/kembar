@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { figures, loadInput } from '../../alat/dek/figures.ts';
 import { gridAt } from '../../alat/dek/look.ts';
 import { readOps, readRoutes, readStates, readType } from '../../alat/dek/structure.ts';
+import { planTable } from '../../alat/dek/plan.ts';
 import { readTokens, text } from '../../alat/dek/svg.ts';
 
 const input = loadInput();
@@ -43,6 +44,21 @@ describe('deck diagrams', () => {
     delete tokens['--k-focus'];
     expect(() => figures({ ...input, tokens })).toThrow('--k-focus');
     expect(() => readType(input.model, 'Missing')).toThrow('Missing');
+  });
+});
+
+describe('72-hour plan', () => {
+  it('is the same table in docs/FINALE.md and on the slide', () => {
+    const { columns, rows } = input.words.plan;
+    const table = [columns, columns.map(() => '---'), ...rows];
+    const page = readFileSync('docs/FINALE.md', 'utf8').split('\n').filter((l) => l.startsWith('|'));
+    expect(page.map((l) => l.split('|').slice(1, -1).map((c) => c.trim()))).toEqual(table);
+  });
+
+  it('refuses a row without all its cells, or more text than the slide holds', () => {
+    const withRows = (rows: string[][]) => planTable({ ...input, words: { ...input.words, plan: { ...input.words.plan, rows } } });
+    expect(() => withRows([['0 to 2', 'Captures', 'Deploy']])).toThrow('needs 4 cells');
+    expect(() => withRows(Array.from({ length: 20 }, () => ['0', 'a', 'b', 'c']))).toThrow('too tall');
   });
 });
 
