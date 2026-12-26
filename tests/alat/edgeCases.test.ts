@@ -1,7 +1,8 @@
 // docs/EDGE-CASES.md names a test for every case. A test that is renamed,
 // moved or removed fails here until the page says the same.
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { namesIn } from './testNames.ts';
 
 const page = readFileSync('docs/EDGE-CASES.md', 'utf8');
 const KINDS = ['Loading', 'Empty', 'Errors', 'Storage', 'Keyboard', 'Phone and pointer', 'Motion'];
@@ -24,12 +25,6 @@ function casesOf(text: string): Case[] {
         return { kind, what, behaviour, tests };
       });
   });
-}
-
-/** Names of the tests a file runs; a skipped or commented-out test is not one. */
-function namesIn(file: string): string[] {
-  if (!/^(e2e|tests)\/.+\.(spec|test)\.ts$/.test(file) || !existsSync(file)) return [];
-  return [...readFileSync(file, 'utf8').matchAll(/^[ \t]*(?:test|it)\((['"`])(.+?)\1,/gm)].map((m) => m[2]!);
 }
 
 /** What is wrong with the tests the page names; empty when each exists once. */
