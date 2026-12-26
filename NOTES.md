@@ -33,7 +33,7 @@ Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `
 | `src/about/`, `src/checks/` | The `/about` page, and the checks a visitor can run on it | `checks.ts` |
 | `src/parts/` | "Show the parts": names the components on the running page | `PartsOverlay.tsx` |
 | `src/store/` | Note model, operations, undo, IndexedDB, reminders, labels, order, selection | `ops.ts`, then `notesStore.ts` |
-| `src/notes/` | Composer, cards, masonry grid, editor, search, drag, pictures, links | `NotesPage.tsx` |
+| `src/notes/` | Composer, cards, what pin, archive and Trash do, masonry grid, editor, search, drag, pictures, links | `NotesPage.tsx` |
 | `src/labels/` | Edit labels dialog | `EditLabels.tsx` |
 | `src/keys/` | Key to shortcut to action, and the help dialog | `match.ts`, `actions.ts` |
 | `src/offline/` | The service worker: opens the app without a connection. `alat/offline/` builds it and holds its switch | `worker.ts` |

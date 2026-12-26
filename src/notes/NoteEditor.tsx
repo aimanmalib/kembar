@@ -14,7 +14,8 @@ import { IconButton } from '../ui/IconButton.tsx';
 import { Modal } from '../ui/Modal.tsx';
 import { SaveAlert } from '../ui/SaveAlert.tsx';
 import { cardBox, useClosing } from '../ui/useClosing.ts';
-import { PinButton, toggleArchive, trashNote } from './CardTools.tsx';
+import { PinButton } from './CardTools.tsx';
+import { archiveNotes, trashNotes } from './noteActions.ts';
 import { MoreMenu } from './MoreMenu.tsx';
 import { NoteImages } from './NoteImages.tsx';
 import { EditorLinks } from './NoteLinks.tsx';
@@ -131,13 +132,13 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
               icon={note.archived ? 'unarchive' : 'archive'}
               label={note.archived ? ui.card.unarchive : ui.card.archive}
               size="small"
-              onClick={thenClose(() => toggleArchive(note))}
+              onClick={thenClose(() => archiveNotes([note]))}
             />
             <MoreMenu
               labelIds={note.labelIds}
               labels={labels}
               onToggleLabel={toggleLabel}
-              onTrash={() => void thenClose(() => trashNote(note))()}
+              onTrash={() => void thenClose(() => trashNotes([note]))()}
               onCopy={() => void thenClose(async () => void (await actions().copyMany([note.id])))()}
               bodyKind={body.kind}
               onCheckboxes={toggleChecks}

@@ -4,11 +4,11 @@
 import ui from '../data/ui.json';
 import type { Label, Note } from '../store/model.ts';
 import { reminderOf } from '../store/reminders.ts';
-import { toastStore } from '../store/toast.ts';
 import { actions } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { ColorPicker } from './ColorPicker.tsx';
 import { MoreMenu } from './MoreMenu.tsx';
+import { archiveNotes, pinNotes, toastFor, trashNotes } from './noteActions.ts';
 import { ReminderPicker } from './ReminderPicker.tsx';
 import styles from './NoteCard.module.css';
 
@@ -19,23 +19,10 @@ export function PinButton({ note, size = 'normal' }: { note: Note; size?: 'norma
       label={note.pinned ? ui.card.unpin : ui.card.pin}
       aria-pressed={note.pinned}
       size={size}
-      onClick={() => void actions().patch(note.id, { pinned: !note.pinned })}
+      onClick={() => void pinNotes([note])}
       data-testid="pin"
     />
   );
-}
-
-const toast = (text: string) => toastStore.getState().show(text);
-
-/** Archive or unarchive, with an Undo snackbar (W08, W10). */
-export function toggleArchive(note: Note): Promise<void> {
-  toast(note.archived ? ui.toast.unarchived : ui.toast.archived);
-  return actions().patch(note.id, { archived: !note.archived, pinned: false });
-}
-
-export function trashNote(note: Note): Promise<void> {
-  toast(ui.toast.trashed);
-  return actions().trash(note.id);
 }
 
 type ToolsProps = {
@@ -54,7 +41,7 @@ export function NoteTools({ note, labels, onDeleteForever }: ToolsProps) {
           label={ui.card.restore}
           size="small"
           onClick={() => {
-            toast(ui.toast.restored);
+            toastFor(1, ui.toast.restored, ui.toast.restoredMany);
             void actions().restore(note.id);
           }}
         />
@@ -69,14 +56,14 @@ export function NoteTools({ note, labels, onDeleteForever }: ToolsProps) {
         icon={note.archived ? 'unarchive' : 'archive'}
         label={note.archived ? ui.card.unarchive : ui.card.archive}
         size="small"
-        onClick={() => void toggleArchive(note)}
+        onClick={() => void archiveNotes([note])}
       />
-      <IconButton icon="delete" label={ui.card.trash} size="small" onClick={() => void trashNote(note)} />
+      <IconButton icon="delete" label={ui.card.trash} size="small" onClick={() => void trashNotes([note])} />
       <MoreMenu
         labelIds={note.labelIds}
         labels={labels}
         onToggleLabel={(id) => void actions().toggleLabel(note.id, id)}
-        onTrash={() => void trashNote(note)}
+        onTrash={() => void trashNotes([note])}
         onCopy={() => void actions().copyMany([note.id])}
         bodyKind={note.body.kind}
         onCheckboxes={(kind) => void actions().setBodyKind(note.id, kind)}

@@ -1,6 +1,6 @@
 # Edge cases
 
-48 cases that are easy to miss, what Kembar does in each, and the test that
+49 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -59,6 +59,7 @@ filled in by the test file, which runs that test once for each value.
 
 | Case | What happens | Test |
 |---|---|---|
+| E, # or F is pressed while several notes are selected | It acts on every selected note, not only the focused one, and one Ctrl+Z brings them all back. | [`e2e/selection-keys.spec.ts`](../e2e/selection-keys.spec.ts): `${key} acts on three selected notes, and one undo brings them all back`<br>[`e2e/selection-keys.spec.ts`](../e2e/selection-keys.spec.ts): `Ctrl+A, then ${key}, acts on every note, and one undo brings them all back` |
 | Ctrl+Z in the search box or the open editor | It undoes the typing there, not the last change to the notes. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `in the search field the key undoes typing, not notes`<br>[`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `in the open editor the key undoes the draft, not the last change to the notes` |
 | Ctrl+Z after Delete forever | The deleted note does not come back. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `a note deleted forever does not come back` |
 | A note this tab moved to Trash is deleted forever in another tab | Its steps leave the undo history here too, so neither Undo nor Redo brings it back, and a toast that offered to undo it goes away. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `a note deleted forever in another tab does not come back in this one` |

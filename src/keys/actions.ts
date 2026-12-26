@@ -9,7 +9,7 @@ import { touched } from '../store/ops.ts';
 import { selection } from '../store/selection.ts';
 import { toastStore } from '../store/toast.ts';
 import ui from '../data/ui.json';
-import { toggleArchive, trashNote } from '../notes/CardTools.tsx';
+import { archiveNotes, onSelection, outOfTrash, pinNotes, selectedNotes, trashNotes } from '../notes/noteActions.ts';
 
 /** Whether the shortcut help dialog is open (the "?" key or the settings menu). */
 export const helpStore = createStore<{ open: boolean; set(open: boolean): void }>()((set) => ({
@@ -72,20 +72,31 @@ function press(testId: string): boolean {
   return true;
 }
 
-/** Act on the focused note and keep focus on the grid for the next key. */
-function onNote(act: (n: Note) => unknown): boolean {
-  const note = focusedNote();
-  if (!note) return false;
+/**
+ * Act on the selected notes when there are any, as the selection bar does, or
+ * else on the focused note. Focus stays on the grid for the next key.
+ */
+function onNotes(name: keyof typeof onSelection, one: (notes: Note[]) => unknown): boolean {
   const all = cards();
   const at = all.indexOf(focusedCard() as HTMLElement);
-  void act(note);
-  // Pinning moves the card to the other section and archive or trash remove
-  // it: focus follows the note, or else the card that takes its place.
+  const picked = selectedNotes();
+  if (picked.length > 0) {
+    // An open picker of the selection bar keeps its keys, and Trash has none of these actions.
+    if (document.querySelector('[data-radix-popper-content-wrapper]') || outOfTrash(picked).length === 0) return false;
+    onSelection[name]();
+  } else {
+    const note = focusedNote();
+    if (!note) return false;
+    void one([note]);
+  }
+  if (at < 0) return true;
+  // Pinning moves a card to the other section and archive or Trash remove it:
+  // focus follows the note, or else the nearest card that is left, next ones first.
+  const near = [...all.slice(at), ...all.slice(0, at).reverse()].map((c) => c.dataset.noteId);
   requestAnimationFrame(() => {
     if (focusedCard()) return;
-    const now = cards();
-    const same = now.find((c) => c.dataset.noteId === note.id);
-    (same ?? now[Math.min(at, now.length - 1)])?.focus();
+    const now = new Map(cards().map((c) => [c.dataset.noteId, c]));
+    now.get(near.find((id) => now.has(id)))?.focus();
   });
   return true;
 }
@@ -150,9 +161,9 @@ export const GLOBAL: Record<string, () => boolean> = {
     helpStore.getState().set(true);
     return true;
   },
-  archive: () => onNote(toggleArchive),
-  trash: () => onNote(trashNote),
-  pin: () => onNote((n) => actions().patch(n.id, { pinned: !n.pinned })),
+  archive: () => onNotes('archive', archiveNotes),
+  trash: () => onNotes('trash', trashNotes),
+  pin: () => onNotes('pin', pinNotes),
   select: () => {
     const id = focusedCard()?.dataset.noteId;
     if (!id) return false;

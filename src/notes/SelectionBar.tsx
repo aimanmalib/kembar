@@ -9,12 +9,12 @@ import { labelState } from '../store/bulk.ts';
 import type { Label, Note } from '../store/model.ts';
 import { reminderOf } from '../store/reminders.ts';
 import { selection, useSelection } from '../store/selection.ts';
-import { toastStore } from '../store/toast.ts';
 import { actions, useNotes } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { ColorPicker } from './ColorPicker.tsx';
 import { ConfirmDialog } from './ConfirmDialog.tsx';
 import { LabelPicker } from './LabelPicker.tsx';
+import { notesWith, onSelection, outOfTrash, toastFor } from './noteActions.ts';
 import { ReminderPicker } from './ReminderPicker.tsx';
 import picker from './Picker.module.css';
 import styles from './SelectionBar.module.css';
@@ -22,9 +22,6 @@ import styles from './SelectionBar.module.css';
 const noLabels: Label[] = [];
 
 const count = (tpl: string, n: number) => tpl.replace('{n}', String(n));
-
-/** Toast text for one or many notes: "Note archived" / "3 notes archived". */
-const toastFor = (n: number, one: string, many: string) => toastStore.getState().show(n === 1 ? one : count(many, n));
 
 /** The one value every note shares, or '' when they differ. */
 function common<T>(notes: Note[], pick: (n: Note) => T): T | '' {
@@ -35,7 +32,7 @@ function common<T>(notes: Note[], pick: (n: Note) => T): T | '' {
 export function SelectionBar() {
   const ids = useSelection((s) => s.ids);
   const all = useNotes((s) => s.snapshot?.notes);
-  const notes = ids.map((id) => all?.find((n) => n.id === id)).filter((n): n is Note => n !== undefined);
+  const notes = notesWith(ids, all);
   const [confirm, setConfirm] = useState(false);
 
   useEffect(() => {
@@ -56,8 +53,9 @@ export function SelectionBar() {
     selection().clear();
   };
   const inTrash = notes.every((x) => x.trashedAt !== null);
-  const archived = notes.every((x) => x.archived);
-  const unpin = notes.every((x) => x.pinned);
+  const live = outOfTrash(notes);
+  const archived = live.every((x) => x.archived);
+  const unpin = live.every((x) => x.pinned);
   const reminder = common(notes, (x) => JSON.stringify(reminderOf(x))) ? reminderOf(notes[0]!) : null;
 
   return (
@@ -95,7 +93,7 @@ export function SelectionBar() {
             <IconButton
               icon={unpin ? 'keep_off' : 'keep'}
               label={unpin ? ui.selection.unpin : ui.selection.pin}
-              onClick={() => void actions().togglePinMany(ids)}
+              onClick={onSelection.pin}
               data-testid="selection-pin"
             />
             <ReminderPicker onSet={(next) => void actions().setReminder(ids, next)} current={reminder} size="normal" />
@@ -107,19 +105,12 @@ export function SelectionBar() {
             <IconButton
               icon={archived ? 'unarchive' : 'archive'}
               label={archived ? ui.selection.unarchive : ui.selection.archive}
-              onClick={done(async () => {
-                if (archived) toastFor(n, ui.toast.unarchived, ui.toast.unarchivedMany);
-                else toastFor(n, ui.toast.archived, ui.toast.archivedMany);
-                await actions().patchMany(ids, { archived: !archived, pinned: false });
-              })}
+              onClick={onSelection.archive}
               data-testid="selection-archive"
             />
             <SelectionMore
               notes={notes}
-              onTrash={done(async () => {
-                toastFor(n, ui.toast.trashed, ui.toast.trashedMany);
-                await actions().trashMany(ids);
-              })}
+              onTrash={onSelection.trash}
               onCopy={done(() => actions().copyMany(ids))}
             />
           </>

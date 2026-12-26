@@ -3,7 +3,7 @@
     "title": "Keyboard shortcuts for Google Keep (Computer) - Google Keep Help",
     "ref": "H01",
     "read": "2026-12-19",
-    "note": "Read as text by the coding agent through a web search tool. The PC and Mac tables are identical except Ctrl vs Command, so both are stored once with the modifier 'Mod'. Entries marked 'own' are not on that page: they are ours (ADR 0041)."
+    "note": "Read as text by the coding agent through a web search tool. The PC and Mac tables are identical except Ctrl vs Command, so both are stored once with the modifier 'Mod'. Entries marked 'own' are not on that page: they are ours (ADR 0041). So are the words '(or all selected)' (ADR 0051)."
   },
   "groups": [
     {
@@ -33,9 +33,9 @@
     {
       "name": "Actions",
       "shortcuts": [
-        { "id": "archive", "action": "Archive note", "keys": [["e"]] },
-        { "id": "trash", "action": "Trash note", "keys": [["#"]] },
-        { "id": "pin", "action": "Pin or unpin notes", "keys": [["f"]] },
+        { "id": "archive", "action": "Archive note (or all selected)", "keys": [["e"]] },
+        { "id": "trash", "action": "Trash note (or all selected)", "keys": [["#"]] },
+        { "id": "pin", "action": "Pin or unpin note (or all selected)", "keys": [["f"]] },
         { "id": "select", "action": "Select note", "keys": [["x"]] },
         { "id": "open", "action": "Open note", "keys": [["Enter"]] },
         { "id": "toggle-view", "action": "Toggle between list and grid view", "keys": [["Mod", "g"]] },
