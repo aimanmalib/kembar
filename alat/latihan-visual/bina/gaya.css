@@ -1,0 +1,129 @@
+/* Every value here was read off the pictures in ../acuan (HALAMAN.md says how). */
+:root {
+  --paper: #faf9f6;
+  --bar: #fafaf6;
+  --card: #fff;
+  --ink: #1a1a1a;
+  --quiet: #5e5e5e;
+  --faint: rgb(94 94 94 / 25%);
+  --hint: #8c8c8c;
+  --line: #eceae7;
+  --card-line: #edecea;
+  --button-line: #d1d0cc;
+  --fill: #ebe9e3;
+  --current: #efeeea;
+  --today: #b6b6b4;
+  --today-line: #777775;
+  --box-line: #909090;
+  --scrim: rgb(0 0 0 / 32%);
+  --wide: 272px;
+  --drawer: 288px;
+  --slide-from: -196px;
+  --slide: 140ms cubic-bezier(0.23, 0.34, 0.1, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/24px system-ui, sans-serif; }
+button, textarea { font: inherit; color: inherit; background: none; border: 0; }
+button { cursor: pointer; }
+ul { list-style: none; }
+.sprite { display: none; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--quiet); outline-offset: 1px; }
+
+.icon { flex: none; display: block; fill: none; stroke: currentColor; stroke-width: calc(24px * 1.25 / var(--size)); stroke-linecap: round; stroke-linejoin: round; }
+.row { display: flex; align-items: center; }
+.ghost, .square { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; }
+.ghost { color: var(--quiet); }
+
+.square .icon { transform: translateY(0.2px); }
+.square { background: var(--card); border: 1px solid var(--button-line); }
+.place { display: flex; align-items: center; gap: 4px; }
+.soft { opacity: 0.45; }
+
+.s12 { --size: 12; }
+.s14 { --size: 14; }
+.s16 { --size: 16; }
+.s20 { --size: 20; }
+
+/* Side panel: a column at the left when there is room, a drawer when there is not. */
+#panel { background: var(--paper); border: 0 solid var(--line); border-right-width: 1px; color: var(--quiet); font-size: 13px; line-height: 20px; padding: 0 12px; }
+#panel h2 { font-size: 11px; font-weight: 400; }
+.top { height: 52px; justify-content: space-between; padding-left: 8px; color: var(--ink); }
+.top .place { font-size: 14px; }
+.tabs { height: 37px; padding-bottom: 9px; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs .current { display: flex; align-items: center; width: 112px; height: 28px; padding: 0 7px 0 6px; border-radius: 6px; background: var(--current); color: var(--ink); }
+.current span { margin: 0 auto 0 6px; }
+.current .icon:last-child { color: var(--quiet); }
+.last { margin-left: auto; }
+.month-name { height: 28px; margin-top: 8px; padding-left: 8px; }
+#panel .month-name h2 { margin-right: auto; font-size: 13px; color: var(--ink); }
+.month-name button { display: grid; place-items: center; width: 22px; height: 22px; color: var(--quiet); }
+.month-name button:last-child { margin-right: 3px; }
+table, thead, tbody { display: block; }
+tr { display: flex; justify-content: space-between; }
+th, td { display: grid; place-items: center; width: 28px; height: 28px; }
+th { height: 28px; margin-bottom: -2px; margin-top: 4px; font-size: 11px; font-weight: 400; }
+abbr { text-decoration: none; }
+td span { display: grid; place-items: center; width: 24px; height: 24px; }
+.outside { color: var(--faint); }
+.today { background: var(--today); border: 1px solid var(--today-line); border-radius: 6px; color: var(--ink); }
+.group { margin-top: 14px; }
+.group + .group { margin-top: 15px; }
+.group .row { height: 28px; padding-left: 8px; justify-content: space-between; }
+.group a { display: flex; align-items: center; height: 30px; padding: 0 10px 0 9px; }
+.group ul { padding-top: 1px; }
+.group a .icon { width: 16px; margin-right: 8px; opacity: 0.7; }
+.group + .group a .icon { margin: 0 8.5px 0 -0.5px; }
+.count { margin-left: auto; }
+#panel footer { position: absolute; bottom: 0; left: 0; right: 0; height: 52px; padding: 0 12px 0 22px; background: var(--bar); will-change: transform; }
+footer .ghost { opacity: 0.7; }
+footer span { margin: 0 auto 0 5px; }
+
+.bar { display: none; }
+main { margin-left: var(--wide); padding: 24px 16px; }
+.card { max-width: 672px; margin: 0 auto 8px; background: var(--card); border: 1px solid var(--card-line); border-radius: 9px; padding: 0 16px 12px; }
+.write { height: 98px; padding: 12px 16px 0; color: var(--quiet); }
+.write textarea { display: block; width: 100%; height: 24px; resize: none; outline: 0; color: var(--ink); overflow: hidden; }
+.write textarea::placeholder { color: var(--hint); opacity: 1; }
+.write .row { margin-top: 16px; font-size: 14px; }
+.write .square { color: var(--ink); }
+.who { display: flex; align-items: center; gap: 6px; margin-left: 15px; }
+.save { margin-left: auto; width: 58px; height: 28px; border: 1px solid var(--button-line); border-radius: 6px; background: var(--fill); font-size: 14px; padding-right: 0.6px; }
+
+.note header { display: flex; align-items: center; height: 44px; margin-right: -2px; padding: 4px 0 0 1px; font-size: 13px; color: var(--quiet); }
+.note time { margin-right: auto; }
+.react { display: none; }
+.tag { padding: 1px 3px; border-radius: 4px; background: var(--fill); }
+.note p { overflow: clip; }
+.note ul { margin-top: 12px; }
+.note li + li { margin-top: 2px; }
+.bullets li { position: relative; padding-left: 24px; }
+.bullets li::before { content: "•"; position: absolute; left: 9.1px; color: var(--quiet); }
+.checks label { display: flex; align-items: center; gap: 8px; }
+.checks input { appearance: none; width: 16px; height: 16px; border: 1px solid var(--box-line); border-radius: 4px; }
+.checks input:checked { background: var(--quiet); }
+
+@media (min-width: 768px) {
+  .write textarea, .who, .write + .note { will-change: transform; }
+  #panel { display: block; position: fixed; inset: 0 auto 0 0; width: var(--wide); height: 100%; }
+}
+
+@media (max-width: 767px) {
+  .bar { display: flex; align-items: center; position: sticky; top: 0; z-index: 1; height: 48px; padding: 0 10px; background: var(--bar); border-bottom: 1px solid var(--line); will-change: transform; }
+  .bar .place { margin-left: 11px; gap: 8px; font-size: 16px; }
+  .bar .soft { margin-left: -2px; }
+  main { margin: 0; padding: 12px 16px; }
+  .react { display: grid; }
+  #panel { position: fixed; inset: 0 auto 0 0; width: var(--drawer); height: 100%; max-height: none; }
+  #panel::backdrop { background: var(--scrim); }
+  #panel:popover-open { animation: slide var(--slide); }
+  #panel:popover-open::backdrop { animation: dim var(--slide); }
+}
+
+@keyframes slide { from { transform: translateX(var(--slide-from)); } }
+@keyframes dim { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #panel:popover-open, #panel:popover-open::backdrop { animation: none; }
+}

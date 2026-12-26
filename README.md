@@ -114,8 +114,9 @@ Reusable tools for any clone target, in `alat/`. Some folder names are Malay: `a
 - `alat/latihan-visual/`: a drill for that tool. Its reference is a set of pictures of
   [Memos](https://github.com/usememos/memos), an MIT-licensed notes app, taken on my
   own machine ([source and licence](alat/latihan-visual/acuan/SOURCE.md),
-  [ADR 0050](docs/decisions/0050-visual-drill-reference.md)). The rebuild and its
-  numbers are not done yet.
+  [ADR 0050](docs/decisions/0050-visual-drill-reference.md)). The page rebuilt from
+  them is in [`bina/`](alat/latihan-visual/bina/HALAMAN.md) and its numbers are in
+  [`laporan/sebelah.json`](laporan/sebelah.json).
 - `npm run video -- [base-url] [--rancang]`: acts out and records the 55–60 s
   walkthrough of this clone (desktop, then 390 px) plus `.srt`/`.vtt` captions
   and draft narration JSON in `laporan/video/`. The film made from it is

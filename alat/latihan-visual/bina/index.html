@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Visual drill: rebuilt from pictures</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+  <svg class="sprite">
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol>
+    <symbol id="house" viewBox="0 0 24 24"><path d="M3 10.2a2 2 0 0 1 .7-1.6l7-5.9a2 2 0 0 1 2.6 0l7 5.9a2 2 0 0 1 .7 1.6V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v8"/></symbol>
+    <symbol id="up-down" viewBox="0 0 24 24"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></symbol>
+    <symbol id="write" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.4 2.6a2.1 2.1 0 0 1 3 3l-9 9a2 2 0 0 1-.9.5l-2.9.9.9-2.9a2 2 0 0 1 .5-.9z"/></symbol>
+    <symbol id="shelf" viewBox="0 0 24 24"><path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="days" viewBox="0 0.5 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="M14.1 5.6a2 2 0 0 0 1.8 0l3.7-1.9A1 1 0 0 1 21 4.600v12.800a1 1 0 0 1-.6.9l-4.5 2.200a2 2 0 0 1-1.8 0l-4.2-2.100a2 2 0 0 0-1.8 0l-3.7 1.900A1 1 0 0 1 3 19.400V6.600a1 1 0 0 1 .6-.9l4.5-2.200a2 2 0 0 1 1.8 0zM15 5.800v15M9 3.200v15"/></symbol>
+    <symbol id="clip" viewBox="0 0 24 24"><path transform="translate(1.2 .7) scale(.95)" d="m21.4 11.1-9.2 9.200a6 6 0 0 1-8.5-8.500l8.6-8.600a4 4 0 0 1 5.7 5.700l-8.6 8.500a2 2 0 0 1-2.8-2.800l8.5-8.5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
+    <symbol id="dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="smile" viewBox="0 0 24 24"><path d="M22 11v1a10 10 0 1 1-9-10M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01M16 5h6M19 2v6"/></symbol>
+    <symbol id="face" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#7ad5e4"/><path fill="#007184" d="M9 4a3.5 3.5 0 0 1 4 3.500A3.6 3.6 0 0 1 9 11a3.6 3.6 0 0 1-4-3.500A3.5 3.5 0 0 1 9 4zM3 16c1-2.5 3-4 6-4s5 1.5 6 4a9 9 0 0 1-12 0z"/></symbol>
+  </svg>
+
+  <header class="bar">
+    <button class="ghost" type="button" popovertarget="panel" aria-label="Open the side panel"><svg class="icon s16" width="16" height="16" aria-hidden="true"><use href="#menu"/></svg></button>
+    <button class="place" type="button"><svg class="icon s20" width="20" height="20" aria-hidden="true"><use href="#house"/></svg><b>Home</b><svg class="icon s14 soft" width="14" height="14" aria-hidden="true"><use href="#up-down"/></svg></button>
+  </header>
+
+  <aside id="panel" popover aria-label="Side panel">
+    <div class="row top">
+      <button class="place" type="button"><svg class="icon s20" width="20" height="20" aria-hidden="true"><use href="#house"/></svg><b>Home</b><svg class="icon s12 soft" width="12" height="12" aria-hidden="true"><use href="#up-down"/></svg></button>
+      <button class="square" type="button" aria-label="Write a note"><svg class="icon s16" width="16" height="16" aria-hidden="true"><use href="#write"/></svg></button>
+    </div>
+    <nav class="row tabs" aria-label="Layouts">
+      <button class="current" type="button" aria-current="page"><svg class="icon s16" width="16" height="16" aria-hidden="true"><use href="#shelf"/></svg><span>Timeline</span><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#down"/></svg></button>
+      <button class="ghost" type="button" aria-label="Calendar"><svg class="icon s16" width="16" height="16" aria-hidden="true"><use href="#days"/></svg></button>
+      <button class="ghost" type="button" aria-label="Map"><svg class="icon s16" width="16" height="16" aria-hidden="true"><use href="#map"/></svg></button>
+      <button class="ghost" type="button" aria-label="Files"><svg class="icon s16" width="16" height="16" aria-hidden="true"><use href="#clip"/></svg></button>
+      <button class="ghost last" type="button" aria-label="Search"><svg class="icon s16" width="16" height="16" aria-hidden="true"><use href="#search"/></svg></button>
+    </nav>
+    <section class="month" aria-label="December 2026">
+      <div class="row month-name"><h2>December 2026</h2>
+        <button type="button" aria-label="Month before"><svg class="icon s12" width="12" height="12" aria-hidden="true"><use href="#left"/></svg></button><button type="button" aria-label="Month after"><svg class="icon s12" width="12" height="12" aria-hidden="true"><use href="#right"/></svg></button></div>
+      <table>
+        <thead><tr><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th></tr></thead>
+        <tbody>
+            <tr><td><span class="outside">29</span></td><td><span class="outside">30</span></td><td><span>1</span></td><td><span>2</span></td><td><span>3</span></td><td><span>4</span></td><td><span>5</span></td></tr>
+            <tr><td><span>6</span></td><td><span>7</span></td><td><span>8</span></td><td><span>9</span></td><td><span>10</span></td><td><span>11</span></td><td><span>12</span></td></tr>
+            <tr><td><span>13</span></td><td><span>14</span></td><td><span>15</span></td><td><span>16</span></td><td><span>17</span></td><td><span>18</span></td><td><span>19</span></td></tr>
+            <tr><td><span>20</span></td><td><span>21</span></td><td><span>22</span></td><td><span>23</span></td><td><span>24</span></td><td><span>25</span></td><td><span class="today" aria-current="date">26</span></td></tr>
+            <tr><td><span>27</span></td><td><span>28</span></td><td><span>29</span></td><td><span>30</span></td><td><span>31</span></td><td><span class="outside">1</span></td><td><span class="outside">2</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="group">
+      <div class="row"><h2>Views</h2></div>
+      <ul><li><a href="#view"><svg class="icon s16" width="16" height="16" aria-hidden="true"><use href="#plus"/></svg><span>Create view</span></a></li></ul>
+    </section>
+    <section class="group">
+      <div class="row"><h2>Tags</h2><button class="ghost" type="button" aria-label="Tag options"><svg class="icon s12" width="12" height="12" aria-hidden="true"><use href="#dots"/></svg></button></div>
+      <ul><li><a href="#home"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#hash"/></svg><span>home</span><span class="count">1</span></a></li><li><a href="#recipes"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#hash"/></svg><span>recipes</span><span class="count">1</span></a></li><li><a href="#travel"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#hash"/></svg><span>travel</span><span class="count">1</span></a></li></ul>
+    </section>
+    <footer class="row">
+      <svg class="face" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><use href="#face"/></svg>
+      <span>demo</span><button class="ghost" type="button" aria-label="Account options"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#dots"/></svg></button>
+    </footer>
+  </aside>
+
+  <main>
+    <form class="card write" aria-label="New note">
+      <textarea rows="1" placeholder="Any thoughts..." aria-label="Any thoughts"></textarea>
+      <div class="row">
+        <button class="square" type="button" aria-label="Add"><svg class="icon s16" width="16" height="16" aria-hidden="true"><use href="#plus"/></svg></button>
+        <button class="who" type="button"><svg class="icon s16" width="16" height="16" aria-hidden="true"><use href="#lock"/></svg><span>Only me</span><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#down"/></svg></button>
+        <button class="save" type="button">Save</button>
+      </div>
+    </form>
+        <article class="card note">
+          <header><time>3 minutes ago</time><button class="ghost react" type="button" aria-label="Add a reaction"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#smile"/></svg></button><button class="ghost" type="button" aria-label="More"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#dots"/></svg></button></header>
+          <p>Ask Rosa about the bicycle pump, and return her ladder before Sunday.</p>
+        </article>
+        <article class="card note">
+          <header><time>3 minutes ago</time><button class="ghost react" type="button" aria-label="Add a reaction"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#smile"/></svg></button><button class="ghost" type="button" aria-label="More"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#dots"/></svg></button></header>
+          <p>Soup for four <span class="tag">#recipes</span></p>
+          <ul class="bullets"><li>Two leeks and a potato</li><li>One litre of stock</li><li>Cream at the end</li></ul>
+        </article>
+        <article class="card note">
+          <header><time>3 minutes ago</time><button class="ghost react" type="button" aria-label="Add a reaction"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#smile"/></svg></button><button class="ghost" type="button" aria-label="More"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#dots"/></svg></button></header>
+          <p>The library closes at six on Fridays.</p>
+        </article>
+        <article class="card note">
+          <header><time>3 minutes ago</time><button class="ghost react" type="button" aria-label="Add a reaction"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#smile"/></svg></button><button class="ghost" type="button" aria-label="More"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#dots"/></svg></button></header>
+          <p>Packing list for the weekend <span class="tag">#travel</span></p>
+          <ul class="checks"><li><label><input type="checkbox">Rain jacket</label></li><li><label><input type="checkbox">Torch and spare batteries</label></li><li><label><input type="checkbox">Book of crosswords</label></li></ul>
+        </article>
+        <article class="card note">
+          <header><time>3 minutes ago</time><button class="ghost react" type="button" aria-label="Add a reaction"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#smile"/></svg></button><button class="ghost" type="button" aria-label="More"><svg class="icon s14" width="14" height="14" aria-hidden="true"><use href="#dots"/></svg></button></header>
+          <p>Water the basil on Monday and Thursday. <span class="tag">#home</span></p>
+        </article>
+  </main>
+</body>
+</html>

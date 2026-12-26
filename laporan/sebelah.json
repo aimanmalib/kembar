@@ -1,0 +1,197 @@
+{
+  "generatedAt": "2026-12-26T13:30:24.508Z",
+  "limits": {
+    "pixelTolerance": 4,
+    "edgeStep": 16,
+    "boxPx": 40,
+    "boxes": 10,
+    "motion": {
+      "framesPerSecond": 25,
+      "minChangedPixels": 4,
+      "maxStillFrames": 2
+    }
+  },
+  "shots": [
+    {
+      "ours": "skrin-390.png",
+      "reference": "skrin-390.png",
+      "width": 390,
+      "height": 844,
+      "pixelsMatchPercent": 99.67,
+      "edgesMatchPercent": 99.3,
+      "worstBoxes": [
+        {
+          "x": 320,
+          "y": 120,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 92.75
+        },
+        {
+          "x": 280,
+          "y": 120,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 96.12
+        },
+        {
+          "x": 280,
+          "y": 160,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 96.81
+        },
+        {
+          "x": 280,
+          "y": 280,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 96.81
+        },
+        {
+          "x": 280,
+          "y": 560,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 96.81
+        },
+        {
+          "x": 280,
+          "y": 720,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 96.81
+        },
+        {
+          "x": 40,
+          "y": 0,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 96.87
+        },
+        {
+          "x": 40,
+          "y": 360,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 96.87
+        },
+        {
+          "x": 280,
+          "y": 480,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 97
+        },
+        {
+          "x": 80,
+          "y": 80,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 97.12
+        }
+      ]
+    },
+    {
+      "ours": "skrin-1440.png",
+      "reference": "skrin-1440.png",
+      "width": 1440,
+      "height": 900,
+      "pixelsMatchPercent": 99.89,
+      "edgesMatchPercent": 99.26,
+      "worstBoxes": [
+        {
+          "x": 1120,
+          "y": 80,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 89.87
+        },
+        {
+          "x": 120,
+          "y": 40,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 92.75
+        },
+        {
+          "x": 200,
+          "y": 40,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 93.25
+        },
+        {
+          "x": 0,
+          "y": 400,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 94.25
+        },
+        {
+          "x": 0,
+          "y": 440,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 94.25
+        },
+        {
+          "x": 0,
+          "y": 480,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 94.25
+        },
+        {
+          "x": 240,
+          "y": 0,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 96.12
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 96.93
+        },
+        {
+          "x": 520,
+          "y": 360,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 97.5
+        },
+        {
+          "x": 160,
+          "y": 40,
+          "width": 40,
+          "height": 40,
+          "pixelsMatchPercent": 97.75
+        }
+      ]
+    }
+  ],
+  "motion": [
+    {
+      "name": "gerak-laci",
+      "ours": {
+        "milliseconds": 150,
+        "framesPerSecond": 100,
+        "frames": 51,
+        "cutOff": false
+      },
+      "reference": {
+        "milliseconds": 130,
+        "framesPerSecond": 100,
+        "frames": 51,
+        "cutOff": false
+      }
+    }
+  ],
+  "withoutPartner": {
+    "ours": [],
+    "reference": []
+  }
+}
