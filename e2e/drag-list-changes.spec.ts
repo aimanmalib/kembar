@@ -1,6 +1,6 @@
 // M09: the list changes while a card is held: a note being written is saved, an
-// undo brings one back, or another tab archives one. The card that was picked up
-// is the one that moves, and it stays under the pointer.
+// undo brings one back, or another tab archives or deletes one. The card that was
+// picked up is the one that moves, and it stays under the pointer.
 import type { Locator, Page } from '@playwright/test';
 import { expect, openSecondTab, test } from '../alat/gerbang/fixture.ts';
 import layout from '../src/data/layout.json' with { type: 'json' };
@@ -42,10 +42,10 @@ async function dropOn(page: Page, note: Locator) {
   await still(page);
 }
 
-/** Archives a note in another tab, by its shortcut. */
-async function archiveIn(second: Page, title: string) {
+/** Takes a note out of the list in another tab, by its shortcut: archives or deletes it. */
+async function removeIn(second: Page, title: string, key: 'e' | '#') {
   await card(second, title).focus();
-  await second.keyboard.press('e');
+  await second.keyboard.press(key);
   await expect(card(second, title)).toHaveCount(0);
   await saved(second);
 }
@@ -103,7 +103,7 @@ test('M09: another tab archives a note during a drag, and the held card is still
   const second = await openSecondTab(page);
   await settled(second);
   await pickUp(page, card(page, 'Held A'));
-  await archiveIn(second, 'Held C');
+  await removeIn(second, 'Held C', 'e');
   await expect(card(page, 'Held C')).toHaveCount(0);
   await dropOn(page, card(page, 'Held B'));
   const rest = await order(page, 4);
@@ -113,24 +113,26 @@ test('M09: another tab archives a note during a drag, and the held card is still
   await second.close();
 });
 
-test('M09: another tab archives the note being dragged, the drag ends and nothing is stored', async ({ page }) => {
-  test.slow(); // a second tab
-  await threeNotes(page);
-  await saved(page);
-  const second = await openSecondTab(page);
-  await settled(second);
-  const held = card(page, 'Held A');
-  await pickUp(page, held);
-  const to = await middle(card(page, 'Held C'));
-  await page.mouse.move(to.x, to.y, { steps: 6 });
-  await archiveIn(second, 'Held A');
-  await expect(held).toHaveCount(0);
-  await expect(page.locator('[data-dragging]')).toHaveCount(0);
-  await page.mouse.up();
-  await still(page);
-  await expect(page.getByTestId('note-editor')).toHaveCount(0);
-  expect(await order(page, 2)).toEqual(['Held C', 'Held B']);
-  await reloadSaved(page);
-  expect(await order(page, 2)).toEqual(['Held C', 'Held B']);
-  await second.close();
-});
+for (const [what, key] of [['deletes', '#'], ['archives', 'e']] as const) {
+  test(`M09: another tab ${what} the note being dragged, the drag ends and nothing is stored`, async ({ page }) => {
+    test.slow(); // a second tab
+    await threeNotes(page);
+    await saved(page);
+    const second = await openSecondTab(page);
+    await settled(second);
+    const held = card(page, 'Held A');
+    await pickUp(page, held);
+    const to = await middle(card(page, 'Held C'));
+    await page.mouse.move(to.x, to.y, { steps: 6 });
+    await removeIn(second, 'Held A', key);
+    await expect(held).toHaveCount(0);
+    await expect(page.locator('[data-dragging]')).toHaveCount(0);
+    await page.mouse.up();
+    await still(page);
+    await expect(page.getByTestId('note-editor')).toHaveCount(0);
+    expect(await order(page, 2)).toEqual(['Held C', 'Held B']);
+    await reloadSaved(page);
+    expect(await order(page, 2)).toEqual(['Held C', 'Held B']);
+    await second.close();
+  });
+}
