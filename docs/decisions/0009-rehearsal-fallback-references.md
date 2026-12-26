@@ -8,8 +8,8 @@ coding agent read the help pages as text through web search tools, and wrote
 
 ## Context
 
-PRD §5 P1 starts the 72-hour rehearsal when the owner's manual captures of
-Google Keep (§6.1) are complete, with a fallback: if they are not in by
+Our plan starts the 72-hour rehearsal when the owner's manual captures of
+Google Keep are complete, with a fallback: if they are not in by
 2026-12-12 23:59 MYT, start from public Google Keep help material plus any
 partial captures, and state the accuracy limit in the dossier. No capture had
 arrived by 2026-12-19, and the decision to proceed was confirmed.
@@ -30,7 +30,7 @@ arrived by 2026-12-19, and the decision to proceed was confirmed.
 4. Parity evidence `bukti.rujukan` uses the H-IDs for behaviour items those
    pages describe. Visual and motion items keep empty references, so they are
    not counted until a capture exists.
-5. `--shell-*` tokens stay provisional; measured tokens and the K7 font choice
+5. `--shell-*` tokens stay provisional; measured tokens and the font choice
    wait for a measurable capture.
 
 ## Consequences

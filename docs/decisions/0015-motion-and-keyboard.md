@@ -4,7 +4,7 @@ Status: accepted (2026-12-20)
 
 ## Context
 
-P1f covers the motion and keyboard items of the parity list (M01–M10). The
+This step covers the motion and keyboard items of the parity list (M01–M10). The
 references are still text only ([ADR 0009](0009-rehearsal-fallback-references.md)),
 so durations and easings are estimates in the same spirit as the layout tokens
 ([ADR 0010](0010-layout-frame-estimated-tokens.md)). The app is an editor
@@ -38,7 +38,7 @@ the user wait.
    shortcut ids to the same controls a pointer uses. Keys typed in a field,
    or pressed while a dialog or menu is open, are ignored. The help dialog
    (`?` or Settings → Keyboard shortcuts) lists every official shortcut and
-   marks the ones not built yet "Not in this build" (K19).
+   marks the ones not built yet "Not in this build".
 6. **M08 roving focus**: one card per grid is in the Tab order; the arrow
    keys move by on-screen position (`src/notes/roving.ts`), `j`/`k` walk all
    cards in order. Dialogs stay native `showModal()` (focus trap) and focus
@@ -50,13 +50,13 @@ the user wait.
 
 M09 (drag to reorder with an indicator, and `Shift+J`/`Shift+K` as its
 keyboard alternative) needs a stored note order — a model field, an
-operation and an IndexedDB migration — and is the next slice (P1f2), together
+operation and an IndexedDB migration — and is the next slice ([ADR 0016](0016-note-order.md)), together
 with the list-item shortcuts (`n`, `p`, `Shift+N`, `Shift+P`, indent/dedent).
 
 ## Consequences
 
 - Closing the editor takes `--k-dur-close` before the dialog leaves the DOM;
   tests that act right after closing wait for it to be gone.
-- Undo: delete the P1f block in `tokens.css` (durations fall back to 0 in
+- Undo: delete the duration tokens in `tokens.css` (durations fall back to 0 in
   `motion.ts`), remove `useShortcuts()` from `App.tsx`, and the reflow rule in
   `NoteGrid.module.css`.

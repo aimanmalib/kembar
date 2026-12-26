@@ -36,5 +36,5 @@ on reminders (H05) says a recurrence is chosen there, next to date and time.
 - H05 does not list the choices. The four here, their wording and the chip text
   are ours, and none is a measured match. Custom rules (every 2 weeks, chosen
   weekdays, an end date) and place reminders are not built.
-- There is still no system notification (PRD §3).
+- There is still no system notification: the app has no server to send one.
 - Rollback: an older build ignores `repeat` and shows the first time only.

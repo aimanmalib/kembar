@@ -1,4 +1,4 @@
-# Observation log (clean room, PRD K6)
+# Observation log (clean room)
 
 What we looked at to rebuild Google Keep web, when, what we measured and how.
 No reference image, page, stylesheet, script, font or icon from Google is stored
@@ -11,46 +11,13 @@ T0 = **2026-12-19 20:49 UTC** (start of the first rehearsal work session). The
 72-hour mark is 2026-12-22 20:49 UTC; the `latihan-72j` tag is on the last
 commit before it.
 
-## Manual captures (planned set, PRD §6.1)
+## Manual captures (planned set)
 
 The plan was 31 hand-made captures from a clean Google account holding only the
-demo content in `src/data/seed.json`. None had arrived by the fallback deadline
-(2026-12-12 23:59 MYT), so the rehearsal started on public help pages only. If
-captures arrive later, each row gets its date and the measurements taken.
-
-| ID | Planned view | Status | Measured |
-|---|---|---|---|
-| D01 | Notes page, grid view, all 10 notes (2 pinned) | not received | — |
-| D02 | List view | not received | — |
-| D03 | Side drawer open (Notes, Reminders, 3 labels, Edit labels, Archive, Trash) | not received | — |
-| D04 | Composer closed, "Take a note…" | not received | — |
-| D05 | Composer open: title + body typed, toolbar visible | not received | — |
-| D06 | Composer in checklist mode: 3 items, 1 checked | not received | — |
-| D07 | Pointer over a card (card toolbar, select check, pin) | not received | — |
-| D08 | Text note open in the editor | not received | — |
-| D09 | Checklist note open, checked section expanded | not received | — |
-| D10 | Colour / background popover open | not received | — |
-| D11 | A note's ⋮ menu open | not received | — |
-| D12 | Label picker (search box + checkboxes) | not received | — |
-| D13 | "Edit labels" dialog | not received | — |
-| D14 | Empty search page with filter chips | not received | — |
-| D15 | Search results for "trip" | not received | — |
-| D16 | Archive with 1 note | not received | — |
-| D17 | Archive empty | not received | — |
-| D18 | Trash with 1 note + banner + "Empty trash" | not received | — |
-| D19 | Toast after archive ("Note archived" + Undo) | not received | — |
-| D20 | Two notes selected (selection toolbar) | not received | — |
-| D21 | Reminder picker open | not received | — |
-| D22 | Dark theme, Notes page | not received | — |
-| D23 | Keyboard shortcut help (`?`) | not received | — |
-| D24 | One label with no notes (empty state) | not received | — |
-| M01 | 390 px: grid page | not received | — |
-| M02 | 390 px: drawer open | not received | — |
-| M03 | 390 px: note editor | not received | — |
-| M04 | 390 px: composer open | not received | — |
-| M05 | 390 px: search | not received | — |
-| R01 | Recording: open a note from the grid and close it; archive a note + Undo | not received | — |
-| R02 | Recording: drag a note to a new place; check/uncheck an item; grid/list toggle | not received | — |
+demo content in `src/data/seed.json`: 24 desktop views, 5 views at 390 px and 2
+recordings. They were not received by the fallback deadline (2026-12-12 23:59
+MYT), and none has arrived since, so the rehearsal used public help pages only
+and nothing here was measured on a capture.
 
 ## Public help pages (read as text through web search)
 
@@ -88,7 +55,7 @@ downloaded, so they give **no pixel measurements**.
   list settings are on by default, nor whether indented items move with the item
   above them; we keep both settings on and move one row at a time.
 - Design tokens in `src/styles/tokens.css` stay provisional (`--shell-*`) until
-  a measurable capture exists. Font substitution for the proprietary Google
-  Sans (K7) needs x-height and width measured on a capture, so it is not
-  decided yet.
+  a measurable capture exists. Roboto stands in for the proprietary Google
+  Sans ([ADR 0033](decisions/0033-self-hosted-roboto.md)); how close it is
+  needs x-height and width measured on a capture.
 - The dossier states these limits.

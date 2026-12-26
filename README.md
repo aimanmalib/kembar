@@ -82,7 +82,7 @@ Every source we looked at, with dates and what it was used for, is in
 
 ## Clone kit
 
-Reusable tools for any clone target, in `alat/`:
+Reusable tools for any clone target, in `alat/`. Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `sebelah` side by side, `tangkap` capture, `pariti` parity, `latihan` rehearsal.
 
 - `npm run pariti -- validate|score|import|board`: parity checklist
   (`alat/pariti/latihan.json`, 46 items), weighted score and a static HTML

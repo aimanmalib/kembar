@@ -4,7 +4,7 @@ Status: accepted (2026-12-20)
 
 ## Context
 
-P1d part 2 builds W11 (multi-select and bulk actions), W12 (reminders) and
+This step builds W11 (multi-select and bulk actions), W12 (reminders) and
 W15 (Make a copy; show and hide checkboxes) on the operation log
 ([ADR 0011](0011-store-operation-log.md), [ADR 0012](0012-labels-search-undo.md)).
 The references are the public help pages only (H01 shortcuts, H03 bulk archive
@@ -30,7 +30,8 @@ reference, so everything below that the pages do not describe is our choice.
    Monday 08:00, resolved in local time; past presets are hidden). "Pick date
    & time" uses the browser's date and time inputs and refuses a past time.
    The chip opens the same picker (change or remove); a past reminder stays
-   and is struck through. There is no notification of any kind (PRD §3); place
+   and is struck through. There is no notification of any kind: the app has no server
+   to send one while it is closed. Place
    and repeat are listed as not built.
 4. **Make a copy** creates a new note with the same title, body (new list item
    ids), colour and labels; not pinned, not archived, no reminder. From the
@@ -42,10 +43,10 @@ reference, so everything below that the pages do not describe is our choice.
    card it is a stored update that moves the "Edited" time.
 6. **Phones**: the select check needs hover, so selection is desktop only in
    this build (W11's parity viewport is desktop); long-press is not built.
-   Keyboard shortcuts `x` and Ctrl+A for selection are M07 (P1f).
+   Keyboard shortcuts `x` and Ctrl+A for selection are M07 (ADR 0015).
 
 ## Consequences
 
 - No schema change: IndexedDB stays at v2; `reminder` already existed on notes.
-- Rollback: revert the P1d part 2 commit; stored reminders and copies stay as
+- Rollback: revert the commit; stored reminders and copies stay as
   ordinary notes that older builds already read.

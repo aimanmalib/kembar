@@ -4,10 +4,10 @@ Status: accepted (2026-12-21)
 
 ## Context
 
-PRD K11 says the dossier and README numbers come only from scripts in the
-repo. Until now `npm run laporan` scored the hand-set `status` field of
+The dossier and README numbers must come only from scripts in the repo, so
+anyone can run them again. Until now `npm run laporan` scored the hand-set `status` field of
 `alat/pariti/latihan.json`, and every item was still `todo`, so the report
-said nothing about what the e2e run proved. PRD §6.3 counts an item only when
+said nothing about what the e2e run proved. The scoring rule (ADR 0003) counts an item only when
 it has a matching reference capture. That rule fits the visual, workflow and
 motion items (they are compared with Google Keep), but the six code-quality
 items (C01–C06) have no Keep counterpart: under a strict reading they could
@@ -31,11 +31,11 @@ Several e2e names in the checklist also lacked their `describe` block
    `laporan/pariti.json` lists each item's status and the reason it is not a
    pass.
 2. A category can declare `"bukti": "spec"` in `alat/pariti/config.json`. Its
-   items are checked against the PRD criterion itself, so they are counted
+   items are checked against the written criterion itself, so they are counted
    without a capture and pass on their derived status. Only C uses it.
 3. C measures: C01 = console errors + warnings over all e2e runs is 0; C02 =
    serious + critical axe findings over every checked view is 0; C03 = the
-   README holds the K15 headings and the event name, and `AI_USAGE.md`,
+   README holds the required headings and the event name, and `AI_USAGE.md`,
    `LICENSE` and `docs/OBSERVATION.md` exist; C06 = the store and operation
    log unit test files exist and every W item's e2e tests passed. C04 (small,
    meaningful commits) has no honest script measure and stays `todo`. C05 is

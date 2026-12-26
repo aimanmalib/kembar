@@ -4,7 +4,7 @@ Status: accepted (2026-12-19)
 
 ## Context
 
-P1b builds the Keep frame: header (V01), drawer (V02), composer (V03), note
+This step builds the Keep frame: header (V01), drawer (V02), composer (V03), note
 card (V04), masonry grid with Pinned / Others (V05), list view (V06) and the
 390 px frame (V14). No reference capture exists (ADR 0009), so no pixel value
 can be measured, and the side-by-side kit (`alat/sebelah`) has nothing to
@@ -14,7 +14,7 @@ pair our captures with.
 
 1. Tokens in `src/styles/tokens.css` (`--k-*`) are **estimates** from the
    target's publicly known layout, marked as such in the file and in README
-   "Known gaps". The proprietary face is not used (K7); the stack is
+   "Known gaps". The proprietary face is not used, because its licence is not open; the stack is
    `Roboto, Arial, sans-serif` from the visitor's system, nothing is fetched.
    A capture re-points the tokens without code changes.
 2. Icons: a 29-icon subset of Material Symbols (Apache-2.0, outlined, 400)
@@ -31,13 +31,13 @@ pair our captures with.
    `data-compact` on `<html>` so the number is not repeated in a media query.
 4. Routes follow the help-page view addresses (H06): `/`, `/reminders`,
    `/label/<name>`, `/archive`, `/trash`. Unknown paths show Notes.
-5. K19: search, refresh, composer tools, pin and Edit labels are visible,
+5. No control looks alive and does nothing: search, refresh, composer tools, pin and Edit labels are visible,
    `aria-disabled`, titled "Not in this build", and do nothing. The composer
    opens and closes and keeps its draft; saving (W01) arrives with the store.
-   Grid/list mode is in memory until W13 (P1c) persists it.
+   Grid/list mode is in memory until W13 (ADR 0011) persists it.
 
 ## Consequences
 
 - V items gain e2e names and our captures (`laporan/kita/`) but stay
   uncounted in the parity score until a reference exists.
-- Undo: revert the P1b commit; the P0f shell returns.
+- Undo: revert the commit; the empty shell of ADR 0006 returns.

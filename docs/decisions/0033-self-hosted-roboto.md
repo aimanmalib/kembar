@@ -7,7 +7,7 @@ Status: accepted (2026-12-24). Replaces the font part of ADR 0010 (item on
 
 The tokens asked for Roboto, but the site shipped no font file. A visitor
 without Roboto installed, which is most Macs and Windows machines, saw Arial.
-PRD K7 allows an open-licensed font served by us from its official package.
+Roboto has an open licence, so we may serve it ourselves from its official package.
 
 ## Decision
 

@@ -4,11 +4,11 @@ Status: accepted (2026-12-05)
 
 ## Context
 
-PRD §5 P0.4 asks for a shared e2e gate (console listener, axe per view,
+The kit needs a shared e2e gate (console listener, axe per view,
 keyboard-only flow, reduced-motion snapshot, reload keeps data, two tabs stay
 in sync), a script that writes every number the README and deck may quote
-(K11), and a tool that captures our own clone for each parity item without
-ever touching the target site (K6).
+(so none is typed by hand), and a tool that captures our own clone for each parity item without
+ever touching the target site.
 
 ## Decision
 

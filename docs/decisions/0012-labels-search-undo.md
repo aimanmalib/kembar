@@ -4,8 +4,8 @@ Status: accepted (2026-12-20)
 
 ## Context
 
-P1d part 1 builds W06 (labels), W07 (search) and W10 (undo/redo) on the
-P1c store ([ADR 0011](0011-store-operation-log.md)). The references are the
+This step builds W06 (labels), W07 (search) and W10 (undo/redo) on the
+notes store ([ADR 0011](0011-store-operation-log.md)). The references are the
 public help pages only ([ADR 0009](0009-rehearsal-fallback-references.md)),
 so details the pages do not describe are our own choices, listed here.
 
@@ -35,10 +35,10 @@ so details the pages do not describe are our own choices, listed here.
    header search icon opens the page and the box takes the wordmark's place.
 5. **More menu**: Delete note and Add/Change labels work; Add drawing, Make a
    copy and Show checkboxes are listed with "Not in this build" (copy and
-   checkboxes are W15, P1d part 2).
+   checkboxes are W15, [ADR 0013](0013-select-remind-copy.md)).
 
 ## Consequences
 
-- Rollback: revert the P1d commit; IndexedDB stays at v2 (no schema change),
+- Rollback: revert the commit; IndexedDB stays at v2 (no schema change),
   and older builds ignore nothing new except labels they already read.
 - Undo after a reload starts empty; the stored log still has every operation.

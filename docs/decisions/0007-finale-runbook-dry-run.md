@@ -4,9 +4,9 @@ Status: accepted (2026-12-05)
 
 ## Context
 
-PRD §5 P5 asks for the finale runbook (`docs/FINALE.md`, the §7 timeline) and a
+The finale needs a runbook (`docs/FINALE.md`, hour by hour) and a
 dry run of the seed generator in a throwaway folder: build + e2e + Docker image
-green within 20 minutes. The P0e dry run only covered `npm ci`, build,
+green within 20 minutes. The first dry run (ADR 0005) only covered `npm ci`, build,
 typecheck and unit tests, printed one total and had no budget.
 
 ## Decision
@@ -36,5 +36,5 @@ that table (2026-12-05, e2e and image included) took 304 s of the 1200 s budget.
 
 ## Undo
 
-Revert this commit: the dry run goes back to the untimed P0e checks and the CI
+Revert this commit: the dry run goes back to the untimed checks and the CI
 gate drops the generated-project e2e.

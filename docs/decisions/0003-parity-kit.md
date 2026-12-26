@@ -5,7 +5,7 @@ Status: accepted (2026-12-05)
 ## Context
 
 Every parity number in the README and deck must come from a script in this
-repo (PRD K11). The PRD fixes the category weights (Visual 35, Workflow 25,
+repo, so a judge can run it again. Our plan fixes the category weights (Visual 35, Workflow 25,
 Motion and input 25, Code quality 15) and says an item without a reference
 capture is not counted, but it does not say how a category with no counted
 items affects the total, or how much evidence a pass needs.
@@ -25,7 +25,7 @@ items affects the total, or how much evidence a pass needs.
    of total category weight that has counted items, so a high percent on a thin
    base is visible next to it.
 4. Reference evidence holds capture IDs (e.g. `D07`), never file paths, so the
-   checklist can be public without pointing at the ignored capture folder (K6).
+   checklist can be public without pointing at the ignored capture folder.
 5. The capture list (`alat/shotlist`) only names and orders files for manual
    capture. Motion items become short recordings; code-quality items need no
    capture. Going over the configured budget prints a warning instead of

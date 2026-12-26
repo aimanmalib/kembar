@@ -52,7 +52,7 @@ store a chosen order in. The same slice adds the checklist shortcuts `n`, `p`,
 ## Not in this slice
 
 Indent and dedent of list items (`Mod+]`, `Mod+[`) need nested items in the
-model; they stay marked "Not in this build" in the shortcut help (K19).
+model; they stay marked "Not in this build" in the shortcut help.
 
 ## Consequences
 

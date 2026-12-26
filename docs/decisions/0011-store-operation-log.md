@@ -4,8 +4,8 @@ Status: accepted (2026-12-20)
 
 ## Context
 
-P1c turns the P1b frame into a working notes app (W01–W05, W08, W09, W13,
-W14, C05) with no server (PRD K18). Undo/redo (W10, P1d) needs a record of
+This step turns the frame of ADR 0010 into a working notes app (W01–W05, W08, W09, W13,
+W14, C05) with no server, which leaves fewer parts that can fail. Undo/redo (W10) needs a record of
 every change, two tabs must agree (W14), and the site's CSP is
 `default-src 'self'`, which blocks injected `<style>` elements.
 
@@ -13,7 +13,7 @@ every change, two tabs must agree (W14), and the site's CSP is
 
 1. **Operation log.** Every change is one operation (`create`, `update` with
    before/after fields, `delete`, `batch`) in `src/store/ops.ts`. `apply` is
-   pure and `invert` gives the undo of any operation, so P1d's undo/redo reuses
+   pure and `invert` gives the undo of any operation, so undo/redo (ADR 0012) reuses
    the log instead of snapshots. Pin, colour and archive do not move the
    "Edited" time; title and body edits do.
 2. **Zustand store with injected storage** (`src/store/notesStore.ts`):
@@ -32,7 +32,7 @@ every change, two tabs must agree (W14), and the site's CSP is
    (iPhone 13 project) left the page after a navigation stuck loading in 2 of
    4 and 4 of 4 repeats of the V14 steps; with it, none of 12 repeats stuck.
    The drawer steps of V14 stay flaky under heavy parallel load (also at the
-   P1b commit: 2 of 8), which the Depot gate measures without host load.
+   commit before this one: 2 of 8), which the Depot gate measures without host load.
 6. **Memory mode (C05):** when IndexedDB cannot open, the store seeds memory
    and an alert banner says changes last until the tab closes. A skeleton
    shows while the database is opening.
@@ -41,10 +41,10 @@ every change, two tabs must agree (W14), and the site's CSP is
    avoided because its scroll lock injects a `<style>` the CSP blocks. Focus
    returns to the opener on close.
 8. **Layout and theme** persist in `localStorage` (synchronous, so the first
-   paint is right). The dark palette is a first estimate until V13 (P1e).
+   paint is right). The dark palette is a first estimate until V13 (ADR 0014).
 9. Trash empties notes older than `trashDays` on load (no background timer).
 
 ## Rollback
 
-Revert the P1c commits; a v2 database opened by the old v1 code fails to open
+Revert the commits of this step; a v2 database opened by the old v1 code fails to open
 (lower version), so rollback also needs "Reset demo" or clearing site data.

@@ -4,10 +4,10 @@ Status: accepted (2026-12-20)
 
 ## Context
 
-P1e covers the remaining visual items V07–V15 of the parity list: the editor
+This step covers the remaining visual items V07–V15 of the parity list: the editor
 modal, palette, menus, dialogs, search, empty states, the dark theme, the full
-phone frame and the snackbar. Most of these were built with the workflows in
-P1c/P1d ([ADR 0011](0011-store-operation-log.md),
+phone frame and the snackbar. Most of these were built with the workflows
+([ADR 0011](0011-store-operation-log.md),
 [ADR 0012](0012-labels-search-undo.md), [ADR 0013](0013-select-remind-copy.md));
 they had no evidence of their own. References are still text only
 ([ADR 0009](0009-rehearsal-fallback-references.md)), so the values below are
@@ -30,7 +30,7 @@ estimates.
 4. **The phone editor is a column**: title and body take the free space and
    "Edited …" plus the toolbar sit at the bottom of the screen, as a
    full-screen editor does; long notes still scroll inside the dialog.
-5. **K19 is checked generically**: every control in the card tools, the
+5. **"No dead controls" is checked generically**: every control in the card tools, the
    editor and the open composer is either `aria-disabled` with the
    "Not in this build" tooltip, or pressing it changes the page (a DOM
    mutation). A fresh note per press keeps archive and trash from removing the

@@ -25,6 +25,8 @@ IDs in code comments and test names (V01, W07, M09, C04) are items of the parity
 checklist, [`alat/pariti/latihan.json`](alat/pariti/latihan.json). H-IDs are the help
 pages in the [observation log](docs/OBSERVATION.md).
 
+Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `sebelah` side by side, `tangkap` capture, `pariti` parity, `latihan` rehearsal.
+
 | Folder | What lives there | Start with |
 |---|---|---|
 | `src/App.tsx`, `src/app/` | Frame, routes, header, drawer, settings | `App.tsx` |
