@@ -39,13 +39,16 @@ async function labelInSight(page: Page) {
   expect(at).toEqual({ edges: [0, 0, 0], wordsInside: true, sideways: 0 });
 }
 
-/** Scrolled to its end, the page stops where the bar begins. */
+/** Scrolled to its end, the page stops where the bar begins. The bar tells the page its new height a frame later, so scroll again until it has. */
 async function pageEndsAtLabel(page: Page) {
-  const gap = await page.evaluate(() => {
-    const end = document.querySelector('#app')!.getBoundingClientRect().bottom;
-    return document.querySelector('[data-testid="event-label"]')!.getBoundingClientRect().top - end;
-  });
-  expect(Math.abs(gap), 'distance from the end of the page to the label').toBeLessThanOrEqual(1);
+  const gap = async () => {
+    await toEnd(page);
+    return page.evaluate(() => {
+      const end = document.querySelector('#app')!.getBoundingClientRect().bottom;
+      return Math.abs(document.querySelector('[data-testid="event-label"]')!.getBoundingClientRect().top - end);
+    });
+  };
+  await expect.poll(gap, { message: 'distance from the end of the page to the label' }).toBeLessThanOrEqual(1);
 }
 
 /** The dimmed layer behind a dialog leaves the label at full strength. */
