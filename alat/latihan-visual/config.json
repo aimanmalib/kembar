@@ -1,0 +1,21 @@
+{
+  "origin": "http://127.0.0.1:5230",
+  "locale": "en-US",
+  "settleMs": 2500,
+  "stills": [
+    { "file": "skrin-1440.png", "width": 1440, "height": 900 },
+    { "file": "skrin-390.png", "width": 390, "height": 844 }
+  ],
+  "motion": {
+    "folder": "gerak-laci",
+    "width": 390,
+    "height": 844,
+    "click": { "x": 24, "y": 24 },
+    "beforeMs": 100,
+    "afterMs": 400,
+    "framesPerSecond": 100,
+    "slowdown": 10,
+    "minPaintedFrames": 15,
+    "takes": 5
+  }
+}

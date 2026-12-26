@@ -8,3 +8,5 @@ playwright-report/
 .env
 .env.*
 *.md
+# The visual drill holds pictures of another app; the site does not use them.
+alat/latihan-visual/

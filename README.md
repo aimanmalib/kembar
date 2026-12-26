@@ -111,6 +111,11 @@ Reusable tools for any clone target, in `alat/`. Some folder names are Malay: `a
   With `--ukur` it writes numbers to `laporan/sebelah.json` instead: pixels and
   edges that match, the boxes that differ most, and the length of a movement in ms
   ([ADR 0049](docs/decisions/0049-side-by-side-numbers.md)).
+- `alat/latihan-visual/`: a drill for that tool. Its reference is a set of pictures of
+  [Memos](https://github.com/usememos/memos), an MIT-licensed notes app, taken on my
+  own machine ([source and licence](alat/latihan-visual/acuan/SOURCE.md),
+  [ADR 0050](docs/decisions/0050-visual-drill-reference.md)). The rebuild and its
+  numbers are not done yet.
 - `npm run video -- [base-url] [--rancang]`: acts out and records the 55–60 s
   walkthrough of this clone (desktop, then 390 px) plus `.srt`/`.vtt` captions
   and draft narration JSON in `laporan/video/`. The film made from it is
@@ -203,5 +208,6 @@ Playwright. Reasons: [docs/decisions/0001-stack.md](docs/decisions/0001-stack.md
 
 ## License
 
-MIT for our code. See [LICENSE](LICENSE). Google Keep is a trademark of
+MIT for our code. See [LICENSE](LICENSE). The pictures in `alat/latihan-visual/acuan/`
+show Memos, under its own MIT licence next to them. Google Keep is a trademark of
 Google LLC; this project is not affiliated with or endorsed by Google.
