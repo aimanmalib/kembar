@@ -10,7 +10,8 @@ export interface ImportOptions {
   status?: string;
 }
 
-// No lookbehind (older Safari, kit lesson PL-61): the boundary is captured in group 1 instead.
+// No lookbehind: Safari before 16.4 cannot parse it, and one such pattern stops the whole script.
+// The boundary is captured in group 1 instead.
 const TOKEN_RE = /(^|[^A-Za-z0-9])([A-Z])(\d{2})(?![A-Za-z0-9])\s*[:\-–—.]?\s+/g;
 
 function clean(text: string): string {

@@ -37,6 +37,6 @@ arrived by 2026-12-19, and the decision to proceed was confirmed.
 
 - The parity score is honest but narrow: it covers documented behaviour, not
   pixels. The dossier and README Known gaps say so.
-- If captures arrive later, rows D01–R02 in the observation log are filled and
-  the visual items gain references without code changes.
+- If captures arrive later, the observation log records each one with its date
+  and measurements, and the visual items gain references without code changes.
 - Undo: revert this ADR's commit; the shell tokens and empty references return.

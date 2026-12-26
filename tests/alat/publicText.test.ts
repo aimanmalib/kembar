@@ -8,7 +8,7 @@ const folders = ['.depot', 'alat', 'brand', 'deck', 'deploy', 'docs', 'e2e', 'sc
 const rootFiles = ['.dockerignore', '.gitignore', 'AI_USAGE.md', 'NOTES.md', 'README.md', 'index.html', 'package.json'];
 const textFile = /(\.(cjs|conf|css|env|html|js|json|md|mjs|py|sh|srt|svg|ts|tsx|txt|vtt|yaml|yml)|Dockerfile|ignore)$/;
 // Spelled in pieces, or this file would find itself.
-const code = new RegExp(`(^|[^A-Za-z0-9])(${'P'}RD|P[0-9][a-g][0-9]?|K[0-9]{1,2}|J[A-D][0-9]{1,2}[a-z]?)([^A-Za-z0-9]|$)`);
+const code = new RegExp(`(^|[^A-Za-z0-9])(${'P'}RD|P[0-9][a-g][0-9]?|K[0-9]{1,2}|J[A-D][0-9]{1,2}[a-z]?|PL-[0-9]+)([^A-Za-z0-9]|$)`);
 /** Embedded fonts and images are random letters, not words. */
 const withoutData = (text: string) => text.replace(/data:[a-z0-9/+.-]+;base64,[A-Za-z0-9+/=]+/g, '');
 

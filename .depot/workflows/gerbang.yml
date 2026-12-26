@@ -1,4 +1,4 @@
-# Kembar's test gate on a remote CI machine (Depot). Started by hand before a deploy, not by a push or a pull request.
+# Kembar's test gate on a remote CI machine (Depot). Started on request by a script (workflow_dispatch), not by a push or a pull request.
 # No secrets are used here. The runner is a clean machine: it has only the committed files.
 name: gerbang
 on: workflow_dispatch
