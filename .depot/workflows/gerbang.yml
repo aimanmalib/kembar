@@ -1,6 +1,5 @@
-# Gerbang kembar di Depot CI (mesin jauh) — dipanggil oleh ~/bin/gerbang-depot.sh (autopilot gerbang_jauh / deploy), bukan push/PR.
-# Dijana `~/bin/depot-workflow.sh` dari ~/ops/depot/templat/gerbang-npm.yml (stack: Node + npm, package-lock.json).
-# Tiada rahsia: nilai sintetik dalam `env`; pelari Depot TIADA /etc/machine-id.
+# Kembar's test gate on a remote CI machine (Depot). Started by hand before a deploy, not by a push or a pull request.
+# No secrets are used here. The runner is a clean machine: it has only the committed files.
 name: gerbang
 on: workflow_dispatch
 jobs:

@@ -1,4 +1,4 @@
-// Turn a parity checklist into the owner's manual capture list (PRD §6.1, K6, K20).
+// Turn a parity checklist into the owner's manual capture list.
 // The owner captures the target by hand; this only names and orders the files.
 
 import type { ParityConfig, ParityDoc } from '../pariti/schema.ts';
@@ -101,7 +101,7 @@ export function formatMarkdown(shots: Shot[], source: string, config: ShotlistCo
   return [
     '# Capture list',
     '',
-    `Generated from ${source}. ${shots.length} files.${budget} Manual capture only (clean room, K6).`,
+    `Generated from ${source}. ${shots.length} files.${budget} Manual capture only (clean room: no tool opens the target).`,
     '',
     '| File | Item | What | Viewport | State | Kind |',
     '|---|---|---|---|---|---|',

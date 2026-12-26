@@ -1,4 +1,4 @@
-// Console guard: every console error/warning and uncaught page error is a failure (PRD §6.3 C01).
+// Console guard: every console error/warning and uncaught page error is a failure (checklist item C01).
 
 import type { BrowserContext, Page } from '@playwright/test';
 import { gate } from './settings.ts';

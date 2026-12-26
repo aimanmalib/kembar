@@ -1,4 +1,4 @@
-# PRD K5: only dist/ belongs in the image; reference captures never do.
+# Only the built site belongs in the image; reference captures of the target never do.
 dalaman/
 node_modules/
 .git/

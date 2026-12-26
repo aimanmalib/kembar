@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Records the 55–60 s walkthrough of OUR clone (PRD K17) and writes captions.
+// Records the 55–60 s walkthrough of OUR clone (ADR 0022) and writes captions.
 // Usage: node alat/video/cli.ts [base-url] [--out laporan/video] [--config alat/video/config.json] [--rancang]
 //   --rancang  plan only: validate, write captions + pakej drafts, no browser.
 // Output: <phase>.webm per recorded phase, marks.json (where each scene starts in
-// it), gif.sh when the config has a "gif" block, sari.srt, sari.vtt, skrip-draf.json + filem-draf.json (input for `pakej video`). Our clone only (K6).
+// it), gif.sh when the config has a "gif" block, sari.srt, sari.vtt, skrip-draf.json + filem-draf.json (input for `pakej video`). Our clone only.
 
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// `npm run laporan` (PRD K11). Usage:
+// `npm run laporan` writes every number the README and deck may quote. Usage:
 //   node alat/gerbang/cli.ts [--e2e test-results/e2e.json[,more.json]] [--unit node_modules/.tmp/unit.json] [--out laporan] [--doc alat/pariti/latihan.json] [--readme README.md] [--site src/data/checks.json]
 // Writes <out>/gerbang.json and <out>/pariti.json, and the parity table between
 // the README markers. A missing e2e report is not an error: C01/C02 are written

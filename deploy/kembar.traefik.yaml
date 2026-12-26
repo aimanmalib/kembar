@@ -1,4 +1,4 @@
-# kembar.sasateguh.com → container `kembar`:80 on the shared `coolify` network (Cloudflare grey, PRD K5).
+# kembar.sasateguh.com → container `kembar`:80 on the shared `coolify` network (DNS only in Cloudflare, not proxied).
 # Copied into coolify-proxy by deploy/deploy.sh only after the name resolves: one unresolved name on a
 # letsencrypt HTTP-01 router fails the certificate for every name on it. nginx compresses itself.
 http:

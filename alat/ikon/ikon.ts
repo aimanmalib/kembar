@@ -1,4 +1,4 @@
-// Icon subset (PRD K7): Material Symbols (Apache-2.0) path data taken from the
+// Icon subset: Material Symbols (Apache-2.0) path data taken from the
 // official npm package — never from the target site. One <path d> per icon.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

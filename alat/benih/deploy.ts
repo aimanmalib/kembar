@@ -1,4 +1,4 @@
-// Deploy files of a site (PRD K5): deploy/site.env values and the Traefik route that
+// Deploy files of a site (ADR 0008): deploy/site.env values and the Traefik route that
 // deploy/deploy.sh copies into the proxy. The kit's own route file is this function's
 // output for the kit site (tests/alat/benih.test.ts), so the finale route cannot drift.
 
@@ -36,7 +36,7 @@ export function siteEnvHeader(text: string): string {
 }
 
 export function traefikRoute(name: string, host: string): string {
-  return `# ${host} → container \`${name}\`:80 on the shared \`coolify\` network (Cloudflare grey, PRD K5).
+  return `# ${host} → container \`${name}\`:80 on the shared \`coolify\` network (DNS only in Cloudflare, not proxied).
 # Copied into coolify-proxy by deploy/deploy.sh only after the name resolves: one unresolved name on a
 # letsencrypt HTTP-01 router fails the certificate for every name on it. nginx compresses itself.
 http:

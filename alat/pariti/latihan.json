@@ -1,6 +1,6 @@
 {
   "versi": 1,
-  "sumber": "PRD §6.3 rehearsal parity list (Google Keep web)",
+  "sumber": "Rehearsal parity list, 46 items (Google Keep web)",
   "item": [
     {
       "id": "V01",
@@ -921,7 +921,7 @@
       "id": "C03",
       "kategori": "C",
       "berat": 1,
-      "keterangan": "README covers the K15 sections",
+      "keterangan": "README has every required section",
       "viewport": [
         "desktop"
       ],

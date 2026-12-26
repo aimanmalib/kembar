@@ -1,4 +1,4 @@
-// Finale project generator (PRD §5 P0.4, K4/K5/K8/K15/K16): builds the file
+// Finale project generator (ADR 0005): builds the file
 // map for a fresh clone repo from the kit's own config + alat/ + templat/.
 // Pure planning lives here; writing to disk is writeProject().
 
@@ -25,7 +25,7 @@ export interface BenihOptions {
   nama: string;
   /** Display name for the title and README, e.g. Kembar2. */
   tajuk: string;
-  /** Target product name for the K8 label, e.g. "Acme Notes". */
+  /** Target product name for the event label, e.g. "Acme Notes". */
   sasaran: string;
   /** Live domain, e.g. kembar2.sasateguh.com. */
   domain: string;
@@ -90,7 +90,7 @@ export function planProject(kitRoot: string, templateDir: string, o: BenihOption
   add('alat/pariti/config.json', json({ ...parityConfig, doc: config.parityDoc }));
   add(`alat/pariti/${config.parityDoc}`, json({ versi: 1, sumber: `Organiser parity list for ${o.sasaran} (to be imported)`, item: [] }));
 
-  // Capture allowlist: local hosts + the finale domain only (K6).
+  // Capture allowlist: local hosts + the finale domain only, so the tool cannot open the target.
   const tangkap = JSON.parse(readFileSync(join(kitRoot, 'alat/tangkap/config.json'), 'utf8')) as { allowedHosts: string[] };
   const local = tangkap.allowedHosts.filter((h) => h === 'localhost' || h === '127.0.0.1');
   add('alat/tangkap/config.json', json({ ...tangkap, allowedHosts: [...local, o.domain], items: {} }));
@@ -116,7 +116,7 @@ export function planProject(kitRoot: string, templateDir: string, o: BenihOption
 
 /** Writes the plan into an empty (or missing) folder outside the kit repo. */
 export function writeProject(target: string, kitRoot: string, files: FileMap): void {
-  if (insideRoot(kitRoot, target) !== null) throw new Error(`benih: ${target} is inside the kit repo; the finale lives in its own folder (K2)`);
+  if (insideRoot(kitRoot, target) !== null) throw new Error(`benih: ${target} is inside the kit repo; the finale lives in its own folder, with its own history`);
   if (existsSync(target) && readdirSync(target).length > 0) throw new Error(`benih: ${target} is not empty`);
   for (const [path, file] of files) {
     const full = join(target, path);

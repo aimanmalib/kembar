@@ -1,4 +1,4 @@
-// Parity checklist schema (PRD §6.3, K11) and its validator.
+// Parity checklist schema (ADR 0003) and its validator.
 // Pure functions only: callers read JSON from disk and pass plain objects in.
 
 export type CategoryId = string;
@@ -8,7 +8,7 @@ export interface CategoryConfig {
   weight: number;
   /**
    * What an item is checked against. "capture" (default): a reference capture of
-   * the target, so items without one are not counted. "spec": the PRD criterion
+   * the target, so items without one are not counted. "spec": the written criterion
    * itself (code quality has no target capture), so every item counts and passes
    * on its measured status alone. See docs/decisions/0018.
    */
@@ -38,7 +38,7 @@ export interface Evidence {
   e2e: string[];
   /** Screenshot(s) of our clone, relative to laporan/kita/. */
   kita: string[];
-  /** Reference capture ID(s) (e.g. D07). Never a path inside git (K6). */
+  /** Reference capture ID(s) (e.g. D07). Never a path: the captures stay out of git. */
   rujukan: string[];
 }
 
@@ -123,7 +123,7 @@ export function validate(doc: unknown, config: ParityConfig): string[] {
         if (!isStringList(b[key])) errors.push(`${label}: bukti.${key} must be a list of strings`);
       }
       if (isStringList(b.rujukan) && b.rujukan.some((r) => r.includes('/') || r.includes('\\'))) {
-        errors.push(`${label}: bukti.rujukan holds capture IDs, not paths (clean room, K6)`);
+        errors.push(`${label}: bukti.rujukan holds capture IDs, not paths (clean room: captures stay out of git)`);
       }
     }
   });

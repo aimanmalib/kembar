@@ -1,4 +1,4 @@
-// Finale seed dry run (PRD §5 P5, §7): generate into a temp folder, then time each stage
+// Finale seed dry run (ADR 0007): generate into a temp folder, then time each stage
 // (npm ci, build, typecheck, unit, optional e2e, optional Docker image) against the
 // budget in config.json. Planning and summarising are pure; run() does the I/O.
 
@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import type { BenihConfig } from './benih.ts';
 
 export interface DryRunConfig {
-  /** Whole dry run must finish inside this many minutes (PRD §5 P5: 20). */
+  /** Whole dry run must finish inside this many minutes, so setup stays a small part of the 72 hours. */
   budgetMinutes: number;
   e2eCommand: string[];
   /** Port for the generated project's preview server, apart from the kit's own e2e port. */

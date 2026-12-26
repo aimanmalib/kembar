@@ -1,4 +1,4 @@
-// `npm run laporan` core (PRD K11): turns a Playwright JSON report, the parity
+// `npm run laporan` core: turns a Playwright JSON report, the parity
 // checklist and git history into laporan/gerbang.json + laporan/pariti.json.
 // Pure functions; cli.ts does the disk and git work.
 

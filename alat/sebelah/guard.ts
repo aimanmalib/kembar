@@ -1,4 +1,4 @@
-// Clean-room guard (PRD K6): reference captures are third-party material and
+// Clean-room guard (ADR 0002): reference captures are third-party material and
 // must never sit where git could pick them up. A reference folder inside the
 // repo is accepted only when git ignores it and tracks nothing under it; the
 // output folder (which receives copies of the references) obeys the same rule.
@@ -32,14 +32,14 @@ export function assertPrivate(root: string, target: string, what: string, git: G
   const rel = insideRoot(root, target);
   if (rel === null) return;
   if (git(root, ['rev-parse', '--is-inside-work-tree']).status !== 0) {
-    throw new Error(`sebelah: ${what} ${target} is inside ${root}, which is not a git work tree — keep it outside the repo (K6)`);
+    throw new Error(`sebelah: ${what} ${target} is inside ${root}, which is not a git work tree — keep it outside the repo`);
   }
   // Ask about `rel/`: a directory-only pattern such as `laporan/sebelah/` does not
   // match a folder that does not exist yet unless the path says it is a folder.
   if (rel === '.' || git(root, ['check-ignore', '-q', '--', `${rel}/`]).status !== 0) {
-    throw new Error(`sebelah: ${what} ${target} is inside the repo and not ignored by git — use a git-ignored folder such as dalaman/rujukan/ (K6)`);
+    throw new Error(`sebelah: ${what} ${target} is inside the repo and not ignored by git — use a git-ignored folder such as dalaman/rujukan/`);
   }
   if (git(root, ['ls-files', '--', rel]).stdout.trim() !== '') {
-    throw new Error(`sebelah: ${what} ${target} holds files tracked by git — reference captures never enter git (K6)`);
+    throw new Error(`sebelah: ${what} ${target} holds files tracked by git — reference captures never enter git`);
   }
 }

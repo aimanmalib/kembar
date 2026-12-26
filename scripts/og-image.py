@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw public/og.png (1200x630) for link previews: the Kembar wordmark, the K8
+"""Draw public/og.png (1200x630) for link previews: the Kembar wordmark, the event
 label and the seeded note titles as plain cards. Run by hand when the label or
 seed changes: python3 scripts/og-image.py  (needs Pillow + DejaVu fonts)."""
 import json

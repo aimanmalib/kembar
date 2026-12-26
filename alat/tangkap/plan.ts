@@ -1,4 +1,4 @@
-// Capture plan for OUR clone only (PRD K6). Every URL is checked against the
+// Capture plan for OUR clone only (clean room, ADR 0002). Every URL is checked against the
 // host allowlist in config.json before any browser is opened; a URL anywhere
 // else is refused. Per-item routes and state steps live in config.json
 // ("items": { "V02": { "path": "/", "states": { "open": [{ "klik": "…" }] } } }).
@@ -43,10 +43,10 @@ export function assertAllowed(raw: string, config: CaptureConfig): URL {
     throw new Error(`tangkap: not a URL: ${raw}`);
   }
   if (!config.allowedProtocols.includes(url.protocol)) {
-    throw new Error(`tangkap: protocol ${url.protocol} refused (our clone only, K6)`);
+    throw new Error(`tangkap: protocol ${url.protocol} refused (our clone only)`);
   }
   if (!config.allowedHosts.includes(url.hostname)) {
-    throw new Error(`tangkap: host ${url.hostname} refused — only our own clone may be captured (K6)`);
+    throw new Error(`tangkap: host ${url.hostname} refused — only our own clone may be captured`);
   }
   return url;
 }

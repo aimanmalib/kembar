@@ -1,5 +1,5 @@
 #!/bin/bash
-# deploy.sh — build and run the Kembar static site (nginx, PRD K5) on this host behind Traefik.
+# deploy.sh — build and run the Kembar static site (nginx) on this host behind Traefik.
 #   bash deploy/deploy.sh            build at HEAD (git archive: only committed files ship), probe, swap, verify
 #   bash deploy/deploy.sh --status   live tag, previous tag, holder, public status
 #   bash deploy/deploy.sh --undur    go back to the image in deploy/PREVIOUS_TAG

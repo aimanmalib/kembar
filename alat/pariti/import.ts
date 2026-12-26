@@ -1,6 +1,6 @@
 // Import a pasted or transcribed checklist into parity items.
 // Accepts one item per line ("V01: Header height") or inline lists separated by
-// "·" (the PRD §6.3 style). Markdown bold group headers ("**V (35 %)**") and
+// "·" (the style of our planning notes). Markdown bold group headers ("**V (35 %)**") and
 // list markers are dropped. Unknown category letters are ignored.
 
 import type { ParityConfig, ParityItem } from './schema.ts';

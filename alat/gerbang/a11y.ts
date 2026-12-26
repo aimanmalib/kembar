@@ -1,4 +1,4 @@
-// axe check per view: serious and critical violations fail (PRD §6.3 C02).
+// axe check per view: serious and critical violations fail (checklist item C02).
 
 import AxeBuilder from '@axe-core/playwright';
 import type { Page, TestInfo } from '@playwright/test';

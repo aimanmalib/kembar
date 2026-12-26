@@ -1,4 +1,4 @@
-// README parity table (PRD K11, K15): rendered from laporan/pariti.json and
+// README parity table: rendered from laporan/pariti.json and
 // written between two markers by `npm run laporan`, never by hand. Pure functions.
 
 export interface ParityCategoryRow {

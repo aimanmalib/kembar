@@ -1,4 +1,4 @@
-// Behaviour checks shared by e2e specs (PRD §5 P0.4): keyboard-only flow,
+// Behaviour checks shared by e2e specs (ADR 0004): keyboard-only flow,
 // reduced-motion snapshot, data survives reload, two tabs stay in sync.
 // Each helper throws when the check fails, so a spec simply awaits it.
 

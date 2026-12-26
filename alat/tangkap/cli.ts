@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Capture OUR clone for every parity item / viewport / state (PRD §5 P0.4).
+// Capture OUR clone for every parity item / viewport / state (ADR 0004).
 // Usage: node alat/tangkap/cli.ts [base-url] [--only V01,V02] [--out laporan/kita] [--doc alat/pariti/latihan.json]
 // Desktop = Chromium at the parity desktop viewport; mobile = WebKit iPhone 13.
 // Requests to any host outside the allowlist are aborted inside the browser too.

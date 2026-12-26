@@ -1,4 +1,4 @@
-// Item status from evidence (PRD K11: numbers only from scripts). `npm run laporan`
+// Item status from evidence, so no result is typed by hand. `npm run laporan`
 // no longer trusts a hand-set `status` in the checklist: an item passes when
 // every e2e test it names passed in this run (and, for capture categories, our
 // screenshots are on disk), or when every gate measure it names holds.

@@ -1,4 +1,4 @@
-// Weighted parity score (PRD §6.3 footnote, K11).
+// Weighted parity score (ADR 0003).
 // An item is COUNTED only when it has a reference capture; an item PASSES only
 // when it is counted, marked pass, and has both an e2e test and our screenshot.
 // Categories checked against the spec (config bukti "spec", ADR 0018) count

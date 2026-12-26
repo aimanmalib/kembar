@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Side-by-side review of OUR captures against the owner's LOCAL reference captures.
 // Usage: node alat/sebelah/cli.ts <reference-folder> [--ours laporan/kita] [--out laporan/sebelah] [--doc alat/pariti/latihan.json]
-// The reference folder must be outside the repo or git-ignored (K6); so must the output folder.
+// The reference folder must be outside the repo or git-ignored, because it holds third-party images; so must the output folder.
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';

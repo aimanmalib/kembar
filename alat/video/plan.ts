@@ -1,6 +1,6 @@
-// Recording plan for the 55–60 s walkthrough of OUR clone (PRD K17): desktop
+// Recording plan for the 55–60 s walkthrough of OUR clone (ADR 0022): desktop
 // scenes first, then the 390 px phase. Scenes, captions and timings live in
-// config.json; every scene URL goes through the capture allowlist (K6).
+// config.json; every scene URL goes through the capture allowlist, so the target is never filmed.
 
 import { shotUrl } from '../tangkap/plan.ts';
 import type { CaptureConfig, Step } from '../tangkap/plan.ts';
@@ -53,7 +53,7 @@ export interface Scene {
   phase: string;
   path: string;
   seconds: number;
-  /** On-screen caption, English (K17). */
+  /** On-screen caption, in English for the judges. */
   sari: string;
   steps: VideoStep[];
 }

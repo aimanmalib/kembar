@@ -1,4 +1,4 @@
-# Static site (PRD K5): build in a throwaway stage, ship only dist/ on nginx alpine.
+# Static site: build in a throwaway stage, ship only dist/ on nginx alpine.
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./

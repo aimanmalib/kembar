@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generate the finale project (PRD §5 P0.4).
+// Generate the finale project (ADR 0005).
 //   node alat/benih/cli.ts <target> --nama kembar2 --tajuk Kembar2 --sasaran "<target product>" --domain kembar2.sasateguh.com [--kit-ref <tag>]
 //   node alat/benih/cli.ts --uji-kering [--e2e] [--imej] [--keluar timing.json]
 //     dry run: generate into a temp folder, time npm ci, build, typecheck, unit tests (+ e2e, + Docker image

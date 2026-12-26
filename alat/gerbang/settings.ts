@@ -1,4 +1,4 @@
-// Gate kit settings (alat/gerbang/config.json). Code reads; config holds values (PRD K22).
+// Gate kit settings (alat/gerbang/config.json). Code reads; config holds values, so a limit changes without a code change.
 
 import { readFileSync } from 'node:fs';
 import type { CommitRules } from './commits.ts';
@@ -22,7 +22,7 @@ export interface GateConfig {
     testDir: string;
     /** Our screenshots (bukti.kita names are relative to this). */
     kitaDir: string;
-    /** C03: README K15 text and companion files; markers around the generated parity table. */
+    /** C03: sections the README must have and its companion files; markers around the generated parity table. */
     readme: { file: string; mustContain: string[]; files: string[]; tableStart: string; tableEnd: string };
     /** C04: what counts as a small, meaningful commit (ADR 0031). */
     commits: CommitRules;

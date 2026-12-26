@@ -1,5 +1,5 @@
 // Browser helpers shared by alat/tangkap and alat/video: run one configured
-// step, and abort every request that leaves the allowlist (K6).
+// step, and abort every request that leaves the allowlist, so a capture run never reaches the target.
 
 import type { BrowserContext, Page } from '@playwright/test';
 import { assertAllowed } from './plan.ts';
