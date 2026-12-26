@@ -43,8 +43,8 @@ Then the 72 hours go into the app and not into setup.
    measured side by side from the owner's captures, so there is no separate
    mockup round. Shell values are `--shell-*` tokens in `tokens.css` that will
    point at measured values once a capture exists. The link-preview image `public/og.png` is
-   drawn by `scripts/og-image.py` from `label.json` and `seed.json`; a later
-   step replaces it with a capture of our own clone.
+   drawn from `label.json` and `seed.json`; since
+   [ADR 0048](0048-pictures-from-the-live-site.md) it is a screenshot of our own clone.
 
 ## Rollback
 

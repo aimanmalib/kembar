@@ -13,7 +13,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 <p align="center"><img src="docs/images/drag-reorder.gif" width="760" alt="The Meeting notes card is dragged to the front of the grid while the other notes make room, then Shift+J moves it on one place, twice"><br>
 <sub>Recorded on the live demo. The recorder draws the pointer and the key names.</sub></p>
 
-<p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="Kembar on desktop: pinned and other notes in a grid"> <img src="docs/images/screenshot-mobile.png" width="180" alt="Kembar on iPhone: notes in two columns"></p>
+<p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="Kembar on desktop: pinned and other notes in a grid"> <img src="docs/images/screenshot-mobile.png" width="180" alt="Kembar at iPhone width: all ten notes in two columns"></p>
 
 ## For judges: two minutes
 
@@ -98,6 +98,10 @@ Reusable tools for any clone target, in `alat/`. Some folder names are Malay: `a
   `/sw.js` ([ADR 0045](docs/decisions/0045-check-the-deployed-site.md)).
 - `node alat/tangkap/cli.ts [base-url]`: screenshots of this clone per parity
   item, viewport and state; any host outside its allowlist is refused.
+- `npm run pictures`: takes the screenshots on this page, the link preview and the
+  deck's picture of the grid from the live site. It refuses a page where the
+  event label or the logo is hidden or a card is cut off
+  ([ADR 0048](docs/decisions/0048-pictures-from-the-live-site.md)).
 - `npm run sebelah -- <reference-folder>`: side-by-side page (ours, reference,
   overlay with opacity slider and 8 px grid) in `laporan/sebelah/`. The
   reference folder must be outside the repo or git-ignored; it is refused otherwise.

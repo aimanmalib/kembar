@@ -19,6 +19,7 @@
     "saiz": "node alat/gerbang/saiz.ts",
     "pariti": "node alat/pariti/cli.ts",
     "shotlist": "node alat/shotlist/cli.ts",
+    "pictures": "node alat/tangkap/pictures.ts",
     "sebelah": "node alat/sebelah/cli.ts",
     "video": "node alat/video/cli.ts",
     "benih": "node alat/benih/cli.ts",

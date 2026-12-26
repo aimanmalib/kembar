@@ -21,8 +21,8 @@ become public.
    `sumber` (README, `laporan/gerbang.json`, `laporan/pariti.json`,
    `docs/FINALE.md`, `src/store/db.ts`, `AI_USAGE.md`); the tool refuses the
    deck otherwise. Results are copied from `npm run laporan`, not typed.
-3. Images in `deck/img/` are JPEG copies of screenshots of this clone made by
-   `alat/tangkap` (`laporan/kita/`, git-ignored). No reference capture is used.
+3. The screenshot in `deck/img/` is taken from the live site by
+   `npm run pictures` ([ADR 0048](0048-pictures-from-the-live-site.md)). No reference capture is used.
 4. `deck/tema.css` copies the light-theme colours from `src/styles/tokens.css`
    so the deck wears the product's palette. The product uses system fonts, so
    the tool embeds its bundled open fonts.

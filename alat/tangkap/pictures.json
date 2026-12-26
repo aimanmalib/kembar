@@ -1,0 +1,32 @@
+{
+  "card": "[data-testid=\"note-card\"]",
+  "settleMs": 800,
+  "pictures": [
+    {
+      "file": "docs/images/screenshot-desktop.png",
+      "engine": "chromium",
+      "viewport": { "width": 1440, "height": 900 },
+      "scale": 1
+    },
+    {
+      "file": "docs/images/screenshot-mobile.png",
+      "engine": "webkit",
+      "device": "iPhone 13",
+      "viewport": { "width": 390, "height": 1000 }
+    },
+    {
+      "file": "public/og.png",
+      "engine": "chromium",
+      "viewport": { "width": 1600, "height": 840 },
+      "scale": 0.75,
+      "maxBytes": 307200
+    },
+    {
+      "file": "deck/img/grid-desktop.jpg",
+      "engine": "chromium",
+      "viewport": { "width": 1440, "height": 900 },
+      "scale": 2,
+      "quality": 85
+    }
+  ]
+}

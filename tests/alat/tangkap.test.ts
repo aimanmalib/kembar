@@ -1,10 +1,13 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { devices } from '@playwright/test';
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from '../../alat/pariti/io.ts';
 import type { ParityDoc, ParityItem } from '../../alat/pariti/schema.ts';
 import { assertAllowed, planShots, shotUrl } from '../../alat/tangkap/plan.ts';
 import type { CaptureConfig } from '../../alat/tangkap/plan.ts';
+import { siteBase } from '../../alat/tangkap/pictures.ts';
+import type { PictureConfig } from '../../alat/tangkap/pictures.ts';
 
 const parity = loadConfig();
 const shipped = JSON.parse(readFileSync('alat/tangkap/config.json', 'utf8')) as CaptureConfig;
@@ -68,5 +71,22 @@ describe('planShots', () => {
 
   it('refuses to plan against a foreign base', () => {
     expect(() => planShots(doc([item('V01')]), parity, config, 'https://example.com')).toThrow(/refused/);
+  });
+});
+
+describe('pictures from the deployed site', () => {
+  const list = JSON.parse(readFileSync('alat/tangkap/pictures.json', 'utf8')) as PictureConfig;
+
+  it('uses the one deployed host of the allowlist', () => {
+    expect(siteBase(config)).toBe('https://clone.test');
+    expect(() => siteBase({ ...config, allowedHosts: ['localhost'] })).toThrow(/one deployed site/);
+    expect(() => siteBase({ ...config, allowedHosts: ['a.test', 'b.test'] })).toThrow(/one deployed site/);
+  });
+
+  it.each(list.pictures.filter((p) => p.file.endsWith('.png')))('$file has the size its entry plans', (p) => {
+    const bytes = readFileSync(p.file);
+    const scale = p.scale ?? devices[p.device!]!.deviceScaleFactor;
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([p.viewport!.width * scale, p.viewport!.height * scale]);
+    if (p.maxBytes) expect(bytes.length).toBeLessThanOrEqual(p.maxBytes);
   });
 });

@@ -73,9 +73,8 @@ async function showKey(page: Page, key: string, ms: number): Promise<void> {
       badge.textContent = text;
       Object.assign(badge.style, {
         position: 'fixed',
-        left: '50%',
+        left: '72px', // over the empty foot of the drawer, clear of the notes
         bottom: '72px',
-        transform: 'translateX(-50%)',
         padding: '10px 20px',
         borderRadius: '8px',
         background: '#202124',
