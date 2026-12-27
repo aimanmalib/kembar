@@ -27,12 +27,11 @@ export function storageCheck(name: string, start: Snapshot): Promise<Outcome> {
 
       const edit = updateOp(note, { title: `${note.title} (checked)`, pinned: !note.pinned }) as Op;
       const edited = apply(start, edit);
-      const after = edited.notes.find((n) => n.id === note.id);
-      await store.commit([{ at: note.updatedAt, op: edit }], after ? [after] : [], []);
+      await store.commit([{ at: note.updatedAt, op: edit }]);
       if (!(await same(edited))) return failed('edit');
 
       const gone: Op = { type: 'delete', note };
-      await store.commit([{ at: note.updatedAt, op: gone }], [], [note.id]);
+      await store.commit([{ at: note.updatedAt, op: gone }]);
       if (!(await same(apply(edited, gone)))) return failed('delete');
       return { ok: true, key: 'storagePassed', values: { notes: start.notes.length } };
     } finally {

@@ -11,7 +11,7 @@ import { imageUrls, usedImages, type Picture } from './images.ts';
 import type { Note, NoteBody, NoteImage, NoteStorage, Reminder, Snapshot } from './model.ts';
 import { copyNote, patchManyOp, pinTarget, toggledBody, toggleLabelManyOp } from './bulk.ts';
 import { createLabelOp, deleteLabelOp, findByName, renameLabelOp, toggleLabelOp } from './labels.ts';
-import { apply, expiredTrash, invert, isEmptyNote, onlyMine, touched, without, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
+import { apply, expiredTrash, invert, isEmptyNote, onlyMine, without, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
 import { loadOrSeed, resetDemo } from './seeding.ts';
 import { moveOp, topOrder } from './order.ts';
 import { createBacklog } from './backlog.ts';
@@ -131,7 +131,7 @@ export function createNotesStore(deps: Deps) {
   let storage: NoteStorage | null = null;
   let queue: Promise<void> = Promise.resolve();
   const urls = imageUrls(() => storage);
-  const backlog = createBacklog(rules.logLimit);
+  const backlog = createBacklog();
 
   const announce = () => deps.channel?.postMessage({ type: 'changed', from: tab });
 
@@ -146,26 +146,32 @@ export function createNotesStore(deps: Deps) {
       set({ history: { undo: kept(get().history.undo), redo: kept(get().history.redo) } });
     };
 
-    const write = (entry: LogEntry, next: Snapshot) => {
-      const { put, del, labels } = touched(entry.op);
-      const notes = next.notes.filter((n) => put.has(n.id));
+    const store = async (entry: LogEntry) => {
+      // It builds on a change that is not stored yet, so it goes in after that one.
+      if (backlog.holds(entry.op)) return backlog.add(entry);
+      try {
+        await storage?.commit([entry]);
+      } catch {
+        return backlog.add(entry);
+      }
+      announce();
+    };
+
+    const write = (entry: LogEntry) => {
       set({ saving: get().saving + 1 });
       queue = queue
-        .then(() => storage?.commit([entry], notes, [...del], labels ? next.labels : undefined))
-        .then(announce, () => backlog.add(entry))
+        .then(() => store(entry))
         // A write that went through may have freed the space an earlier one needed.
         .then(storeBacklog)
         .finally(() => set({ saving: get().saving - 1, unsaved: !backlog.isEmpty() }));
       return queue;
     };
 
-    /** Stores what was refused before, as it is on screen now. Still refused: it stays in the backlog. */
+    /** Stores what was refused before, in the order it was done. Still refused: it stays in the backlog. */
     const storeBacklog = async () => {
-      const snapshot = get().snapshot;
-      if (!storage || !snapshot || backlog.isEmpty()) return;
-      const { entries, put, del, labels } = backlog.pending(snapshot);
+      if (!storage || backlog.isEmpty()) return;
       try {
-        await storage.commit(entries, put, del, labels);
+        await storage.commit(backlog.entries());
       } catch {
         return;
       }
@@ -197,7 +203,7 @@ export function createNotesStore(deps: Deps) {
         if (expired) {
           snapshot = apply(snapshot, expired);
           set({ snapshot });
-          await write({ at: now().toISOString(), op: expired }, snapshot);
+          await write({ at: now().toISOString(), op: expired });
         }
         // Pictures no note shows any more go at the next start, but only once
         // they are old: a new one may belong to a draft open in another tab.
@@ -216,7 +222,7 @@ export function createNotesStore(deps: Deps) {
         const next = apply(snapshot, op);
         set({ snapshot: next, log: [...get().log, entry].slice(-rules.logLimit) });
         if (record) get().record(op);
-        await write(entry, next);
+        await write(entry);
       },
 
       walk(way) {
@@ -417,7 +423,7 @@ export function createNotesStore(deps: Deps) {
           stored = await storage.read();
         } while (seen !== queue); // a change made during the read is not in it
         const shown = get().snapshot;
-        const next = shown ? backlog.over(stored, shown) : stored;
+        const next = backlog.over(stored);
         // On screen here but no longer stored: another tab deleted it for good.
         // A note this tab took away itself is not on screen, so its redo stays.
         const left = new Set(next.notes.map((n) => n.id));

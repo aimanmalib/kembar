@@ -58,7 +58,7 @@ export function invert(op: Op): Op {
   }
 }
 
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+export const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 /** Fields that say when and where, not what: a note with a newer one still has this tab's change. */
 const BOOKKEEPING: readonly string[] = ['updatedAt', 'order'];
@@ -70,7 +70,7 @@ const REMINDER: readonly string[] = ['reminder', 'repeat'];
 export type Mine = { op: Op | null; kept: number };
 
 /** The note's labels with only this step's own ones put back or taken off. */
-function myLabelIds(note: Note, before: string[], after: string[], labels: Label[]): { ids: string[]; kept: number } {
+export function myLabelIds(note: Note, before: string[], after: string[], labels: Label[]): { ids: string[]; kept: number } {
   const back = after.filter((id) => !before.includes(id) && !note.labelIds.includes(id));
   const exists = back.filter((id) => labels.some((l) => l.id === id));
   const kept = back.length - exists.length;
@@ -78,6 +78,10 @@ function myLabelIds(note: Note, before: string[], after: string[], labels: Label
   const off = before.filter((id) => !after.includes(id));
   return { ids: [...note.labelIds.filter((id) => !off.includes(id)), ...exists], kept };
 }
+
+/** Whether another label than `id` has this name, ignoring case. */
+export const nameTaken = (labels: Label[], name: string, id: string) =>
+  labels.some((l) => l.id !== id && l.name.toLocaleLowerCase() === name.toLocaleLowerCase());
 
 function myUpdate(op: Extract<Op, { type: 'update' }>, snapshot: Snapshot): Mine {
   const note = snapshot.notes.find((n) => n.id === op.id);
@@ -112,7 +116,6 @@ function myUpdate(op: Extract<Op, { type: 'update' }>, snapshot: Snapshot): Mine
 }
 
 function myLabels(op: Extract<Op, { type: 'labels' }>, { notes, labels: now }: Snapshot): Mine {
-  const nameTaken = (name: string, id: string) => now.some((l) => l.id !== id && l.name.toLocaleLowerCase() === name.toLocaleLowerCase());
   let next = now;
   let kept = 0;
   for (const old of op.before) {
@@ -125,13 +128,13 @@ function myLabels(op: Extract<Op, { type: 'labels' }>, { notes, labels: now }: S
       if (current.name !== old.name || notes.some((n) => n.labelIds.includes(old.id))) kept += 1;
       else next = next.filter((l) => l.id !== old.id);
     } else if (current?.name !== target.name) {
-      if (current?.name !== old.name || nameTaken(target.name, old.id)) kept += 1;
+      if (current?.name !== old.name || nameTaken(now, target.name, old.id)) kept += 1;
       else next = next.map((l) => (l.id === old.id ? { ...l, name: target.name } : l));
     }
   }
   op.after.forEach((label, at) => {
     if (op.before.some((l) => l.id === label.id) || now.some((l) => l.id === label.id)) return;
-    if (nameTaken(label.name, label.id)) kept += 1;
+    if (nameTaken(now, label.name, label.id)) kept += 1;
     else next = [...next.slice(0, at), label, ...next.slice(at)];
   });
   if (kept === 0 && same(now, op.before)) return { op, kept };
@@ -215,7 +218,7 @@ export function without(op: Op, ids: ReadonlySet<string>): Op | null {
   return ops.length ? { type: 'batch', ops } : null;
 }
 
-/** An update op for `patch`, recording only the fields that change; null when nothing does. */
+/** An update op for `patch`, recording only the fields that change (a reminder is one field); null when nothing does. */
 export function updateOp(note: Note, patch: NotePatch): Op | null {
   const before: NotePatch = {};
   const after: NotePatch = {};
@@ -223,6 +226,12 @@ export function updateOp(note: Note, patch: NotePatch): Op | null {
     if (same(note[key], patch[key])) continue;
     (before as Record<string, unknown>)[key] = note[key];
     (after as Record<string, unknown>)[key] = patch[key];
+  }
+  // Stored as a pair, so two tabs cannot leave the time of one with the repeat of the other.
+  if ('reminder' in after !== 'repeat' in after) {
+    const { reminder, repeat } = { ...note, ...patch };
+    Object.assign(before, { reminder: note.reminder, repeat: note.repeat });
+    Object.assign(after, { reminder, repeat });
   }
   return Object.keys(after).length ? { type: 'update', id: note.id, before, after } : null;
 }

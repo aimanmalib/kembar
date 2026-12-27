@@ -53,8 +53,12 @@ export interface SeedTarget {
 
 /** Full storage used by the store: seeding plus committing one logged operation. */
 export interface NoteStorage extends SeedTarget {
-  /** Writes `put` notes, removes `del` ids, replaces the labels when given and appends `entries` to the log: all of it or, on a rejection, none. */
-  commit(entries: LogEntry[], put: Note[], del: string[], labels?: Label[]): Promise<void>;
+  /**
+   * Runs each entry's operation on what is stored by then, which another tab may
+   * have changed, and logs the part that ran (onStored.ts). `put` holds whole
+   * notes to write as they are, with no operation. All of it or, on a rejection, none.
+   */
+  commit(entries: LogEntry[], put?: Note[]): Promise<void>;
   putImage(image: StoredImage): Promise<void>;
   getImage(id: string): Promise<StoredImage | undefined>;
   /** Drops pictures stored before `before` (ISO) that are not in `used`. */

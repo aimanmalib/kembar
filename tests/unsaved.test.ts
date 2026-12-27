@@ -3,6 +3,7 @@ import type { Seed } from '../src/data/seed.ts';
 import { memoryStorage } from '../src/store/memory.ts';
 import type { NoteStorage } from '../src/store/model.ts';
 import { createNotesStore } from '../src/store/notesStore.ts';
+import { touched } from '../src/store/ops.ts';
 import { note } from './fixtures/notes.ts';
 
 const seed: Seed = { labels: [], notes: [{ title: 'Seed', text: 'one' }] };
@@ -13,9 +14,9 @@ function setup() {
   const disk = { refuse: 'none' as 'none' | 'puts' | 'all', opened: 0 };
   const storage = (): NoteStorage => ({
     ...base,
-    async commit(entries, put, del, labels) {
-      if (disk.refuse === 'all' || (disk.refuse === 'puts' && put.length)) throw new DOMException('full', 'QuotaExceededError');
-      await base.commit(entries, put, del, labels);
+    async commit(entries, put) {
+      if (disk.refuse === 'all' || (disk.refuse === 'puts' && entries.some(({ op }) => touched(op).put.size > 0))) throw new DOMException('full', 'QuotaExceededError');
+      await base.commit(entries, put);
     },
   });
   const s = createNotesStore({
@@ -57,7 +58,7 @@ describe('changes that storage refuses', () => {
     disk.refuse = 'all';
     await s.getState().patch('a', { title: 'Only here' });
     await s.getState().deleteForever(['b']);
-    await base.commit([], [note('c')], []);
+    await base.commit([], [note('c')]);
     await s.getState().refresh();
     expect(shown('a')?.title).toBe('Only here');
     expect(shown('b')).toBeUndefined();

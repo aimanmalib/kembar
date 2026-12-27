@@ -5,7 +5,8 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import rules from '../data/rules.json';
 import type { Label, Note, NoteStorage, Snapshot, StoredImage } from './model.ts';
-import type { LogEntry } from './ops.ts';
+import { onStored } from './onStored.ts';
+import { apply, touched, type LogEntry } from './ops.ts';
 import { withOrder } from './order.ts';
 
 export const DB_NAME = 'kembar';
@@ -78,7 +79,7 @@ export function idbStorage(db: KembarDb, logLimit: number = rules.logLimit): Not
       await Promise.all([...notes.map((n) => ns.put(n)), ...labels.map((l) => ls.put(l))]);
       await tx.done;
     },
-    async commit(entries, put, del, labels) {
+    async commit(entries, put = []) {
       const tx = db.transaction(['notes', 'labels', 'ops'], 'readwrite');
       // A refused transaction rejects every request in it as well as `done`:
       // the first rejection is reported, the rest must not surface as unhandled.
@@ -89,15 +90,27 @@ export function idbStorage(db: KembarDb, logLimit: number = rules.logLimit): Not
       const done = heard(tx.done);
       try {
         const ns = tx.objectStore('notes');
+        const ls = tx.objectStore('labels');
         const log = tx.objectStore('ops');
         const writes: Promise<unknown>[] = [];
         for (const n of put) writes.push(heard(ns.put(n)));
-        for (const id of del) writes.push(heard(ns.delete(id)));
-        for (const entry of entries) writes.push(heard(log.add(entry)));
-        if (labels) {
-          const ls = tx.objectStore('labels');
+        // Read and write in this one transaction: the browser lets no other tab
+        // write in between, so each change lands on top of the last one.
+        const ids = new Set(entries.flatMap(({ op }) => [...touched(op).put, ...touched(op).del]));
+        const [found, labels] = await Promise.all([Promise.all([...ids].map((id) => heard(ns.get(id)))), heard(ls.getAll())]);
+        let now: Snapshot = { notes: found.filter((n) => n !== undefined).map(withOrder), labels };
+        for (const { at, op } of entries) {
+          const ran = onStored(op, now);
+          if (!ran) continue;
+          now = apply(now, ran);
+          writes.push(heard(log.add({ at, op: ran })));
+        }
+        for (const n of now.notes) writes.push(heard(ns.put(n)));
+        const left = new Set(now.notes.map((n) => n.id));
+        for (const id of ids) if (!left.has(id)) writes.push(heard(ns.delete(id)));
+        if (now.labels !== labels) {
           writes.push(heard(ls.clear()));
-          for (const l of labels) writes.push(heard(ls.put(l)));
+          for (const l of now.labels) writes.push(heard(ls.put(l)));
         }
         // Keep the log bounded: drop the oldest entries beyond the limit.
         const count = await log.count();

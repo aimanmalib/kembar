@@ -51,7 +51,7 @@ describe('editing a note', () => {
     const session = editSession(s.getState, shown('a')!, now);
     const draft = { title: 'a', body: text('mine'), images: undefined };
     await session.save(draft);
-    await storage.commit([], [{ ...shown('a')!, title: 'Theirs', body: text('theirs') }], []);
+    await storage.commit([], [{ ...shown('a')!, title: 'Theirs', body: text('theirs') }]);
     await s.getState().refresh();
     const writes = storage.log.length;
     await session.save(draft);
