@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { labelFor, planProject, validateOptions, writeProject } from '../../alat/benih/benih.ts';
 import { checkProject, generate, loadBenihConfig, SAMPLE } from '../../alat/benih/cli.ts';
@@ -26,20 +26,53 @@ describe('finale project plan', () => {
     for (const [path, file] of plan) expect(file.content, path).not.toMatch(/\{\{[A-Z_]+\}\}/);
   });
 
-  it('carries the finale label into label.json, README line 3 and the title', () => {
+  it('carries the finale label into the page body as plain text, README line 3 and the title', () => {
     const label = labelFor(SAMPLE, config);
     expect(label).toBe('Clone Hackathon build · haX.baby · not affiliated with Sample Target');
-    expect(JSON.parse(text('src/data/label.json')).text).toBe(label);
+    const [, body = ''] = text('index.html').split('<body>');
+    expect(body).toContain(`<p data-testid="event-label">${label}</p>`);
     expect(text('README.md').split('\n')[2]).toBe(`${label}.`);
     expect(text('index.html')).toMatch(/<title>Benih Uji · Clone Hackathon build<\/title>/);
     expect(text('index.html')).toContain('<meta name="robots" content="noindex" />');
   });
 
-  it('has the required README sections and an empty tokens.css', () => {
+  // The rules ask for every component, stylesheet and state machine to be built from scratch (ADR 0055).
+  it('holds no component, no stylesheet and no state code: one empty entry file', () => {
+    const paths = [...plan.keys()];
+    expect(paths.filter((p) => /\.(css|scss|less|jsx|vue|svelte)$/.test(p))).toEqual([]);
+    expect(paths.filter((p) => p.endsWith('.tsx'))).toEqual(['src/main.tsx']);
+    expect(paths.filter((p) => p.startsWith('src/'))).toEqual(['src/main.tsx']);
+    const entry = text('src/main.tsx');
+    expect(entry.match(/from '[^']+'/g)).toEqual(["from 'react'", "from 'react-dom/client'"]);
+    expect(entry).toContain('.render(<StrictMode />)');
+    expect(text('index.html')).not.toMatch(/<style|style=/);
+  });
+
+  it('takes only the checks its own tests and hooks run from alat/', () => {
+    const tools = [...plan.keys()].filter((p) => p.startsWith('alat/'));
+    expect(tools.length).toBeGreaterThan(0);
+    for (const p of tools) expect(p).toMatch(/^alat\/gerbang\//);
+    // Every relative import lands on a file that is there.
+    for (const [path, file] of plan) {
+      if (!/\.(ts|tsx)$/.test(path)) continue;
+      for (const [, target = ''] of file.content.matchAll(/from '(\.{1,2}\/[^']+?)(?:\?raw)?'/g)) {
+        expect(plan.has(join(dirname(path), target)), `${path} imports ${target}`).toBe(true);
+      }
+    }
+  });
+
+  it('has no script or TypeScript setting that points at a file left behind', () => {
+    const { scripts } = JSON.parse(text('package.json')) as { scripts: Record<string, string> };
+    expect(Object.keys(scripts).sort()).toEqual(['build', 'dev', 'preview', 'saiz', 'test', 'test:e2e', 'typecheck']);
+    const { references } = JSON.parse(text('tsconfig.json')) as { references: { path: string }[] };
+    expect(references.map((r) => r.path)).toEqual(['./tsconfig.app.json', './tsconfig.node.json']);
+    for (const f of ['tsconfig.app.json', 'tsconfig.node.json']) expect(JSON.parse(text(f)).exclude, f).toEqual([]);
+  });
+
+  it('has the required README sections', () => {
     for (const h of ['## AI disclosure', '## Clean-room method', '## Parity report', '## Known gaps', '## Built during Clone Hackathon', '## License']) {
       expect(text('README.md')).toContain(h);
     }
-    expect(text('src/styles/tokens.css')).not.toMatch(/--[a-z]/);
   });
 
   it('serves safely: dist-only nginx image, shared headers in every location, SPA fallback', () => {
@@ -60,8 +93,6 @@ describe('finale project plan', () => {
     for (const p of ['/dalaman/', '/NEXT.md', '/PELAN-*.md', '/PASTE-*.md', 'laporan/tangkapan-rujukan/']) expect(ignore).toContain(p);
     expect(plan.has('alat/pariti/latihan.json')).toBe(false);
     expect(plan.has('alat/benih/cli.ts')).toBe(false);
-    expect(JSON.parse(text('alat/pariti/config.json')).doc).toBe(config.parityDoc);
-    expect(JSON.parse(text(`alat/pariti/${config.parityDoc}`)).item).toEqual([]);
   });
 
   it('ships a working deploy: site-agnostic deploy.sh, finale site.env and route', () => {
@@ -105,17 +136,6 @@ describe('finale project plan', () => {
     expect(() => parseSiteEnv('SITE_NAME=x\nSITE_HOST=x.example.com\n')).toThrow(/SITE_ENTRI/);
   });
 
-  it('allows captures of local hosts and the finale domain only', () => {
-    expect(JSON.parse(text('alat/tangkap/config.json')).allowedHosts).toEqual(['localhost', '127.0.0.1', SAMPLE.domain]);
-  });
-
-  it('measures side by side like the kit, but trusts no tracked reference folder (ADR 0049)', () => {
-    const kit = JSON.parse(readFileSync('alat/sebelah/config.json', 'utf8'));
-    expect(kit.openLicenceReferences.length).toBeGreaterThan(0);
-    expect(JSON.parse(text('alat/sebelah/config.json'))).toEqual({ ...kit, openLicenceReferences: [] });
-    for (const f of ['measure.ts', 'ukur.ts', 'pngjs.d.ts']) expect(plan.has(`alat/sebelah/${f}`), f).toBe(true);
-  });
-
   it('measures commit size over its own history, not from the rehearsal start (C04)', () => {
     expect(JSON.parse(text('alat/gerbang/config.json')).report.commits).toMatchObject({ since: null, maxLines: 400 });
   });
@@ -143,6 +163,22 @@ describe('finale project plan', () => {
 });
 
 describe('writing the project', () => {
+  // The finale's gate runs this script on a machine that has the finale repository and not the kit.
+  it('ships a gate script that finishes without the kit', () => {
+    const dir = join(mk(), 'finale');
+    writeProject(dir, ROOT, plan);
+    const bin = mk();
+    const results = JSON.stringify({ suites: [{ specs: [{ tests: [{ results: [{}] }] }] }] });
+    writeFileSync(join(bin, 'npm'), '#!/bin/sh\necho "npm $*" >> ran.txt\n');
+    writeFileSync(join(bin, 'npx'), `#!/bin/sh\necho "npx $*" >> ran.txt\nmkdir -p test-results\necho '${results}' > test-results/e2e.json\n`);
+    for (const f of ['npm', 'npx']) chmodSync(join(bin, f), 0o755);
+    const r = spawnSync('bash', ['scripts/gerbang-ujian.sh'], { cwd: dir, encoding: 'utf8', env: { PATH: `${bin}:${dirname(process.execPath)}:/usr/bin:/bin` } });
+    expect(r.stderr).toBe('');
+    expect(r.stdout).toContain('gerbang-ujian: OK (1 e2e test runs)');
+    const ran = readFileSync(join(dir, 'ran.txt'), 'utf8');
+    for (const step of ['npm run typecheck', 'npx vitest run', 'npx vite build', 'npx playwright test']) expect(ran).toContain(step);
+  });
+
   it('refuses a folder inside the kit repo and a non-empty folder', () => {
     expect(() => writeProject(join(ROOT, 'kembar2'), ROOT, plan)).toThrow(/inside the kit repo/);
     const full = mk();

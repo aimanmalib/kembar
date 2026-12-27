@@ -62,8 +62,8 @@ describe('the committed README animation', () => {
     expect(tag).toMatch(/alt="[^"]{40,}"/);
   });
 
-  it('stays out of the finale seed, which gets the recorder only', () => {
+  it('stays out of the finale starter', () => {
     expect(existsSync(CONFIG)).toBe(true);
-    expect(loadBenihConfig().skip).toContain(CONFIG);
+    expect(loadBenihConfig().copy.filter((p) => CONFIG.startsWith(p))).toEqual([]);
   });
 });

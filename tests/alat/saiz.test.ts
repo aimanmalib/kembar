@@ -43,7 +43,7 @@ describe('commit size in the finale repo', { timeout: 60_000 }, () => {
   it('ships the 400-line limit and leaves the imported checklist out of the count', () => {
     const rules = JSON.parse(ok('show', 'HEAD:alat/gerbang/config.json')).report.commits;
     expect(rules.maxLines).toBe(max);
-    expect(rules.generated).toContain(`alat/pariti/${config.parityDoc}`);
+    expect(rules.generated).toContain('alat/pariti/pariti.json');
   });
 
   it('accepts 400 hand-written lines and refuses 401', () => {
@@ -71,7 +71,7 @@ describe('commit size in the finale repo', { timeout: 60_000 }, () => {
   });
 
   it('does not count generated files', () => {
-    put(`alat/pariti/${config.parityDoc}`, 900);
+    put('alat/pariti/pariti.json', 900);
     put('laporan/gerbang.json', 900);
     ok('add', '-A');
     ok('commit', '-qm', 'Import the checklist and the report');

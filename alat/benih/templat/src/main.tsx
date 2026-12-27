@@ -1,16 +1,8 @@
+// The one entry file of the starter. It draws nothing: every component, stylesheet and state module comes after kickoff.
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './styles/tokens.css';
-import App from './App.tsx';
-import { keepOffline } from './offline/register.ts';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element');
 
-createRoot(root).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
-
-keepOffline();
+createRoot(root).render(<StrictMode />);

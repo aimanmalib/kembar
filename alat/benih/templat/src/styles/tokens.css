@@ -1,7 +1,0 @@
-/* Design tokens measured from the reference captures (docs/OBSERVATION.md). Empty until T+2. */
-
-/* viewport-fit=cover: keep the page clear of the notch when the phone is turned. */
-body {
-  padding-right: env(safe-area-inset-right, 0px);
-  padding-left: env(safe-area-inset-left, 0px);
-}

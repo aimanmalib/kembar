@@ -1,5 +1,5 @@
-// Finale project generator (ADR 0005): builds the file
-// map for a fresh clone repo from the kit's own config + alat/ + templat/.
+// Finale project generator (ADR 0005, ADR 0055): builds the file map for a fresh clone repo from the
+// kit's build settings, test runner and deploy files + templat/. No component, stylesheet or state code.
 // Pure planning lives here; writing to disk is writeProject().
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync, chmodSync } from 'node:fs';
@@ -10,10 +10,7 @@ import { parseSiteEnv, siteEnv, siteEnvHeader, traefikRoute } from './deploy.ts'
 
 export interface BenihConfig {
   copy: string[];
-  skip: string[];
   renames: Record<string, string>;
-  dropScripts: string[];
-  parityDoc: string;
   labelTemplate: string;
   installCommand: string[];
   checkCommands: string[][];
@@ -76,7 +73,6 @@ export function planProject(kitRoot: string, templateDir: string, o: BenihOption
     const full = join(kitRoot, entry);
     const paths = statSync(full).isDirectory() ? walk(full).map((p) => join(entry, p)) : [entry];
     for (const p of paths) {
-      if (config.skip.includes(p)) continue;
       add(p, readFileSync(join(kitRoot, p), 'utf8'), statSync(join(kitRoot, p)).mode & 0o111 ? 0o755 : undefined);
     }
   }
@@ -85,19 +81,16 @@ export function planProject(kitRoot: string, templateDir: string, o: BenihOption
     add(target, fill(readFileSync(join(templateDir, p), 'utf8'), o, config));
   }
 
-  // Parity: the finale gets its own empty document, filled from the organiser's list at T+0:30.
-  const parityConfig = JSON.parse(readFileSync(join(kitRoot, 'alat/pariti/config.json'), 'utf8')) as Record<string, unknown>;
-  add('alat/pariti/config.json', json({ ...parityConfig, doc: config.parityDoc }));
-  add(`alat/pariti/${config.parityDoc}`, json({ versi: 1, sumber: `Organiser parity list for ${o.sasaran} (to be imported)`, item: [] }));
-
-  // Capture allowlist: local hosts + the finale domain only, so the tool cannot open the target.
-  const tangkap = JSON.parse(readFileSync(join(kitRoot, 'alat/tangkap/config.json'), 'utf8')) as { allowedHosts: string[] };
-  const local = tangkap.allowedHosts.filter((h) => h === 'localhost' || h === '127.0.0.1');
-  add('alat/tangkap/config.json', json({ ...tangkap, allowedHosts: [...local, o.domain], items: {} }));
-
-  // Side by side: the finale's references are captures of the target, so none may be tracked.
-  const sebelah = JSON.parse(readFileSync(join(kitRoot, 'alat/sebelah/config.json'), 'utf8')) as object;
-  add('alat/sebelah/config.json', json({ ...sebelah, openLicenceReferences: [] }));
+  // TypeScript settings name folders that stay in the kit; those lines go.
+  const tsconfig = <T extends object>(name: string, change: (c: T) => Partial<T>) => {
+    const c = JSON.parse(files.get(name)!.content) as T;
+    add(name, json({ ...c, ...change(c) }));
+  };
+  const carried = (path: string) => files.has(path.replace(/^\.\//, ''));
+  tsconfig<{ references: { path: string }[] }>('tsconfig.json', (c) => ({ references: c.references.filter((r) => carried(r.path)) }));
+  for (const name of ['tsconfig.app.json', 'tsconfig.node.json']) {
+    tsconfig<{ exclude: string[] }>(name, (c) => ({ exclude: c.exclude.filter(carried) }));
+  }
 
   // C04 in the new repo measures its own commits: everything after the generated root commit.
   const gerbang = JSON.parse(readFileSync(join(kitRoot, 'alat/gerbang/config.json'), 'utf8')) as { report: { commits: object } };
@@ -110,7 +103,8 @@ export function planProject(kitRoot: string, templateDir: string, o: BenihOption
 
   // package.json + lock: same dependency set as the kit, so `npm ci` installs the locked versions.
   const pkg = JSON.parse(readFileSync(join(kitRoot, 'package.json'), 'utf8')) as Record<string, unknown> & { scripts: Record<string, string> };
-  const scripts = Object.fromEntries(Object.entries(pkg.scripts).filter(([k]) => !config.dropScripts.includes(k)));
+  // A script that starts a file of a tool that stays in the kit would only fail there.
+  const scripts = Object.fromEntries(Object.entries(pkg.scripts).filter(([, command]) => (command.match(/\balat\/\S+/g) ?? []).every(carried)));
   add('package.json', json({ ...pkg, name: o.nama, version: '0.0.0', scripts }));
   const lock = JSON.parse(readFileSync(join(kitRoot, 'package-lock.json'), 'utf8')) as Record<string, unknown> & { packages: Record<string, Record<string, unknown>> };
   const rootPkg = lock.packages[''] ?? {};
