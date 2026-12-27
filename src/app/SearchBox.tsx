@@ -7,9 +7,8 @@ import ui from '../data/ui.json';
 import { emptyQuery, readQuery, writeQuery } from '../notes/search.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { IconButton } from '../ui/IconButton.tsx';
+import { isAt, SEARCH } from './address.ts';
 import styles from './Header.module.css';
-
-const SEARCH = '/search';
 
 /**
  * The query in the address bar right now, or null off the search page. The
@@ -18,7 +17,7 @@ const SEARCH = '/search';
  */
 function addressQuery() {
   const { pathname, search } = window.location;
-  return pathname === SEARCH ? readQuery(new URLSearchParams(search)) : null;
+  return isAt(pathname, SEARCH) ? readQuery(new URLSearchParams(search)) : null;
 }
 
 const addressText = () => (addressQuery() ?? emptyQuery).text;
@@ -63,7 +62,7 @@ export function SearchBox({ autoFocus }: { autoFocus?: boolean }) {
         }}
         data-testid="search-input"
       />
-      {location.pathname === SEARCH && (
+      {isAt(location.pathname, SEARCH) && (
         <IconButton icon="close" label={ui.header.closeSearch} size="small" onClick={close} data-testid="search-close" />
       )}
     </div>

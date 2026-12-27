@@ -8,7 +8,8 @@ import { actions, useNotes, useNotesInit } from './store/useNotes.ts';
 import { prefsStore } from './store/prefs.ts';
 import { usePrefs, useThemeAttribute } from './store/usePrefs.ts';
 import { LoadingSkeleton } from './notes/LoadingSkeleton.tsx';
-import { ABOUT, withLabel } from './app/title.ts';
+import { ABOUT, isAt } from './app/address.ts';
+import { withLabel } from './app/title.ts';
 import about from './data/about.json';
 import { AboutPage } from './about/AboutPage.tsx';
 import { LabelBar } from './label/LabelBar.tsx';
@@ -69,7 +70,7 @@ function Frame() {
   const { pathname, search } = useLocation();
   useEffect(() => selection().clear(), [pathname, search]);
 
-  const onAbout = pathname === ABOUT;
+  const onAbout = isAt(pathname, ABOUT);
   useEffect(() => {
     document.title = withLabel(onAbout ? `${about.title} · ${label.appName}` : label.appName, label.titleSuffix);
   }, [onAbout]);

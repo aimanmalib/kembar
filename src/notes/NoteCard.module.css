@@ -193,13 +193,23 @@
     padding-right: 0;
   }
 
+  /* A larger box to press; the drawn tick and the text stay where they are
+     across the row. The row grows with it, so two boxes never overlap. */
+  .tick {
+    --drawn: 18px;
+    --pressed: 24px;
+    width: var(--pressed);
+    height: var(--pressed);
+    margin-inline: calc((var(--drawn) - var(--pressed)) / 2);
+  }
+
   .card[data-trashed='true'] .tools {
     display: flex;
   }
 }
 
-/* W06 label chip: the name opens the label's view; the cross removes the
-   label from this note and shows on hover or focus, as the card tools do. */
+/* W06 label chip: the name opens the label's view; with a mouse, the cross
+   removes the label from this note and shows on hover or focus. */
 .labelChip {
   position: relative;
   padding: 0;
@@ -251,6 +261,14 @@
 
 .chipRemove:focus-visible {
   outline: 2px solid var(--k-focus);
+}
+
+/* Without hover the cross would stay invisible and still take the tap meant
+   for the name. The open note has its own cross for each label. */
+@media (hover: none) {
+  .chipRemove {
+    display: none;
+  }
 }
 
 /* W11 selection: the check sits on the card's top-left corner, as the

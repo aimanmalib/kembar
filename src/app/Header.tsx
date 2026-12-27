@@ -11,6 +11,7 @@ import { actions } from '../store/useNotes.ts';
 import { IconButton } from '../ui/IconButton.tsx';
 import { SearchBox } from './SearchBox.tsx';
 import { SettingsMenu } from './SettingsMenu.tsx';
+import { isAt, SEARCH } from './address.ts';
 import styles from './Header.module.css';
 
 type Props = {
@@ -26,7 +27,7 @@ type Props = {
 export function Header({ compact, drawerOpen, onMenu, layout, onToggleLayout, onResetDemo, resetting }: Props) {
   const toList = layout === 'grid';
   const navigate = useNavigate();
-  const searching = useLocation().pathname === '/search';
+  const searching = isAt(useLocation().pathname, SEARCH);
   return (
     <header className={styles.header} data-part="Header">
       <div className={styles.start}>
@@ -50,7 +51,7 @@ export function Header({ compact, drawerOpen, onMenu, layout, onToggleLayout, on
           {searching && <SearchBox autoFocus />}
           <div className={styles.end}>
             {!searching && (
-              <IconButton icon="search" label={ui.header.search} onClick={() => navigate('/search')} data-testid="search-open" />
+              <IconButton icon="search" label={ui.header.search} onClick={() => navigate(SEARCH)} data-testid="search-open" />
             )}
             <SettingsMenu onResetDemo={onResetDemo} busy={resetting} />
           </div>

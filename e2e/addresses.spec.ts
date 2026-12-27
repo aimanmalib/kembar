@@ -1,5 +1,6 @@
 // Addresses the app does not know open Notes, and Back leaves them behind (ADR 0040).
 import { openSecondTab, expect, test } from '../alat/gerbang/fixture.ts';
+import about from '../src/data/about.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
 import { ready, saved, settled } from './support/app.ts';
 
@@ -28,6 +29,26 @@ test('known addresses stay as they are', async ({ page }) => {
     await page.goto(path);
     await expect(page.getByTestId('app-shell')).toHaveAttribute('data-status', 'ready');
     expect(new URL(page.url()).pathname + new URL(page.url()).search).toBe(path);
+  }
+});
+
+test('capitals and a slash at the end open the same page, with the same title', async ({ page }) => {
+  await page.goto('/about');
+  await expect(page).toHaveTitle(new RegExp(`^${about.title} · `));
+  const title = await page.title();
+  for (const path of ['/about/', '/ABOUT', '/About']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1, name: about.title })).toBeVisible();
+    await expect(page, path).toHaveTitle(title);
+  }
+});
+
+test('search works the same at an address with capitals or a slash at the end', async ({ page }) => {
+  for (const path of ['/search/?q=a', '/Search?q=a']) {
+    await ready(page, path);
+    await expect(page.getByTestId('search-input'), path).toHaveValue('a');
+    await page.getByTestId('search-close').click();
+    await expect(page).toHaveURL(NOTES);
   }
 });
 

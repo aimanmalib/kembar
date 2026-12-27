@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import about from '../data/about.json';
 import label from '../data/label.json';
-import { ABOUT } from '../app/title.ts';
+import { ABOUT } from '../app/address.ts';
 import styles from './LabelBar.module.css';
 
 export function LabelBar() {

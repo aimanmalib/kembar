@@ -139,7 +139,7 @@ test.describe('phone', () => {
   test('chip icons keep their size in narrow cards at 320 px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await ready(page);
-    const icons = page.getByTestId('chips').locator('svg');
+    const icons = page.getByTestId('chips').locator('svg:visible'); // on a phone the cross on a label is not shown
     expect(await icons.count()).toBeGreaterThan(0);
     for (const w of await icons.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width))) expect(w).toBeGreaterThanOrEqual(15);
   });

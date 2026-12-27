@@ -7,7 +7,7 @@ import about from '../data/about.json';
 import doc from '../data/shortcuts.json';
 import ui from '../data/ui.json';
 import { formatCombo, type ShortcutDoc } from '../data/shortcuts.ts';
-import { ABOUT } from '../app/title.ts';
+import { ABOUT } from '../app/address.ts';
 import { Modal } from '../ui/Modal.tsx';
 import { BUILT, helpStore } from './actions.ts';
 import shared from '../notes/Composer.module.css';

@@ -10,7 +10,7 @@ import { prefsStore } from '../store/prefs.ts';
 import { usePrefs } from '../store/usePrefs.ts';
 import { helpStore } from '../keys/actions.ts';
 import { PartsMenuItem } from '../parts/PartsToggle.tsx';
-import { ABOUT } from './title.ts';
+import { ABOUT } from './address.ts';
 import { SettingsDialog } from './SettingsDialog.tsx';
 import styles from './Shell.module.css';
 

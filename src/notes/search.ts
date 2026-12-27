@@ -1,5 +1,6 @@
 // W07 search: free text plus one type, label or colour filter, read from the
 // /search URL so a search can be reloaded or shared. Pure.
+import { SEARCH } from '../app/address.ts';
 import type { Label, Note } from '../store/model.ts';
 import { linksIn } from './links.ts';
 
@@ -44,7 +45,7 @@ export function writeQuery(q: Query): string {
   if (q.label) p.set('label', q.label);
   if (q.color) p.set('color', q.color);
   const s = p.toString();
-  return s ? `/search?${s}` : '/search';
+  return s ? `${SEARCH}?${s}` : SEARCH;
 }
 
 /** True when the query asks for something; an empty query shows the filter chips instead of results. */

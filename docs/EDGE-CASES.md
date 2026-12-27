@@ -1,6 +1,6 @@
 # Edge cases
 
-58 cases that are easy to miss, what Kembar does in each, and the test that
+61 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -20,6 +20,7 @@ filled in by the test file, which runs that test once for each value.
 | A new version is published after a visit | The first load online shows it, the old copy is removed and the notes stay. | [`e2e/offline.spec.ts`](../e2e/offline.spec.ts): `the first load online shows the new build, and only its copy is kept` |
 | A deploy is caught halfway: new worker, old page | The worker does not install, so no copy mixes the two versions. | [`e2e/offline.spec.ts`](../e2e/offline.spec.ts): `a worker that meets the page of another build does not install` |
 | The address does not exist | Notes opens, and Back goes to the page before the bad address. | [`e2e/addresses.spec.ts`](../e2e/addresses.spec.ts): `${what} opens Notes, and Back goes to the page before it` |
+| An address is typed with capitals or a slash at the end, as in `/ABOUT` or `/about/` | The page opens with its own title in the tab, and search keeps its text and its cross. | [`e2e/addresses.spec.ts`](../e2e/addresses.spec.ts): `capitals and a slash at the end open the same page, with the same title`<br>[`e2e/addresses.spec.ts`](../e2e/addresses.spec.ts): `search works the same at an address with capitals or a slash at the end` |
 
 ## Empty
 
@@ -82,6 +83,8 @@ filled in by the test file, which runs that test once for each value.
 | Case | What happens | Test |
 |---|---|---|
 | A finger moves at once instead of holding | The page scrolls; nothing is selected or dragged. | [`e2e/touch-hold.spec.ts`](../e2e/touch-hold.spec.ts): `W11 touch: a finger that moves at once scrolls and selects nothing` |
+| A finger taps the right end of a label on a card | The label's notes open. The note keeps its label, because the cross that removes it is only there for a mouse. | [`e2e/phone-card.spec.ts`](../e2e/phone-card.spec.ts): `a tap on the right end of a label opens the label and does not remove it` |
+| A finger taps next to a tick box on a card | Each box takes taps in 24 × 24 px, and the boxes of two items do not overlap. | [`e2e/phone-card.spec.ts`](../e2e/phone-card.spec.ts): `every tick box on a card is at least 24 px to a finger, and two boxes never overlap` |
 | A finger holds a card and then moves | The card is dragged and the selection it started is cleared. | [`e2e/touch-hold.spec.ts`](../e2e/touch-hold.spec.ts): `M09 touch: hold and move drags the note to a new place and leaves nothing selected` |
 | A drag ends on the card it started from | The note does not open, and the next click does open it. | [`e2e/reorder.spec.ts`](../e2e/reorder.spec.ts): `M09: a drag that comes back to its own card and drops there does not open the note` |
 | A drag starts next to the edge of the window | The page does not start to scroll by itself. | [`e2e/edge-scroll.spec.ts`](../e2e/edge-scroll.spec.ts): `M09 mouse: a note picked up inside the edge zone does not start scrolling` |
