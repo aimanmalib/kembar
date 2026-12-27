@@ -81,7 +81,7 @@ App
   - NoteEditor in a native dialog, opened from a card
 - SelectionBar, ShortcutHelp, Toast, SaveAlert
 
-Routes: /, /reminders, /archive, /trash, /label/:name, /search?q= and /about. Reload and Back work on each.
+Routes: /, /reminders, /archive, /trash, /label/:name, /search?q= and /about. An open note adds ?note=:id. Reload and Back work on each.
 
 Data model.  
 Note { id, title, body: text | checklist items, pinned, archived, trashedAt, color, labelIds, images, reminder, repeat, order, createdAt, updatedAt }  
