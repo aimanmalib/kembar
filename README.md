@@ -34,7 +34,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 | Console errors or warnings in those tests | 0 |
 | Serious or critical axe findings | 0 in 77 views |
 
-Not proven yet: visual fidelity. The rehearsal had no reference captures, so sizes are estimates and the 15 visual checklist items are unscored. The numbers are in the [parity report](#parity-report). The finale starts with captures taken by hand.
+**Measured once, on another app.** The Keep rehearsal had no pictures of its target, so its sizes are estimates and the 15 visual checklist items are unscored. To test the missing step I rebuilt one screen of Memos, an open-source notes app, from pictures: 99.26 % of edges match at 1440 px and 99.30 % at 390 px, after 32 minutes. [How it was measured, and what still differs](docs/VISUAL-DRILL.md).
 
 ## Rehearsal record
 
@@ -117,7 +117,8 @@ Reusable tools for any clone target, in `alat/`. Some folder names are Malay: `a
   [ADR 0050](docs/decisions/0050-visual-drill-reference.md)). The page rebuilt from
   them, with icon shapes from the Lucide library, is in
   [`bina/`](alat/latihan-visual/bina/HALAMAN.md) and its numbers are in
-  [`laporan/sebelah.json`](laporan/sebelah.json).
+  [`laporan/sebelah.json`](laporan/sebelah.json), explained in
+  [docs/VISUAL-DRILL.md](docs/VISUAL-DRILL.md).
 - `npm run video -- [base-url] [--rancang]`: acts out and records the 55–60 s
   walkthrough of this clone (desktop, then 390 px) plus `.srt`/`.vtt` captions
   and draft narration JSON in `laporan/video/`. The film made from it is
@@ -210,8 +211,9 @@ Playwright. Reasons: [docs/decisions/0001-stack.md](docs/decisions/0001-stack.md
 
 ## License
 
-MIT for our code. See [LICENSE](LICENSE). The pictures in `alat/latihan-visual/acuan/`
-show Memos, under its own MIT licence next to them. The icons of the page in
+MIT for our code. See [LICENSE](LICENSE). The pictures in `alat/latihan-visual/acuan/`,
+and the left half of `docs/images/drill-side-by-side.png`, show Memos, under its own MIT
+licence ([notice](alat/latihan-visual/acuan/LICENSE)). The icons of the page in
 `alat/latihan-visual/bina/` are from Lucide (ISC, parts from Feather under MIT;
 [notice](alat/latihan-visual/bina/LICENSE-lucide.txt)). Google Keep is a trademark of
 Google LLC; this project is not affiliated with or endorsed by Google.

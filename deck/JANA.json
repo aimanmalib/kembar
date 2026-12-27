@@ -2,16 +2,16 @@
   "enjin": "pakej-juri",
   "versi": "855a7dd15cd9",
   "rupa": "studio",
-  "masa": "2026-12-27T00:31:42Z",
+  "masa": "2026-12-27T01:40:49Z",
   "pdf": "docs/deck.pdf",
-  "sha256_pdf": "ad1dc7070e0a38d7ae4a7b2f07c42e148a202999d3e4a0e8376a0700bb08e22d",
-  "bait_pdf": 468305,
+  "sha256_pdf": "5bf358adee7f53f0c93e98b0a2ae9ee3b5b1a367a47980d3959876704d23a3a0",
+  "bait_pdf": 567730,
   "html": "deck/index.html",
   "slaid": 12,
   "pptx": null,
   "kandungan": {
     "fail": "deck/kandungan.json",
-    "sha256": "bbcedc1a4c3e03466f507d3ac98eee7c31817c278a020172d1a30e8ab73991b5"
+    "sha256": "b29611102fe4f5093e8f73c16c40a7f78a2a38e2cb0bf025669da0f3e1153d61"
   },
   "sumber": [
     "README.md",
@@ -19,6 +19,8 @@
     "docs/ROUND-1.md",
     "docs/PROOF.md",
     "docs/FINALE.md",
+    "docs/VISUAL-DRILL.md",
+    "laporan/sebelah.json",
     "AI_USAGE.md",
     "laporan/gerbang.json",
     "src/store/db.ts"

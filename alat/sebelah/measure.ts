@@ -40,8 +40,17 @@ export interface ShotNumbers {
   height: number;
   pixelsMatchPercent: number;
   edgesMatchPercent: number;
+  /** The score of an empty page, so the two percentages above can be read against it. */
+  blankPage: BlankPage;
   /** Most differing pixels first; boxes that match completely are left out. */
   worstBoxes: Box[];
+}
+
+export interface BlankPage {
+  /** The most common colour of the reference, as #rrggbb. */
+  color: string;
+  pixelsMatchPercent: number;
+  edgesMatchPercent: number;
 }
 
 /** Two decimals, rounded down: 100 is only ever written when nothing differs. */
@@ -104,6 +113,27 @@ function edgesMatch(ours: Picture, reference: Picture, step: number): number {
   return percent(both, either);
 }
 
+/** A picture of the same size in one colour: the one the reference uses most. */
+export function blankPage(reference: Picture): { color: string; picture: Picture } {
+  const counts = new Map<number, number>();
+  let most = 0xffffff;
+  for (let at = 0; at < reference.data.length; at += 4) {
+    const [r, g, b] = [0, 1, 2].map((c) => Math.round(onWhite(reference, at, c))) as [number, number, number];
+    const color = r * 65_536 + g * 256 + b;
+    const count = (counts.get(color) ?? 0) + 1;
+    counts.set(color, count);
+    if (count > (counts.get(most) ?? 0)) most = color;
+  }
+  const data = new Uint8Array(reference.data.length).fill(255);
+  for (let at = 0; at < data.length; at += 4) data.set([most >> 16, (most >> 8) & 255, most & 255], at);
+  return { color: `#${most.toString(16).padStart(6, '0')}`, picture: { width: reference.width, height: reference.height, data } };
+}
+
+function pixelsMatch(a: Picture, b: Picture, tolerance: number): number {
+  const all = a.width * a.height;
+  return percent(all - changedPixels(a, b, tolerance), all);
+}
+
 export function measureShot(ours: Picture, reference: Picture, config: MeasureConfig, what: string): ShotNumbers {
   assertSameSize(ours, reference, what);
   const { width, height } = ours;
@@ -129,11 +159,17 @@ export function measureShot(ours: Picture, reference: Picture, config: MeasureCo
       const area = box.width * box.height;
       return { ...box, pixelsMatchPercent: percent(area - count, area) };
     });
+  const blank = blankPage(reference);
   return {
     width,
     height,
     pixelsMatchPercent: percent(width * height - total, width * height),
     edgesMatchPercent: edgesMatch(ours, reference, config.edgeStep),
+    blankPage: {
+      color: blank.color,
+      pixelsMatchPercent: pixelsMatch(blank.picture, reference, config.pixelTolerance),
+      edgesMatchPercent: edgesMatch(blank.picture, reference, config.edgeStep),
+    },
     worstBoxes,
   };
 }

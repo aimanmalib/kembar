@@ -19,6 +19,8 @@ export type Words = {
   screens: { width: number; height: number; note: string }[];
   edges: [string, string, string][];
   keys: [string, string][];
+  /** Heading of the small drill picture. */
+  drill: string;
   /** The 72-hour plan, the same table as docs/FINALE.md. */
   plan: { columns: string[]; rows: string[][] };
 };
@@ -40,6 +42,8 @@ export type Input = {
   model: string;
   ops: string;
   dbVersion: number;
+  /** The visual drill, reference and rebuild in one PNG. */
+  drill: Buffer;
 };
 
 const read = (file: string) => readFileSync(file, 'utf8');
@@ -68,6 +72,7 @@ export function loadInput(): Input {
     model: read('src/store/model.ts'),
     ops: read('src/store/ops.ts'),
     dbVersion: Number(version),
+    drill: readFileSync('docs/images/drill-side-by-side.png'),
   };
 }
 

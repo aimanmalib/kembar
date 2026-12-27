@@ -62,6 +62,13 @@ export function line(points: [number, number][], stroke: string, arrow = false):
   return `${path}<path d="M0 0L-16 -9L-16 9Z" fill="${stroke}" transform="translate(${x2} ${y2}) rotate(${angle})"/>`;
 }
 
+/** A PNG placed at its own proportions; `width` is on the slide. */
+export function picture(x: number, y: number, width: number, png: Buffer): { svg: string; height: number } {
+  const height = Math.round((width * png.readUInt32BE(20)) / png.readUInt32BE(16));
+  const svg = `<image x="${x}" y="${y}" width="${width}" height="${height}" href="data:image/png;base64,${png.toString('base64')}"/>`;
+  return { svg, height };
+}
+
 /** Words broken into lines of at most `max` characters. */
 export function wrap(s: string, max: number): string[] {
   const lines: string[] = [];

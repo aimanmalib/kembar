@@ -17,5 +17,12 @@
     "slowdown": 10,
     "minPaintedFrames": 15,
     "takes": 5
+  },
+  "pair": {
+    "ours": "laporan/kita/latihan",
+    "file": "skrin-1440.png",
+    "out": "docs/images/drill-side-by-side.png",
+    "gutterPx": 24,
+    "gutterGrey": 120
   }
 }

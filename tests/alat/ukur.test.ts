@@ -41,6 +41,8 @@ describe('pixels and edges', () => {
   it('gives 100 for the same picture and lists no box', () => {
     expect(shot(page(100, 90, card), page(100, 90, card))).toEqual({
       width: 100, height: 90, pixelsMatchPercent: 100, edgesMatchPercent: 100, worstBoxes: [],
+      // 400 card pixels out of 9,000 are not white.
+      blankPage: { color: '#ffffff', pixelsMatchPercent: 95.55, edgesMatchPercent: 0 },
     });
   });
 
@@ -75,6 +77,13 @@ describe('pixels and edges', () => {
     const clear = page(100, 90, card, 0);
     for (let at = 3; at < clear.data.length; at += 4) if (clear.data[at - 1] === 0) clear.data[at] = 0;
     expect(shot(clear, page(100, 90, { ...card, w: 0 })).pixelsMatchPercent).toBe(100);
+  });
+
+  it('scores a blank page in the most common colour of the reference, whatever ours looks like', () => {
+    const dark = page(100, 90, { x: 0, y: 0, w: 100, h: 60 }, 60);
+    const blank = { color: '#3c3c3c', pixelsMatchPercent: 66.66, edgesMatchPercent: 0 };
+    expect(shot(page(100, 90, card), dark).blankPage).toEqual(blank);
+    expect(shot(dark, dark).blankPage).toEqual(blank);
   });
 
   it('stops with both sizes when they differ', () => {

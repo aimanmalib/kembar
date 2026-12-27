@@ -39,6 +39,10 @@ the last change made the copy closer, or by how much.
    and it contains a `LICENSE` file. This is for practice on an openly licensed app.
    Captures of the event's target stay outside git
    ([ADR 0002](0002-clean-room.md)), and the finale starter gets an empty list.
+10. **The score of a blank page** (added 2026-12-27). Every pair is also measured with a
+   picture of one colour in place of ours: the colour the reference uses most. Most of
+   a screen is background, so that empty page scores high on pixels and 0 on edges.
+   Published numbers are shown next to it.
 
 PNG files are decoded with `pngjs` (MIT, no dependencies of its own), used by the
 tools only; it is not part of the site.

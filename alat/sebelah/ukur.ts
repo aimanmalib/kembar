@@ -107,6 +107,7 @@ export function summary(report: SebelahReport): string {
   const length = (m: MotionNumbers) => `${m.milliseconds} ms${m.cutOff ? ' (cut off)' : ''}`;
   const lines = report.shots.flatMap((s) => [
     `${s.ours} against ${s.reference}, ${s.width}×${s.height}: pixels ${s.pixelsMatchPercent} %, edges ${s.edgesMatchPercent} %`,
+    `  a blank ${s.blankPage.color} page: pixels ${s.blankPage.pixelsMatchPercent} %, edges ${s.blankPage.edgesMatchPercent} %`,
     ...s.worstBoxes.map((b) => `  box ${b.x},${b.y} ${b.width}×${b.height}: ${b.pixelsMatchPercent} %`),
   ]);
   for (const m of report.motion) lines.push(`${m.name}: ours ${length(m.ours)}, reference ${length(m.reference)}`);

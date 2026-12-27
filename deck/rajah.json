@@ -56,6 +56,7 @@
     ["search", "search"],
     ["help", "help"]
   ],
+  "drill": "Memos: reference left, rebuild right",
   "plan": {
     "columns": ["Hours", "Frontend craft", "System logic", "Done when"],
     "rows": [

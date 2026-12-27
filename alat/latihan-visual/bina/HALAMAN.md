@@ -51,5 +51,10 @@ node alat/latihan-visual/rakam.ts laporan/kita/latihan --origin http://127.0.0.1
 npm run sebelah -- alat/latihan-visual/acuan --ukur --ours laporan/kita/latihan
 ```
 
+The first numbers came at 13:30 UTC on 2026-12-26, 32 minutes after the first capture.
+The score of a blank page was added the next day, measured on the same pictures.
+`node alat/latihan-visual/gambar.ts` puts both 1440 px pictures into
+[`docs/images`](../../../docs/images/drill-side-by-side.png).
+
 The numbers go to [`laporan/sebelah.json`](../../../laporan/sebelah.json), with the
 limits they were measured with and the boxes that differ most.

@@ -12,6 +12,8 @@
     "docs/ROUND-1.md",
     "docs/PROOF.md",
     "docs/FINALE.md",
+    "docs/VISUAL-DRILL.md",
+    "laporan/sebelah.json",
     "AI_USAGE.md",
     "laporan/gerbang.json",
     "src/store/db.ts"
@@ -79,7 +81,7 @@
       "jenis": "gambar",
       "tajuk": "Visual system",
       "kriteria": "Architectural Clarity",
-      "lead": "Sizes and breakpoints are estimates, made without pictures of the target.",
+      "lead": "No pictures of Keep, so these sizes are estimates. The measuring step was tested on another app, Memos: 99.26 % of edges matched at 1440 px and 99.30 % at 390 px.",
       "gambar": "img/visual-system.svg"
     },
     {

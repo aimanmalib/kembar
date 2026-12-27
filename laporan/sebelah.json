@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:30:24.508Z",
+  "generatedAt": "2026-12-27T01:33:09.852Z",
   "limits": {
     "pixelTolerance": 4,
     "edgeStep": 16,
@@ -19,6 +19,11 @@
       "height": 844,
       "pixelsMatchPercent": 99.67,
       "edgesMatchPercent": 99.3,
+      "blankPage": {
+        "color": "#ffffff",
+        "pixelsMatchPercent": 69.31,
+        "edgesMatchPercent": 0
+      },
       "worstBoxes": [
         {
           "x": 320,
@@ -99,6 +104,11 @@
       "height": 900,
       "pixelsMatchPercent": 99.89,
       "edgesMatchPercent": 99.26,
+      "blankPage": {
+        "color": "#faf9f6",
+        "pixelsMatchPercent": 63.57,
+        "edgesMatchPercent": 0
+      },
       "worstBoxes": [
         {
           "x": 1120,

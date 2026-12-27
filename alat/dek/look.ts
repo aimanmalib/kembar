@@ -2,7 +2,7 @@
 // the four states of a dragged card, and the edge cases with their tests.
 // Column counts and card places come from the app's own masonry functions.
 import { gridFor, place, type Grid } from '../../src/notes/masonry.ts';
-import { box, figure, line, pick, text } from './svg.ts';
+import { box, figure, H, line, pick, picture, text, W } from './svg.ts';
 import type { Input } from './figures.ts';
 
 const HEIGHTS = [150, 110, 130, 180, 120, 160, 100, 140, 130, 110, 150, 120];
@@ -44,11 +44,11 @@ export function visualSystem(input: Input): string {
     parts.push(text(690, y, `${size}/${leading} px, weight ${weight}`, { size: 26, fill: muted, anchor: 'end' }));
   });
   // Two screens with the label above, two with the label beside them.
-  const spots = [[730, 100], [1134, 100], [730, 430], [1095, 430]] as const;
+  const spots = [[730, 100], [1134, 100], [730, 300], [1095, 300]] as const;
   words.screens.forEach((s, i) => {
     const { grid, side, pad } = gridAt(s.width, input);
     const [x, y] = spots[i] as readonly [number, number];
-    const px = (n: number) => n * 0.26;
+    const px = (n: number) => n * 0.2;
     const columns = `${grid.columns} columns`;
     const [tx, lines] = i < 2 ? [x, [`${columns}, ${s.note}`]] : [x + px(s.width) + 20, [columns, s.note]];
     const top = i < 2 ? 46 : y + 28;
@@ -67,6 +67,9 @@ export function visualSystem(input: Input): string {
     at.forEach((p, n) => parts.push(box(x + px(left + p.x), y + px(head + 40 + p.y), px(grid.cardWidth), px(HEIGHTS[n] as number), { fill: card(input, n), stroke: muted, radius: 4 })));
     parts.push('</g>', box(x, y, px(s.width), px(s.height), { stroke: muted, radius: 4 }));
   });
+  const drill = picture(730, 572, W - 730 - 24, input.drill);
+  if (572 + drill.height > H) throw new Error('dek: the drill picture is too tall for the slide');
+  parts.push(text(730, 556, words.drill, { size: 32, bold: true }), drill.svg, box(730, 572, W - 754, drill.height, { stroke: muted, radius: 0 }));
   return figure('Visual system and breakpoints', tokens, parts);
 }
 
