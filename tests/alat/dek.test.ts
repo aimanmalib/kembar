@@ -6,6 +6,7 @@ import { figures, loadInput } from '../../alat/dek/figures.ts';
 import { gridAt } from '../../alat/dek/look.ts';
 import { readOps, readRoutes, readStates, readType } from '../../alat/dek/structure.ts';
 import { planTable } from '../../alat/dek/plan.ts';
+import { proofCards } from '../../alat/dek/proof.ts';
 import { readTokens, text } from '../../alat/dek/svg.ts';
 
 const input = loadInput();
@@ -59,6 +60,33 @@ describe('72-hour plan', () => {
     const withRows = (rows: string[][]) => planTable({ ...input, words: { ...input.words, plan: { ...input.words.plan, rows } } });
     expect(() => withRows([['0 to 2', 'Captures', 'Deploy']])).toThrow('needs 4 cells');
     expect(() => withRows(Array.from({ length: 20 }, () => ['0', 'a', 'b', 'c']))).toThrow('too tall');
+  });
+});
+
+describe('proof cards', () => {
+  const withCard = (card: object) => () => proofCards({ ...input, words: { ...input.words, proof: input.words.proof.map((p, i) => (i === 0 ? { ...p, ...card } : p)) } });
+
+  it('refuse more words than a card holds, and a project without a picture', () => {
+    expect(withCard({})).not.toThrow();
+    expect(withCard({ sentence: 'word '.repeat(40).trim() })).toThrow('too many words');
+    expect(withCard({ result: 'word '.repeat(40).trim() })).toThrow('too many words');
+    expect(withCard({ name: 'Missing' })).toThrow('no picture of Missing');
+  });
+
+  it('claim the results of docs/PROOF.md, and the slide links each site and each source', () => {
+    const plain = (s: string) => s.toLowerCase().replace(/winner of the (\w+) track/, '$1 track winner').replace(' and ', ', ');
+    const rows = readFileSync('docs/PROOF.md', 'utf8').split('\n').filter((l) => /^\| [A-Z]/.test(l) && !l.startsWith('| Project')).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+    const deck = JSON.parse(readFileSync('deck/kandungan.json', 'utf8')) as { slaid: { gambar?: string; kaki?: string[] }[] };
+    const links = deck.slaid.find((s) => s.gambar === 'img/proof-cards.svg')?.kaki?.join(' ').split(' ') ?? [];
+    const won = input.words.proof.filter((p) => p.result);
+    expect(rows.map((r) => r[0]).sort()).toEqual(won.map((p) => p.name).sort());
+    for (const [name, result, source, live] of rows) {
+      expect(plain(result as string)).toBe(plain(won.find((p) => p.name === name)?.result ?? ''));
+      expect(links).toContain(source);
+      expect(links).toContain(live);
+    }
+    const pictures = JSON.parse(readFileSync('alat/tangkap/pictures.json', 'utf8')) as { pictures: { file: string; url?: string }[] };
+    for (const { name } of input.words.proof) expect(links).toContain(pictures.pictures.find((p) => p.file === `deck/img/proof-${name.toLowerCase()}.png`)?.url);
   });
 });
 

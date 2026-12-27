@@ -26,48 +26,55 @@
   ]
  },
  {
-  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nBUILDER PROFILE & PROOF\nKekal: 1st in Malaysia, 7th of 551 ranked projects, Dev3pack Global Hackathon. https://app.dev3pack.xyz/hackathon/leaderboard\nTerkini: Tavily track winner, Global AI Hackathon. https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/\nKawal: Best Student Team, QIE Mainnet Hackathon 3.0. https://hackathon.qie.digital/\nRangka: one skeleton, two school apps. The live demo needs no sign-up. https://tempah-rangka.sasateguh.com/en/masuk?demo=1\n\nCode of all four: https://github.com/aimanmalib\n\nPortfolio: https://aimanmalib.com/en/work",
+  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nBUILDER PROFILE & PROOF\n\nAll four repositories are public, with CI.\n\nhttps://kekal.sasateguh.com · https://kawal.sasateguh.com · https://aimanmalib.github.io/terkini/ · https://rangka.sasateguh.com/en\n\nResults: https://app.dev3pack.xyz/hackathon/leaderboard · https://hackathon.qie.digital/ · https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
   "links": [
    {
-    "href": "https://app.dev3pack.xyz/hackathon/leaderboard",
-    "x": 188,
-    "y": 376.484375,
-    "w": 885,
-    "h": 50
-   },
-   {
-    "href": "https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
-    "x": 188,
-    "y": 512.484375,
-    "w": 1400,
-    "h": 50
-   },
-   {
-    "href": "https://hackathon.qie.digital/",
-    "x": 1183,
-    "y": 596.484375,
-    "w": 520,
-    "h": 50
-   },
-   {
-    "href": "https://tempah-rangka.sasateguh.com/en/masuk?demo=1",
-    "x": 188,
-    "y": 680.484375,
-    "w": 1582,
-    "h": 102
-   },
-   {
-    "href": "https://github.com/aimanmalib",
-    "x": 327,
-    "y": 866.21875,
-    "w": 365,
+    "href": "https://kekal.sasateguh.com/",
+    "x": 136,
+    "y": 869.828125,
+    "w": 333,
     "h": 33
    },
    {
-    "href": "https://aimanmalib.com/en/work",
-    "x": 253,
-    "y": 910.609375,
-    "w": 386,
+    "href": "https://kawal.sasateguh.com/",
+    "x": 488,
+    "y": 869.828125,
+    "w": 338,
+    "h": 33
+   },
+   {
+    "href": "https://aimanmalib.github.io/terkini/",
+    "x": 845,
+    "y": 869.828125,
+    "w": 426,
+    "h": 33
+   },
+   {
+    "href": "https://rangka.sasateguh.com/en",
+    "x": 1290,
+    "y": 869.828125,
+    "w": 388,
+    "h": 33
+   },
+   {
+    "href": "https://app.dev3pack.xyz/hackathon/leaderboard",
+    "x": 235,
+    "y": 914.21875,
+    "w": 578,
+    "h": 33
+   },
+   {
+    "href": "https://hackathon.qie.digital/",
+    "x": 832,
+    "y": 914.21875,
+    "w": 340,
+    "h": 33
+   },
+   {
+    "href": "https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
+    "x": 136,
+    "y": 950.609375,
+    "w": 913,
     "h": 33
    }
   ]

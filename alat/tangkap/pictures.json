@@ -27,6 +27,38 @@
       "viewport": { "width": 1440, "height": 900 },
       "scale": 2,
       "quality": 86
+    },
+    {
+      "file": "deck/img/proof-kekal.png",
+      "url": "https://kekal.sasateguh.com",
+      "ready": "Try the live demo",
+      "engine": "chromium",
+      "viewport": { "width": 900, "height": 1000 },
+      "scale": 1
+    },
+    {
+      "file": "deck/img/proof-kawal.png",
+      "url": "https://kawal.sasateguh.com",
+      "ready": "Know what a transaction will do",
+      "engine": "chromium",
+      "viewport": { "width": 720, "height": 800 },
+      "scale": 1
+    },
+    {
+      "file": "deck/img/proof-terkini.png",
+      "url": "https://aimanmalib.github.io/terkini/",
+      "ready": "Not settled",
+      "engine": "chromium",
+      "viewport": { "width": 720, "height": 800 },
+      "scale": 1
+    },
+    {
+      "file": "deck/img/proof-rangka.png",
+      "url": "https://rangka.sasateguh.com/en",
+      "ready": "One skeleton, two apps",
+      "engine": "chromium",
+      "viewport": { "width": 720, "height": 800 },
+      "scale": 1
     }
   ]
 }

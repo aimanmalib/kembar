@@ -15,6 +15,8 @@ export interface ItemRoute {
 
 export interface CaptureConfig {
   allowedHosts: string[];
+  /** Our other live projects, shown on the proof slide only (ADR 0053). */
+  proofHosts: string[];
   allowedProtocols: string[];
   defaultBase: string;
   outDir: string;

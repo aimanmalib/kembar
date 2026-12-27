@@ -5,6 +5,7 @@ import { dirname } from 'node:path';
 import { dragStates, edgeCases, visualSystem } from './look.ts';
 import { readParts } from './parts.ts';
 import { planTable } from './plan.ts';
+import { proofCards } from './proof.ts';
 import { componentTree, routesAndModel, stateFlow } from './structure.ts';
 import { readTokens } from './svg.ts';
 
@@ -23,6 +24,8 @@ export type Words = {
   drill: string;
   /** The 72-hour plan, the same table as docs/FINALE.md. */
   plan: { columns: string[]; rows: string[][] };
+  /** The projects on the proof slide. */
+  proof: { name: string; sentence: string; result?: string }[];
 };
 
 export type Input = {
@@ -44,6 +47,8 @@ export type Input = {
   dbVersion: number;
   /** The visual drill, reference and rebuild in one PNG. */
   drill: Buffer;
+  /** Project name → picture of its live site. */
+  proof: Record<string, Buffer>;
 };
 
 const read = (file: string) => readFileSync(file, 'utf8');
@@ -73,6 +78,7 @@ export function loadInput(): Input {
     ops: read('src/store/ops.ts'),
     dbVersion: Number(version),
     drill: readFileSync('docs/images/drill-side-by-side.png'),
+    proof: Object.fromEntries(words.proof.map(({ name }) => [name, readFileSync(`deck/img/proof-${name.toLowerCase()}.png`)])),
   };
 }
 
@@ -86,5 +92,6 @@ export function figures(input: Input): Record<string, string> {
     'drag-states.svg': dragStates(input),
     'edge-cases.svg': edgeCases(input),
     'plan-72h.svg': planTable(input),
+    'proof-cards.svg': proofCards(input),
   };
 }

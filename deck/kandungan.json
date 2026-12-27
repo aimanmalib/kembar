@@ -32,19 +32,15 @@
       ]
     },
     {
-      "jenis": "biasa",
+      "jenis": "gambar",
       "tajuk": "Builder profile & proof",
       "kriteria": "Builder Profile & Proof",
       "permukaan": "cerah",
-      "poin": [
-        "Kekal: 1st in Malaysia, 7th of 551 ranked projects, Dev3pack Global Hackathon. https://app.dev3pack.xyz/hackathon/leaderboard",
-        "Terkini: Tavily track winner, Global AI Hackathon. https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
-        "Kawal: Best Student Team, QIE Mainnet Hackathon 3.0. https://hackathon.qie.digital/",
-        "Rangka: one skeleton, two school apps. The live demo needs no sign-up. https://tempah-rangka.sasateguh.com/en/masuk?demo=1"
-      ],
+      "lead": "All four repositories are public, with CI.",
+      "gambar": "img/proof-cards.svg",
       "kaki": [
-        "Code of all four: https://github.com/aimanmalib",
-        "Portfolio: https://aimanmalib.com/en/work"
+        "https://kekal.sasateguh.com · https://kawal.sasateguh.com · https://aimanmalib.github.io/terkini/ · https://rangka.sasateguh.com/en",
+        "Results: https://app.dev3pack.xyz/hackathon/leaderboard · https://hackathon.qie.digital/ · https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/"
       ]
     },
     {

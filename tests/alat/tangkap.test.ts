@@ -6,8 +6,8 @@ import { loadConfig } from '../../alat/pariti/io.ts';
 import type { ParityDoc, ParityItem } from '../../alat/pariti/schema.ts';
 import { assertAllowed, planShots, shotUrl } from '../../alat/tangkap/plan.ts';
 import type { CaptureConfig } from '../../alat/tangkap/plan.ts';
-import { siteBase } from '../../alat/tangkap/pictures.ts';
-import type { PictureConfig } from '../../alat/tangkap/pictures.ts';
+import { siteBase, target } from '../../alat/tangkap/pictures.ts';
+import type { Picture, PictureConfig } from '../../alat/tangkap/pictures.ts';
 
 const parity = loadConfig();
 const shipped = JSON.parse(readFileSync('alat/tangkap/config.json', 'utf8')) as CaptureConfig;
@@ -41,6 +41,7 @@ describe('host allowlist (clean room)', () => {
 
   it('the shipped allowlist holds only local hosts and the clone domain', () => {
     for (const host of shipped.allowedHosts) expect(host).toMatch(/^(localhost|127\.0\.0\.1|kembar2?\.sasateguh\.com)$/);
+    expect(shipped.proofHosts).toEqual(['kekal.sasateguh.com', 'kawal.sasateguh.com', 'aimanmalib.github.io', 'rangka.sasateguh.com']);
   });
 
   it('cli exits 2 for a foreign base URL before opening a browser', () => {
@@ -81,6 +82,16 @@ describe('pictures from the deployed site', () => {
     expect(siteBase(config)).toBe('https://clone.test');
     expect(() => siteBase({ ...config, allowedHosts: ['localhost'] })).toThrow(/one deployed site/);
     expect(() => siteBase({ ...config, allowedHosts: ['a.test', 'b.test'] })).toThrow(/one deployed site/);
+  });
+
+  it('opens another site only for a proof picture, and only one of our own', () => {
+    const shot: Picture = { file: 'a.png', engine: 'chromium' };
+    const proof: Picture = { ...shot, url: 'https://kekal.sasateguh.com', ready: 'Try' };
+    expect(target(shot, 'https://clone.test/', config)).toEqual({ url: 'https://clone.test/', allowed: config });
+    expect(target(proof, 'https://clone.test/', config).allowed.allowedHosts).toEqual(shipped.proofHosts);
+    expect(() => target({ ...proof, url: 'https://example.com/' }, 'https://clone.test/', config)).toThrow(/example\.com refused/);
+    expect(() => target({ ...shot, url: 'https://kekal.sasateguh.com' }, 'https://clone.test/', config)).toThrow(/ready text/);
+    expect(() => assertAllowed('https://kekal.sasateguh.com', shipped)).toThrow(/refused/);
   });
 
   it.each(list.pictures.filter((p) => p.file.endsWith('.png')))('$file has the size its entry plans', (p) => {

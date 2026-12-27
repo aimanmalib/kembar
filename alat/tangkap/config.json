@@ -1,5 +1,6 @@
 {
   "allowedHosts": ["localhost", "127.0.0.1", "kembar.sasateguh.com"],
+  "proofHosts": ["kekal.sasateguh.com", "kawal.sasateguh.com", "aimanmalib.github.io", "rangka.sasateguh.com"],
   "allowedProtocols": ["http:", "https:"],
   "defaultBase": "http://127.0.0.1:4173",
   "outDir": "laporan/kita",

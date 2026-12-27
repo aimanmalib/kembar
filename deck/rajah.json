@@ -57,6 +57,12 @@
     ["help", "help"]
   ],
   "drill": "Memos: reference left, rebuild right",
+  "proof": [
+    { "name": "Kekal", "sentence": "A warranty that pays the buyer if the shop goes silent.", "result": "1st in Malaysia, 7th of 551 ranked projects, Dev3pack Global Hackathon" },
+    { "name": "Kawal", "sentence": "Shows what a transaction will do before you sign it.", "result": "Best Student Team, QIE Mainnet Hackathon 3.0" },
+    { "name": "Terkini", "sentence": "Checks AI answers about Malaysian rules against official pages.", "result": "Tavily track winner, Global AI Hackathon" },
+    { "name": "Rangka", "sentence": "One skeleton, two school apps: room booking and attendance. Press X to see the shared parts." }
+  ],
   "plan": {
     "columns": ["Hours", "Frontend craft", "System logic", "Done when"],
     "rows": [

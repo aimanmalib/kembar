@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Takes the still pictures that others see (README, link preview, deck) from the
 // deployed site. The list is pictures.json; nothing is drawn or edited (ADR 0048).
-// Usage: npm run pictures [-- base-url] [--out folder]
+// Usage: npm run pictures [-- base-url] [--out folder] [--only start-of-file-name]
 // It refuses a page where the event label or the logo cannot be seen in full,
-// or where the label or the window's edge cuts a card.
+// or where the label or the window's edge cuts a card. An entry with a `url` is
+// another live project of ours, for the proof slide (ADR 0053): it must show its
+// `ready` text and must not be a sign-in page.
 
 import { mkdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -19,6 +21,8 @@ const ROOT = resolve(HERE, '..', '..');
 
 export interface Picture {
   file: string;
+  url?: string;
+  ready?: string;
   engine: 'chromium' | 'webkit';
   device?: string;
   viewport?: { width: number; height: number };
@@ -60,7 +64,28 @@ export async function cutOff(page: Page, card: string): Promise<string[]> {
   }, card);
 }
 
+/** Whether the page asks for a password, so a visitor would not see the project. */
+export async function asksToSignIn(page: Page): Promise<boolean> {
+  return page.locator('input[type="password"]').first().isVisible();
+}
+
+async function checkClone(page: Page, file: string, card: string): Promise<void> {
+  const missing = await hidden(page, ['logo', 'event-label']);
+  if (missing.length > 0) throw new Error(`${file}: cannot see ${missing.join(', ')}`);
+  const cut = await cutOff(page, card);
+  if (cut.length > 0) throw new Error(`${file}: the window is too short for ${cut.join(', ')}`);
+}
+
+/** The address to open, and the hosts the browser may reach from there. */
+export function target(picture: Picture, base: string, capture: CaptureConfig): { url: string; allowed: CaptureConfig } {
+  if (!picture.url) return { url: base, allowed: capture };
+  if (!picture.ready) throw new Error(`${picture.file}: an entry with a url needs its ready text`);
+  const allowed = { ...capture, allowedHosts: capture.proofHosts };
+  return { url: assertAllowed(picture.url, allowed).href, allowed };
+}
+
 async function take(picture: Picture, base: string, config: PictureConfig, capture: CaptureConfig, out: string): Promise<void> {
+  const { url, allowed } = target(picture, base, capture);
   const browser = await (picture.engine === 'webkit' ? webkit : chromium).launch();
   try {
     const context = await browser.newContext({
@@ -68,16 +93,14 @@ async function take(picture: Picture, base: string, config: PictureConfig, captu
       ...(picture.viewport ? { viewport: picture.viewport } : {}),
       ...(picture.scale ? { deviceScaleFactor: picture.scale } : {}),
     });
-    await blockForeignHosts(context, capture);
+    await blockForeignHosts(context, allowed);
     const page = await context.newPage();
-    await page.goto(base, { waitUntil: 'networkidle' });
-    await page.locator(config.card).first().waitFor();
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await (picture.ready ? page.getByText(picture.ready) : page.locator(config.card)).first().waitFor();
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(config.settleMs);
-    const missing = await hidden(page, ['logo', 'event-label']);
-    if (missing.length > 0) throw new Error(`${picture.file}: cannot see ${missing.join(', ')}`);
-    const cut = await cutOff(page, config.card);
-    if (cut.length > 0) throw new Error(`${picture.file}: the window is too short for ${cut.join(', ')}`);
+    if (!picture.url) await checkClone(page, picture.file, config.card);
+    else if (await asksToSignIn(page)) throw new Error(`${picture.file}: ${page.url()} asks to sign in`);
     const path = resolve(out, picture.file);
     mkdirSync(dirname(path), { recursive: true });
     await page.screenshot({ path, ...(picture.quality ? { type: 'jpeg', quality: picture.quality } : {}) });
@@ -98,12 +121,18 @@ export function siteBase(capture: CaptureConfig): string {
 
 async function main(argv: string[]): Promise<void> {
   const args = [...argv];
-  const at = args.indexOf('--out');
-  const out = resolve(ROOT, at === -1 ? '.' : (args.splice(at, 2)[1] ?? '.'));
+  const flag = (name: string, otherwise: string) => {
+    const at = args.indexOf(name);
+    return at === -1 ? otherwise : (args.splice(at, 2)[1] ?? otherwise);
+  };
+  const out = resolve(ROOT, flag('--out', '.'));
+  const only = flag('--only', '');
   const config = read('pictures.json') as PictureConfig;
   const capture = read('config.json') as CaptureConfig;
   const base = assertAllowed(args[0] ?? siteBase(capture), capture).href;
-  await Promise.all(config.pictures.map((p) => take(p, base, config, capture, out)));
+  const chosen = config.pictures.filter((p) => p.file.startsWith(only));
+  if (chosen.length === 0) throw new Error(`pictures: no entry starts with ${only}`);
+  await Promise.all(chosen.map((p) => take(p, base, config, capture, out)));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
