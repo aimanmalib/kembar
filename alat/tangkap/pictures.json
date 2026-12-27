@@ -12,7 +12,7 @@
       "file": "docs/images/screenshot-mobile.png",
       "engine": "webkit",
       "device": "iPhone 13",
-      "viewport": { "width": 390, "height": 1000 }
+      "viewport": { "width": 390, "height": 1120 }
     },
     {
       "file": "public/og.png",
@@ -24,7 +24,7 @@
     {
       "file": "deck/img/rules.png",
       "engine": "chromium",
-      "viewport": { "width": 1080, "height": 960 },
+      "viewport": { "width": 1080, "height": 1000 },
       "scale": 2,
       "marks": {
         "Capture": "[data-testid='composer-open']",

@@ -1,9 +1,13 @@
 // The numbers a judge reads in the README, the notes, the dossier and the deck
 // are the ones the reports and the source give. A new report or a changed limit
 // fails here until every page says the same.
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadInput } from '../../alat/dek/figures.ts';
+import { between } from '../../alat/gerbang/readme.ts';
+import { countFiles, sizeSentence } from '../../alat/gerbang/saizRepo.ts';
+import { gate } from '../../alat/gerbang/settings.ts';
 
 const read = (file: string) => readFileSync(file, 'utf8').replace(/\s+/g, ' ');
 const json = <T>(file: string) => JSON.parse(readFileSync(file, 'utf8')) as T;
@@ -127,5 +131,32 @@ describe('numbers a judge reads', () => {
       expect(said(page, /the last ([\d.]+) seconds/g)).toEqual(seconds);
       expect(said(page, /the last ([\d.]+) seconds, longer on a busy machine/g)).toEqual(seconds);
     }
+  });
+});
+
+describe('the way into the repository', () => {
+  it('gives the number of files that are there (npm run saiz-repo)', () => {
+    const { file, size } = gate.report.readme;
+    const files = [...size.app, ...size.tests, ...size.tools].flatMap((folder) =>
+      readdirSync(folder, { recursive: true, withFileTypes: true })
+        .filter((e) => e.isFile())
+        .map((e) => join(e.parentPath, e.name)),
+    );
+    expect(countFiles(files).app).toBeGreaterThan(100);
+    expect(between(readFileSync(file, 'utf8'), size.start, size.end)).toBe(sizeSentence(countFiles(files)));
+  });
+
+  it('describes each tool folder in alat/README.md', () => {
+    const folders = readdirSync('alat', { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+    const text = readFileSync('alat/README.md', 'utf8');
+    expect(folders.length).toBeGreaterThan(5);
+    expect(folders.filter((name) => !text.includes(`alat/${name}/`))).toEqual([]);
+  });
+
+  it.each(['README.md', 'alat/README.md', 'NOTES.md'])('has no dead link to a file in %s', (file) => {
+    const text = readFileSync(file, 'utf8');
+    const links = [...text.matchAll(/\]\(([^)#\s]+)|(?:href|src)="([^"#]+)/g)].map((m) => (m[1] ?? m[2])!).filter((to) => !/^[a-z]+:/.test(to));
+    expect(links.length).toBeGreaterThan(5);
+    expect(links.filter((to) => !existsSync(join(dirname(file), to)))).toEqual([]);
   });
 });

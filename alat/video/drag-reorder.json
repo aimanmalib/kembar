@@ -8,7 +8,7 @@
  "act": {"typeMs": 45, "moveSteps": 50, "dropMs": 400, "touchColour": "#5f6368", "keyMs": 900},
  "gif": {"file": "docs/images/drag-reorder.gif", "fps": 16, "width": 900, "colours": 128, "maxBytes": 3145728},
  "phases": {
-  "desktop": {"engine": "chromium", "viewport": {"width": 1080, "height": 960}}
+  "desktop": {"engine": "chromium", "viewport": {"width": 1080, "height": 1040}}
  },
  "scenes": [
   {

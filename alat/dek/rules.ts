@@ -7,7 +7,7 @@ import { box, figure, H, pick, picture, text, wrap } from './svg.ts';
 const TEXT = 28;
 const LINE = 34;
 const RADIUS = 21;
-const PICTURE = 890;
+const PICTURE = 860;
 const COLUMN = PICTURE + 30;
 const MAX = 31;
 /** A number stands inside the right edge of its element, near the top of a tall one. */

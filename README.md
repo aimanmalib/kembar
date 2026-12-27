@@ -4,9 +4,11 @@
 
 <p align="center">Clone Hackathon rehearsal · clean-room study of Google Keep · not affiliated with Google<br><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a></p>
 
-<p align="center"><b>Google Keep's documented behaviour, rebuilt from an empty folder</b><br>
-<a href="https://kembar.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">Round 1 deck (PDF)</a> · <a href="#quick-start">Quick start</a> · <a href="#known-gaps-and-limitations">Limits</a><br>
+<p align="center"><b>Google Keep's documented behaviour, rebuilt in a repository that started empty</b><br>
+<a href="https://kembar.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">Round 1 deck (PDF)</a> · <a href="docs/ROUND-1.md">Round 1 dossier</a> · <a href="#quick-start">Quick start</a> · <a href="#known-gaps-and-limitations">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+<p align="center">From the same maker: <a href="https://kekal.sasateguh.com">Kekal</a>, 1st in Malaysia and 7th of 551 at Dev3pack · <a href="https://kawal.sasateguh.com">Kawal</a>, Best Student Team at QIE Hackathon 3.0 · <a href="https://aimanmalib.github.io/terkini">Terkini</a>, Tavily track winner at Global AI Hackathon. <a href="docs/PROOF.md">Sources</a>.</p>
 
 <p align="center">477 unit tests and 311 browser tests pass. The browser tests run in Chromium and in WebKit as iPhone 13. <a href="https://kembar.sasateguh.com/about">Rerun the core checks in your own browser</a>.</p>
 
@@ -23,7 +25,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 2. Press `?` for the 26 shortcuts. Try `c` to write a note, `j` and `k` to move, `e` to archive, then `Ctrl+Z` to bring it back.
 3. Open [/about](https://kembar.sasateguh.com/about) and press **Run the checks here**. Your browser makes 2,000 random changes, undoes them all and compares the notes.
 4. On the same page, **Show the parts** draws a line around each main component of the running app, with its file and the state it reads.
-5. Reload, open a second tab, or turn the network off: the notes are still there, and both tabs agree.
+5. Open a note and press Back: it closes, and you stay in the app. Reload, open a second tab, or turn the network off: the notes are still there, and both tabs agree.
 6. Narrow the window below 600 px, or open it on a phone: two columns, a drawer, a full-screen editor.
 7. Read the code from [the module map and ten questions](NOTES.md). The hardest workflow is [a table of states](docs/HARDEST-WORKFLOW.md), and [72 edge cases](docs/EDGE-CASES.md) each name their test. The full [Round 1 dossier](docs/ROUND-1.md) is here too.
 
@@ -35,6 +37,22 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 | Serious or critical axe findings | 0 in 77 views |
 
 **Measured on two other apps.** The Keep rehearsal had no pictures of its target, so its sizes are estimates and the 15 visual checklist items are unscored. To test the missing step I rebuilt one screen of Memos, an open-source notes app, from pictures, with icon shapes from the Lucide library, not from the pictures: 99.26 % of edges match at 1440 px and 99.30 % at 390 px, after 32 minutes. A second drill rebuilt one screen of Kanboard, an open-source Kanban board, in 25 minutes: 98.86 % of edges match at 1440 px and 99.51 % at 390 px. [How it was measured, and what still differs](docs/VISUAL-DRILL.md).
+
+## Where things are
+
+| Folder | What is in it |
+|---|---|
+| `src/` | The app. Start with `src/store/ops.ts`, then `src/notes/`. |
+| `e2e/`, `tests/` | Browser tests and unit tests |
+| `docs/` | The Round 1 dossier, the hardest workflow, the edge cases and the decisions |
+| `alat/` | My own tools, mostly for checking a clone: they compare pictures, score a checklist and record the walkthrough. None of them is in the deployed image. |
+| `laporan/` | Test and parity numbers, written by scripts |
+
+<!-- size:start (npm run saiz-repo) -->
+The app is 146 files in `src/`. Tests are 109 files. The tools are 149 files, kept apart in `alat/`.
+<!-- size:end -->
+
+Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `sebelah` side by side, `tangkap` capture, `pariti` parity, `latihan` rehearsal. Each tool is described in [alat/README.md](alat/README.md).
 
 ## Rehearsal record
 
@@ -82,60 +100,6 @@ Details:
 [docs/decisions/0002-clean-room.md](docs/decisions/0002-clean-room.md).
 Every source we looked at, with dates and what it was used for, is in
 [the observation log](docs/OBSERVATION.md).
-
-## Clone kit
-
-Reusable tools for any clone target, in `alat/`. Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `sebelah` side by side, `tangkap` capture, `pariti` parity, `latihan` rehearsal.
-
-- `npm run pariti -- validate|score|import|board`: parity checklist
-  (`alat/pariti/latihan.json`, 46 items), weighted score and a static HTML
-  board. Scoring rule: [docs/decisions/0003-parity-kit.md](docs/decisions/0003-parity-kit.md).
-- `npm run shotlist`: turns the checklist into a named list of manual
-  captures (Telegram text plus a Markdown table kept out of git).
-- `alat/gerbang/`: shared e2e fixture. Console errors/warnings fail every
-  spec, axe per view (serious/critical fail), keyboard-only, reduced-motion,
-  reload and two-tab checks. `npm run laporan` writes `laporan/gerbang.json`
-  and `laporan/pariti.json`. Rules: [docs/decisions/0004-gate-kit.md](docs/decisions/0004-gate-kit.md).
-- `npm run hidup`: after a deploy, runs the About, address, undo and offline
-  browser tests against the live site in both engines and checks the headers of
-  `/sw.js` ([ADR 0045](docs/decisions/0045-check-the-deployed-site.md)).
-- `node alat/tangkap/cli.ts [base-url]`: screenshots of this clone per parity
-  item, viewport and state; any host outside its allowlist is refused.
-- `npm run pictures`: takes the screenshots on this page, the link preview and the
-  deck's picture of the grid from the live site. It refuses a page where the
-  event label or the logo is hidden or a card is cut off
-  ([ADR 0048](docs/decisions/0048-pictures-from-the-live-site.md)).
-- `npm run sebelah -- <reference-folder>`: side-by-side page (ours, reference,
-  overlay with opacity slider and 8 px grid) in `laporan/sebelah/`. The
-  reference folder must be outside the repo or git-ignored; it is refused otherwise.
-  With `--ukur` it writes numbers to `laporan/sebelah.json` instead: pixels and
-  edges that match, the boxes that differ most, and the length of a movement in ms
-  ([ADR 0049](docs/decisions/0049-side-by-side-numbers.md)).
-- `alat/latihan-visual/`: a drill for that tool. Its reference is a set of pictures of
-  [Memos](https://github.com/usememos/memos), an MIT-licensed notes app, taken on my
-  own machine ([source and licence](alat/latihan-visual/acuan/SOURCE.md),
-  [ADR 0050](docs/decisions/0050-visual-drill-reference.md)). The page rebuilt from
-  them, with icon shapes from the Lucide library, is in
-  [`bina/`](alat/latihan-visual/bina/HALAMAN.md) and its numbers are in
-  [`laporan/sebelah.json`](laporan/sebelah.json), explained in
-  [docs/VISUAL-DRILL.md](docs/VISUAL-DRILL.md). A second drill, on a Kanban board, was
-  built outside this repository; its numbers are in
-  [`laporan/sebelah-kanban.json`](laporan/sebelah-kanban.json).
-- `npm run video -- [base-url] [--rancang]`: acts out and records the 55–60 s
-  walkthrough of this clone (desktop, then 390 px) plus `.srt`/`.vtt` captions
-  and draft narration JSON in `laporan/video/`. The film made from it is
-  described in [video/README.md](video/README.md)
-  ([ADR 0022](docs/decisions/0022-walkthrough-film.md)).
-  With `--config alat/video/drag-reorder.json` it records the clip at the top of
-  this page and writes the ffmpeg command that turns it into a GIF
-  ([ADR 0043](docs/decisions/0043-readme-animation.md)).
-- `npm run benih -- <folder> --nama … --tajuk … --sasaran … --domain …`:
-  writes the starter of the finale repository: build settings, the test runner,
-  deploy files and a README skeleton, with no component, stylesheet or state code.
-  `--uji-kering` builds a throwaway copy. The tools above stay here;
-  `laporan`, `sebelah` and `alat/tangkap` work on that repository with
-  `--repo <folder> --doc <checklist>`
-  ([ADR 0055](docs/decisions/0055-empty-finale-starter.md)).
 
 ## Parity report
 
@@ -196,9 +160,9 @@ What is built, feature by feature, is in [the feature list](NOTES.md#what-is-bui
 
 This repository is the rehearsal and kit for Clone Hackathon, started with
 commit `aa9cb14` on 2026-12-02. It tests a full clone workflow (observe, build,
-compare, gate, deploy) before the finale target is revealed. The finale clone is a separate repository
-generated by `alat/benih` from a tagged commit of this one; that tag and its
-hash are recorded here before the finale kickoff.
+compare, gate, deploy) before the finale target is revealed.
+
+The finale clone will be a new repository, created after kickoff. Its starter holds build settings, the test runner and the deploy files. Every component, stylesheet and state machine is written inside the 72 hours. The starter is generated by `alat/benih` from a tagged commit of this repository; that tag and its hash are recorded here before kickoff.
 
 ## Deploy
 

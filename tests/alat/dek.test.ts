@@ -120,7 +120,8 @@ describe('rules of the target', () => {
   it('are numbered at the measured places', () => {
     const moved = { ...input.rules, marks: { ...input.rules.marks, Trash: { x: 0, y: 0, width: 540, height: 20 } } };
     const at = (rules: typeof input.rules) => [...rulesPicture({ ...input, rules }).matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>5</g)].map((m) => [Number(m[1]), Number(m[2])]);
-    expect(at(moved)[0]?.[0]).toBeCloseTo(1 + (540 * 890) / input.rules.width - 28);
+    const drawn = Number(/<image[^>]* width="([\d.]+)"/.exec(rulesPicture(input))?.[1]);
+    expect(at(moved)[0]?.[0]).toBeCloseTo(1 + (540 * drawn) / input.rules.width - 28);
     expect(at(moved)[0]).not.toEqual(at(input.rules)[0]);
     expect(at(moved)[1]).toEqual(at(input.rules)[1]);
   });

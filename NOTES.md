@@ -42,7 +42,7 @@ Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `
 | `src/data/` | Seed notes, shortcuts, interface text, layout numbers, limits (JSON) | `rules.json`, `layout.json` |
 | `src/styles/tokens.css` | Sizes, colours, fonts, durations for both themes | the whole file |
 | `src/styles/fonts.css` | Roboto 400 and 500, served by this site | the whole file |
-| `alat/` | The clone kit: checklist, gate, screenshots, side-by-side, finale seed | [README](README.md#clone-kit) |
+| `alat/` | The clone kit: checklist, gate, screenshots, side-by-side, finale seed | [`alat/README.md`](alat/README.md) |
 | `e2e/`, `tests/` | Browser tests, unit tests | `e2e/workflows.spec.ts` |
 
 ## The parts on the page

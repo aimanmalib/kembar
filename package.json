@@ -17,6 +17,7 @@
     "hidup": "playwright test -c alat/hidup/playwright.config.ts",
     "laporan": "node alat/gerbang/cli.ts",
     "saiz": "node alat/gerbang/saiz.ts",
+    "saiz-repo": "node alat/gerbang/saizRepo.ts",
     "pariti": "node alat/pariti/cli.ts",
     "shotlist": "node alat/shotlist/cli.ts",
     "pictures": "node alat/tangkap/pictures.ts",
