@@ -109,7 +109,7 @@
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nVERIFICATION\n396\nunit tests passed\n289\nbrowser tests passed: 169 in Chromium at 1440 px, 120 in WebKit as iPhone 13\n0\nconsole errors or warnings in the browser tests\n77\nviews checked with axe, with no serious or critical finding\n\nRerun the core checks in your own browser: https://kembar.sasateguh.com/about\n\nClean room: the target was studied only as the text of Google's public help pages, read through web search. No automated browser opens it, and nothing is downloaded from it.",
+  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nVERIFICATION\n465\nunit tests passed\n311\nbrowser tests passed: 180 in Chromium at 1440 px, 131 in WebKit as iPhone 13\n0\nconsole errors or warnings in the browser tests\n77\nviews checked with axe, with no serious or critical finding\n\nRerun the core checks in your own browser: https://kembar.sasateguh.com/about\n\nClean room: the target was studied only as the text of Google's public help pages, read through web search. No automated browser opens it, and nothing is downloaded from it.",
   "links": [
    {
     "href": "https://kembar.sasateguh.com/about",

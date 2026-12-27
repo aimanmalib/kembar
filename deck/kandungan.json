@@ -115,12 +115,12 @@
       "permukaan": "cerah",
       "angka": [
         {
-          "nilai": "396",
+          "nilai": "465",
           "label": "unit tests passed"
         },
         {
-          "nilai": "289",
-          "label": "browser tests passed: 169 in Chromium at 1440 px, 120 in WebKit as iPhone 13"
+          "nilai": "311",
+          "label": "browser tests passed: 180 in Chromium at 1440 px, 131 in WebKit as iPhone 13"
         },
         {
           "nilai": "0",

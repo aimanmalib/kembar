@@ -26,7 +26,7 @@ The question under each project: WHAT DOES THIS PROVE?
 
 Live deployed app: https://kembar.sasateguh.com
 
-My rehearsal for this event, rebuilt from the text of Google Keep's public help pages. Open /about and press Run the checks here: your browser makes 2,000 random changes, then undoes them all. 396 unit and 289 browser tests pass. It works offline after one visit. No sign-in. Press ? for shortcuts.
+My rehearsal for this event, rebuilt from the text of Google Keep's public help pages. Open /about and press Run the checks here: your browser makes 2,000 random changes, then undoes them all. 465 unit and 311 browser tests pass. It works offline after one visit. No sign-in. Press ? for shortcuts.
 
 ### Kekal, a warranty that outlives the shop
 
@@ -121,7 +121,7 @@ Edge cases:
 - Offline: after one visit the app opens and saves without a connection.
 - Reduced motion: the editor cross-fades and nothing slides.
 
-Verification. 396 unit tests and 289 browser tests pass: 169 in Chromium at 1440 px, 120 in WebKit as iPhone 13. Any console error fails them. No serious or critical axe findings in 77 views. Rerun the core checks at kembar.sasateguh.com/about.
+Verification. 465 unit tests and 311 browser tests pass: 180 in Chromium at 1440 px, 131 in WebKit as iPhone 13. Any console error fails them. No serious or critical axe findings in 77 views. Rerun the core checks at kembar.sasateguh.com/about.
 
 Roles. I am solo, so the 72 hours are split by pass, craft and logic, with three nights of sleep in them.
 - 0 to 6 h. Craft: captures by hand, tokens, layout. Logic: routes and types. Done when the labelled URL is live and the layout is measured against the captures.
