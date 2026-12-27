@@ -189,7 +189,7 @@ describe('--ukur on folders', () => {
     expect(report.limits).toEqual(JSON.parse(readFileSync('alat/sebelah/config.json', 'utf8')).measure);
     expect(readFileSync(out, 'utf8')).not.toContain(refs);
     expect(said).toContain('without a partner: ours 0, reference 1');
-  });
+  }, 30_000); // Writes and reads about 90 PNG files; a busy machine needs more than the default 5 s.
 
   it('names every problem and writes no file', () => {
     const [ours, refs, out] = [mk(), mk(), join(mk(), 'sebelah.json')];
