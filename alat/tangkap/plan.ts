@@ -3,8 +3,12 @@
 // else is refused. Per-item routes and state steps live in config.json
 // ("items": { "V02": { "path": "/", "states": { "open": [{ "klik": "…" }] } } }).
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseSiteEnv } from '../benih/deploy.ts';
 import type { ParityConfig, ParityDoc } from '../pariti/schema.ts';
 import { statesOf } from '../pariti/schema.ts';
+import { KIT } from '../repo.ts';
 
 export type Step = { klik: string } | { tekan: string } | { tunggu: string };
 
@@ -79,9 +83,23 @@ export function planShots(doc: ParityDoc, parity: ParityConfig, config: CaptureC
   return shots;
 }
 
+const LOCAL = ['localhost', '127.0.0.1'];
+
+/** The allowlist for another clone of ours: this machine and that clone's own site, nothing else. */
+export function hostsOf(capture: CaptureConfig, site: string): string[] {
+  return [...capture.allowedHosts.filter((h) => LOCAL.includes(h)), site];
+}
+
+/** The capture settings for the clone in `root`; another repository's site comes from its deploy/site.env. */
+export function captureFor(root: string): CaptureConfig {
+  const config = JSON.parse(readFileSync(join(KIT, 'alat/tangkap/config.json'), 'utf8')) as CaptureConfig;
+  if (root === KIT) return config;
+  return { ...config, allowedHosts: hostsOf(config, parseSiteEnv(readFileSync(join(root, 'deploy/site.env'), 'utf8')).SITE_HOST) };
+}
+
 /** The deployed site: the one host on the allowlist that is not this machine. */
 export function siteBase(capture: CaptureConfig): string {
-  const [host, ...more] = capture.allowedHosts.filter((h) => h !== 'localhost' && h !== '127.0.0.1');
+  const [host, ...more] = capture.allowedHosts.filter((h) => !LOCAL.includes(h));
   if (!host || more.length > 0) throw new Error('pictures: the allowlist must name one deployed site');
   return `https://${host}`;
 }

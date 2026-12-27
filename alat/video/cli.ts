@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Records the 55–60 s walkthrough of OUR clone (ADR 0022) and writes captions.
 // Usage: node alat/video/cli.ts [base-url] [--out laporan/video] [--config alat/video/config.json] [--rancang]
+//   --repo <folder> --config <file>  films another clone of ours; relative paths start in that folder (ADR 0055)
 //   --rancang  plan only: validate, write captions + pakej drafts, no browser.
 // Output: <phase>.webm per recorded phase, marks.json (where each scene starts in
 // it), gif.sh when the config has a "gif" block, sari.srt, sari.vtt, skrip-draf.json + filem-draf.json (input for `pakej video`). Our clone only.
@@ -9,7 +10,8 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, devices, webkit } from '@playwright/test';
-import { assertAllowed } from '../tangkap/plan.ts';
+import { takeFlag, takeRepo } from '../repo.ts';
+import { assertAllowed, captureFor } from '../tangkap/plan.ts';
 import type { CaptureConfig } from '../tangkap/plan.ts';
 import { blockForeignHosts } from '../tangkap/steps.ts';
 import { act, showPointer } from './act.ts';
@@ -20,14 +22,6 @@ import type { PhaseConfig, TimedScene, VideoConfig } from './plan.ts';
 import { toPakejDraft, toSrt, toVtt } from './sari.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(HERE, '..', '..');
-
-function flag(args: string[], name: string): string | undefined {
-  const at = args.indexOf(name);
-  if (at === -1) return undefined;
-  const [, value] = args.splice(at, 2);
-  return value;
-}
 
 const json = (v: unknown) => `${JSON.stringify(v, null, 2)}\n`;
 
@@ -95,9 +89,10 @@ async function main(argv: string[]): Promise<number> {
   const args = [...argv];
   const planOnly = args.includes('--rancang');
   if (planOnly) args.splice(args.indexOf('--rancang'), 1);
-  const config = JSON.parse(readFileSync(resolve(ROOT, flag(args, '--config') ?? join(HERE, 'config.json')), 'utf8')) as VideoConfig;
-  const capture = JSON.parse(readFileSync(join(ROOT, 'alat/tangkap/config.json'), 'utf8')) as CaptureConfig;
-  const outDir = resolve(ROOT, flag(args, '--out') ?? config.outDir);
+  const root = takeRepo(args);
+  const config = JSON.parse(readFileSync(resolve(root, takeFlag(args, '--config') ?? join(HERE, 'config.json')), 'utf8')) as VideoConfig;
+  const capture = captureFor(root);
+  const outDir = resolve(root, takeFlag(args, '--out') ?? config.outDir);
   const base = args[0] ?? capture.defaultBase;
   const errors = validateVideo(config);
   if (errors.length > 0) {

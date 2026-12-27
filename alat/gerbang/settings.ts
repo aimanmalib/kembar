@@ -1,6 +1,7 @@
 // Gate kit settings (alat/gerbang/config.json). Code reads; config holds values, so a limit changes without a code change.
 
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { CommitRules } from './commits.ts';
 
 export interface GateConfig {
@@ -31,6 +32,9 @@ export interface GateConfig {
   };
 }
 
-export const gate: GateConfig = JSON.parse(
-  readFileSync(new URL('./config.json', import.meta.url), 'utf8'),
-) as GateConfig;
+const read = (path: string | URL) => JSON.parse(readFileSync(path, 'utf8')) as GateConfig;
+
+export const gate: GateConfig = read(new URL('./config.json', import.meta.url));
+
+/** The settings of another clone, which carries its own copy of config.json. */
+export const gateOf = (root: string): GateConfig => read(join(root, 'alat/gerbang/config.json'));

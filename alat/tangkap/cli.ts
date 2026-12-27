@@ -1,38 +1,37 @@
 #!/usr/bin/env node
 // Capture OUR clone for every parity item / viewport / state (ADR 0004).
-// Usage: node alat/tangkap/cli.ts [base-url] [--only V01,V02] [--out laporan/kita] [--doc alat/pariti/latihan.json]
+// Usage: node alat/tangkap/cli.ts [base-url] [--only V01,V02] [--out laporan/kita] [--doc alat/pariti/latihan.json] [--steps FILE]
+//        … --repo <folder> --doc <checklist> captures another clone of ours: the one named in its deploy/site.env (ADR 0055).
+// --steps = JSON with the routes and state steps per item, in the shape of config.json "items".
 // Desktop = Chromium at the parity desktop viewport; mobile = WebKit iPhone 13.
 // Requests to any host outside the allowlist are aborted inside the browser too.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, resolve } from 'node:path';
 import { chromium, devices, webkit } from '@playwright/test';
 import type { Browser, BrowserContext } from '@playwright/test';
-import { DEFAULT_DOC, loadConfig, loadDoc } from '../pariti/io.ts';
-import { assertAllowed, planShots } from './plan.ts';
+import { loadConfig, loadDoc } from '../pariti/io.ts';
+import { takeDoc, takeFlag, takeRepo } from '../repo.ts';
+import { assertAllowed, captureFor, planShots } from './plan.ts';
 import type { CaptureConfig, Shot } from './plan.ts';
 import { blockForeignHosts, runStep } from './steps.ts';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(HERE, '..', '..');
-
-function flag(args: string[], name: string): string | undefined {
-  const at = args.indexOf(name);
-  if (at === -1) return undefined;
-  const [, value] = args.splice(at, 2);
-  return value;
-}
 
 async function main(argv: string[]): Promise<number> {
   const args = [...argv];
-  const only = flag(args, '--only')?.split(',');
-  const config = JSON.parse(readFileSync(join(HERE, 'config.json'), 'utf8')) as CaptureConfig;
-  const outDir = resolve(ROOT, flag(args, '--out') ?? config.outDir);
-  const docPath = resolve(ROOT, flag(args, '--doc') ?? DEFAULT_DOC);
-  const base = args[0] ?? config.defaultBase;
-
+  const only = takeFlag(args, '--only')?.split(',');
+  let config: CaptureConfig;
+  let outDir: string;
+  let docPath: string;
+  let base: string;
   try {
+    const root = takeRepo(args);
+    config = captureFor(root);
+    const steps = takeFlag(args, '--steps');
+    if (steps) config.items = JSON.parse(readFileSync(resolve(root, steps), 'utf8')) as CaptureConfig['items'];
+    outDir = resolve(root, takeFlag(args, '--out') ?? config.outDir);
+    docPath = takeDoc(args, root);
+    base = args[0] ?? config.defaultBase;
     assertAllowed(base, config);
   } catch (error) {
     console.error((error as Error).message);

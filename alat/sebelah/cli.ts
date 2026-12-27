@@ -2,12 +2,14 @@
 // Side-by-side review of OUR captures against the owner's LOCAL reference captures.
 // Usage: node alat/sebelah/cli.ts <reference-folder> [--ours laporan/kita] [--out laporan/sebelah] [--doc alat/pariti/latihan.json]
 //        … --ukur [--json laporan/sebelah.json] measures the pairs instead of building the page (ADR 0049).
+//        … --repo <folder> --doc <checklist> works on another clone; relative paths then start in that folder (ADR 0055).
 // The reference folder must be outside the repo or git-ignored, because it holds third-party images (one exception: guard.ts); so must the output folder.
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_DOC, loadConfig, loadDoc } from '../pariti/io.ts';
+import { loadConfig, loadDoc } from '../pariti/io.ts';
+import { KIT, takeDoc, takeFlag, takeRepo } from '../repo.ts';
 import { assertPrivate, assertReference } from './guard.ts';
 import { renderSebelah } from './html.ts';
 import { pairShots } from './pair.ts';
@@ -15,31 +17,32 @@ import type { SebelahConfig } from './pair.ts';
 import { measureFolders, summary } from './ukur.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(HERE, '..', '..');
 
-function flag(args: string[], name: string): string | undefined {
-  const at = args.indexOf(name);
-  if (at === -1) return undefined;
-  const [, value] = args.splice(at, 2);
-  return value;
-}
-
-export function main(argv: string[], root: string = ROOT): number {
+export function main(argv: string[]): number {
   const args = [...argv];
+  let root: string;
+  let docPath: string;
+  try {
+    root = takeRepo(args);
+    docPath = takeDoc(args, root);
+  } catch (error) {
+    console.error(`sebelah: ${(error as Error).message}`);
+    return 2;
+  }
   const config = JSON.parse(readFileSync(join(HERE, 'config.json'), 'utf8')) as SebelahConfig;
-  const oursDir = resolve(root, flag(args, '--ours') ?? config.oursDir);
-  const outDir = resolve(root, flag(args, '--out') ?? config.outDir);
-  const docPath = resolve(root, flag(args, '--doc') ?? DEFAULT_DOC);
-  const numbersPath = resolve(root, flag(args, '--json') ?? config.numbersFile);
+  const oursDir = resolve(root, takeFlag(args, '--ours') ?? config.oursDir);
+  const outDir = resolve(root, takeFlag(args, '--out') ?? config.outDir);
+  const numbersPath = resolve(root, takeFlag(args, '--json') ?? config.numbersFile);
   const measuring = args.includes('--ukur');
   const refArg = args.find((a) => !a.startsWith('--'));
   if (!refArg) {
-    console.error('usage: node alat/sebelah/cli.ts <reference-folder> [--ours DIR] [--out DIR] [--doc FILE] [--ukur [--json FILE]]');
+    console.error('usage: node alat/sebelah/cli.ts <reference-folder> [--ours DIR] [--out DIR] [--doc FILE] [--ukur [--json FILE]] [--repo DIR]');
     return 2;
   }
-  const refDir = resolve(refArg);
+  const refDir = resolve(root, refArg);
   try {
-    assertReference(root, refDir, config.openLicenceReferences);
+    // The openly licensed folder is the kit's own; in another clone every reference stays out of git.
+    assertReference(root, refDir, root === KIT ? config.openLicenceReferences : []);
     if (!measuring) assertPrivate(root, outDir, 'output folder');
   } catch (error) {
     console.error((error as Error).message);
