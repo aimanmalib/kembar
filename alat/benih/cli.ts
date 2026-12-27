@@ -2,8 +2,8 @@
 // Generate the finale project (ADR 0005).
 //   node alat/benih/cli.ts <target> --nama kembar2 --tajuk Kembar2 --sasaran "<target product>" --domain kembar2.sasateguh.com [--kit-ref <tag>]
 //   node alat/benih/cli.ts --uji-kering [--e2e] [--imej] [--keluar timing.json]
-//     dry run: generate into a temp folder, time npm ci, build, typecheck, unit tests (+ e2e, + Docker image
-//     through the host image builder), fail over the config budget, delete the folder and the image.
+//     dry run: generate into a temp folder, time npm ci, build, typecheck, unit tests (+ e2e and the kit's own
+//     tools run on it from here, + Docker image through the host image builder), fail over the config budget, delete the folder and the image.
 
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -57,7 +57,7 @@ export const SAMPLE: BenihOptions = {
 function dryRun(args: string[]): number {
   const config = loadBenihConfig();
   const out = flag(args, '--keluar');
-  const stages = planStages(config, { e2e: args.includes('--e2e'), image: args.includes('--imej'), home: homedir() });
+  const stages = planStages(config, { e2e: args.includes('--e2e'), image: args.includes('--imej'), home: homedir(), kit: ROOT });
   const dir = mkdtempSync(join(tmpdir(), 'kembar-benih-'));
   try {
     const errors = generate(dir, SAMPLE);

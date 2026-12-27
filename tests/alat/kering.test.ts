@@ -15,6 +15,8 @@ const config: BenihConfig = {
     budgetMinutes: 20,
     e2eCommand: ['npx', 'playwright', 'test'],
     e2ePort: 4999,
+    toolsCommand: ['node', '{kit}/tools.ts'],
+    toolsPort: 4998,
     imageBuilder: '~/bin/builder.sh',
     imageTag: 'seed-test:dry',
     imageExclude: ['node_modules', 'dist'],
@@ -25,14 +27,17 @@ afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })))
 
 describe('dry run plan', () => {
   it('runs install and checks only by default', () => {
-    const stages = planStages(config, { e2e: false, image: false, home: '/h' });
+    const stages = planStages(config, { e2e: false, image: false, home: '/h', kit: '/kit' });
     expect(stages.map((s) => s.name)).toEqual(['install', 'npm run build', 'npx vitest run']);
   });
 
   it('adds e2e on its own port and an image stage that cleans up its tag', () => {
-    const stages = planStages(config, { e2e: true, image: true, home: '/h' });
+    const stages = planStages(config, { e2e: true, image: true, home: '/h', kit: '/kit' });
     const e2e = stages.find((s) => s.name === 'e2e')!;
     expect(e2e.env).toEqual({ E2E_PORT: '4999' });
+    const tools = stages.find((s) => s.name === 'kit tools')!;
+    expect(tools.argv).toEqual(['node', '/kit/tools.ts']);
+    expect(tools.env).toEqual({ E2E_PORT: '4998' });
     const image = stages.at(-1)!;
     expect(image.name).toBe('docker image');
     expect(image.argv.slice(-2)).toEqual(['/h/bin/builder.sh', 'seed-test:dry']);

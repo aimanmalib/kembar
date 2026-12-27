@@ -11,6 +11,9 @@ export interface DryRunConfig {
   e2eCommand: string[];
   /** Port for the generated project's preview server, apart from the kit's own e2e port. */
   e2ePort: number;
+  /** Runs the kit's own tools on the generated project from outside it (ADR 0055); `{kit}` = this repository. */
+  toolsCommand: string[];
+  toolsPort: number;
   /** Image builder script, `~` = $HOME (host only; CI skips the image stage). */
   imageBuilder: string;
   /** Local tag for the throwaway image; removed again after the stage. */
@@ -45,6 +48,8 @@ export interface DryRunOptions {
   e2e: boolean;
   image: boolean;
   home: string;
+  /** Root of the kit repository. */
+  kit: string;
 }
 
 const expandHome = (path: string, home: string) => (path.startsWith('~/') ? `${home}/${path.slice(2)}` : path);
@@ -56,7 +61,10 @@ export function planStages(config: BenihConfig, options: DryRunOptions): Stage[]
   const { dryRun } = config;
   const stages: Stage[] = [{ name: 'install', argv: config.installCommand }];
   for (const argv of config.checkCommands) stages.push({ name: stageName(argv), argv });
-  if (options.e2e) stages.push({ name: 'e2e', argv: dryRun.e2eCommand, env: { E2E_PORT: String(dryRun.e2ePort) } });
+  if (options.e2e) {
+    stages.push({ name: 'e2e', argv: dryRun.e2eCommand, env: { E2E_PORT: String(dryRun.e2ePort) } });
+    stages.push({ name: 'kit tools', argv: dryRun.toolsCommand.map((a) => a.replace('{kit}', options.kit)), env: { E2E_PORT: String(dryRun.toolsPort) } });
+  }
   if (options.image) {
     const excludes = dryRun.imageExclude.map((p) => `--exclude=./${p}`).join(' ');
     // Positional args keep the builder path and tag out of the script text.
