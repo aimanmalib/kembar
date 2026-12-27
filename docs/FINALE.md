@@ -1,6 +1,6 @@
 # 72-hour plan for the finale
 
-The finale target is announced on Sunday 3 January 2027 at 11:47 UTC. Nothing for it is written before then. The finale repository is created after kickoff from the starter in `alat/benih`: build settings, test runner, the checking tools in `alat/`, deploy files and the event label, with no screens.
+The finale target is announced on Sunday 3 January 2027 at 11:47 UTC. Nothing for it is written before then. The finale repository is created after kickoff from the starter in `alat/benih`: build settings, the test runner and deploy files. It has no component, no stylesheet and no state code. The tools that compare pictures and score the checklist stay in this repository and run from here.
 
 | Hours | Frontend craft | System logic | Done when |
 |---|---|---|---|

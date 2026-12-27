@@ -128,9 +128,12 @@ Reusable tools for any clone target, in `alat/`. Some folder names are Malay: `a
   this page and writes the ffmpeg command that turns it into a GIF
   ([ADR 0043](docs/decisions/0043-readme-animation.md)).
 - `npm run benih -- <folder> --nama … --tajuk … --sasaran … --domain …`:
-  generates the finale project: same locked stack, this kit, nginx/Docker,
-  the finale label and a README skeleton. `--uji-kering` builds a throwaway
-  copy. Rules: [docs/decisions/0005-side-by-side-video-seed.md](docs/decisions/0005-side-by-side-video-seed.md).
+  writes the starter of the finale repository: build settings, the test runner,
+  deploy files and a README skeleton, with no component, stylesheet or state code.
+  `--uji-kering` builds a throwaway copy. The tools above stay here;
+  `laporan`, `sebelah` and `alat/tangkap` work on that repository with
+  `--repo <folder> --doc <checklist>`
+  ([ADR 0055](docs/decisions/0055-empty-finale-starter.md)).
 
 ## Parity report
 
