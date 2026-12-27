@@ -1,6 +1,6 @@
 # Edge cases
 
-71 cases that are easy to miss, what Kembar does in each, and the test that
+72 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -43,6 +43,7 @@ filled in by the test file, which runs that test once for each value.
 | A refused note is changed again before the retry | The retry stores the newest text, not the text that was refused. | [`tests/unsaved.test.ts`](../tests/unsaved.test.ts): `are reported, stay on screen and are stored by a retry as they are by then` |
 | Another tab makes this one read storage again while a change is still unsaved | The unsaved change is kept. | [`tests/unsaved.test.ts`](../tests/unsaved.test.ts): `survive a re-read of storage, which another tab can trigger` |
 | A file named .png is not a picture | It is refused with a reason, and no note is made. | [`e2e/images.spec.ts`](../e2e/images.spec.ts): `a file that is not a picture is refused with a reason and no note is made` |
+| The browser's file chooser is closed without a choice | The note stays open. Escape in the note itself still closes it. | [`e2e/images.spec.ts`](../e2e/images.spec.ts): `cancelling the file chooser leaves the note open` |
 | A note holds `javascript:`, `data:` or half an address | It stays plain text; only web addresses become links. | [`tests/links.test.ts`](../tests/links.test.ts): `links nothing that is not a web address` |
 
 ## Storage

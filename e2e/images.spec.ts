@@ -106,6 +106,33 @@ test('closing at once keeps a picture that is still being read', async ({ page }
   await drawn(card(page, 'Quick').locator('img')).toBe(60);
 });
 
+test('cancelling the file chooser leaves the note open', async ({ page, browserName }) => {
+  await ready(page);
+  await (await addNote(page, 'Album', 'no picture yet')).click();
+  const editor = page.getByTestId('note-editor');
+  await still(page);
+  await page.evaluate(() => {
+    const seen = window as unknown as { cancels: number };
+    seen.cancels = 0;
+    document.addEventListener('cancel', () => (seen.cancels += 1), true);
+  });
+  if (browserName === 'chromium') {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Page.enable');
+    await cdp.send('Page.setInterceptFileChooserDialog', { enabled: true, cancel: true });
+    await editor.getByTestId('editor-add-image').click();
+  } else {
+    // Only Chromium lets a test cancel the chooser; this is the event the browser would send.
+    await editor.getByTestId('image-input').dispatchEvent('cancel', { bubbles: true });
+  }
+  await expect.poll(() => page.evaluate(() => (window as unknown as { cancels: number }).cancels)).toBe(1);
+  await still(page);
+  await editor.getByRole('textbox', { name: ui.composer.title }).fill('Album, later');
+  await page.keyboard.press('Escape'); // the dialog's own cancel still closes it
+  await expect(editor).toHaveCount(0);
+  await expect(card(page, 'Album, later')).toHaveCount(1);
+});
+
 test('a file that is not a picture is refused with a reason and no note is made', async ({ page }) => {
   await ready(page);
   const before = await noteCount(page);

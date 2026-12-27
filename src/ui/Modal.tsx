@@ -40,6 +40,8 @@ export function Modal({ label, onClose, children, className, testId, part, origi
     if (dialogRef) dialogRef.current = el;
     if (from.current) flip(el, from.current(), 'open');
     const onCancel = (e: Event) => {
+      // A file chooser opened from inside sends its own "cancel", which bubbles up to here.
+      if (e.target !== el) return;
       e.preventDefault();
       close.current();
     };
