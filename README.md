@@ -25,7 +25,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 4. On the same page, **Show the parts** draws a line around each main component of the running app, with its file and the state it reads.
 5. Reload, open a second tab, or turn the network off: the notes are still there, and both tabs agree.
 6. Narrow the window below 600 px, or open it on a phone: two columns, a drawer, a full-screen editor.
-7. Read the code from [the module map and ten questions](NOTES.md). The hardest workflow is [a table of states](docs/HARDEST-WORKFLOW.md), and [57 edge cases](docs/EDGE-CASES.md) each name their test. The full [Round 1 dossier](docs/ROUND-1.md) is here too.
+7. Read the code from [the module map and ten questions](NOTES.md). The hardest workflow is [a table of states](docs/HARDEST-WORKFLOW.md), and [58 edge cases](docs/EDGE-CASES.md) each name their test. The full [Round 1 dossier](docs/ROUND-1.md) is here too.
 
 | Check | Result |
 |---|---|

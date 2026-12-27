@@ -40,7 +40,14 @@
 .row:focus-visible,
 .create:focus-visible {
   background: var(--k-hover);
-  outline: none;
+}
+
+.item:focus-visible,
+.row:focus-visible,
+.create:focus-visible,
+.save:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: -2px;
 }
 
 .item[aria-disabled='true'] {
@@ -239,5 +246,4 @@
 .save:hover,
 .save:focus-visible {
   background: var(--k-hover);
-  outline: none;
 }

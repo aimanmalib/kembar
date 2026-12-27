@@ -1,6 +1,6 @@
 # Edge cases
 
-57 cases that are easy to miss, what Kembar does in each, and the test that
+58 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -75,6 +75,7 @@ filled in by the test file, which runs that test once for each value.
 | Escape while an input method is composing, as in Japanese | Only the composition is cancelled; search stays open. | [`e2e/search-typing.spec.ts`](../e2e/search-typing.spec.ts): `an input method can compose in the box, and Escape there cancels only the composition` |
 | A link lies below the cut of a long card | Tab skips it, so the card does not scroll to hidden text. | [`e2e/links.spec.ts`](../e2e/links.spec.ts): `a link below the cut of a long note takes no focus and the note keeps showing its start` |
 | The editor is closed | Focus stayed inside it while it was open, and returns to the card. | [`e2e/motion-keys.spec.ts`](../e2e/motion-keys.spec.ts): `M01 + M08: a card grows into the editor, shrinks back, and focus returns to it` |
+| A button is reached with the keyboard inside a menu or a panel | It shows the same 2 px ring as a card or a link. | [`e2e/focus-rings.spec.ts`](../e2e/focus-rings.spec.ts): `the editor and the panels it opens have focus rings` |
 
 ## Phone and pointer
 

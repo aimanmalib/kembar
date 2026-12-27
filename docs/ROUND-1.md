@@ -120,6 +120,7 @@ Edge cases:
 - Two tabs: undo takes back only what is still mine.
 - Offline: after one visit the app opens and saves without a connection.
 - Reduced motion: the editor cross-fades and nothing slides.
+- Focus rings: 2 px on every card, button and link.
 
 Verification. 477 unit tests and 311 browser tests pass: 180 in Chromium at 1440 px, 131 in WebKit as iPhone 13. Any console error fails them. No serious or critical axe findings in 77 views. Rerun the core checks at kembar.sasateguh.com/about.
 
@@ -130,7 +131,8 @@ Roles. I am solo, so the 72 hours are split by pass, craft and logic, with three
 - 48 to 60 h. QA: side by side with the captures. Done when there are 0 console errors and 0 serious axe findings. Then feature freeze.
 - 60 to 70 h: fixes, setup guide, video. The last 2 h are spare.
 
-Behind? Settings go first, then secondary views.
+Behind? Settings go first, then secondary views.  
+A board or canvas as the target changes the screens. Operations, storage and checks are built the same way.
 
 Finishing on a clock. Terkini took two days and won the Tavily track of the Global AI Hackathon. Kekal came 1st in Malaysia and 7th overall at the Dev3pack Global Hackathon. Kawal was Best Student Team at QIE Mainnet Hackathon 3.0.
 
