@@ -42,7 +42,13 @@ describe('the published numbers of the visual drill', () => {
     expect(page).toContain(`Time: ${minutes} minutes`);
     expect(read('README.md')).toContain(`after ${minutes} minutes`);
     expect(read('docs/ROUND-1.md')).toContain(`in ${minutes} minutes`);
-    for (const file of ['docs/VISUAL-DRILL.md', 'docs/ROUND-1.md']) expect(read(file)).toContain('Lucide');
+    expect(page).toContain('Lucide');
+    // Elsewhere the result and the source of the icons stand in the same paragraph (or slide).
+    for (const file of ['README.md', 'docs/ROUND-1.md', 'deck/kandungan.json']) {
+      const said = readFileSync(file, 'utf8').split('\n').filter((line) => line.includes(`${edges[0]} of edges`));
+      expect(said, file).toHaveLength(1);
+      expect(said[0], file).toContain('Lucide');
+    }
     expect(read('src/data/about.json')).toContain('docs/VISUAL-DRILL.md');
   });
 });

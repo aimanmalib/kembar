@@ -34,7 +34,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 | Console errors or warnings in those tests | 0 |
 | Serious or critical axe findings | 0 in 77 views |
 
-**Measured once, on another app.** The Keep rehearsal had no pictures of its target, so its sizes are estimates and the 15 visual checklist items are unscored. To test the missing step I rebuilt one screen of Memos, an open-source notes app, from pictures: 99.26 % of edges match at 1440 px and 99.30 % at 390 px, after 32 minutes. [How it was measured, and what still differs](docs/VISUAL-DRILL.md).
+**Measured once, on another app.** The Keep rehearsal had no pictures of its target, so its sizes are estimates and the 15 visual checklist items are unscored. To test the missing step I rebuilt one screen of Memos, an open-source notes app, from pictures, with icon shapes from the Lucide library, not from the pictures: 99.26 % of edges match at 1440 px and 99.30 % at 390 px, after 32 minutes. [How it was measured, and what still differs](docs/VISUAL-DRILL.md).
 
 ## Rehearsal record
 

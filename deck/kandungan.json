@@ -69,7 +69,7 @@
       "jenis": "gambar",
       "tajuk": "Visual system",
       "kriteria": "Architectural Clarity",
-      "lead": "No pictures of Keep, so these sizes are estimates. The measuring step was tested on another app, Memos: 99.26 % of edges matched at 1440 px and 99.30 % at 390 px.",
+      "lead": "No pictures of Keep, so these sizes are estimates. I tested measuring on Memos (icon shapes from Lucide, not from the pictures): 99.26 % of edges matched at 1440 px and 99.30 % at 390 px.",
       "gambar": "img/visual-system.svg"
     },
     {
