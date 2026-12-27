@@ -42,6 +42,30 @@ export function addItem(items: ListItem[], item: ListItem, toBottom = true, spli
   return last ? insertAfter(items, last.id, item) : [item, ...items];
 }
 
+/** The lines of a pasted text that hold something; two or more of them become items of their own. */
+export const pastedLines = (text: string): string[] =>
+  text
+    .split(/\r\n|\r|\n/)
+    .map((line) => line.trim())
+    .filter((line) => line !== '');
+
+/**
+ * Pastes several lines into item `id`, over the part of its text from `from` to
+ * `to`: the first line joins what is before it, the last line takes what is
+ * after it, and `rest` holds the new items in between and at the end.
+ */
+export function pasteLines(items: ListItem[], id: string, [from, to]: [number, number], first: string, rest: ListItem[]): ListItem[] {
+  const item = items.find((i) => i.id === id);
+  const last = rest.at(-1);
+  if (!item || !last) return items;
+  const after = item.text.slice(to);
+  const added = rest.map((i): ListItem => {
+    const line = { ...i, text: i === last ? i.text + after : i.text };
+    return item.indented ? { ...line, indented: true } : line;
+  });
+  return items.flatMap((i) => (i.id === id ? [{ ...i, text: i.text.slice(0, from) + first }, ...added] : [i]));
+}
+
 export function setItem(items: ListItem[], id: string, patch: Partial<ListItem>): ListItem[] {
   return items.map((i) => (i.id === id ? { ...i, ...patch } : i));
 }

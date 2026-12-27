@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addItem, dropItem, indentItem, insertAfter, moveItem, reorder, shownIndented } from '../src/notes/listItems.ts';
+import { addItem, dropItem, indentItem, insertAfter, moveItem, pastedLines, pasteLines, reorder, shownIndented } from '../src/notes/listItems.ts';
 import type { ListItem } from '../src/store/model.ts';
 
 const item = (id: string, checked = false): ListItem => ({ id, text: id, checked });
@@ -68,5 +68,28 @@ describe('checklist edits (W02)', () => {
     expect(x.indented).toBe(true);
     expect(shownIndented(list, x, false)).toBe(true);
     expect(shownIndented(list, x, true)).toBe(false);
+  });
+});
+
+describe('pasting several lines into a list', () => {
+  const texts = (xs: ListItem[]) => xs.map((x) => x.text);
+
+  it('reads the lines that hold something, whatever ends them', () => {
+    expect(pastedLines('soap\r\n  plug \n\n\rsalt')).toEqual(['soap', 'plug', 'salt']);
+    expect(pastedLines('one line')).toEqual(['one line']);
+    expect(pastedLines(' \n ')).toEqual([]);
+  });
+
+  it('puts the first line in the item at the caret, the rest after it, and what followed the caret at the end', () => {
+    const rest = [item('plug'), item('salt')];
+    expect(texts(pasteLines([item('milk'), item('eggs')], 'milk', [2, 2], 'soap', rest))).toEqual(['misoap', 'plug', 'saltlk', 'eggs']);
+    expect(texts(pasteLines([item('milk')], 'milk', [0, 4], 'soap', rest))).toEqual(['soap', 'plug', 'salt']);
+  });
+
+  it('keeps the indent of the item, and changes nothing for an item that is gone or a single line', () => {
+    const under: ListItem[] = [{ ...item('a'), indented: true }];
+    expect(pasteLines(under, 'a', [1, 1], '', [item('b')]).map((i) => i.indented)).toEqual([true, true]);
+    expect(pasteLines(list, 'nobody', [0, 0], 'x', [item('y')])).toBe(list);
+    expect(pasteLines(list, 'a', [0, 0], 'x', [])).toBe(list);
   });
 });

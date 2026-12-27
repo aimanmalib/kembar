@@ -9,6 +9,7 @@ import { aboveLabel } from '../label/labelHeight.ts';
 import { prefsStore } from '../store/prefs.ts';
 import { usePrefs } from '../store/usePrefs.ts';
 import { helpStore } from '../keys/actions.ts';
+import { ConfirmDialog } from '../notes/ConfirmDialog.tsx';
 import { PartsMenuItem } from '../parts/PartsToggle.tsx';
 import { ABOUT } from './address.ts';
 import { SettingsDialog } from './SettingsDialog.tsx';
@@ -21,6 +22,7 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
   const dark = theme === 'dark';
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const [askReset, setAskReset] = useState(false);
   const navigate = useNavigate();
   const leaving = useRef(false);
   return (
@@ -48,8 +50,8 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
               leaving.current = false;
             }}
           >
-            <Menu.Item className={styles.menuItem} disabled={busy} onSelect={onResetDemo} data-testid="reset-demo">
-              Reset demo
+            <Menu.Item className={styles.menuItem} disabled={busy} onSelect={() => setAskReset(true)} data-testid="reset-demo">
+              {ui.reset.open}
             </Menu.Item>
             <Menu.Item className={styles.menuItem} onSelect={() => setOpen(true)} data-testid="settings-open">
               {ui.settings.open}
@@ -79,6 +81,18 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
         </Menu.Portal>
       </Menu.Root>
       {open && <SettingsDialog onClose={() => setOpen(false)} returnTo={trigger} />}
+      {askReset && (
+        <ConfirmDialog
+          message={ui.reset.confirm}
+          confirm={ui.reset.ok}
+          returnTo={trigger}
+          onCancel={() => setAskReset(false)}
+          onConfirm={() => {
+            setAskReset(false);
+            onResetDemo();
+          }}
+        />
+      )}
     </>
   );
 }

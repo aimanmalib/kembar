@@ -60,8 +60,9 @@ export function Modal({ label, onClose, children, className, testId, part, origi
       data-part={part}
       data-testid={testId}
       onClick={(e) => {
-        // A click on the backdrop lands on the <dialog> itself.
-        if (e.target === e.currentTarget) close.current();
+        // A click on the backdrop lands on the <dialog> itself. The second press of the
+        // double click that opened it can land there too, and must not close it again.
+        if (e.target === e.currentTarget && e.detail < 2) close.current();
       }}
     >
       {children}

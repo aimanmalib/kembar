@@ -1,10 +1,11 @@
 // One view (Notes, Reminders, a label, Archive, Trash): composer where the
 // target shows one, then PINNED / OTHERS sections or the view's empty state.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ui from '../data/ui.json';
 import type { Label, Note } from '../store/model.ts';
 import { findByName } from '../store/labels.ts';
 import { actions } from '../store/useNotes.ts';
+import { toastStore } from '../store/toast.ts';
 import { ConfirmDialog } from './ConfirmDialog.tsx';
 import { NoteEditor } from './NoteEditor.tsx';
 import { Icon, type IconName } from '../ui/Icon.tsx';
@@ -12,6 +13,7 @@ import { Composer } from './Composer.tsx';
 import { NoteGrid } from './NoteGrid.tsx';
 import { isActive } from './search.ts';
 import { ActiveFilter, SearchFacets } from './SearchFacets.tsx';
+import { useOpenNote } from './useOpenNote.ts';
 import { notesFor, sectionsFor, type View } from './views.ts';
 import styles from './NotesPage.module.css';
 
@@ -36,24 +38,40 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
   const shown = notesFor(view, notes, labels);
   const { pinned, others } = sectionsFor(view, shown);
   const composer = view.kind === 'notes' || view.kind === 'label' || view.kind === 'reminders';
-  const [editing, setEditing] = useState<string | null>(null);
+  const address = useOpenNote();
+  const asked = address.id !== null && notes.some((n) => n.id === address.id && n.trashedAt === null) ? address.id : null;
+  // The editor on screen follows the address, but stays after Back until it has saved and shrunk into its card.
+  const [followed, setFollowed] = useState(asked);
+  const [editing, setEditing] = useState(asked);
+  if (asked !== followed) {
+    setFollowed(asked);
+    if (asked) setEditing(asked);
+  }
+  // An address that names no note, or one that is in Trash, becomes the address of the list.
+  const stray = address.id !== null && asked === null;
+  useEffect(() => {
+    if (stray) address.close();
+  }, [stray]);
   const [confirm, setConfirm] = useState<{ kind: 'empty' } | { kind: 'delete'; note: Note } | null>(null);
   const grid = {
     labels,
     mode,
     compact,
     span: Math.max(pinned.length, others.length),
-    onOpen: setEditing,
+    onOpen: address.open,
     onDeleteForever: (note: Note) => setConfirm({ kind: 'delete', note }),
   };
   // M09: cards move within their own section; Trash keeps its order.
   const movable = view.kind !== 'trash';
-  const moveIn = (section: Note[]) => (id: string, to: number) =>
+  // A phone has no Ctrl+Z, so a drop offers Undo as Archive and Trash do.
+  const moveIn = (section: Note[]) => (id: string, to: number) => {
+    toastStore.getState().show(ui.toast.moved);
     void actions().move(
       section.map((n) => n.id),
       id,
       to,
     );
+  };
   const facets = view.kind === 'search' && !isActive(view.query);
   return (
     <div className={styles.page} data-part="NotesPage" data-testid="notes-page" data-view={view.kind}>
@@ -103,7 +121,16 @@ export function NotesPage({ view, notes, labels, mode, compact }: Props) {
           )}
         </>
       )}
-      {editing && <NoteEditor id={editing} onClose={() => setEditing(null)} />}
+      {editing && (
+        <NoteEditor
+          id={editing}
+          leaving={asked !== editing}
+          onClose={() => {
+            setEditing(null);
+            address.close();
+          }}
+        />
+      )}
       {confirm && (
         <ConfirmDialog
           message={confirm.kind === 'empty' ? ui.trash.confirm : ui.trash.confirmDelete}

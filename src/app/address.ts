@@ -4,6 +4,15 @@
 export const ABOUT = '/about';
 /** Address of the search page. */
 export const SEARCH = '/search';
+/** Search parameter that names the open note: `?note=<id>`. */
+export const NOTE = 'note';
+
+/** The query without the open note: it says which list is on screen, so opening a note does not change it. */
+export function listQuery(search: string): string {
+  const params = new URLSearchParams(search);
+  params.delete(NOTE);
+  return params.toString();
+}
 
 /**
  * True when `pathname` is the page at `address`. The router opens a page for

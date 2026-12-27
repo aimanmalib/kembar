@@ -73,7 +73,7 @@ test compares it with the code ([ADR 0038](docs/decisions/0038-show-the-parts.md
 | [`EditLabels`](src/labels/EditLabels.tsx) | App | Props, or short-lived |
 | [`SettingsDialog`](src/app/SettingsDialog.tsx) | SettingsMenu | Props, or short-lived |
 | [`SearchFacets`](src/notes/SearchFacets.tsx) | NotesPage | Props, or short-lived |
-| [`ConfirmDialog`](src/notes/ConfirmDialog.tsx) | NotesPage, SelectionBar, EditLabels | Props, or short-lived |
+| [`ConfirmDialog`](src/notes/ConfirmDialog.tsx) | NotesPage, SelectionBar, EditLabels, SettingsMenu | Props, or short-lived |
 | [`AboutPage`](src/about/AboutPage.tsx) | App | Props, or short-lived |
 | [`CheckPanel`](src/about/CheckPanel.tsx) | AboutPage | Props, or short-lived |
 | [`ColorPicker`](src/notes/ColorPicker.tsx) | NoteEditor, Composer, SelectionBar | Props, or short-lived |

@@ -1,7 +1,7 @@
 // W07 header search. The box owns the text being typed and copies it to the
 // /search URL (replacing history while on the page); focusing it opens the
 // search page; the cross or Escape closes search and returns to Notes.
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import ui from '../data/ui.json';
 import { emptyQuery, readQuery, writeQuery } from '../notes/search.ts';
@@ -11,9 +11,9 @@ import { isAt, SEARCH } from './address.ts';
 import styles from './Header.module.css';
 
 /**
- * The query in the address bar right now, or null off the search page. The
- * router renders a navigation in a transition, so while someone types quickly
- * its own location can be several letters behind; the address never is.
+ * The query in the address bar right now, or null off the search page. Each
+ * letter is rendered in a transition, so while someone types quickly the
+ * router's location can be several letters behind; the address never is.
  */
 function addressQuery() {
   const { pathname, search } = window.location;
@@ -49,7 +49,10 @@ export function SearchBox({ autoFocus }: { autoFocus?: boolean }) {
           const typed = e.target.value;
           const current = addressQuery();
           setText(typed);
-          navigate(writeQuery({ ...(current ?? emptyQuery), text: typed }), { replace: current !== null });
+          // The box shows the letter at once; hundreds of cards may follow a moment later.
+          startTransition(() => {
+            void navigate(writeQuery({ ...(current ?? emptyQuery), text: typed }), { replace: current !== null });
+          });
         }}
         onKeyDown={(e) => {
           // While an input method is composing, Escape belongs to it.

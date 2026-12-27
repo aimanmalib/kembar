@@ -3,6 +3,7 @@
 // edits until the dialog closes are one Undo step on the page. Pin,
 // colour, archive and delete act at once, as on the card. W10: Undo and Redo
 // (buttons, Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y) step through the draft's history.
+import { useEffect } from 'react';
 import imageRules from '../data/images.json';
 import ui from '../data/ui.json';
 import { withImages, withoutImage } from '../store/images.ts';
@@ -33,17 +34,22 @@ import { TextBody } from './TextBody.tsx';
 import shared from './Composer.module.css';
 import styles from './Editor.module.css';
 
-type Props = { id: string; onClose: () => void };
+type Props = {
+  id: string;
+  /** Back took the note out of the address: save and close, as the Close button does. */
+  leaving: boolean;
+  onClose: () => void;
+};
 
 const newItemId = () => `item-${crypto.randomUUID()}`;
 
-export function NoteEditor({ id, onClose }: Props) {
+export function NoteEditor({ id, leaving, onClose }: Props) {
   const note = useNotes((s) => s.snapshot?.notes.find((n) => n.id === id));
   if (!note) return null;
-  return <EditorBody key={id} note={note} onClose={onClose} />;
+  return <EditorBody key={id} note={note} leaving={leaving} onClose={onClose} />;
 }
 
-function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
+function EditorBody({ note, leaving, onClose }: Omit<Props, 'id'> & { note: Note }) {
   const draft = useHistory<Content>({
     title: note.title,
     body: note.body,
@@ -70,6 +76,9 @@ function EditorBody({ note, onClose }: { note: Note; onClose: () => void }) {
     void save();
     shut();
   };
+  useEffect(() => {
+    if (leaving) close();
+  }, [leaving]);
   const thenClose = (act: () => Promise<void>) => async () => {
     await save();
     shut();

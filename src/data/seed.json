@@ -4,11 +4,11 @@
     {
       "title": "Two-minute tour",
       "list": [
-        ["Press ? for the shortcuts", false],
-        ["Drag a card, then press Ctrl+Z", false],
-        ["Select three notes with X, then press E", false],
-        ["Open a second tab and edit the same note", false],
-        ["Settings, About this build: run the checks", false]
+        ["Drag a card (on a phone, hold it first)", false],
+        ["Press Undo: it goes back", false],
+        ["Edit one note in two tabs", false],
+        ["Keys: J to move, X to select, E to archive, Ctrl+Z", false],
+        ["About this build: run the checks", false]
       ],
       "pinned": true,
       "color": "orange"

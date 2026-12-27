@@ -62,6 +62,8 @@
     max-height: none;
     margin: 0;
     border-radius: 0;
+    /* Nothing shows beside it, and Safari's engine redraws the shadow in every frame while the dialog grows. */
+    box-shadow: none;
   }
 
   /* A short note: "Edited …" and the toolbar are at the bottom of the screen. */

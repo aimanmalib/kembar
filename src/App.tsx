@@ -8,7 +8,7 @@ import { actions, useNotes, useNotesInit } from './store/useNotes.ts';
 import { prefsStore } from './store/prefs.ts';
 import { usePrefs, useThemeAttribute } from './store/usePrefs.ts';
 import { LoadingSkeleton } from './notes/LoadingSkeleton.tsx';
-import { ABOUT, isAt } from './app/address.ts';
+import { ABOUT, isAt, listQuery } from './app/address.ts';
 import { withLabel } from './app/title.ts';
 import about from './data/about.json';
 import { AboutPage } from './about/AboutPage.tsx';
@@ -31,8 +31,11 @@ import { PartsOverlay } from './parts/PartsOverlay.tsx';
 import styles from './app/Shell.module.css';
 
 export default function App() {
+  // Address changes are applied at once. As transitions they come a moment later, and the
+  // first letter typed after Enter on a card would reach the grid, where `e` archives.
+  // Only the letters typed in search stay transitions (see SearchBox).
   return (
-    <BrowserRouter>
+    <BrowserRouter useTransitions={false}>
       <Frame />
     </BrowserRouter>
   );
@@ -66,9 +69,10 @@ function Frame() {
     document.documentElement.dataset.compact = String(compact);
   }, [compact]);
 
-  // W11: a selection belongs to one view.
+  // W11: a selection belongs to one view; a note opened over it is the same view.
   const { pathname, search } = useLocation();
-  useEffect(() => selection().clear(), [pathname, search]);
+  const list = listQuery(search);
+  useEffect(() => selection().clear(), [pathname, list]);
 
   const onAbout = isAt(pathname, ABOUT);
   useEffect(() => {

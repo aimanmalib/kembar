@@ -179,7 +179,13 @@
     "trashedMany": "{n} notes trashed",
     "archivedMany": "{n} notes archived",
     "unarchivedMany": "{n} notes unarchived",
-    "restoredMany": "{n} notes restored"
+    "restoredMany": "{n} notes restored",
+    "moved": "Note moved"
+  },
+  "reset": {
+    "open": "Reset demo",
+    "confirm": "Reset the demo? Every note in this browser is replaced by the ten demo notes. This cannot be undone.",
+    "ok": "Reset"
   },
   "picker": {
     "title": "Label note",

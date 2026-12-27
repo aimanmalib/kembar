@@ -4,7 +4,7 @@
 // n / p go to the next / previous item and Shift+N / Shift+P move it.
 // H08: Ctrl+] / Ctrl+[ in an item, or dragging its handle right / left, indent it
 // one level or bring it back. H10: two settings choose where new and checked items go.
-import { useEffect, useRef, useState, type DragEvent, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react';
 import ui from '../data/ui.json';
 import layout from '../data/layout.json';
 import doc from '../data/shortcuts.json';
@@ -14,7 +14,19 @@ import type { ListItem } from '../store/model.ts';
 import { usePrefs } from '../store/usePrefs.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { IconButton } from '../ui/IconButton.tsx';
-import { addItem, checked, dropItem, indentItem, insertAfter, mainRows, moveItem, setItem, shownIndented } from './listItems.ts';
+import {
+  addItem,
+  checked,
+  dropItem,
+  indentItem,
+  insertAfter,
+  mainRows,
+  moveItem,
+  pastedLines,
+  pasteLines,
+  setItem,
+  shownIndented,
+} from './listItems.ts';
 import styles from './ListEditor.module.css';
 
 type Props = { items: ListItem[]; onChange: (items: ListItem[]) => void; autoFocus?: boolean };
@@ -75,6 +87,18 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
   const change = (next: ListItem[], focusId?: string) => {
     onChange(next);
     if (focusId) setFocus(focusId);
+  };
+
+  /** Several pasted lines become several items; one line is an ordinary paste. `into` is the item, or none for the "List item" row. */
+  const onPaste = (e: ClipboardEvent<HTMLInputElement>, into?: ListItem) => {
+    const [first, ...rest] = pastedLines(e.clipboardData.getData('text/plain')).map((line) => newItem(line));
+    const last = rest.at(-1);
+    if (!first || !last) return;
+    e.preventDefault();
+    const { selectionStart, selectionEnd } = e.currentTarget;
+    const at = into ?? { ...first, text: '' };
+    const range: [number, number] = into ? [selectionStart ?? into.text.length, selectionEnd ?? into.text.length] : [0, 0];
+    change(pasteLines(into ? items : addItem(items, at, newItemsBottom, split), at.id, range, first.text, rest), last.id);
   };
 
   const main = mainRows(items, split);
@@ -165,6 +189,7 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
           aria-label={ui.editor.listItem}
           aria-keyshortcuts={inMain ? 'Alt+ArrowUp Alt+ArrowDown Control+] Control+[' : undefined}
           onChange={(e) => change(setItem(items, item.id, { text: e.target.value }))}
+          onPaste={(e) => inMain && onPaste(e, item)}
           onKeyDown={(e) => {
             const shortcut = byCombo.get(comboOf(e))?.id;
             if (shortcut === 'indent' || shortcut === 'dedent') {
@@ -212,6 +237,7 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
           const next = newItem(e.target.value);
           change(addItem(items, next, newItemsBottom, split), next.id);
         }}
+        onPaste={(e) => onPaste(e)}
       />
     </div>
   );

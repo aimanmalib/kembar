@@ -49,6 +49,7 @@ test('a non-empty database is not reseeded, and Reset demo restores the seed', a
   // axe opens a helper page; the focus change closes the non-modal menu.
   if (!(await reset.isVisible())) await settings.click();
   await reset.click();
+  await page.getByTestId('confirm-ok').click();
   await expect(shell(page)).toHaveAttribute('data-note-count', String(seed.notes.length));
   await page.reload();
   expect(await counts(page)).toEqual([String(seed.notes.length), String(seed.labels.length)]);
@@ -63,6 +64,10 @@ test('settings menu opens and Reset demo runs from the keyboard', async ({ page 
   await page.getByRole('button', { name: 'Settings' }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('menuitem', { name: 'Reset demo' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  // The question opens on Cancel, so a second Enter by habit changes nothing.
+  await expect(page.getByTestId('confirm-dialog').getByRole('button', { name: 'Cancel' })).toBeFocused();
+  await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   await expect(shell(page)).toHaveAttribute('data-note-count', String(seed.notes.length));
   await expect(page.getByRole('button', { name: 'Settings' })).toBeFocused();

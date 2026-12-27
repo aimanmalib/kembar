@@ -30,11 +30,22 @@ export const notesStore = createNotesStore({
   seed: seedJson as Seed,
 });
 
-// The Undo button of a toast undoes the newest step. When that step has left
-// the history (its note was deleted for good, maybe in another tab), the button
-// would undo an older change, so the toast goes too.
-notesStore.subscribe(({ history: { undo } }, { history: { undo: before } }) => {
-  if (undo.length < before.length && toastStore.getState().toast?.undo) toastStore.getState().hide();
+// The Undo button of a toast undoes the newest step, so the toast stays only as
+// long as its own step is the newest. It goes when another change is made after
+// it, and when its step leaves the history (undone by key, or its note deleted
+// for good, maybe in another tab): the button would undo a different change.
+const newest = () => notesStore.getState().history.undo.at(-1);
+let own: { toast: number; step: ReturnType<typeof newest> } | null = null;
+toastStore.subscribe(({ toast }, { toast: before }) => {
+  if (!toast?.undo || toast === before) return;
+  // A change and its toast are made in one go, in either order; both are there once that code has run.
+  queueMicrotask(() => {
+    own = { toast: toast.id, step: newest() };
+  });
+});
+notesStore.subscribe(() => {
+  const { toast, hide } = toastStore.getState();
+  if (toast?.undo && own?.toast === toast.id && own.step !== newest()) hide();
 });
 
 // Back/forward cache: a hidden page must not keep the database open (it can

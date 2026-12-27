@@ -1,6 +1,6 @@
 # Edge cases
 
-61 cases that are easy to miss, what Kembar does in each, and the test that
+71 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -20,6 +20,7 @@ filled in by the test file, which runs that test once for each value.
 | A new version is published after a visit | The first load online shows it, the old copy is removed and the notes stay. | [`e2e/offline.spec.ts`](../e2e/offline.spec.ts): `the first load online shows the new build, and only its copy is kept` |
 | A deploy is caught halfway: new worker, old page | The worker does not install, so no copy mixes the two versions. | [`e2e/offline.spec.ts`](../e2e/offline.spec.ts): `a worker that meets the page of another build does not install` |
 | The address does not exist | Notes opens, and Back goes to the page before the bad address. | [`e2e/addresses.spec.ts`](../e2e/addresses.spec.ts): `${what} opens Notes, and Back goes to the page before it` |
+| The address names a note that is gone, or in Trash | Its list opens, and the note leaves the address. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `an address with a note that is gone, or in Trash, becomes the address of the list` |
 | An address is typed with capitals or a slash at the end, as in `/ABOUT` or `/about/` | The page opens with its own title in the tab, and search keeps its text and its cross. | [`e2e/addresses.spec.ts`](../e2e/addresses.spec.ts): `capitals and a slash at the end open the same page, with the same title`<br>[`e2e/addresses.spec.ts`](../e2e/addresses.spec.ts): `search works the same at an address with capitals or a slash at the end` |
 
 ## Empty
@@ -30,6 +31,7 @@ filled in by the test file, which runs that test once for each value.
 | A new note is typed, then emptied again | The draft that was already stored is removed, and Undo has no step for it. | [`tests/drafts.test.ts`](../tests/drafts.test.ts): `a draft emptied again leaves nothing behind` |
 | Trash is emptied, or a search finds nothing | A message says so instead of a blank page. | [`e2e/workflows.spec.ts`](../e2e/workflows.spec.ts): `W09: trash, restore, delete forever and Empty Trash (confirmed); old trash is purged on load`<br>[`e2e/labels-search.spec.ts`](../e2e/labels-search.spec.ts): `W07: search by text and by type, label and colour chips; no-results state` |
 | Undo or redo with no step left | A toast says there is nothing to undo or redo, and the notes stay. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `with nothing to undo or redo the toast says so and the notes stay` |
+| Reset demo is chosen by accident | It asks first. Cancel keeps every note. | [`e2e/undo-and-ask.spec.ts`](../e2e/undo-and-ask.spec.ts): `Reset demo asks first: Cancel keeps the notes, Reset brings the ten demo notes back` |
 | A label is given an empty name, or one that exists in other capitals | The name is refused. | [`tests/labels.test.ts`](../tests/labels.test.ts): `cleans names and refuses empty or duplicate (any case) names` |
 
 ## Errors
@@ -48,6 +50,11 @@ filled in by the test file, which runs that test once for each value.
 | Case | What happens | Test |
 |---|---|---|
 | The page is reloaded while a note is still being typed | The draft was stored while typing and comes back as a note. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W01: a note typed in the open composer survives a reload and has no card before that` |
+| Back is pressed while a note is open | The note closes with what was typed in it stored, and the app stays. The next Back goes to the page before. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `Back closes an open note on the first page of a visit, keeps what was typed and does not leave the app`<br>[`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `${path}: closing with the button takes the step back, so Back goes to the page before` |
+| The page is reloaded while a note is open | The same note opens again over its list. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `a reload keeps the note open, and Back still closes it` |
+| Another card is pressed the moment the editor closes, before the browser has gone back | That note opens. The step back finishes first. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `another card pressed the moment the editor goes opens that note, and Back closes it` |
+| Letters are typed right after Enter opens a note | They go into the note. None of them reaches the grid, where `e` archives. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `letters typed right after Enter go into the note, not to the shortcuts of the grid` |
+| A card is double-clicked | The note opens once and stays open, also when the second press lands beside it. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `a double click opens the note once and leaves it open` |
 | The tab is hidden before the save timer fires | The draft is stored at once. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W01: hiding the page stores the draft without waiting for the timer` |
 | Two tabs edit the title and the text of one note | Both edits are kept, and the tabs do not answer each other with endless writes. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W14: two tabs editing one note keep both fields and stop writing` |
 | Two tabs change the same text or the same colour, and the first undoes | The newer change stays, and a toast says why nothing was undone. | [`e2e/two-tabs-undo.spec.ts`](../e2e/two-tabs-undo.spec.ts): `the same ${what} in two tabs: undo leaves the newer one and says so` |
@@ -76,6 +83,7 @@ filled in by the test file, which runs that test once for each value.
 | Escape while an input method is composing, as in Japanese | Only the composition is cancelled; search stays open. | [`e2e/search-typing.spec.ts`](../e2e/search-typing.spec.ts): `an input method can compose in the box, and Escape there cancels only the composition` |
 | A link lies below the cut of a long card | Tab skips it, so the card does not scroll to hidden text. | [`e2e/links.spec.ts`](../e2e/links.spec.ts): `a link below the cut of a long note takes no focus and the note keeps showing its start` |
 | The editor is closed | Focus stayed inside it while it was open, and returns to the card. | [`e2e/motion-keys.spec.ts`](../e2e/motion-keys.spec.ts): `M01 + M08: a card grows into the editor, shrinks back, and focus returns to it` |
+| Several lines are pasted into a checklist | Each line becomes an item. The first one joins the item at the caret. | [`e2e/undo-and-ask.spec.ts`](../e2e/undo-and-ask.spec.ts): `several lines pasted into a list become items of their own, in the new-item row and inside an item` |
 | A button is reached with the keyboard inside a menu or a panel | It shows the same 2 px ring as a card or a link. | [`e2e/focus-rings.spec.ts`](../e2e/focus-rings.spec.ts): `the editor and the panels it opens have focus rings` |
 
 ## Phone and pointer
@@ -87,6 +95,8 @@ filled in by the test file, which runs that test once for each value.
 | A finger taps next to a tick box on a card | Each box takes taps in 24 × 24 px, and the boxes of two items do not overlap. | [`e2e/phone-card.spec.ts`](../e2e/phone-card.spec.ts): `every tick box on a card is at least 24 px to a finger, and two boxes never overlap` |
 | A finger holds a card and then moves | The card is dragged and the selection it started is cleared. | [`e2e/touch-hold.spec.ts`](../e2e/touch-hold.spec.ts): `M09 touch: hold and move drags the note to a new place and leaves nothing selected` |
 | A drag ends on the card it started from | The note does not open, and the next click does open it. | [`e2e/reorder.spec.ts`](../e2e/reorder.spec.ts): `M09: a drag that comes back to its own card and drops there does not open the note` |
+| A card is moved by accident, with a finger or a mouse | A toast says so, and Undo in it puts the card back. | [`e2e/undo-and-ask.spec.ts`](../e2e/undo-and-ask.spec.ts): `${pointerType}: a moved card says so and Undo in that message puts it back` |
+| Another change is made while a message still offers Undo | The message goes, because its button would take back the newer change. Ctrl+Z still walks back through both. | [`e2e/undo-and-ask.spec.ts`](../e2e/undo-and-ask.spec.ts): `a message goes when another change is made, so its Undo never takes back the wrong one` |
 | A drag starts next to the edge of the window | The page does not start to scroll by itself. | [`e2e/edge-scroll.spec.ts`](../e2e/edge-scroll.spec.ts): `M09 mouse: a note picked up inside the edge zone does not start scrolling` |
 | A note is written, and another card is dragged at once | The new note is saved and the card under the pointer is the one that moves. | [`e2e/drag-list-changes.spec.ts`](../e2e/drag-list-changes.spec.ts): `M09: a note is being written when another card is dragged, and the dragged card is the one that moves` |
 | Undo brings a note back during a drag | The dragged card keeps its place under the pointer. | [`e2e/drag-list-changes.spec.ts`](../e2e/drag-list-changes.spec.ts): `M09, ${mode}: undo brings a note back during a drag, and the held card stays under the pointer and moves` |
