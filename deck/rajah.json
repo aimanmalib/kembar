@@ -43,6 +43,7 @@
     ["No connection", "After one visit the app opens and saves.", "e2e/offline.spec.ts"],
     ["Reload while typing", "The open draft is stored as you type.", "e2e/drafts.spec.ts"],
     ["Two tabs", "Both edits of one note are kept, field by field.", "e2e/drafts.spec.ts"],
+    ["Undo after another tab's change", "That tab's change stays, and the message says so.", "e2e/two-tabs-undo.spec.ts"],
     ["The list changes during a drag", "The held card is still the one that moves.", "e2e/drag-list-changes.spec.ts"],
     ["Reduced motion", "The editor cross-fades and nothing slides.", "e2e/motion-keys.spec.ts"]
   ],

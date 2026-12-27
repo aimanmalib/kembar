@@ -40,7 +40,7 @@ describe('what a judge can run or open', () => {
     expect(dossier).toContain('](HARDEST-WORKFLOW.md)');
     // The link sits in the introduction: the answers stay word for word as the form has them.
     const answers = dossier.slice(dossier.indexOf('## Entry'));
-    expect(answers).toContain('(each names its test in docs/HARDEST-WORKFLOW.md)');
+    expect(answers).toContain('Every state and its test: docs/HARDEST-WORKFLOW.md.');
     expect(answers).not.toContain('](');
   });
 
@@ -51,6 +51,32 @@ describe('what a judge can run or open', () => {
     for (const page of [readme, dossier]) expect([...amounts(page)]).toEqual([changes]);
     expect(said(readme, /\[(\d+) edge cases\]/g)).toEqual([cases]);
     expect(said(read('docs/EDGE-CASES.md'), /(\d+) cases that are easy/g)).toEqual([cases]);
+  });
+});
+
+describe('the component tree in the dossier', () => {
+  it('puts each component under one that draws it', () => {
+    const { parts } = json<{ parts: { name: string; in: string[] }[] }>('src/data/parts.json');
+    const lines = readFileSync('docs/ROUND-1.md', 'utf8').split('\n');
+    const above: string[] = ['App'];
+    let placed = 0;
+    for (const line of lines.slice(lines.findIndex((l) => l.trim() === 'App') + 1)) {
+      const item = /^( *)- (.*)$/.exec(line);
+      if (!item && line.trim()) break;
+      if (!item) continue;
+      const depth = (item[1] as string).length / 2 + 1;
+      const found = parts.filter((p) => new RegExp(`\\b${p.name}\\b`).test(item[2] as string));
+      const first = found.find((p) => (item[2] as string).startsWith(p.name));
+      above.length = depth;
+      above.push(first?.name ?? '');
+      for (const part of found) {
+        // A part named after another on its line is drawn by it, or beside it.
+        const under = [above[depth - 1], ...(part === first ? [] : [first?.name])];
+        expect(under.some((name) => name !== undefined && part.in.includes(name)), `${part.name} under ${under.join(' or ')}`).toBe(true);
+        placed += 1;
+      }
+    }
+    expect(placed).toBeGreaterThanOrEqual(12);
   });
 });
 
@@ -97,6 +123,9 @@ describe('numbers a judge reads', () => {
     expect(said(notes, /empties itself after (\d+) days/g)).toEqual([rules.trashDays]);
     const seconds = [rules.draftSaveMs / 1000];
     expect(said(notes, /starts at most ([\d.]+) seconds after a change/g)).toEqual(seconds);
-    for (const page of [readme, dossier]) expect(said(page, /the last ([\d.]+) seconds/g)).toEqual(seconds);
+    for (const page of [readme, dossier, notes]) {
+      expect(said(page, /the last ([\d.]+) seconds/g)).toEqual(seconds);
+      expect(said(page, /the last ([\d.]+) seconds, longer on a busy machine/g)).toEqual(seconds);
+    }
   });
 });

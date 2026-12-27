@@ -136,8 +136,9 @@ export function edgeCases({ words, tokens, shortcuts }: Input): string {
   const parts: string[] = [
     text(24, 44, 'Case', { bold: true }), text(460, 44, 'What the visitor gets', { bold: true }), text(1400, 44, 'Browser test', { bold: true, anchor: 'end' }),
   ];
+  const step = Math.min(52, 470 / (words.edges.length - 1)); // the last row ends above the keys
   words.edges.forEach(([name, what, spec], i) => {
-    const y = 96 + i * 52;
+    const y = 96 + i * step;
     parts.push(line([[24, y - 35], [1400, y - 35]], rule));
     parts.push(text(24, y, name, { bold: true }), text(460, y, what), text(1400, y, spec.replace('e2e/', ''), { size: 26, fill: muted, anchor: 'end' }));
   });

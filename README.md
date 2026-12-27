@@ -174,7 +174,7 @@ What is built, feature by feature, is in [the feature list](NOTES.md#what-is-bui
   view; there are no system notifications
   ([ADR 0013](docs/decisions/0013-select-remind-copy.md)).
 - **Everything stays in one browser.** There is no account and no server. Two tabs
-  agree, but the last write wins and text is not merged; without IndexedDB (some
+  agree, but in the same field the last write wins and text is not merged; without IndexedDB (some
   private modes) the app runs from memory and says so
   ([ADR 0011](docs/decisions/0011-store-operation-log.md)). Pictures, up to six per
   note, are kept in this browser only

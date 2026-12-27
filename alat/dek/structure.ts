@@ -142,15 +142,17 @@ export function stateFlow({ tokens, ops, dbVersion }: Input): string {
   parts.push(line([[424, 112], [506, 112]], ink, true), line([[912, 112], [994, 112]], ink, true));
   parts.push(line([[712, 200], [712, 258]], ink, true), line([[912, 335], [994, 335]], ink, true));
   parts.push(line([[160, 200], [160, 258]], ink, true), line([[280, 264], [280, 206]], ink, true));
-  const facts: [string, string][] = [
+  const facts: [string, ...string[]][] = [
     ['Upgrades', `The schema is at version ${dbVersion} and upgrades step by step, so notes from an older build survive.`],
-    ['Conflicts', 'The last write wins per note. An open draft writes only the fields it changed.'],
+    ['Two tabs', 'An open editor writes only the fields it changed. In one field the last write wins.', 'Undo leaves alone what another tab changed since.'],
     ['No storage', 'If IndexedDB cannot open, the app runs from memory and says so.'],
     ['Bulk actions', 'A batch is one operation, so moving ten notes to Trash is one undo step.'],
   ];
-  facts.forEach(([k, v], i) => {
-    const y = 500 + i * 78;
-    parts.push(line([[24, y - 48], [W - 24, y - 48]], pick(tokens, '--k-line')), text(24, y, k, { bold: true }), text(230, y, v));
-  });
+  let y = 494;
+  for (const [k, ...lines] of facts) {
+    parts.push(line([[24, y - 44], [W - 24, y - 44]], pick(tokens, '--k-line')), text(24, y, k, { bold: true }));
+    lines.forEach((l, i) => parts.push(text(230, y + i * 36, l)));
+    y += 34 + lines.length * 36;
+  }
   return figure('State and persistence', tokens, parts);
 }

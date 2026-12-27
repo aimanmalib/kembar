@@ -153,9 +153,12 @@ Files: `src/store/ops.ts`, [ADR 0011](docs/decisions/0011-store-operation-log.md
 
 **2. What happens when two tabs edit the same note?**
 An open editor writes only the fields changed in its own tab, so one tab can
-change the title and the other the text. In the same field the last write wins. After each write a tab announces it and
-the others read storage again. There is no merging of text. That is acceptable
+change the title and the other the text. In the same field the last write wins.
+Undo takes back only what still holds this tab's value: if another tab changed that
+field since, its value stays and the toast says so. After each write a tab announces
+it and the others read storage again. There is no merging of text. That is acceptable
 for one person with two tabs, and it would not be enough for shared notes.
+Files: `src/store/ops.ts` (`onlyMine`), [ADR 0052](docs/decisions/0052-undo-with-two-tabs.md).
 
 **3. What if storage fails?**
 If IndexedDB cannot open, the app runs from memory and shows a banner. If a
@@ -169,8 +172,8 @@ Files: `src/store/backlog.ts`, [ADR 0032](docs/decisions/0032-save-while-typing.
 While it is typed: a write starts at most 0.4 seconds after a change
 (`draftSaveMs` in `rules.json`), and at once when the page is hidden. That is a
 timer, not a limit on the write: on a busy machine the last change took 0.3 to
-1.1 seconds to reach IndexedDB, and 2.4 seconds once. A reload before then can
-lose the last characters. Everything typed until the editor closes is one Undo
+1.1 seconds to reach IndexedDB, and 2.4 seconds once. So a reload keeps all but
+about the last 0.4 seconds, longer on a busy machine. Everything typed until the editor closes is one Undo
 step. The composer works the same way, and its note gets a card when it closes.
 Files: `src/store/drafts.ts`, `src/notes/useDraftSaving.ts`.
 
