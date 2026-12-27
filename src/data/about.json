@@ -1,6 +1,6 @@
 {
   "title": "About this build",
-  "lead": "Kembar is a clean-room rehearsal for Clone Hackathon (haX.baby): a study of Google Keep on the web, rebuilt from an empty folder. It is not affiliated with Google.",
+  "lead": "Kembar is a clean-room rehearsal for Clone Hackathon (haX.baby): a study of Google Keep on the web, built from the text of its public help pages in a repository that started empty. It is not affiliated with Google.",
   "try": {
     "heading": "Try it in a minute",
     "steps": [

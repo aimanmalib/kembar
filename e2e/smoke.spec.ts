@@ -5,7 +5,7 @@ test('shell shows the event label, title suffix and noindex with a clean console
   const res = await page.goto('/');
   expect(res?.headers()['content-security-policy']).toMatch(/^default-src 'self'/);
   await expect(page.getByTestId('app-shell')).toHaveAttribute('data-status', 'ready');
-  await expect(page.getByTestId('event-label')).toHaveText(label.text);
+  await expect(page.getByTestId('event-label-text')).toHaveText(label.text);
   await expect(page).toHaveTitle(new RegExp(` · ${label.titleSuffix}$`));
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await checkA11y(page, testInfo, 'app shell');

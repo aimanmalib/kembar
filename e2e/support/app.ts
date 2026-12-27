@@ -31,6 +31,29 @@ export async function gridsLaidOut(page: Page) {
     .toBe(true);
 }
 
+/** Opens the app without the first demo note: it is tall and pinned, so on a phone new notes would start near the bottom edge. */
+export async function readyWithoutTour(page: Page) {
+  await ready(page);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('kembar');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const tx = open.result.transaction('notes', 'readwrite');
+          tx.objectStore('notes').delete('note-1');
+          tx.oncomplete = () => {
+            open.result.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+      }),
+  );
+  await reloadSaved(page);
+  await expect(page.locator('[data-note-id="note-1"]')).toHaveCount(0);
+}
+
 /** Waits until nothing is moving: cards gliding or fading in (M05), a dialog growing (M01), the drawer. */
 export async function still(page: Page) {
   // A layout change starts its transitions on the next frame.

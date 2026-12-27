@@ -1,10 +1,21 @@
 {
   "labels": ["Work", "Personal", "Health"],
   "notes": [
+    {
+      "title": "Two-minute tour",
+      "list": [
+        ["Press ? for the shortcuts", false],
+        ["Drag a card, then press Ctrl+Z", false],
+        ["Select three notes with X, then press E", false],
+        ["Open a second tab and edit the same note", false],
+        ["Settings, About this build: run the checks", false]
+      ],
+      "pinned": true,
+      "color": "orange"
+    },
     { "title": "Groceries", "list": [["Milk", false], ["Eggs", true], ["Bread", false], ["Coffee", false]] },
     { "title": "Trip to Penang", "text": "Book ferry. Pack charger. Try char kway teow at the hawker centre.", "pinned": true },
     { "title": "Ideas", "text": "Weekend: fix bike, call grandma.", "labels": ["Personal"] },
-    { "title": "Reading list", "list": [["Atomic Habits", false], ["Deep Work", true]] },
     {
       "title": "Meeting notes",
       "text": "Agenda: Q1 plan\nOwner: Sam\nBudget review on Friday\nShip v2 by March\nNext: hiring",

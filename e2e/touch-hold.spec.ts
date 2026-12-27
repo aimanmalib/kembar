@@ -5,7 +5,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, ready, reloadSaved, shot, still } from './support/app.ts';
+import { addNote, card, ready, readyWithoutTour, reloadSaved, shot, still } from './support/app.ts';
 import { liveDrag } from './support/drag.ts';
 import { finger, HOLD, middle, type Finger } from './support/finger.ts';
 
@@ -94,7 +94,7 @@ test('W11 touch: a tap right after a hold is not lost', async ({ page }) => {
 
 test('M09 touch: hold and move drags the note to a new place and leaves nothing selected', async ({ page }) => {
   test.slow();
-  await ready(page);
+  await readyWithoutTour(page);
   for (const t of ['Touch A', 'Touch B', 'Touch C']) await addNote(page, t);
   await still(page);
   const order = () =>
@@ -126,7 +126,7 @@ test('M09 touch: hold and move drags the note to a new place and leaves nothing 
 
 /** Holds Touch C and drags it over Touch A; returns where the finger is. */
 async function dragOverA(page: Page, f: Finger) {
-  await ready(page);
+  await readyWithoutTour(page);
   for (const t of ['Touch A', 'Touch B', 'Touch C']) await addNote(page, t);
   await still(page);
   const from = await middle(card(page, 'Touch C'));
@@ -175,7 +175,8 @@ test('M09 touch: a second finger lands during a drag and every card goes back', 
 });
 
 test('M09 touch: the order changes once and stays, while the cards are still gliding', async ({ page }) => {
-  await ready(page);
+  test.slow(); // a reload and two drags in real time
+  await readyWithoutTour(page);
   await addNote(page, 'Live A');
   await addNote(page, 'Live B', 'A much taller neighbour.\nTwo\nThree\nFour\nFive\nSix');
   await addNote(page, 'Live C');

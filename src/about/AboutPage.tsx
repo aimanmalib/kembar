@@ -1,7 +1,7 @@
 // /about: what this build is, what to try, and the checks a visitor can run.
 // The wording is in about.json; the test results in checks.json are written by
-// `npm run laporan`. It is not part of the studied product, so nothing in the
-// notes views links here except the settings menu and the shortcut help.
+// `npm run laporan`. It is not part of the studied product, so the links to it
+// stay outside the notes: the settings menu, the shortcut help and the event label.
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import about from '../data/about.json';

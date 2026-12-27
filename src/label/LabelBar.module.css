@@ -33,8 +33,23 @@ body {
   font: 400 12px/16px var(--k-font-body, system-ui, sans-serif);
 }
 
-.text {
-  display: block;
+.line {
+  margin: 0;
   overflow-wrap: anywhere;
   text-wrap: balance;
+}
+
+/* As tall to press as a one-line bar, without making the bar taller. */
+.about {
+  margin-left: 8px;
+  padding: 6px 0;
+  color: var(--k-focus, LinkText);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.about:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -2px;
+  border-radius: 4px;
 }

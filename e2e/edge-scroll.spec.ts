@@ -34,6 +34,8 @@ const watchScroll = (page: Page) =>
   page.evaluate(async (limitMs) => {
     const until = performance.now() + limitMs;
     const top = () => document.querySelector('[data-testid="note-card"][data-dragging="true"]')?.getBoundingClientRect().top ?? NaN;
+    // The last move is drawn a moment after it is sent; until then the card is not at the pointer yet.
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
     const first = top();
     let slip = 0;
     let last = -1;

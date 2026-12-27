@@ -2,9 +2,13 @@
 // along the bottom edge. Text lives in src/data/label.json. The page, the
 // dialogs and the panels end above it, all through one length, --label-h. The
 // style sheet has a first value for it; the bar then says how tall it really
-// is, because the text wraps on a narrow screen or in a larger font.
+// is, because the text wraps on a narrow screen or in a larger font. After the
+// label comes a link to /about, for a visitor who wants to know more.
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router';
+import about from '../data/about.json';
 import label from '../data/label.json';
+import { ABOUT } from '../app/title.ts';
 import styles from './LabelBar.module.css';
 
 export function LabelBar() {
@@ -21,7 +25,12 @@ export function LabelBar() {
   }, []);
   return (
     <aside ref={bar} className={styles.bar} aria-label="About this site" data-part="LabelBar" data-testid="event-label">
-      <span className={styles.text}>{label.text}</span>
+      <p className={styles.line}>
+        <span data-testid="event-label-text">{label.text}</span>{' '}
+        <Link className={styles.about} to={ABOUT} data-testid="event-label-about">
+          {about.title}
+        </Link>
+      </p>
     </aside>
   );
 }

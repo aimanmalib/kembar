@@ -26,7 +26,7 @@ async function above(page: Page, what: Locator, name: string) {
 
 /** The label itself: full width, on the bottom edge, all its words inside, nothing sideways. */
 async function labelInSight(page: Page) {
-  await expect(bar(page)).toHaveText(label.text);
+  await expect(page.getByTestId('event-label-text')).toHaveText(label.text);
   const at = await bar(page).evaluate((el) => {
     const r = el.getBoundingClientRect();
     const words = el.firstElementChild!.getBoundingClientRect();
@@ -118,8 +118,10 @@ test('the bar takes the surface colours in both themes and keeps the clicks on i
   await ready(page);
   await toEnd(page);
   // The bar hides the cards that scroll under it, so a click on it must not open one of them.
-  const { x, y, width, height } = (await bar(page).boundingBox())!;
-  await page.mouse.click(x + width / 2, y + height / 2);
+  // The words, not the middle of the bar: on a phone the link to /about is there.
+  const words = await page.getByTestId('event-label-text').evaluate((el) => el.getClientRects()[0]!.toJSON() as DOMRect);
+  await page.mouse.click(words.x + words.width / 2, words.y + words.height / 2);
+  await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId('note-editor')).toHaveCount(0);
   for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme });

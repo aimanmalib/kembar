@@ -5,7 +5,7 @@ import type { Locator, Page } from '@playwright/test';
 import { checkA11y, expect, expectSyncedAcrossTabs, openSecondTab, test } from '../alat/gerbang/fixture.ts';
 import layout from '../src/data/layout.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, ready, reloadSaved, settled, shot, still } from './support/app.ts';
+import { addNote, card, ready, readyWithoutTour, reloadSaved, settled, shot, still } from './support/app.ts';
 import { liveDrag } from './support/drag.ts';
 
 const others = (page: Page) => page.getByTestId('others-grid').getByTestId('note-card');
@@ -14,7 +14,7 @@ const firstThree = async (page: Page) => (await titles(others(page))).slice(0, 3
 
 /** Three fresh notes on top of Others, newest first: C, B, A. */
 async function threeNotes(page: Page) {
-  await ready(page);
+  await readyWithoutTour(page);
   for (const t of ['Order A', 'Order B', 'Order C']) await addNote(page, t);
   await still(page);
   expect(await firstThree(page)).toEqual(['Order C', 'Order B', 'Order A']);
