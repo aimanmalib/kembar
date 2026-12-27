@@ -1,0 +1,41 @@
+{
+  "width": 1080,
+  "marks": {
+    "Capture": {
+      "x": 380,
+      "y": 98,
+      "width": 452,
+      "height": 48
+    },
+    "Editor": {
+      "x": 560,
+      "y": 204,
+      "width": 240,
+      "height": 140
+    },
+    "Lists": {
+      "x": 304,
+      "y": 404,
+      "width": 240,
+      "height": 168
+    },
+    "Labels": {
+      "x": 0,
+      "y": 216,
+      "width": 280,
+      "height": 48
+    },
+    "Trash": {
+      "x": 0,
+      "y": 408,
+      "width": 280,
+      "height": 48
+    },
+    "Reminders": {
+      "x": 0,
+      "y": 120,
+      "width": 280,
+      "height": 48
+    }
+  }
+}

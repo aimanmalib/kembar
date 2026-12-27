@@ -7,12 +7,12 @@
 // another live project of ours, for the proof slide (ADR 0053): it must show its
 // `ready` text and must not be a sign-in page.
 
-import { mkdirSync, readFileSync, statSync } from 'node:fs';
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, devices, webkit } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { assertAllowed } from './plan.ts';
+import { assertAllowed, siteBase } from './plan.ts';
 import type { CaptureConfig } from './plan.ts';
 import { blockForeignHosts } from './steps.ts';
 
@@ -29,6 +29,8 @@ export interface Picture {
   scale?: number;
   quality?: number;
   maxBytes?: number;
+  /** Name → selector of an element whose place goes into a JSON file beside the picture. */
+  marks?: Record<string, string>;
 }
 
 export interface PictureConfig {
@@ -69,6 +71,20 @@ export async function asksToSignIn(page: Page): Promise<boolean> {
   return page.locator('input[type="password"]').first().isVisible();
 }
 
+/** Where each marked element is in the window, in CSS pixels. */
+export async function measure(page: Page, marks: Record<string, string>): Promise<Record<string, unknown>> {
+  const found = await Promise.all(
+    Object.entries(marks).map(async ([name, selector]) => {
+      const at = page.locator(selector);
+      const n = await at.count();
+      const place = n === 1 ? await at.boundingBox() : null;
+      if (!place) throw new Error(`pictures: ${name} must be one visible element, found ${n}`);
+      return [name, place] as const;
+    }),
+  );
+  return Object.fromEntries(found);
+}
+
 async function checkClone(page: Page, file: string, card: string): Promise<void> {
   const missing = await hidden(page, ['logo', 'event-label']);
   if (missing.length > 0) throw new Error(`${file}: cannot see ${missing.join(', ')}`);
@@ -104,19 +120,16 @@ async function take(picture: Picture, base: string, config: PictureConfig, captu
     const path = resolve(out, picture.file);
     mkdirSync(dirname(path), { recursive: true });
     await page.screenshot({ path, ...(picture.quality ? { type: 'jpeg', quality: picture.quality } : {}) });
+    if (picture.marks) {
+      const measured = { width: page.viewportSize()?.width, marks: await measure(page, picture.marks) };
+      writeFileSync(path.replace(/\.\w+$/, '.json'), `${JSON.stringify(measured, null, 2)}\n`);
+    }
     const { size } = statSync(path);
     if (picture.maxBytes && size > picture.maxBytes) throw new Error(`${picture.file}: ${size} bytes, limit ${picture.maxBytes}`);
     console.log(`pictures: ${picture.file} ${size} bytes`);
   } finally {
     await browser.close();
   }
-}
-
-/** The deployed site: the one host on the allowlist that is not this machine. */
-export function siteBase(capture: CaptureConfig): string {
-  const [host, ...more] = capture.allowedHosts.filter((h) => h !== 'localhost' && h !== '127.0.0.1');
-  if (!host || more.length > 0) throw new Error('pictures: the allowlist must name one deployed site');
-  return `https://${host}`;
 }
 
 async function main(argv: string[]): Promise<void> {

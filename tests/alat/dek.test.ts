@@ -3,10 +3,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { figures, loadInput } from '../../alat/dek/figures.ts';
+import { cover } from '../../alat/dek/cover.ts';
 import { gridAt } from '../../alat/dek/look.ts';
 import { readOps, readRoutes, readStates, readType } from '../../alat/dek/structure.ts';
 import { planTable } from '../../alat/dek/plan.ts';
 import { proofCards } from '../../alat/dek/proof.ts';
+import { rulesPicture } from '../../alat/dek/rules.ts';
 import { readTokens, text } from '../../alat/dek/svg.ts';
 
 const input = loadInput();
@@ -87,6 +89,40 @@ describe('proof cards', () => {
     }
     const pictures = JSON.parse(readFileSync('alat/tangkap/pictures.json', 'utf8')) as { pictures: { file: string; url?: string }[] };
     for (const { name } of input.words.proof) expect(links).toContain(pictures.pictures.find((p) => p.file === `deck/img/proof-${name.toLowerCase()}.png`)?.url);
+  });
+});
+
+describe('cover', () => {
+  const withCover = (won: string) => () => cover({ ...input, words: { ...input.words, cover: [won, ...input.words.cover.slice(1)] } });
+
+  it('claims the results of docs/PROOF.md, all of them', () => {
+    const plain = (s: string) => s.toLowerCase().replace(/winner of the (\w+) track/, '$1 track winner').replace(' ranked projects', '');
+    const rows = readFileSync('docs/PROOF.md', 'utf8').split('\n').filter((l) => /^\| [A-Z]/.test(l) && !l.startsWith('| Project'));
+    expect(input.words.cover.map(plain).sort()).toEqual(rows.map((l) => plain((l.split('|')[2] as string).trim())).sort());
+  });
+
+  it('refuses a result without its event, and more words than a note holds', () => {
+    expect(withCover('First place, Some Hackathon')).not.toThrow();
+    expect(withCover('First place')).toThrow('a result and an event');
+    expect(withCover(`${'word '.repeat(30)}, Some Hackathon`)).toThrow('too many words');
+  });
+});
+
+describe('rules of the target', () => {
+  it('have one place each on the picture, and refuse a missing one or too many words', () => {
+    expect(Object.keys(input.rules.marks).sort()).toEqual(input.words.rules.map(([name]) => name).sort());
+    const withRule = (rule: [string, string]) => () => rulesPicture({ ...input, words: { ...input.words, rules: [rule, ...input.words.rules.slice(1)] } });
+    expect(withRule(['Trash', 'Short.'])).not.toThrow();
+    expect(withRule(['Sharing', 'Short.'])).toThrow('no place for Sharing');
+    expect(withRule(['Trash', 'word '.repeat(40).trim()])).toThrow('too many words');
+  });
+
+  it('are numbered at the measured places', () => {
+    const moved = { ...input.rules, marks: { ...input.rules.marks, Trash: { x: 0, y: 0, width: 540, height: 20 } } };
+    const at = (rules: typeof input.rules) => [...rulesPicture({ ...input, rules }).matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>5</g)].map((m) => [Number(m[1]), Number(m[2])]);
+    expect(at(moved)[0]?.[0]).toBeCloseTo(1 + (540 * 890) / input.rules.width - 28);
+    expect(at(moved)[0]).not.toEqual(at(input.rules)[0]);
+    expect(at(moved)[1]).toEqual(at(input.rules)[1]);
   });
 });
 

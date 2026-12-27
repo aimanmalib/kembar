@@ -78,3 +78,10 @@ export function planShots(doc: ParityDoc, parity: ParityConfig, config: CaptureC
   }
   return shots;
 }
+
+/** The deployed site: the one host on the allowlist that is not this machine. */
+export function siteBase(capture: CaptureConfig): string {
+  const [host, ...more] = capture.allowedHosts.filter((h) => h !== 'localhost' && h !== '127.0.0.1');
+  if (!host || more.length > 0) throw new Error('pictures: the allowlist must name one deployed site');
+  return `https://${host}`;
+}

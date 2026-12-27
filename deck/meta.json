@@ -1,26 +1,19 @@
 [
  {
-  "text": "CLONE HACKATHON\nKEMBAR\n\nA notes workspace rebuilt clean-room from the public description of Google Keep. It is live, tested and open to use without an account.\n\nDemo: https://kembar.sasateguh.com\n\nCode: https://github.com/aimanmalib/kembar\n\nProfile: https://github.com/aimanmalib\n\nAiman Malib, Malaysia. Solo. Not affiliated with Google.\n\nWhere to look. Architectural Clarity: 3 to 7. Edge-Case Thinking: 8, 9. Builder Profile & Proof: 2, 10. Stack & Squad Fit: 11, 12.",
+  "text": "CLONE HACKATHON\nKEMBAR\n\nA notes workspace rebuilt clean-room from Google Keep's public help pages. Live, tested, open to use without an account.\n\nDemo: https://kembar.sasateguh.com · Code: https://github.com/aimanmalib/kembar\n\nAiman Malib, Malaysia. Solo. Not affiliated with Google.\n\nWhere to look. Architectural Clarity: 3 to 7. Edge-Case Thinking: 8, 9. Builder Profile & Proof: 2, 10. Stack & Squad Fit: 11, 12.",
   "links": [
    {
     "href": "https://kembar.sasateguh.com/",
     "x": 218,
-    "y": 733.046875,
+    "y": 861.828125,
     "w": 357,
     "h": 33
    },
    {
     "href": "https://github.com/aimanmalib/kembar",
-    "x": 210,
-    "y": 777.4375,
+    "x": 668,
+    "y": 861.828125,
     "w": 464,
-    "h": 33
-   },
-   {
-    "href": "https://github.com/aimanmalib",
-    "x": 226,
-    "y": 821.828125,
-    "w": 365,
     "h": 33
    }
   ]
@@ -80,7 +73,7 @@
   ]
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nREFERENCE APPLICATION DISSECTED\nQuick capture of a note, a checklist or a picture.\nAn editor that opens from the card and returns to it.\nA masonry grid, pinned first, or a list.\nLabels; search by text, type or colour.\nArchive and trash with undo. Delete forever asks first.\nReminders with their own view.\nKembar at 1440 px with its demo notes",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nREFERENCE APPLICATION DISSECTED\n\nSix rules of Google Keep, read from its public help pages, on the running rebuild.",
   "links": []
  },
  {

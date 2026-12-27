@@ -57,6 +57,19 @@
     ["help", "help"]
   ],
   "drill": "Memos: reference left, rebuild right",
+  "cover": [
+    "1st in Malaysia and 7th of 551, Dev3pack Global Hackathon",
+    "Tavily track winner, Global AI Hackathon",
+    "Best Student Team, QIE Mainnet Hackathon 3.0"
+  ],
+  "rules": [
+    ["Capture", "Closing the box saves the note. There is no Save button."],
+    ["Editor", "It opens from the card, with its own undo and redo."],
+    ["Lists", "An item can be indented, but never the first one."],
+    ["Labels", "A note made inside a label gets that label."],
+    ["Trash", "A note stays 7 days, then goes for good."],
+    ["Reminders", "A date, a time and a repeat, with their own view."]
+  ],
   "proof": [
     { "name": "Kekal", "sentence": "A warranty that pays the buyer if the shop goes silent.", "result": "1st in Malaysia, 7th of 551 ranked projects, Dev3pack Global Hackathon" },
     { "name": "Kawal", "sentence": "Shows what a transaction will do before you sign it.", "result": "Best Student Team, QIE Mainnet Hackathon 3.0" },

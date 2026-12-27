@@ -22,11 +22,18 @@
       "maxBytes": 307200
     },
     {
-      "file": "deck/img/grid-desktop.jpg",
+      "file": "deck/img/rules.png",
       "engine": "chromium",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": { "width": 1080, "height": 960 },
       "scale": 2,
-      "quality": 86
+      "marks": {
+        "Capture": "[data-testid='composer-open']",
+        "Editor": "[data-testid='note-card']:has-text('Birthday')",
+        "Lists": "[data-testid='note-card']:has-text('Groceries')",
+        "Labels": "#drawer a[href='/label/Personal']",
+        "Trash": "#drawer a[href='/trash']",
+        "Reminders": "#drawer a[href='/reminders']"
+      }
     },
     {
       "file": "deck/img/proof-kekal.png",

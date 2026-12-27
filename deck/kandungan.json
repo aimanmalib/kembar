@@ -20,13 +20,13 @@
   ],
   "slaid": [
     {
-      "jenis": "kulit",
+      "jenis": "gambar",
       "tajuk": "Kembar",
-      "lead": "A notes workspace rebuilt clean-room from the public description of Google Keep. It is live, tested and open to use without an account.",
+      "permukaan": "gelap",
+      "lead": "A notes workspace rebuilt clean-room from Google Keep's public help pages. Live, tested, open to use without an account.",
+      "gambar": "img/cover.svg",
       "kaki": [
-        "Demo: https://kembar.sasateguh.com",
-        "Code: https://github.com/aimanmalib/kembar",
-        "Profile: https://github.com/aimanmalib",
+        "Demo: https://kembar.sasateguh.com · Code: https://github.com/aimanmalib/kembar",
         "Aiman Malib, Malaysia. Solo. Not affiliated with Google.",
         "Where to look. Architectural Clarity: 3 to 7. Edge-Case Thinking: 8, 9. Builder Profile & Proof: 2, 10. Stack & Squad Fit: 11, 12."
       ]
@@ -44,20 +44,12 @@
       ]
     },
     {
-      "jenis": "biasa",
+      "jenis": "gambar",
       "tajuk": "Reference application dissected",
       "kriteria": "Architectural Clarity",
       "permukaan": "gelap",
-      "poin": [
-        "Quick capture of a note, a checklist or a picture.",
-        "An editor that opens from the card and returns to it.",
-        "A masonry grid, pinned first, or a list.",
-        "Labels; search by text, type or colour.",
-        "Archive and trash with undo. Delete forever asks first.",
-        "Reminders with their own view."
-      ],
-      "gambar": "img/grid-desktop.jpg",
-      "kapsyen": "Kembar at 1440 px with its demo notes"
+      "lead": "Six rules of Google Keep, read from its public help pages, on the running rebuild.",
+      "gambar": "img/rules.svg"
     },
     {
       "jenis": "gambar",

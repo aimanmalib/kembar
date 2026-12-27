@@ -4,9 +4,9 @@ import { devices } from '@playwright/test';
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from '../../alat/pariti/io.ts';
 import type { ParityDoc, ParityItem } from '../../alat/pariti/schema.ts';
-import { assertAllowed, planShots, shotUrl } from '../../alat/tangkap/plan.ts';
+import { assertAllowed, planShots, shotUrl, siteBase } from '../../alat/tangkap/plan.ts';
 import type { CaptureConfig } from '../../alat/tangkap/plan.ts';
-import { siteBase, target } from '../../alat/tangkap/pictures.ts';
+import { target } from '../../alat/tangkap/pictures.ts';
 import type { Picture, PictureConfig } from '../../alat/tangkap/pictures.ts';
 
 const parity = loadConfig();

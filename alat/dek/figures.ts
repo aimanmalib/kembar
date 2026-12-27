@@ -2,12 +2,17 @@
 // from the source here, so a diagram cannot disagree with the code.
 import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { cover } from './cover.ts';
 import { dragStates, edgeCases, visualSystem } from './look.ts';
 import { readParts } from './parts.ts';
 import { planTable } from './plan.ts';
 import { proofCards } from './proof.ts';
+import { rulesPicture } from './rules.ts';
+import type { Marks } from './rules.ts';
 import { componentTree, routesAndModel, stateFlow } from './structure.ts';
 import { readTokens } from './svg.ts';
+import { siteBase } from '../tangkap/plan.ts';
+import type { CaptureConfig } from '../tangkap/plan.ts';
 
 export type Words = {
   states: Record<string, { color: string; label: string }>;
@@ -26,6 +31,10 @@ export type Words = {
   plan: { columns: string[]; rows: string[][] };
   /** The projects on the proof slide. */
   proof: { name: string; sentence: string; result?: string }[];
+  /** The results on the cover. */
+  cover: string[];
+  /** Rules of the target: a short name and one sentence. */
+  rules: [string, string][];
 };
 
 export type Input = {
@@ -49,6 +58,12 @@ export type Input = {
   drill: Buffer;
   /** Project name → picture of its live site. */
   proof: Record<string, Buffer>;
+  /** The README pictures of the clone, and its address. */
+  desktop: Buffer;
+  phone: Buffer;
+  site: string;
+  /** The picture for the rules, with the measured place of each one. */
+  rules: Marks & { png: Buffer };
 };
 
 const read = (file: string) => readFileSync(file, 'utf8');
@@ -79,6 +94,10 @@ export function loadInput(): Input {
     dbVersion: Number(version),
     drill: readFileSync('docs/images/drill-side-by-side.png'),
     proof: Object.fromEntries(words.proof.map(({ name }) => [name, readFileSync(`deck/img/proof-${name.toLowerCase()}.png`)])),
+    desktop: readFileSync('docs/images/screenshot-desktop.png'),
+    phone: readFileSync('docs/images/screenshot-mobile.png'),
+    site: new URL(siteBase(JSON.parse(read('alat/tangkap/config.json')) as CaptureConfig)).host,
+    rules: { png: readFileSync('deck/img/rules.png'), ...(JSON.parse(read('deck/img/rules.json')) as Marks) },
   };
 }
 
@@ -92,6 +111,8 @@ export function figures(input: Input): Record<string, string> {
     'drag-states.svg': dragStates(input),
     'edge-cases.svg': edgeCases(input),
     'plan-72h.svg': planTable(input),
+    'cover.svg': cover(input),
+    'rules.svg': rulesPicture(input),
     'proof-cards.svg': proofCards(input),
   };
 }
