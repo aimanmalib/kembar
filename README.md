@@ -34,7 +34,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 | Console errors or warnings in those tests | 0 |
 | Serious or critical axe findings | 0 in 77 views |
 
-**Measured once, on another app.** The Keep rehearsal had no pictures of its target, so its sizes are estimates and the 15 visual checklist items are unscored. To test the missing step I rebuilt one screen of Memos, an open-source notes app, from pictures, with icon shapes from the Lucide library, not from the pictures: 99.26 % of edges match at 1440 px and 99.30 % at 390 px, after 32 minutes. [How it was measured, and what still differs](docs/VISUAL-DRILL.md).
+**Measured on two other apps.** The Keep rehearsal had no pictures of its target, so its sizes are estimates and the 15 visual checklist items are unscored. To test the missing step I rebuilt one screen of Memos, an open-source notes app, from pictures, with icon shapes from the Lucide library, not from the pictures: 99.26 % of edges match at 1440 px and 99.30 % at 390 px, after 32 minutes. A second drill rebuilt one screen of Kanboard, an open-source Kanban board, in 25 minutes: 98.86 % of edges match at 1440 px and 99.51 % at 390 px. [How it was measured, and what still differs](docs/VISUAL-DRILL.md).
 
 ## Rehearsal record
 
@@ -118,7 +118,9 @@ Reusable tools for any clone target, in `alat/`. Some folder names are Malay: `a
   them, with icon shapes from the Lucide library, is in
   [`bina/`](alat/latihan-visual/bina/HALAMAN.md) and its numbers are in
   [`laporan/sebelah.json`](laporan/sebelah.json), explained in
-  [docs/VISUAL-DRILL.md](docs/VISUAL-DRILL.md).
+  [docs/VISUAL-DRILL.md](docs/VISUAL-DRILL.md). A second drill, on a Kanban board, was
+  built outside this repository; its numbers are in
+  [`laporan/sebelah-kanban.json`](laporan/sebelah-kanban.json).
 - `npm run video -- [base-url] [--rancang]`: acts out and records the 55–60 s
   walkthrough of this clone (desktop, then 390 px) plus `.srt`/`.vtt` captions
   and draft narration JSON in `laporan/video/`. The film made from it is
@@ -218,5 +220,7 @@ MIT for our code. See [LICENSE](LICENSE). The pictures in `alat/latihan-visual/a
 and the left half of `docs/images/drill-side-by-side.png`, show Memos, under its own MIT
 licence ([notice](alat/latihan-visual/acuan/LICENSE)). The icons of the page in
 `alat/latihan-visual/bina/` are from Lucide (ISC, parts from Feather under MIT;
-[notice](alat/latihan-visual/bina/LICENSE-lucide.txt)). Google Keep is a trademark of
+[notice](alat/latihan-visual/bina/LICENSE-lucide.txt)). The left half of
+`docs/images/drill-kanban-side-by-side.png` shows Kanboard, also under MIT
+([notice](docs/images/LICENSE-kanboard.txt)). Google Keep is a trademark of
 Google LLC; this project is not affiliated with or endorsed by Google.

@@ -14,6 +14,7 @@
     "docs/FINALE.md",
     "docs/VISUAL-DRILL.md",
     "laporan/sebelah.json",
+    "laporan/sebelah-kanban.json",
     "AI_USAGE.md",
     "laporan/gerbang.json",
     "src/store/db.ts"
@@ -69,7 +70,7 @@
       "jenis": "gambar",
       "tajuk": "Visual system",
       "kriteria": "Architectural Clarity",
-      "lead": "No pictures of Keep, so these sizes are estimates. I tested measuring on Memos (icon shapes from Lucide, not from the pictures): 99.26 % of edges matched at 1440 px and 99.30 % at 390 px.",
+      "lead": "No pictures of Keep, so these sizes are estimates. Measuring was tested on Memos (icon shapes from Lucide): 99.26 % of edges matched at 1440 px and 99.30 % at 390 px. A Kanban board, 25 minutes: 98.86 % and 99.51 %.",
       "gambar": "img/visual-system.svg"
     },
     {

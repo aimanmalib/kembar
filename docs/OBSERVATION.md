@@ -17,7 +17,9 @@ The plan was 31 hand-made captures from a clean Google account holding only the
 demo content in `src/data/seed.json`: 24 desktop views, 5 views at 390 px and 2
 recordings. They were not received by the fallback deadline (2026-12-12 23:59
 MYT), and none has arrived since, so the rehearsal used public help pages only
-and nothing here was measured on a capture.
+and nothing here was measured on a capture. The measuring step was practised on two
+other apps instead, a notes app and then a Kanban board: see the second part of
+[VISUAL-DRILL.md](VISUAL-DRILL.md).
 
 ## Public help pages (read as text through web search)
 

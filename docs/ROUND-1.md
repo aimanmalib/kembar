@@ -115,7 +115,7 @@ Hardest: reordering a card in a masonry grid. Heights differ, so one move shifts
 
 Edge cases:
 - Loading: a skeleton while storage opens. Empty: every view has its own message.
-- Errors: a duplicate label name is refused under its field. When a write is refused, an alert offers Try again.
+- Errors: a duplicate label name is refused under its field. If a write fails, an alert offers Try again.
 - Drafts: a reload keeps all but about the last 0.4 seconds, longer on a busy machine.
 - Two tabs: undo takes back only what is still mine.
 - Offline: after one visit the app opens and saves without a connection.
@@ -124,17 +124,17 @@ Edge cases:
 
 Verification. 477 unit tests and 311 browser tests pass: 180 in Chromium at 1440 px, 131 in WebKit as iPhone 13. Any console error fails them. No serious or critical axe findings in 77 views. Rerun the core checks at kembar.sasateguh.com/about.
 
-Roles. I am solo, so the 72 hours are split by pass, craft and logic, with three nights of sleep in them.
+Roles. I am solo, so the 72 hours are split by pass, craft and logic, with three nights of sleep.
 - 0 to 6 h. Craft: captures by hand, tokens, layout. Logic: routes and types. Done when the labelled URL is live and the layout is measured against the captures.
 - 6 to 24 h. Logic: operations, store, storage. Craft: core screens. Done when the core flow works end to end and survives a reload.
 - 24 to 48 h. Logic: undo, shortcuts, errors. Craft: motion, empty states. Done when every core flow also works from the keyboard.
-- 48 to 60 h. QA: side by side with the captures. Done when there are 0 console errors and 0 serious axe findings. Then feature freeze.
+- 48 to 60 h. QA: side by side with the captures. Done when there are 0 console errors and 0 serious axe findings. Then a freeze.
 - 60 to 70 h: fixes, setup guide, video. The last 2 h are spare.
 
-Behind? Settings go first, then secondary views.  
-A board or canvas as the target changes the screens. Operations, storage and checks are built the same way.
+If behind, settings go first, then secondary views.  
+On a board or canvas only the screens change. A second drill rebuilt one Kanban screen from pictures in 25 minutes: 98.86 % of edges match at 1440 px and 99.51 % at 390 px.
 
-Finishing on a clock. Terkini took two days and won the Tavily track of the Global AI Hackathon. Kekal came 1st in Malaysia and 7th overall at the Dev3pack Global Hackathon. Kawal was Best Student Team at QIE Mainnet Hackathon 3.0.
+Finishing on a clock. Terkini took two days and won the Tavily track at Global AI Hackathon. Kekal came 1st in Malaysia and 7th overall at Dev3pack. Kawal was Best Student Team at QIE.
 
 GitHub: github.com/aimanmalib  
 Portfolio: aimanmalib.com/en/work
