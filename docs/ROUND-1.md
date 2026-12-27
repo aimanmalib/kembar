@@ -38,7 +38,7 @@ Live deployed app: https://kekal.sasateguh.com
 
 Live deployed app: https://kawal.sasateguh.com
 
-Best Student Team at QIE Mainnet Hackathon 3.0. Paste a transaction and Kawal runs it on a copy of the chain, then says in plain words what it would do. No wallet needed. Public repo with CI: github.com/aimanmalib/kawal. Also: github.com/aimanmalib/rangka and kolej.demo.sistemtempahan.my
+Best Student Team at QIE Mainnet Hackathon 3.0. Paste a transaction and Kawal runs it on a copy of the chain, then says in plain words what it would do. No wallet needed. Repo with CI: github.com/aimanmalib/kawal. Terkini won the Tavily track at Global AI Hackathon: aimanmalib.github.io/terkini
 
 ## Architecture
 
