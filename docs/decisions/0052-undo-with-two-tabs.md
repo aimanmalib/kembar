@@ -38,5 +38,5 @@ other tab, because a label step holds the whole label list.
 - Text is not merged. If both tabs wrote in the same text, the newer text stays
   whole.
 - A tab cannot tell its own value from the same value set by another tab.
-- Two writes at the same moment are not covered here: a write still stores the
-  whole note as that tab has it.
+- Two writes at the same moment are not covered here; see
+  [ADR 0056](0056-writes-on-what-is-stored.md).

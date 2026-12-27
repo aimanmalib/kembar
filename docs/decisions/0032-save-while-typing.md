@@ -30,7 +30,8 @@ note stayed on screen and was gone after a reload.
 5. **A refused change goes to a backlog** (`src/store/backlog.ts`). An alert
    stays on screen, also inside the editor, with "Try again". The backlog is
    also tried after the next write that succeeds, since a delete can free the
-   space. A retry stores each note as it is by then.
+   space. A retry stores each note as it is by then (since
+   [ADR 0056](0056-writes-on-what-is-stored.md) it runs the change on what is stored).
 6. "Try again" opens a new connection when the old one keeps failing.
    Re-reading storage keeps the refused changes on screen.
 
