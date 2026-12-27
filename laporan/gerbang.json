@@ -1,11 +1,11 @@
 {
   "versi": 1,
-  "dijana": "2026-12-27T02:20:13.493Z",
+  "dijana": "2026-12-27T04:56:35.870Z",
   "C01": 0,
   "C02": 0,
   "unit": {
     "files": 58,
-    "passed": 465,
+    "passed": 477,
     "failed": 0,
     "skipped": 0
   },
@@ -38,25 +38,25 @@
       "views": 77
     }
   },
-  "e2eSource": "test-results/r/chromium1.json,test-results/r/chromium2.json,test-results/r/webkit1.json,test-results/r/webkit2.json",
+  "e2eSource": "test-results/jd2a/chromium-1440-1.json,test-results/jd2a/chromium-1440-2.json,test-results/jd2a/chromium-1440-3.json,test-results/jd2a/webkit-iphone13-1.json,test-results/jd2a/webkit-iphone13-2.json,test-results/jd2a/webkit-iphone13-3.json",
   "komit": {
-    "count": 137,
+    "count": 141,
     "shallow": false,
     "first": {
       "sha": "aa9cb1487345e7d1f3c8415e85f7576670558f3c",
       "date": "2026-12-02T19:01:56+00:00"
     },
     "last": {
-      "sha": "1aa36be093ace92e3ca97e0f0e154f0d15fa6e78",
-      "date": "2026-12-27T01:58:46+00:00"
+      "sha": "269d9d2833ffbc5b3c1dfb050e6cc43286e7a84a",
+      "date": "2026-12-27T04:48:43+00:00"
     }
   },
   "C04": {
     "since": "2026-12-19T20:49:00Z",
     "maxLines": 400,
-    "measured": 117,
-    "small": 95,
-    "meaningful": 117,
+    "measured": 121,
+    "small": 99,
+    "meaningful": 121,
     "medianLines": 156,
     "largest": {
       "sha": "258f4b8",

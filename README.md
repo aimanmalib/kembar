@@ -8,7 +8,7 @@
 <a href="https://kembar.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">Round 1 deck (PDF)</a> · <a href="#quick-start">Quick start</a> · <a href="#known-gaps-and-limitations">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-<p align="center">465 unit tests and 311 browser tests pass. The browser tests run in Chromium and in WebKit as iPhone 13. <a href="https://kembar.sasateguh.com/about">Rerun the core checks in your own browser</a>.</p>
+<p align="center">477 unit tests and 311 browser tests pass. The browser tests run in Chromium and in WebKit as iPhone 13. <a href="https://kembar.sasateguh.com/about">Rerun the core checks in your own browser</a>.</p>
 
 Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal for **Clone Hackathon** (haX.baby): 72 hours on the clock, then additions and repairs.
 
@@ -29,7 +29,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 
 | Check | Result |
 |---|---|
-| Unit tests | 465 pass |
+| Unit tests | 477 pass |
 | Browser tests | 311 pass (180 in Chromium at 1440 px, 131 in WebKit as iPhone 13) |
 | Console errors or warnings in those tests | 0 |
 | Serious or critical axe findings | 0 in 77 views |
@@ -154,7 +154,7 @@ Counting every item without a reference as zero, parity is 43.3 %
 | M Motion and input | 25 | 10 | 3 | 3 | 100 % |
 | C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
 
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-27 02:20 UTC.
+Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-27 04:56 UTC.
 <!-- pariti:tamat -->
 
 ## Known gaps and limitations
