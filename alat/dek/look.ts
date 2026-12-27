@@ -9,7 +9,7 @@ const HEIGHTS = [150, 110, 130, 180, 120, 160, 100, 140, 130, 110, 150, 120];
 const COLORS = ['yellow', 'default', 'blue', 'green', 'default', 'purple', 'default', 'teal', 'orange', 'default', 'pink', 'default'];
 
 /** Type samples are enlarged by this, so the smallest stays readable on a slide. */
-const TYPE_SCALE = 2.25;
+const TYPE_SCALE = 2.4;
 
 /** The grid the app would lay out in a window of this width. */
 export function gridAt(width: number, { tokens, layout }: Pick<Input, 'tokens' | 'layout'>): { grid: Grid; side: number; pad: number } {
