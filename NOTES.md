@@ -29,7 +29,7 @@ Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `
 
 | Folder | What lives there | Start with |
 |---|---|---|
-| `src/App.tsx`, `src/app/` | Frame, routes, header, drawer, settings | `App.tsx` |
+| `src/App.tsx`, `src/app/` | Frame, routes, header, drawer, settings, and the dossier at `/?dossier` | `App.tsx`, `dossier.ts` |
 | `src/about/`, `src/checks/` | The `/about` page, and the checks a visitor can run on it | `checks.ts` |
 | `src/parts/` | "Show the parts": names the components on the running page | `PartsOverlay.tsx` |
 | `src/store/` | Note model, operations, undo, IndexedDB, reminders, labels, order, selection | `ops.ts`, then `notesStore.ts` |
@@ -74,7 +74,7 @@ test compares it with the code ([ADR 0038](docs/decisions/0038-show-the-parts.md
 | [`SettingsDialog`](src/app/SettingsDialog.tsx) | SettingsMenu | Props, or short-lived |
 | [`SearchFacets`](src/notes/SearchFacets.tsx) | NotesPage | Props, or short-lived |
 | [`ConfirmDialog`](src/notes/ConfirmDialog.tsx) | NotesPage, SelectionBar, EditLabels, SettingsMenu | Props, or short-lived |
-| [`AboutPage`](src/about/AboutPage.tsx) | App | Props, or short-lived |
+| [`AboutPage`](src/about/AboutPage.tsx) | App | The address |
 | [`CheckPanel`](src/about/CheckPanel.tsx) | AboutPage | Props, or short-lived |
 | [`ColorPicker`](src/notes/ColorPicker.tsx) | NoteEditor, Composer, SelectionBar | Props, or short-lived |
 | [`ReminderPicker`](src/notes/ReminderPicker.tsx) | NoteEditor, Composer, SelectionBar | Props, or short-lived |

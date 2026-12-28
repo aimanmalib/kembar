@@ -1,6 +1,6 @@
 # Edge cases
 
-72 cases that are easy to miss, what Kembar does in each, and the test that
+74 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -71,6 +71,8 @@ filled in by the test file, which runs that test once for each value.
 | Notes have been in Trash for seven days | They are deleted on the next load; newer ones stay. | [`tests/notesStore.test.ts`](../tests/notesStore.test.ts): `W09: notes in Trash for the configured days are deleted on load` |
 | The composer closes while a picture is still being read | The note is saved and gets its picture. | [`e2e/images.spec.ts`](../e2e/images.spec.ts): `closing at once keeps a picture that is still being read` |
 | A monthly reminder is set on the 31st | A shorter month uses its last day; the next long month goes back to the 31st. | [`tests/reminders.test.ts`](../tests/reminders.test.ts): `uses the last day of a short month, then returns to the first day chosen` |
+| The dossier at `/?dossier` is edited by a visitor who has notes here | The change stays in that page's memory. The visitor's notes, and their other tabs, are as they were, and a reload brings the dossier back. | [`e2e/dossier.spec.ts`](../e2e/dossier.spec.ts): `using the dossier changes nothing in the visitor’s own notes, and a reload brings it back` |
+| An address in the dossier names no page or no label | The dossier opens, not the visitor's notes. | [`e2e/dossier.spec.ts`](../e2e/dossier.spec.ts): `an address with no page or no label opens the dossier, not the demo notes` |
 
 ## Keyboard
 

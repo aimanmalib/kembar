@@ -1,6 +1,6 @@
 [
  {
-  "text": "CLONE HACKATHON\nKEMBAR\n\nA notes workspace rebuilt clean-room from Google Keep's public help pages. Live, tested, open to use without an account.\n\nDemo: https://kembar.sasateguh.com · Code: https://github.com/aimanmalib/kembar\n\nAiman Malib, Malaysia. Solo. Not affiliated with Google.\n\nWhere to look. Architectural Clarity: 3 to 7. Edge-Case Thinking: 8, 9. Builder Profile & Proof: 2, 10. Stack & Squad Fit: 11, 12.",
+  "text": "CLONE HACKATHON\nKEMBAR\n\nA notes workspace rebuilt clean-room from Google Keep's public help pages. Live, tested, open to use without an account.\n\nDemo: https://kembar.sasateguh.com · Dossier as notes: https://kembar.sasateguh.com/?dossier\n\nCode: https://github.com/aimanmalib/kembar · Aiman Malib, Malaysia. Solo. Not affiliated with Google.\n\nWhere to look. Architectural Clarity: 3 to 7. Edge-Case Thinking: 8, 9. Builder Profile & Proof: 2, 10. Stack & Squad Fit: 11, 12.",
   "links": [
    {
     "href": "https://kembar.sasateguh.com/",
@@ -10,9 +10,16 @@
     "h": 33
    },
    {
-    "href": "https://github.com/aimanmalib/kembar",
-    "x": 668,
+    "href": "https://kembar.sasateguh.com/?dossier",
+    "x": 799,
     "y": 861.828125,
+    "w": 466,
+    "h": 33
+   },
+   {
+    "href": "https://github.com/aimanmalib/kembar",
+    "x": 210,
+    "y": 906.21875,
     "w": 464,
     "h": 33
    }
