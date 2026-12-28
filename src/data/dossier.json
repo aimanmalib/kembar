@@ -12,6 +12,15 @@
       "pinned": true
     },
     {
+      "title": "Try it: undo in two tabs",
+      "text": "1. Tab A: select Groceries, Ideas and Quotes, and colour them yellow.\n2. Tab B: rename Ideas to Weekend ideas, and colour Quotes green.\n3. Tab A: press Ctrl+Z. The yellow goes, the new title stays, Quotes stays green, and a message says so.\nhttps://kembar.sasateguh.com",
+      "pinned": true,
+      "labels": [
+        "Edge-Case Thinking"
+      ],
+      "color": "pink"
+    },
+    {
       "title": "Kembar, a notes workspace",
       "text": "My rehearsal for this event, rebuilt from the text of Google Keep's public help pages. Open /about and press Run the checks here: your browser makes 2,000 random changes, then undoes them all. 477 unit and 311 browser tests pass.\nhttps://kembar.sasateguh.com/about",
       "pinned": true,
@@ -22,7 +31,7 @@
     },
     {
       "title": "One path for every change",
-      "text": "Every change is one operation: create, update (with before and after), delete, labels or a batch. One pure function applies it and another inverts it. Undo, bulk actions and the stored log share that path, so moving ten notes to Trash is one undo step.\nhttps://github.com/aimanmalib/kembar/blob/main/src/store/ops.ts",
+      "text": "Every change is one operation: create, update (with before and after), delete, labels or a batch. One pure function applies it and another inverts it, so moving ten notes to Trash is one undo step.\nhttps://github.com/aimanmalib/kembar/blob/main/src/store/ops.ts",
       "pinned": true,
       "labels": [
         "Architectural Clarity"
@@ -31,7 +40,7 @@
     },
     {
       "title": "Hardest: reordering a card",
-      "text": "Heights differ, so one move shifts the others, and layout, stored order, focus and motion change together. My first version read the drop target from cards that were still gliding, and a note jumped back. The target now comes from where cards rest.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/HARDEST-WORKFLOW.md",
+      "text": "One move shifts the others, so layout, order, focus and motion all change. My first version read the drop target from cards still gliding, and a note jumped back. The target now comes from where cards rest.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/HARDEST-WORKFLOW.md",
       "pinned": true,
       "labels": [
         "Edge-Case Thinking"
@@ -65,7 +74,7 @@
     },
     {
       "title": "A note saved during a drag",
-      "text": "A later review found that a note saved during the drag shifted every position, and the wrong card moved. A drag now follows the note's id.\nhttps://github.com/aimanmalib/kembar/blob/main/src/notes/useCardDrag.ts",
+      "text": "Later, a note saved during a drag shifted positions and the wrong card moved. A drag now follows the note's id.\nhttps://github.com/aimanmalib/kembar/blob/main/src/notes/useCardDrag.ts",
       "labels": [
         "Edge-Case Thinking"
       ],
@@ -89,7 +98,7 @@
     },
     {
       "title": "Loading, empty, errors",
-      "text": "- Loading: a skeleton while storage opens. Empty: every view has its own message.\n- Errors: a duplicate label name is refused under its field. If a write fails, an alert offers Try again.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/EDGE-CASES.md",
+      "text": "- Loading: skeleton cards while storage opens. The first cards wait for the font, so they do not jump.\n- Empty: each view says why, like \"No notes with this label yet\".\n- Errors: a duplicate label name is refused under its field. If a write fails, an alert offers Try again.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/EDGE-CASES.md",
       "labels": [
         "Edge-Case Thinking"
       ],
@@ -97,7 +106,7 @@
     },
     {
       "title": "The 72 hours",
-      "text": "I am solo, so the 72 hours are split by pass, craft and logic, with three nights of sleep.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/FINALE.md",
+      "text": "I am solo: every block is craft and logic, then QA, with three nights of sleep.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/FINALE.md",
       "labels": [
         "Stack & Squad Fit"
       ],
@@ -105,7 +114,7 @@
     },
     {
       "title": "Where state lives",
-      "text": "- Notes and labels: one Zustand store holding one snapshot.\n- View, search text and filters: the address.\n- Theme and layout: localStorage, read before the first render.\n- An open draft: local to the editor, with its own undo history.\nhttps://github.com/aimanmalib/kembar/blob/main/NOTES.md",
+      "text": "- Notes and labels: one Zustand store holding one snapshot.\n- View, search text and filters: the address.\n- Theme and layout: localStorage, read before the first render.\n- An open draft: the editor, with its own undo history.\nhttps://github.com/aimanmalib/kembar/blob/main/NOTES.md",
       "labels": [
         "Architectural Clarity"
       ],
@@ -113,7 +122,7 @@
     },
     {
       "title": "Finishing on a clock",
-      "text": "Terkini took two days and won the Tavily track at Global AI Hackathon. Kekal came 1st in Malaysia and 7th overall at Dev3pack. Kawal was Best Student Team at QIE.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/PROOF.md",
+      "text": "Terkini: 74 commits in 19 hours, and it won its track. Kekal came 1st in Malaysia. Kawal was Best Student Team.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/PROOF.md",
       "labels": [
         "Builder Profile & Proof"
       ],
@@ -121,7 +130,7 @@
     },
     {
       "title": "Two tabs",
-      "text": "An open editor writes only the fields it changed, so a title typed in one tab and a text typed in another are both kept. In the same field the last write wins. Undo leaves alone what another tab changed since, and says so.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/decisions/0052-undo-with-two-tabs.md",
+      "text": "An open editor writes only the fields it changed, so a title from one tab and a text from another are both kept. In the same field the last write wins. Undo leaves alone what another tab changed since, and says \"A change from another tab was kept.\"\nhttps://github.com/aimanmalib/kembar/blob/main/docs/decisions/0052-undo-with-two-tabs.md",
       "labels": [
         "Architectural Clarity"
       ],
@@ -129,7 +138,7 @@
     },
     {
       "title": "Verification",
-      "text": "477 unit tests and 311 browser tests pass: 180 in Chromium at 1440 px, 131 in WebKit as iPhone 13. Any console error fails them. No serious or critical axe findings in 77 views.\nhttps://github.com/aimanmalib/kembar/blob/main/laporan/gerbang.json",
+      "text": "477 unit tests and 311 browser tests pass: 180 in Chromium at 1440 px and 131 in WebKit as iPhone 13. Any console error fails them. No serious or critical axe findings in 77 views.\nhttps://github.com/aimanmalib/kembar/blob/main/laporan/gerbang.json",
       "labels": [
         "Edge-Case Thinking"
       ],
@@ -145,7 +154,7 @@
     },
     {
       "title": "Grid",
-      "text": "Cards are 240 px wide with a 16 px gap. Each card goes into the shortest column so far, and placement is a pure function with unit tests. In the page the cards stay in note order, so Tab and screen readers follow the notes, not the columns.\nhttps://github.com/aimanmalib/kembar/blob/main/src/notes/masonry.ts",
+      "text": "Cards are 240 px wide with a 16 px gap. A pure function with unit tests puts each card in the shortest column so far. CSS columns would send Tab down a whole column before the next. Cards stay in note order in the page, so Tab and screen readers follow the notes.\nhttps://github.com/aimanmalib/kembar/blob/main/src/notes/masonry.ts",
       "labels": [
         "Architectural Clarity"
       ],
@@ -153,7 +162,7 @@
     },
     {
       "title": "Drafts, offline, reduced motion",
-      "text": "- Drafts: a reload keeps all but about the last 0.4 seconds, longer on a busy machine.\n- Two tabs: undo takes back only what is still mine.\n- Offline: after one visit the app opens and saves without a connection.\n- Reduced motion: the editor cross-fades and nothing slides.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/EDGE-CASES.md",
+      "text": "- Drafts: a reload keeps all but about the last 0.4 seconds, longer on a busy machine.\n- Offline: after one visit the app opens and saves without a connection.\n- Reduced motion: the editor cross-fades and nothing slides.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/EDGE-CASES.md",
       "labels": [
         "Edge-Case Thinking"
       ],
@@ -161,7 +170,7 @@
     },
     {
       "title": "Tokens",
-      "text": "One CSS file holds every size, colour, font, shadow and duration: 136 custom properties, with light and dark values. A new measurement changes one line. Twelve note colours are checked for 4.5:1 text contrast in both themes.\nhttps://github.com/aimanmalib/kembar/blob/main/src/styles/tokens.css",
+      "text": "One CSS file holds every size, colour, font, shadow and duration: 136 custom properties. These are starting values: in the finale a measurement replaces each one, on one line.\nhttps://github.com/aimanmalib/kembar/blob/main/src/styles/tokens.css",
       "labels": [
         "Architectural Clarity"
       ],
@@ -177,7 +186,7 @@
     },
     {
       "title": "Measuring",
-      "text": "I tested the measuring step on Memos, an open-source notes app: one screen rebuilt from pictures in 32 minutes, with icons from the Lucide set, matched 99.26 % of edges at 1440 px and 99.30 % at 390 px.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/VISUAL-DRILL.md",
+      "text": "I practised on two open-source apps. I rebuilt one Memos screen from pictures in 32 minutes: 99.26 % of edges (outlines of text, icons and boxes) match to the pixel at 1440 px and 99.30 % at 390 px, with Lucide icons.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/VISUAL-DRILL.md",
       "labels": [
         "Architectural Clarity"
       ],

@@ -14,6 +14,14 @@
   },
   "notes": [
     {
+      "title": "Try it: undo in two tabs",
+      "criterion": "Edge-Case Thinking",
+      "from": "1. Tab A: select Groceries",
+      "to": "a message says so.",
+      "proof": "https://kembar.sasateguh.com",
+      "pinned": true
+    },
+    {
       "title": "Kembar, a notes workspace",
       "criterion": "Builder Profile & Proof",
       "from": "My rehearsal for this event",
@@ -32,7 +40,7 @@
     {
       "title": "Hardest: reordering a card",
       "criterion": "Edge-Case Thinking",
-      "from": "Heights differ, so one move",
+      "from": "One move shifts the others",
       "to": "where cards rest.",
       "proof": "docs/HARDEST-WORKFLOW.md",
       "pinned": true
@@ -62,7 +70,7 @@
     {
       "title": "A note saved during a drag",
       "criterion": "Edge-Case Thinking",
-      "from": "A later review found",
+      "from": "Later, a note saved during a drag",
       "to": "follows the note's id.",
       "proof": "src/notes/useCardDrag.ts"
     },
@@ -83,14 +91,14 @@
     {
       "title": "Loading, empty, errors",
       "criterion": "Edge-Case Thinking",
-      "from": "- Loading: a skeleton",
+      "from": "- Loading: skeleton cards",
       "to": "an alert offers Try again.",
       "proof": "docs/EDGE-CASES.md"
     },
     {
       "title": "The 72 hours",
       "criterion": "Stack & Squad Fit",
-      "from": "I am solo, so the 72 hours",
+      "from": "I am solo: every block",
       "to": "three nights of sleep.",
       "proof": "docs/FINALE.md"
     },
@@ -104,15 +112,15 @@
     {
       "title": "Finishing on a clock",
       "criterion": "Builder Profile & Proof",
-      "from": "Terkini took two days",
-      "to": "Best Student Team at QIE.",
+      "from": "Terkini: 74 commits in 19 hours",
+      "to": "Kawal was Best Student Team.",
       "proof": "docs/PROOF.md"
     },
     {
       "title": "Two tabs",
       "criterion": "Architectural Clarity",
       "from": "An open editor writes only the fields",
-      "to": "and says so.",
+      "to": "tab was kept.\"",
       "proof": "docs/decisions/0052-undo-with-two-tabs.md"
     },
     {
@@ -133,7 +141,7 @@
       "title": "Grid",
       "criterion": "Architectural Clarity",
       "from": "Cards are 240 px wide",
-      "to": "not the columns.",
+      "to": "follow the notes.",
       "proof": "src/notes/masonry.ts"
     },
     {
@@ -147,7 +155,7 @@
       "title": "Tokens",
       "criterion": "Architectural Clarity",
       "from": "One CSS file holds every size",
-      "to": "in both themes.",
+      "to": "on one line.",
       "proof": "src/styles/tokens.css"
     },
     {
@@ -160,8 +168,8 @@
     {
       "title": "Measuring",
       "criterion": "Architectural Clarity",
-      "from": "I tested the measuring step on Memos",
-      "to": "at 390 px.",
+      "from": "I practised on two open-source apps.",
+      "to": "with Lucide icons.",
       "proof": "docs/VISUAL-DRILL.md"
     }
   ]
