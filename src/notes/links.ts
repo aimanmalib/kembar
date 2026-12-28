@@ -1,5 +1,6 @@
 // Web addresses inside note text (ADR 0029): which parts of a text are links,
 // and which addresses a note holds. Pure; no lookbehind (older Safari).
+import rules from '../data/rules.json';
 import type { NoteBody } from '../store/model.ts';
 
 export type LinkPart = { text: string; href?: string };
@@ -53,6 +54,26 @@ export function linkParts(text: string): LinkPart[] {
   }
   if (from < text.length) parts.push({ text: text.slice(from) });
   return parts;
+}
+
+/** The start of a long name, and its file ending when it has one: `HARDEST-WORK….md`. */
+function cut(name: string, max: number): string {
+  const letters = Array.from(name);
+  if (letters.length <= max) return name;
+  const ending = /\.[a-z0-9]{1,5}$/i.exec(name)?.[0] ?? '';
+  return `${letters.slice(0, max - 1 - ending.length).join('')}…${ending}`;
+}
+
+/** An address as a card shows it: without `https://`, and a long one as its site and its last part.
+    The site is never cut, and a name placed before an `@` is not shown as the site. */
+export function shortAddress(address: string): string {
+  const plain = address.replace(/^https:\/\//i, '');
+  const [, scheme = '', site = '', path = '', query = ''] = /^(http:\/\/)?([^/\\?#]*)([^?#]*)(.*)$/i.exec(plain) ?? [];
+  if (plain.length <= rules.linkMaxLength) return plain;
+  const last = /[^/\\]+[/\\]?$/.exec(path)?.[0] ?? '';
+  const between = path.length - last.length > 1 ? '/…/' : path ? '/' : '';
+  const short = `${scheme}${site.slice(site.lastIndexOf('@') + 1)}${between}${cut(last + query, rules.linkLastPartMaxLength)}`;
+  return short.length < plain.length ? short : plain;
 }
 
 /** Every different address in a note's body, in reading order. */

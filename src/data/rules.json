@@ -5,6 +5,8 @@
   "prefsKey": "kembar-prefs",
   "logLimit": 500,
   "labelMaxLength": 50,
+  "linkMaxLength": 28,
+  "linkLastPartMaxLength": 16,
   "undoLimit": 50,
   "toastMs": 6000,
   "draftSaveMs": 400,

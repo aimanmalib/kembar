@@ -29,9 +29,19 @@ measured match.
 5. Search offers "URLs" when a note outside Trash has an address.
 6. A card cuts a long text. An address below the cut cannot take keyboard focus
    there, because focus would scroll the hidden part into view and leave the card
-   showing the middle of the note. The editor's list has it. In Trash, where
+   showing the middle of the note. The editor's list has it. WebKit moves a link that
+   fills the last line up to the cut; an empty element after the text stops that,
+   so the card is cut the same way in both engines. In Trash, where
    notes do not open, such an address is reached by restoring the note first.
    List cards show every item, so all their links stay reachable.
+7. (2026-12-28) A card shows an address without `https://`. One still longer than
+   `linkMaxLength` in `src/data/rules.json` (28 characters) is shown as its site
+   and its last part: `github.com/…/ops.ts`. A last part longer than
+   `linkLastPartMaxLength` (16) is cut but keeps its file ending:
+   `HARDEST-WORK….md`. Two lines on a phone card hold that. The site is never cut, and a name before an `@` is left out,
+   so the card cannot name a different site from the one that opens. Only the
+   display changes: the link and its tooltip hold the full address, and the stored
+   text, search, copies of the note and the editor's list are as they were.
 
 ## Evidence
 
@@ -40,6 +50,8 @@ opens, drags and selects by a link in Chromium and WebKit, and answers the
 outside address inside the test. It also tabs through a card with an address
 below the cut. The unit tests include a browser without `URL.canParse` (Safari
 before 17), where one saved address used to blank the whole app.
+`e2e/dossier.spec.ts` checks that no address in the dossier takes more than two
+lines on a card or breaks inside a word.
 
 ## Consequences
 

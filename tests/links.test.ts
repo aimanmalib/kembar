@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { linkParts, linksIn } from '../src/notes/links.ts';
+import { linkParts, linksIn, shortAddress } from '../src/notes/links.ts';
 import { emptyQuery, facets, readQuery, search } from '../src/notes/search.ts';
 import { note } from './fixtures/notes.ts';
 
@@ -31,6 +31,26 @@ describe('links in note text (ADR 0029)', () => {
       'https://example.com/',
       'https://www.example.org/',
     ]);
+  });
+
+  it.each([
+    ['a short one only loses https://', 'https://example.com/bus', 'example.com/bus'],
+    ['no path', 'https://example.com', 'example.com'],
+    ['www. and http:// are kept', 'http://www.example.com/a', 'http://www.example.com/a'],
+    ['exactly 28 characters', `https://example.com/${'a'.repeat(16)}`, `example.com/${'a'.repeat(16)}`],
+    ['a short one keeps its folders', 'https://example.com/a/b/c', 'example.com/a/b/c'],
+    ['a long file name keeps its ending', 'https://github.com/aimanmalib/kembar/blob/main/docs/HARDEST-WORKFLOW.md', 'github.com/…/HARDEST-WORK….md'],
+    ['a long one keeps its site and last part', 'https://github.com/aimanmalib/kembar/blob/main/src/store/ops.ts', 'github.com/…/ops.ts'],
+    ['a long http one still says so', 'http://example.com/a/long/way/down/to/page', 'http://example.com/…/page'],
+    ['a folder', 'https://example.com/a/long/way/down/to/folder/', 'example.com/…/folder/'],
+    ['a query is part of the last part', 'https://maps.example.com/maps/search?q=kuala+terengganu', 'maps.example.com/…/search?q=kuala+…'],
+    ['a slash in a query is not a folder', 'https://example.com/go?to=https://example.org/a/b', 'example.com/go?to=https://e…'],
+    ['a query without a path', 'https://kembar.sasateguh.com/?dossier', 'kembar.sasateguh.com/?dossier'],
+    ['a long last part is cut', `https://example.com/${'timetable-'.repeat(20)}end`, 'example.com/timetable-timet…'],
+    ['a long site is shown whole', `https://${'a'.repeat(30)}.example.com/x/y`, `${'a'.repeat(30)}.example.com/x/y`],
+    ['a name before @ is not the site', 'https://bank.example.com@example.org/some/long/way/in', 'example.org/…/in'],
+  ])('shows an address on a card: %s', (_, address, shown) => {
+    expect(shortAddress(address)).toBe(shown);
   });
 
   it('works in a browser without URL.canParse (Safari before 17), also for a broken address', () => {

@@ -47,6 +47,31 @@ for (const [width, height] of [
   });
 }
 
+test('on a card no address takes more than two lines or breaks inside a word', async ({ page }) => {
+  await ready(page, HOME);
+  const links = await page.locator('[data-note-link]').evaluateAll((all) =>
+    all.map((a) => {
+      const text = a.firstChild as Text;
+      const top = (i: number) => {
+        const r = document.createRange();
+        r.setStart(text, i);
+        r.setEnd(text, i + 1);
+        return r.getBoundingClientRect().top;
+      };
+      const broken = Array.from(text.data, (_, i) => i).filter((i) => i > 0 && top(i) - top(i - 1) > 2);
+      return {
+        shown: text.data,
+        lines: broken.length + 1,
+        insideWord: broken.some((i) => /[\p{L}\p{N}]{2}/u.test(text.data.slice(i - 1, i + 1))),
+      };
+    }),
+  );
+  const wanted = dossier.notes.flatMap((n) => n.text.match(/https:\/\//g) ?? []).length;
+  expect(links).toHaveLength(wanted);
+  expect(links.map((l) => l.shown)).toContain('github.com/…/ops.ts');
+  expect(links.filter((l) => l.lines > 2 || l.insideWord)).toEqual([]);
+});
+
 test('at 320 px the bar fits, and so does it in the dark theme', async ({ page }, info) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await ready(page, HOME);

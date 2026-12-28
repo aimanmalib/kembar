@@ -19,7 +19,12 @@ test('an address on a card opens in a new tab; the rest of the card still opens 
   await ready(page);
   const bus = await addNote(page, 'Night bus', `Times: https://example.com/bus.\nAll: ${long}`);
   await reloadSaved(page);
-  const link = bus.getByRole('link', { name: 'https://example.com/bus', exact: true });
+  const link = bus.getByRole('link', { name: 'example.com/bus', exact: true });
+  await expect(link).toHaveAttribute('href', 'https://example.com/bus');
+  await expect(link).toHaveAttribute('title', 'https://example.com/bus');
+  const cutLink = bus.getByRole('link', { name: 'example.com/timetable-timet…', exact: true });
+  await expect(cutLink).toHaveAttribute('href', long);
+  await expect(cutLink).toHaveAttribute('title', long);
   await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   await noOverflow(page);
   await checkA11y(page, info, 'card with links');
@@ -36,7 +41,7 @@ test('an address on a card opens in a new tab; the rest of the card still opens 
   const editor = page.getByTestId('note-editor');
   await still(page);
   const rows = editor.getByTestId('editor-links').getByRole('link');
-  await expect(rows).toHaveCount(2);
+  await expect(rows).toHaveText(['https://example.com/bus', long]);
   const [sheet, row] = [(await editor.boundingBox())!, (await rows.nth(1).boundingBox())!];
   expect(row.x + row.width).toBeLessThanOrEqual(sheet.x + sheet.width);
   await checkA11y(page, info, 'editor with links');
@@ -81,7 +86,7 @@ test('a link below the cut of a long note takes no focus and the note keeps show
   await still(page);
   const end = bus.locator('a', { hasText: 'example.com/end' });
   await expect(end).toHaveAttribute('tabindex', '-1');
-  expect(await tabThrough(page, bus, key)).toEqual({ links: ['https://example.com/top'], scrolled: 0 });
+  expect(await tabThrough(page, bus, key)).toEqual({ links: ['example.com/top'], scrolled: 0 });
 
   // A screen reader can still put focus there: the text goes back to its start.
   await end.evaluate((a) => a.focus());
@@ -95,7 +100,7 @@ test('a link below the cut of a long note takes no focus and the note keeps show
   await expect(editor).toHaveCount(0);
   await still(page);
   await expect(end).toHaveAttribute('tabindex', '0');
-  expect((await tabThrough(page, bus, key)).links).toEqual(['https://example.com/top', 'https://example.com/end']);
+  expect((await tabThrough(page, bus, key)).links).toEqual(['example.com/top', 'example.com/end']);
 });
 
 test('a list card shows every item, so each of its links can take focus in view', async ({ page, browserName }) => {
@@ -107,7 +112,7 @@ test('a list card shows every item, so each of its links can take focus in view'
   await settled(page);
   const bus = card(page, 'Night bus');
   const seen = await tabThrough(page, bus, browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
-  expect(seen.links).toEqual(['https://example.com/end']);
+  expect(seen.links).toEqual(['example.com/end']);
   await bus.getByRole('link').focus();
   await expect(bus.getByRole('link')).toBeInViewport({ ratio: 1 });
   expect(await bus.evaluate((c) => [c, ...c.querySelectorAll('*')].every((e) => e.scrollTop === 0))).toBe(true);

@@ -5,17 +5,18 @@ import { useEffect, useRef } from 'react';
 import ui from '../data/ui.json';
 import type { NoteBody } from '../store/model.ts';
 import { Icon } from '../ui/Icon.tsx';
-import { linkParts, linksIn } from './links.ts';
+import { linkParts, linksIn, shortAddress } from './links.ts';
 import styles from './NoteLinks.module.css';
 
 const outside = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
-/** Card text. `data-note-link` lets a press on the link still hold or drag the card (useCardDrag). */
+/** Card text, with each address shortened on screen only: the link and its tooltip hold all of it.
+    `data-note-link` lets a press on the link still hold or drag the card (useCardDrag). */
 export function LinkedText({ text }: { text: string }) {
   return linkParts(text).map((p, i) =>
     p.href ? (
-      <a key={i} href={p.href} {...outside} className={styles.inline} draggable={false} data-note-link="">
-        {p.text}
+      <a key={i} href={p.href} title={p.href} {...outside} className={styles.inline} draggable={false} data-note-link="">
+        {shortAddress(p.text)}
       </a>
     ) : (
       p.text
@@ -46,6 +47,9 @@ export function CardText({ text, className }: { text: string; className?: string
   return (
     <p ref={ref} className={className} data-testid="card-text" onScroll={(e) => (e.currentTarget.scrollTop = 0)}>
       <LinkedText text={text} />
+      {/* WebKit moves a link that is the whole last line up to the cut, over the end of the line
+          there. With an empty element after it, the link stays in its place. */}
+      <span />
     </p>
   );
 }

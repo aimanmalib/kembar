@@ -20,7 +20,9 @@ for (const [width, height] of [
     await ready(page);
     const note = card(page, tour.title);
     await expect(page.getByTestId('note-card').first()).toContainText(tour.title);
-    for (const [step] of tour.list as [string, boolean][]) await expect(note.getByText(step, { exact: true })).toBeVisible();
+    // A card shows an address without its https:// (ADR 0029).
+    for (const [step] of tour.list as [string, boolean][])
+      await expect(note.getByText(step.replace('https://', ''), { exact: true })).toBeVisible();
     const top = (await page.getByTestId('event-label').boundingBox())!.y;
     const box = (await note.boundingBox())!;
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
