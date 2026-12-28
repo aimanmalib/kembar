@@ -2,6 +2,8 @@
 
 /** Address of the page about this build. */
 export const ABOUT = '/about';
+/** Address of the page with two copies of the app side by side. */
+export const TWO_TABS = '/two-tabs';
 /** Address of the search page. */
 export const SEARCH = '/search';
 /** Search parameter that names the open note: `?note=<id>`. */

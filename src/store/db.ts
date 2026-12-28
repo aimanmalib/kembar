@@ -3,6 +3,7 @@
 // (M09); v4 adds the pictures (`images`, H11). Upgrades step by version, so an
 // older database keeps its notes and labels.
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
+import { side } from '../app/dossier.ts';
 import rules from '../data/rules.json';
 import type { Label, Note, NoteStorage, Snapshot, StoredImage } from './model.ts';
 import { onStored } from './onStored.ts';
@@ -10,6 +11,8 @@ import { apply, touched, type LogEntry } from './ops.ts';
 import { withOrder } from './order.ts';
 
 export const DB_NAME = 'kembar';
+/** The test database the two copies on /two-tabs share (ADR 0064). */
+export const TRY_DB_NAME = DB_NAME + rules.twoTabs.suffix;
 export const DB_VERSION = 4;
 
 interface KembarDB extends DBSchema {
@@ -44,10 +47,10 @@ export function connect(name: string, yieldTo?: () => void): Promise<KembarDb> {
   });
 }
 
-/** The visitor's own database: the one connection the app keeps open. */
+/** The visitor's own database, or the test one in a copy on /two-tabs: the one connection the app keeps open. */
 export async function openKembarDb(): Promise<KembarDb> {
   // Another tab is upgrading: let it, rather than holding it blocked.
-  const db = await connect(DB_NAME, closeKembarDb);
+  const db = await connect(side ? TRY_DB_NAME : DB_NAME, closeKembarDb);
   dbRef.current = db;
   return db;
 }

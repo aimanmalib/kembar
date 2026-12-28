@@ -4,7 +4,8 @@
 // stay outside the notes: the settings menu, the shortcut help and the event label.
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
-import { DOSSIER_HOME } from '../app/dossier.ts';
+import { TWO_TABS } from '../app/address.ts';
+import { DOSSIER_HOME, side } from '../app/dossier.ts';
 import type { RunChecks } from '../app/DossierBar.tsx';
 import { Link } from '../app/links.tsx';
 import about from '../data/about.json';
@@ -14,6 +15,9 @@ import { PartsButton } from '../parts/PartsToggle.tsx';
 import { CheckPanel } from './CheckPanel.tsx';
 import { countOrNo, fill, pieces, type Values } from './text.ts';
 import styles from './AboutPage.module.css';
+
+/** These two pages have their own notes, so they load the page again; out of the frame when this is a copy on /two-tabs. */
+const APART = side ? { target: '_top' } : {};
 
 const RESULTS: Values = {
   unit: checks.unit,
@@ -56,8 +60,13 @@ export function AboutPage() {
       </h1>
       <p>{about.lead}</p>
       <p>
-        <a className={styles.link} href={DOSSIER_HOME} data-testid="about-dossier">
+        <a className={styles.link} href={DOSSIER_HOME} {...APART} data-testid="about-dossier">
           {about.dossier}
+        </a>
+      </p>
+      <p>
+        <a className={styles.link} href={TWO_TABS} {...APART} data-testid="about-two-tabs">
+          {about.twoTabs}
         </a>
       </p>
 

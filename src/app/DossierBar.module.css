@@ -31,6 +31,21 @@
   gap: 4px 24px;
 }
 
+.outs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+/* On a phone the two links share the height of the button, so the first note stays in sight. */
+[data-compact='true'] .outs {
+  flex-direction: column;
+}
+
+[data-compact='true'] .out {
+  min-height: 24px;
+}
+
 .run,
 .out {
   display: inline-flex;

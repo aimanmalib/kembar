@@ -6,6 +6,42 @@
     "run": "Run the checks",
     "out": "Open the demo notes"
   },
+  "twoTabs": {
+    "name": "Undo in two tabs",
+    "title": "Undo takes back only your own change",
+    "lead": "Two real copies of the app, side by side. They share one test store. Your own notes are not touched.",
+    "steps": [
+      "Left: colour Groceries, Ideas and Quotes yellow.",
+      "Right: rename Ideas to Weekend ideas, and colour Quotes green.",
+      "Left: press Ctrl+Z."
+    ],
+    "play": "Play the three steps",
+    "playing": "Playing…",
+    "byHand": "Or do them by hand.",
+    "copies": { "left": "Left", "right": "Right" },
+    "caption": "What each copy does, and what undo leaves",
+    "head": ["Note", "Left", "Right", "After undo"],
+    "rows": [
+      { "note": "Groceries", "left": "yellow", "right": "nothing", "after": "no colour", "end": { "title": "Groceries", "color": "default" } },
+      {
+        "note": "Ideas",
+        "left": "yellow",
+        "right": "new title",
+        "after": "no colour, and the new title stays",
+        "end": { "title": "Weekend ideas", "color": "default" }
+      },
+      { "note": "Quotes", "left": "yellow", "right": "green", "after": "stays green", "end": { "title": "Quotes", "color": "green" } }
+    ],
+    "now": "Now: {what}",
+    "nowApart": "Now: left {left}, right {right}",
+    "noColor": "no colour",
+    "gone": "not in the notes",
+    "matches": "As written, in both copies",
+    "done": "All three rows are as written, in both copies.",
+    "notDone": "Not every row is as written. The table shows what the notes hold.",
+    "stuck": "The two copies did not come to show the same notes. Reload the page to try again.",
+    "blocked": "This browser does not let the page store notes, so there is nothing for two copies to share. Private windows often do that."
+  },
   "header": {
     "mainMenu": "Main menu",
     "search": "Search",

@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { asFile, buildDossier, OUT, passage, plain, readConfig, SOURCE, wordsIn, type DossierConfig } from '../../alat/dossier/dossier.ts';
-import { asksForDossier, withDossier } from '../../src/app/dossier.ts';
+import { asksForDossier, sideIn, withWord } from '../../src/app/dossier.ts';
 import { checkSeed, type Seed } from '../../src/data/seed.ts';
 
 const source = readFileSync(SOURCE, 'utf8');
@@ -59,11 +59,16 @@ describe('addresses in the dossier', () => {
   });
 
   it('keep that word first and once, with the rest of the address as it was', () => {
-    expect(withDossier('/')).toEqual({ pathname: '/', search: '?dossier' });
-    expect(withDossier('/label/Edge-Case%20Thinking')).toEqual({ pathname: '/label/Edge-Case%20Thinking', search: '?dossier' });
-    expect(withDossier('/search?q=undo&dossier=')).toEqual({ pathname: '/search', search: '?dossier&q=undo' });
-    expect(withDossier({ search: 'dossier=&note=note-1' })).toEqual({ search: '?dossier&note=note-1' });
-    expect(withDossier({ search: '' })).toEqual({ search: '?dossier' });
+    expect(withWord('/', 'dossier')).toEqual({ pathname: '/', search: '?dossier' });
+    expect(withWord('/label/Edge-Case%20Thinking', 'dossier')).toEqual({ pathname: '/label/Edge-Case%20Thinking', search: '?dossier' });
+    expect(withWord('/search?q=undo&dossier=', 'dossier')).toEqual({ pathname: '/search', search: '?dossier&q=undo' });
+    expect(withWord({ search: 'dossier=&note=note-1' }, 'dossier')).toEqual({ search: '?dossier&note=note-1' });
+    expect(withWord({ search: '' }, 'dossier')).toEqual({ search: '?dossier' });
+  });
+
+  it('do the same for the two copies on /two-tabs, and only for those two', () => {
+    expect(['?try=left', '?note=a&try=right', '?try', '?try=both', '?q=try'].map(sideIn)).toEqual(['left', 'right', null, null, null]);
+    expect(withWord('/search?q=undo&try=right', 'try=left')).toEqual({ pathname: '/search', search: '?try=left&q=undo' });
   });
 
   it('are used by every link and navigation: nothing takes those from the router itself', () => {

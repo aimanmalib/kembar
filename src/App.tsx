@@ -8,13 +8,15 @@ import { actions, useNotes, useNotesInit } from './store/useNotes.ts';
 import { prefsStore } from './store/prefs.ts';
 import { usePrefs, useThemeAttribute } from './store/usePrefs.ts';
 import { LoadingSkeleton } from './notes/LoadingSkeleton.tsx';
-import { ABOUT, isAt, listQuery } from './app/address.ts';
+import { ABOUT, isAt, listQuery, TWO_TABS } from './app/address.ts';
 import { DossierBar } from './app/DossierBar.tsx';
-import { inDossier } from './app/dossier.ts';
+import { inDossier, side } from './app/dossier.ts';
 import { Navigate } from './app/links.tsx';
 import { withLabel } from './app/title.ts';
 import about from './data/about.json';
 import { AboutPage } from './about/AboutPage.tsx';
+import { offerCopy } from './twoTabs/copies.ts';
+import { TwoTabsPage } from './twoTabs/TwoTabsPage.tsx';
 import { LabelBar } from './label/LabelBar.tsx';
 import { Header } from './app/Header.tsx';
 import { Drawer } from './app/Drawer.tsx';
@@ -33,15 +35,23 @@ import { ShortcutHelp } from './keys/ShortcutHelp.tsx';
 import { PartsOverlay } from './parts/PartsOverlay.tsx';
 import styles from './app/Shell.module.css';
 
+offerCopy();
+
 export default function App() {
   // Address changes are applied at once. As transitions they come a moment later, and the
   // first letter typed after Enter on a card would reach the grid, where `e` archives.
   // Only the letters typed in search stay transitions (see SearchBox).
   return (
     <BrowserRouter useTransitions={false}>
-      <Frame />
+      <Screen />
     </BrowserRouter>
   );
+}
+
+/** /two-tabs stands outside the frame below: it must not open the visitor's notes. A copy never holds two more. */
+function Screen() {
+  const { pathname } = useLocation();
+  return isAt(pathname, TWO_TABS) && !side ? <TwoTabsPage /> : <Frame />;
 }
 
 function Frame() {

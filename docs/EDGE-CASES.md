@@ -1,6 +1,6 @@
 # Edge cases
 
-75 cases that are easy to miss, what Kembar does in each, and the test that
+76 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -61,6 +61,7 @@ filled in by the test file, which runs that test once for each value.
 | Two tabs change the same text or the same colour, and the first undoes | The newer change stays, and a toast says why nothing was undone. | [`e2e/two-tabs-undo.spec.ts`](../e2e/two-tabs-undo.spec.ts): `the same ${what} in two tabs: undo leaves the newer one and says so` |
 | Each tab makes a label, and one undoes | Only its own label goes. | [`e2e/two-tabs-undo.spec.ts`](../e2e/two-tabs-undo.spec.ts): `a label made in each tab: undo takes back only its own` |
 | A bulk change is undone after another tab changed one of its notes | The other notes go back, that one stays, and the toast says a change was kept. | [`e2e/two-tabs-undo.spec.ts`](../e2e/two-tabs-undo.spec.ts): `a bulk change: undo brings back the rest and keeps what the other tab did` |
+| The two copies on `/two-tabs` are changed, undone and given another theme | They use a test database of their own. The visitor's notes, pictures and settings stay as they were. | [`e2e/two-tabs-page.spec.ts`](../e2e/two-tabs-page.spec.ts): `played, the three rows come out as written, twice, and the visitor’s notes and settings stay` |
 | The other tab writes on a note this tab has just made, and this tab undoes | The note is not deleted. | [`tests/twoTabs.test.ts`](../tests/twoTabs.test.ts): `a new note the other tab has written on is not deleted by undo` |
 | Two tabs change one note at the same millisecond | Both changes are stored: each write runs on what is stored by then. | [`e2e/two-tabs-together.spec.ts`](../e2e/two-tabs-together.spec.ts): `a colour and a pin clicked in two tabs at the same moment are both stored, ${ROUNDS} times` |
 | Each tab puts a label on the same note at the same moment | The note has both. | [`tests/twoTabsTogether.test.ts`](../tests/twoTabsTogether.test.ts): `a label put on the same note in each tab: the note has both` |

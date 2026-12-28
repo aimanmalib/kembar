@@ -27,7 +27,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 4. On the same page, **Show the parts** draws a line around each main component of the running app, with its file and the state it reads.
 5. Open a note and press Back: it closes, and you stay in the app. Reload, open a second tab, or turn the network off: the notes are still there, and both tabs agree.
 6. Narrow the window below 600 px, or open it on a phone: two columns, a drawer, a full-screen editor.
-7. Read the code from [the module map and ten questions](NOTES.md). The hardest workflow is [a table of states](docs/HARDEST-WORKFLOW.md), and [75 edge cases](docs/EDGE-CASES.md) each name their test. The dossier is here [as text](docs/ROUND-1.md) too.
+7. Read the code from [the module map and ten questions](NOTES.md). The hardest workflow is [a table of states](docs/HARDEST-WORKFLOW.md), and [76 edge cases](docs/EDGE-CASES.md) each name their test. The dossier is here [as text](docs/ROUND-1.md) too.
 
 | Check | Result |
 |---|---|
@@ -49,7 +49,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 | `laporan/` | Test and parity numbers, written by scripts |
 
 <!-- size:start (npm run saiz-repo) -->
-The app is 151 files in `src/`. Tests are 114 files. The tools are 103 files, kept apart in `alat/`.
+The app is 154 files in `src/`. Tests are 115 files. The tools are 103 files, kept apart in `alat/`.
 <!-- size:end -->
 
 Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `sebelah` side by side, `tangkap` capture, `pariti` parity, `latihan` rehearsal. Each tool is described in [alat/README.md](alat/README.md).

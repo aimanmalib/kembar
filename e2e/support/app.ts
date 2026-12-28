@@ -132,3 +132,26 @@ export function rawNote(id: string, over: Record<string, unknown> = {}) {
     ...over,
   };
 }
+
+/** The names of the databases, everything in the visitor's own one, and every key kept beside it. */
+export const kept = (page: Page) =>
+  page.evaluate(async () => {
+    const names = (await indexedDB.databases()).map((d) => d.name).sort();
+    const rows = names.includes('kembar')
+      ? await new Promise<string>((resolve, reject) => {
+          const request = indexedDB.open('kembar');
+          request.onerror = () => reject(request.error);
+          request.onsuccess = () => {
+            const db = request.result;
+            const stores = [...db.objectStoreNames];
+            const tx = db.transaction(stores, 'readonly');
+            const all = stores.map((s) => tx.objectStore(s).getAll());
+            tx.oncomplete = () => {
+              db.close();
+              resolve(JSON.stringify(all.map((r) => r.result)));
+            };
+          };
+        })
+      : '';
+    return JSON.stringify({ names, rows, local: { ...localStorage } });
+  });

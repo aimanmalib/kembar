@@ -1,9 +1,10 @@
 // The app's single notes store: IndexedDB storage (memory mode when it cannot
 // open, C05) and a BroadcastChannel for two-tab sync (W14). `/?dossier` has
-// its own notes, in memory only (ADR 0061).
+// its own notes, in memory only (ADR 0061). The two copies on /two-tabs share a
+// database and a channel that nothing else uses (ADR 0064).
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
-import { inDossier } from '../app/dossier.ts';
+import { inDossier, side } from '../app/dossier.ts';
 import { webFonts } from '../app/webFonts.ts';
 import dossierJson from '../data/dossier.json';
 import rules from '../data/rules.json';
@@ -14,9 +15,12 @@ import { memoryStorage } from './memory.ts';
 import { createNotesStore, type NotesState } from './notesStore.ts';
 import { toastStore } from './toast.ts';
 
+/** The channel of the two copies on /two-tabs. */
+export const TRY_CHANNEL = rules.syncChannel + rules.twoTabs.suffix;
+
 function channel() {
   try {
-    return typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(rules.syncChannel);
+    return typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(side ? TRY_CHANNEL : rules.syncChannel);
   } catch {
     return null;
   }

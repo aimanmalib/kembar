@@ -50,6 +50,12 @@ test('every button and link on /about has a focus ring', async ({ page }) => {
   await expectRings(page, page.locator('body'), '/about');
 });
 
+test('every button and link on /two-tabs has a focus ring', async ({ page }) => {
+  await page.goto('/two-tabs');
+  await expect(page.getByTestId('two-tabs-play')).toBeEnabled();
+  await expectRings(page, page.locator('body'), '/two-tabs');
+});
+
 test('the settings menu and its dialogs have focus rings', async ({ page }) => {
   await ready(page);
   await page.getByTestId('settings-trigger').click();

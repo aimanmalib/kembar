@@ -5,8 +5,8 @@ import { gate } from './settings.ts';
 
 // Pages inside a kit screenshot. Playwright's WebKit screenshot adds its own
 // <style> ("body {}") to the page, which a strict CSP refuses (ADR 0039). Each
-// message that refusal makes is ignored once per screenshot, on that page only;
-// a second one is the app's.
+// message that refusal makes is ignored once per screenshot for the page and once
+// for each frame in it, on that page only; one more is the app's.
 const inToolScreenshot = new WeakMap<Page, RegExp[]>();
 
 function isToolNoise(page: Page, text: string): boolean {
@@ -26,7 +26,7 @@ function reportViolations(prefix: string) {
 
 /** Screenshot for kit checks: the browser tool's own CSP refusal is not counted as an app error. */
 export async function toolScreenshot(page: Page, path?: string): Promise<Buffer> {
-  inToolScreenshot.set(page, gate.console.toolScreenshotNoise.map((noise) => new RegExp(noise)));
+  inToolScreenshot.set(page, page.frames().flatMap(() => gate.console.toolScreenshotNoise.map((noise) => new RegExp(noise))));
   try {
     const shot = await page.screenshot(path ? { path } : {});
     // Console events arrive asynchronously; let them land before the window closes.

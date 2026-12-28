@@ -1,5 +1,7 @@
 // W13: layout and theme persist per browser; so do the two list settings (H10) and the
 // drawer. localStorage is synchronous, so the first render already uses the stored values.
+// A copy on /two-tabs takes only the theme, and stores nothing (ADR 0064).
+import { side } from '../app/dossier.ts';
 import rules from '../data/rules.json';
 
 export type Prefs = {
@@ -38,13 +40,15 @@ export function parsePrefs(raw: string | null): Prefs {
 
 export function loadPrefs(): Prefs {
   try {
-    return parsePrefs(localStorage.getItem(rules.prefsKey));
+    const stored = parsePrefs(localStorage.getItem(rules.prefsKey));
+    return side ? { ...defaultPrefs, theme: stored.theme } : stored;
   } catch {
     return { ...defaultPrefs };
   }
 }
 
 export function savePrefs(p: Prefs): void {
+  if (side) return;
   try {
     localStorage.setItem(rules.prefsKey, JSON.stringify(p));
   } catch {
