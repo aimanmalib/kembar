@@ -16,9 +16,9 @@
     {
       "title": "Try it: undo in two tabs",
       "criterion": "Edge-Case Thinking",
-      "from": "1. Tab A: select Groceries",
-      "to": "a message says so.",
-      "proof": "https://kembar.sasateguh.com",
+      "from": "1. Left: colour Groceries",
+      "to": "not the yellow that Left took back.",
+      "proof": "https://kembar.sasateguh.com/two-tabs",
       "pinned": true
     },
     {
@@ -120,7 +120,7 @@
       "title": "Two tabs",
       "criterion": "Architectural Clarity",
       "from": "An open editor writes only the fields",
-      "to": "tab was kept.\"",
+      "to": "nobody has undone.",
       "proof": "docs/decisions/0052-undo-with-two-tabs.md"
     },
     {

@@ -25,7 +25,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 2. Press `?` for the 26 shortcuts. Try `c` to write a note, `j` and `k` to move, `e` to archive, then `Ctrl+Z` to bring it back.
 3. Open [/about](https://kembar.sasateguh.com/about) and press **Run the checks here**. Your browser makes 2,000 random changes, undoes them all and compares the notes.
 4. On the same page, **Show the parts** draws a line around each main component of the running app, with its file and the state it reads.
-5. Open a note and press Back: it closes, and you stay in the app. Reload, open a second tab, or turn the network off: the notes are still there, and both tabs agree.
+5. Open a note and press Back: it closes, and you stay in the app. Reload, open a second tab, or turn the network off: the notes are still there, and both tabs agree. Or watch two tabs side by side at [/two-tabs](https://kembar.sasateguh.com/two-tabs).
 6. Narrow the window below 600 px, or open it on a phone: two columns, a drawer, a full-screen editor.
 7. Read the code from [the module map and ten questions](NOTES.md). The hardest workflow is [a table of states](docs/HARDEST-WORKFLOW.md), and [77 edge cases](docs/EDGE-CASES.md) each name their test. The dossier is here [as text](docs/ROUND-1.md) too.
 

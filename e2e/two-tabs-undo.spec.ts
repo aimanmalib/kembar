@@ -158,9 +158,10 @@ test('the "Try it" note of the dossier, step by step, gives what it says', async
   // The note is what a judge follows, so a change to its steps has to come through here.
   const { text } = dossier.notes.find((n) => n.title.startsWith('Try it'))!;
   for (const step of [
-    'Tab A: select Groceries, Ideas and Quotes, and colour them yellow.',
-    'Tab B: rename Ideas to Weekend ideas, and colour Quotes green.',
-    'Tab A: press Ctrl+Z. The yellow goes, the new title stays, Quotes stays green, and a message says so.',
+    'Left: colour Groceries, Ideas and Quotes yellow.',
+    'Right: rename Ideas to Weekend ideas, and colour Quotes green.',
+    'Left: undo. The yellow goes, the new title stays, and Quotes stays green.',
+    'Right: undo too. Quotes gets its first colour back, not the yellow that Left took back.',
   ])
     expect(text).toContain(step);
 
@@ -206,6 +207,11 @@ test('the "Try it" note of the dossier, step by step, gives what it says', async
   await expect.poll(() => colors(page)).toEqual(after);
   await expect.poll(() => colors(other)).toEqual(after);
   await expect(titled(page, 'Ideas')).toHaveCount(0);
+
+  // The second tab undoes too: the yellow under its green is gone for good (ADR 0066).
+  await undo(other);
+  await expect.poll(() => colors(other)).toEqual(before);
+  await expect.poll(() => colors(page)).toEqual(before);
   await reloadSaved(page);
-  expect(await colors(page)).toEqual(after);
+  expect(await colors(page)).toEqual(before);
 });

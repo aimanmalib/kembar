@@ -93,45 +93,48 @@ Label { id, name }
 Picture bytes are stored apart from the note.
 
 Where state lives.
-- Notes and labels: one Zustand store holding one snapshot.
+- Notes and labels: one Zustand store, one snapshot.
 - View, search text and filters: the address.
 - Theme and layout: localStorage, read before the first render.
 - An open draft: the editor, with its own undo history.
 
-Search. Results change with each letter. Type, label and colour filters narrow them, and one pure function does the matching.
+Search. Results change as you type. Type, label and colour filters narrow them, and one pure function does the matching.
 
 Changes. Every change is one operation: create, update (with before and after), delete, labels or a batch. One pure function applies it and another inverts it, so moving ten notes to Trash is one undo step. I log operations, not snapshots: restoring a snapshot would lose what another tab has saved.
 
-Storage. Notes and the operation log are written in one IndexedDB transaction. The schema is at version 4 and upgrades step by step. If IndexedDB cannot open, the app runs from memory and says so.
+Storage. Notes and the operation log go in one IndexedDB transaction. The schema is at version 4 and upgrades step by step. If IndexedDB cannot open, the app runs from memory and says so.
 
-Two tabs. After a write, a BroadcastChannel message tells other tabs to read storage again. An open editor writes only the fields it changed, so a title from one tab and a text from another are both kept. In the same field the last write wins. Undo leaves alone what another tab changed since, and says "A change from another tab was kept."
+Two tabs. After a write, a BroadcastChannel message tells other tabs to read storage again. An open editor writes only the fields it changed, so a title from one tab and a text from another are both kept. In the same field the last write wins. Undo leaves alone what another tab changed since, and says so. If that tab undoes too, the field returns to the last value nobody has undone.
 
 Keyboard. The 26 shortcuts are one data file, read by the key handler and by the help dialog.
 - Grid: J and K move, Shift+J and Shift+K reorder, E archives, F pins, X selects, / searches, ? opens help.
 - Editor: Escape or Ctrl+Enter finishes.
-- Global keys are ignored while you type or a dialog is open.
+- Global keys pause while you type or a dialog is open.
 
 One card per grid is in the Tab order, and closing the editor returns focus to its card.
 
 ### HARDEST WORKFLOW, EDGE CASES & VERIFICATION PLAN
 
-Hardest: reordering a card in a masonry grid. One move shifts the others, so layout, order, focus and motion all change. My first version read the drop target from cards still gliding, and a note jumped back. The target now comes from where cards rest. Later, a note saved during a drag shifted positions and the wrong card moved. A drag now follows the note's id. Every state and its test: docs/HARDEST-WORKFLOW.md.
+Hardest: reordering a card in a masonry grid. One move shifts the others, so layout, order, focus and motion change. My first version read the drop target from cards still gliding, and a note jumped back. The target now comes from where cards rest. Later, a note saved during a drag shifted positions and the wrong card moved. A drag now follows the note's id. Every state and its test: docs/HARDEST-WORKFLOW.md.
 
-Try two tabs of kembar.sasateguh.com: undo takes back only what is still mine.
-1. Tab A: select Groceries, Ideas and Quotes, and colour them yellow.
-2. Tab B: rename Ideas to Weekend ideas, and colour Quotes green.
-3. Tab A: press Ctrl+Z. The yellow goes, the new title stays, Quotes stays green, and a message says so.
+See it at kembar.sasateguh.com/two-tabs: undo takes back only what is still mine.
+1. Left: colour Groceries, Ideas and Quotes yellow.
+2. Right: rename Ideas to Weekend ideas, and colour Quotes green.
+3. Left: undo. The yellow goes, the new title stays, and Quotes stays green.
+4. Right: undo too. Quotes gets its first colour back, not the yellow that Left took back.
+
+My first rule got that wrong. Now each field knows which step wrote it.
 
 Edge cases:
-- Loading: skeleton cards while storage opens. The first cards wait for the font, so they do not jump.
+- Loading: skeleton cards while storage opens.
 - Empty: each view says why, like "No notes with this label yet".
 - Errors: a duplicate label name is refused under its field. If a write fails, an alert offers Try again.
-- Drafts: a reload keeps all but about the last 0.4 seconds, longer on a busy machine.
+- Drafts: a reload keeps all but the last 0.4 seconds, longer on a busy machine.
 - Offline: after one visit the app opens and saves without a connection.
 - Reduced motion: the editor cross-fades and nothing slides.
 - Focus rings: 2 px on every card, button and link.
 
-Verification. 477 unit tests and 311 browser tests pass: 180 in Chromium at 1440 px and 131 in WebKit as iPhone 13. Any console error fails them. No serious or critical axe findings in 77 views. Rerun the core checks at kembar.sasateguh.com/about.
+Verification. 477 unit tests and 311 browser tests pass: 180 in Chromium at 1440 px and 131 in WebKit as iPhone 13. Any console error fails them. No serious or critical axe findings in 77 views. Run the core checks at kembar.sasateguh.com/about.
 
 Roles. I am solo: every block is craft and logic, then QA, with three nights of sleep.
 - 0 to 6 h. Craft: captures by hand, tokens, layout. Logic: routes and types. Done when the labelled URL is live and matches the captures.
@@ -140,7 +143,7 @@ Roles. I am solo: every block is craft and logic, then QA, with three nights of 
 - 48 to 60 h. QA: side by side with the captures. Done at 0 console errors and 0 serious axe findings. Then a freeze.
 - 60 to 70 h: fixes, setup guide, video. 2 h spare.
 
-If behind, I cut settings first. A board or canvas as the target fits the same plan.
+If behind, I cut settings first.
 
 Finishing on a clock. Terkini: 74 commits in 19 hours, and it won its track. Kekal came 1st in Malaysia. Kawal was Best Student Team.  
 GitHub: github.com/aimanmalib  

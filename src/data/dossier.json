@@ -13,7 +13,7 @@
     },
     {
       "title": "Try it: undo in two tabs",
-      "text": "1. Tab A: select Groceries, Ideas and Quotes, and colour them yellow.\n2. Tab B: rename Ideas to Weekend ideas, and colour Quotes green.\n3. Tab A: press Ctrl+Z. The yellow goes, the new title stays, Quotes stays green, and a message says so.\nhttps://kembar.sasateguh.com",
+      "text": "1. Left: colour Groceries, Ideas and Quotes yellow.\n2. Right: rename Ideas to Weekend ideas, and colour Quotes green.\n3. Left: undo. The yellow goes, the new title stays, and Quotes stays green.\n4. Right: undo too. Quotes gets its first colour back, not the yellow that Left took back.\nhttps://kembar.sasateguh.com/two-tabs",
       "pinned": true,
       "labels": [
         "Edge-Case Thinking"
@@ -40,7 +40,7 @@
     },
     {
       "title": "Hardest: reordering a card",
-      "text": "One move shifts the others, so layout, order, focus and motion all change. My first version read the drop target from cards still gliding, and a note jumped back. The target now comes from where cards rest.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/HARDEST-WORKFLOW.md",
+      "text": "One move shifts the others, so layout, order, focus and motion change. My first version read the drop target from cards still gliding, and a note jumped back. The target now comes from where cards rest.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/HARDEST-WORKFLOW.md",
       "pinned": true,
       "labels": [
         "Edge-Case Thinking"
@@ -98,7 +98,7 @@
     },
     {
       "title": "Loading, empty, errors",
-      "text": "- Loading: skeleton cards while storage opens. The first cards wait for the font, so they do not jump.\n- Empty: each view says why, like \"No notes with this label yet\".\n- Errors: a duplicate label name is refused under its field. If a write fails, an alert offers Try again.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/EDGE-CASES.md",
+      "text": "- Loading: skeleton cards while storage opens.\n- Empty: each view says why, like \"No notes with this label yet\".\n- Errors: a duplicate label name is refused under its field. If a write fails, an alert offers Try again.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/EDGE-CASES.md",
       "labels": [
         "Edge-Case Thinking"
       ],
@@ -114,7 +114,7 @@
     },
     {
       "title": "Where state lives",
-      "text": "- Notes and labels: one Zustand store holding one snapshot.\n- View, search text and filters: the address.\n- Theme and layout: localStorage, read before the first render.\n- An open draft: the editor, with its own undo history.\nhttps://github.com/aimanmalib/kembar/blob/main/NOTES.md",
+      "text": "- Notes and labels: one Zustand store, one snapshot.\n- View, search text and filters: the address.\n- Theme and layout: localStorage, read before the first render.\n- An open draft: the editor, with its own undo history.\nhttps://github.com/aimanmalib/kembar/blob/main/NOTES.md",
       "labels": [
         "Architectural Clarity"
       ],
@@ -130,7 +130,7 @@
     },
     {
       "title": "Two tabs",
-      "text": "An open editor writes only the fields it changed, so a title from one tab and a text from another are both kept. In the same field the last write wins. Undo leaves alone what another tab changed since, and says \"A change from another tab was kept.\"\nhttps://github.com/aimanmalib/kembar/blob/main/docs/decisions/0052-undo-with-two-tabs.md",
+      "text": "An open editor writes only the fields it changed, so a title from one tab and a text from another are both kept. In the same field the last write wins. Undo leaves alone what another tab changed since, and says so. If that tab undoes too, the field returns to the last value nobody has undone.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/decisions/0052-undo-with-two-tabs.md",
       "labels": [
         "Architectural Clarity"
       ],
@@ -162,7 +162,7 @@
     },
     {
       "title": "Drafts, offline, reduced motion",
-      "text": "- Drafts: a reload keeps all but about the last 0.4 seconds, longer on a busy machine.\n- Offline: after one visit the app opens and saves without a connection.\n- Reduced motion: the editor cross-fades and nothing slides.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/EDGE-CASES.md",
+      "text": "- Drafts: a reload keeps all but the last 0.4 seconds, longer on a busy machine.\n- Offline: after one visit the app opens and saves without a connection.\n- Reduced motion: the editor cross-fades and nothing slides.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/EDGE-CASES.md",
       "labels": [
         "Edge-Case Thinking"
       ],
