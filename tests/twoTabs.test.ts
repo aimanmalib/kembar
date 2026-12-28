@@ -53,7 +53,8 @@ describe('undo with another tab open', () => {
     await a.getState().undo();
     expect((await settled()).note('n')?.color).toBe('teal');
     await b.getState().undo();
-    expect((await settled()).note('n')?.color).toBe('red');
+    // Not red: the first tab has taken that back (ADR 0066).
+    expect((await settled()).note('n')?.color).toBe('default');
   });
 
   it('a label made in each tab: undo takes back only its own', async () => {
@@ -204,7 +205,7 @@ describe('bulk actions', () => {
     await s.copyMany(all);
     await s.trashMany(all);
     await s.deleteLabel('l');
-    const steps = a.getState().history.undo;
+    const steps = a.getState().history.undo.map((s) => s.op);
     expect(steps).toHaveLength(9);
     for (const step of steps) {
       const ids = step.type === 'batch' ? step.ops.flatMap((op) => (op.type === 'update' ? op.id : 'note' in op ? op.note.id : [])) : [];

@@ -155,13 +155,14 @@ Files: `src/store/ops.ts`, [ADR 0011](docs/decisions/0011-store-operation-log.md
 An open editor writes only the fields changed in its own tab, so one tab can
 change the title and the other the text. In the same field the last write wins.
 Undo takes back only what still holds this tab's value: if another tab changed that
-field since, its value stays and the toast says so. A write does not store the note
+field since, its value stays and the toast says so. If that tab undoes too, the
+field goes back to the last value nobody has undone. A write does not store the note
 as the tab has it: in one transaction it reads the stored note, runs the operation
 on it and writes the result. So two clicks at the same millisecond are both kept,
 and a note deleted in the other tab does not come back. After each write a tab
 announces it and the others read storage again. There is no merging of text. That is acceptable
 for one person with two tabs, and it would not be enough for shared notes.
-Files: `src/store/ops.ts` (`onlyMine`), `src/store/onStored.ts`, [ADR 0052](docs/decisions/0052-undo-with-two-tabs.md), [ADR 0056](docs/decisions/0056-writes-on-what-is-stored.md).
+Files: `src/store/ops.ts` (`onlyMine`), `src/store/onStored.ts`, `src/store/marks.ts`, [ADR 0052](docs/decisions/0052-undo-with-two-tabs.md), [ADR 0066](docs/decisions/0066-undo-knows-which-step-wrote-a-field.md), [ADR 0056](docs/decisions/0056-writes-on-what-is-stored.md).
 
 **3. What if storage fails?**
 If IndexedDB cannot open, the app runs from memory and shows a banner. If a

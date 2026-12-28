@@ -15,6 +15,7 @@ import { apply, expiredTrash, invert, isEmptyNote, onlyMine, without, updateOp, 
 import { loadOrSeed, resetDemo } from './seeding.ts';
 import { moveOp, topOrder } from './order.ts';
 import { createBacklog } from './backlog.ts';
+import { createMarks, settle, type News, type Step } from './marks.ts';
 
 export type LoadStatus = 'loading' | 'ready' | 'memory';
 
@@ -51,7 +52,7 @@ export type Deps = {
 };
 
 /** Operations this tab can undo and redo (session only; the stored log is the record). */
-export type History = { undo: Op[]; redo: Op[] };
+export type History = { undo: Step[]; redo: Step[] };
 
 /** One step of undo or redo: the step, the part of it that ran, and how many changes of another tab stayed. */
 export type Walked = { step: Op; ran: Op | null; kept: number; stored: Promise<void> };
@@ -133,7 +134,11 @@ export function createNotesStore(deps: Deps) {
   const urls = imageUrls(() => storage);
   const backlog = createBacklog();
 
+  const marks = createMarks(tab);
+
   const announce = () => deps.channel?.postMessage({ type: 'changed', from: tab });
+  /** Sent at once, ahead of the notes themselves: whose a field is must be known before its new value shows. */
+  const tell = (news: News, to?: string) => deps.channel?.postMessage({ type: 'marks', from: tab, to, ...news });
 
   return createStore<NotesState>()((set, get) => {
     const find = (id: string) => get().snapshot?.notes.find((n) => n.id === id);
@@ -142,8 +147,19 @@ export function createNotesStore(deps: Deps) {
     /** Takes the steps of notes that are gone for good out of the undo history. */
     const forget = (gone: ReadonlySet<string>) => {
       if (gone.size === 0) return;
-      const kept = (steps: Op[]) => steps.map((op) => without(op, gone)).filter((op): op is Op => op !== null);
+      const kept = (steps: Step[]) =>
+        steps.flatMap((step) => {
+          const op = without(step.op, gone);
+          return op ? [{ ...step, op }] : [];
+        });
       set({ history: { undo: kept(get().history.undo), redo: kept(get().history.redo) } });
+    };
+
+    /** `op`, already applied, as a step for the undo history; the other tabs hear which fields it wrote. */
+    const marked = (op: Op): Step => {
+      const step = marks.step(op);
+      tell({ marks: Object.fromEntries(Object.keys(step.on).map((field) => [field, step.id])), gone: [] });
+      return step;
     };
 
     const store = async (entry: LogEntry) => {
@@ -210,9 +226,17 @@ export function createNotesStore(deps: Deps) {
         const before = new Date(now().getTime() - imageRules.orphanDays * 86_400_000).toISOString();
         void storage.pruneImages(usedImages(snapshot), before).catch(() => undefined);
         deps.channel?.addEventListener('message', (e) => {
-          const msg = e.data as { type?: string; from?: string } | null;
-          if (msg?.type === 'changed' && msg.from !== tab) void get().refresh();
+          const msg = e.data as ({ type?: string; from?: string; to?: string } & Partial<News>) | null;
+          if (!msg || msg.from === tab || (msg.to && msg.to !== tab)) return;
+          if (msg.type === 'changed') void get().refresh();
+          if (msg.type === 'hello') tell({ marks: marks.all(), gone: [] }, msg.from);
+          if (msg.type !== 'marks') return;
+          (msg.to ? marks.learn : marks.hear)(msg.marks ?? {});
+          const { history } = get();
+          if (msg.gone?.length) set({ history: { undo: settle(history.undo, msg.gone), redo: settle(history.redo, msg.gone) } });
         });
+        // The tabs that are open already know which steps are on top.
+        deps.channel?.postMessage({ type: 'hello', from: tab });
       },
 
       async dispatch(op, record = true) {
@@ -229,13 +253,18 @@ export function createNotesStore(deps: Deps) {
         const { history, snapshot } = get();
         const step = history[way].at(-1);
         if (!step || !snapshot) return null;
-        const { op: ran, kept } = onlyMine(way === 'undo' ? invert(step) : step, snapshot);
-        // The way back holds only what ran, so it cannot touch the rest either.
-        const back = ran && (way === 'undo' ? invert(ran) : ran);
-        const other = way === 'undo' ? 'redo' : 'undo';
-        const left = { [way]: history[way].slice(0, -1), [other]: back ? [...history[other], back] : history[other] };
-        set({ history: { ...history, ...left } });
-        return { step, ran, kept, stored: get().dispatch(ran, false) };
+        const { op: ran, kept } = onlyMine(way === 'undo' ? invert(step.op) : step.op, snapshot, marks.holds(step, way));
+        const rest = history[way].slice(0, -1);
+        if (way === 'undo') {
+          const news = marks.takeBack(step);
+          // The way back holds only what ran, so it cannot touch the rest either.
+          const back = ran ? [marks.undone(step, invert(ran))] : [];
+          set({ history: { undo: settle(rest, news.gone), redo: settle([...history.redo, ...back], news.gone) } });
+          tell(news);
+        } else {
+          set({ history: { undo: ran ? [...history.undo, marked(ran)] : history.undo, redo: rest } });
+        }
+        return { step: step.op, ran, kept, stored: get().dispatch(ran, false) };
       },
 
       async undo() {
@@ -271,7 +300,7 @@ export function createNotesStore(deps: Deps) {
       },
 
       record(op) {
-        if (op) set({ history: { undo: [...get().history.undo, op].slice(-rules.undoLimit), redo: [] } });
+        if (op) set({ history: { undo: [...get().history.undo, marked(op)].slice(-rules.undoLimit), redo: [] } });
       },
 
       setComposing(id) {
@@ -408,6 +437,7 @@ export function createNotesStore(deps: Deps) {
       async reset() {
         const data = storage ? await resetDemo(storage, deps.seed, now()) : materialize(deps.seed, now());
         backlog.clear();
+        marks.clear();
         set({ snapshot: data, log: [], history: { undo: [], redo: [] }, unsaved: false });
         urls.clear();
         announce();

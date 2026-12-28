@@ -1,6 +1,6 @@
 # Edge cases
 
-76 cases that are easy to miss, what Kembar does in each, and the test that
+77 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -59,6 +59,7 @@ filled in by the test file, which runs that test once for each value.
 | The tab is hidden before the save timer fires | The draft is stored at once. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W01: hiding the page stores the draft without waiting for the timer` |
 | Two tabs edit the title and the text of one note | Both edits are kept, and the tabs do not answer each other with endless writes. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W14: two tabs editing one note keep both fields and stop writing` |
 | Two tabs change the same text or the same colour, and the first undoes | The newer change stays, and a toast says why nothing was undone. | [`e2e/two-tabs-undo.spec.ts`](../e2e/two-tabs-undo.spec.ts): `the same ${what} in two tabs: undo leaves the newer one and says so` |
+| The first tab has undone its change, and then the second tab undoes the newer one | The field goes back past both, to the last value nobody has undone. | [`tests/twoTabsHistory.test.ts`](../tests/twoTabsHistory.test.ts): `does not bring back a change the other tab has already undone` |
 | Each tab makes a label, and one undoes | Only its own label goes. | [`e2e/two-tabs-undo.spec.ts`](../e2e/two-tabs-undo.spec.ts): `a label made in each tab: undo takes back only its own` |
 | A bulk change is undone after another tab changed one of its notes | The other notes go back, that one stays, and the toast says a change was kept. | [`e2e/two-tabs-undo.spec.ts`](../e2e/two-tabs-undo.spec.ts): `a bulk change: undo brings back the rest and keeps what the other tab did` |
 | The two copies on `/two-tabs` are changed, undone and given another theme | They use a test database of their own. The visitor's notes, pictures and settings stay as they were. | [`e2e/two-tabs-page.spec.ts`](../e2e/two-tabs-page.spec.ts): `played, the three rows come out as written, twice, and the visitor’s notes and settings stay` |

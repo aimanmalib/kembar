@@ -52,7 +52,7 @@ export const notesStore = createNotesStore({ ...(inDossier ? dossier() : demo())
 // long as its own step is the newest. It goes when another change is made after
 // it, and when its step leaves the history (undone by key, or its note deleted
 // for good, maybe in another tab): the button would undo a different change.
-const newest = () => notesStore.getState().history.undo.at(-1);
+const newest = () => notesStore.getState().history.undo.at(-1)?.id;
 let own: { toast: number; step: ReturnType<typeof newest> } | null = null;
 toastStore.subscribe(({ toast }, { toast: before }) => {
   if (!toast?.undo || toast === before) return;

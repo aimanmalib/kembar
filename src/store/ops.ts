@@ -66,6 +66,51 @@ const BOOKKEEPING: readonly string[] = ['updatedAt', 'order'];
 /** The time and the repeat of a reminder are one setting: both go back, or neither. */
 const REMINDER: readonly string[] = ['reminder', 'repeat'];
 
+/** The names steps go by in marks.ts: a field of a note (a reminder is one), one label on a note, or the name of a label. */
+const fieldOf = (id: string, key: string) => `${id}/${key === 'repeat' ? 'reminder' : key}`;
+const labelOn = (id: string, label: string) => `${id}/label/${label}`;
+const nameOf = (label: string) => `label/${label}`;
+
+/** Whether nobody has written a field since the step that is about to go back (ADR 0066). */
+export type Holds = (field: string) => boolean;
+
+/** The fields `op` changes; not when and where, and not the making or deleting of a note. */
+export function fieldsOf(op: Op): string[] {
+  if (op.type === 'batch') return op.ops.flatMap(fieldsOf);
+  if (op.type === 'labels') return op.before.filter((l) => op.after.some((n) => n.id === l.id && n.name !== l.name)).map((l) => nameOf(l.id));
+  if (op.type !== 'update') return [];
+  const { labelIds: had = [] } = op.before;
+  const { labelIds: has = [] } = op.after;
+  const labels = [...had.filter((l) => !has.includes(l)), ...has.filter((l) => !had.includes(l))].map((l) => labelOn(op.id, l));
+  const keys = Object.keys(op.after).filter((key) => key !== 'labelIds' && !BOOKKEEPING.includes(key));
+  return [...new Set(keys.map((key) => fieldOf(op.id, key))), ...labels];
+}
+
+/** What `op` found in `field`: a value, the reminder as a pair, whether the label was on the note, or the old name. */
+export function readBefore(op: Op, field: string): unknown {
+  if (op.type === 'batch') return op.ops.map((part) => readBefore(part, field)).find((value) => value !== undefined);
+  if (op.type === 'labels') return op.before.find((l) => nameOf(l.id) === field)?.name;
+  if (op.type !== 'update') return undefined;
+  if (field.startsWith(labelOn(op.id, ''))) return op.before.labelIds?.includes(field.slice(labelOn(op.id, '').length));
+  if (field === fieldOf(op.id, 'reminder')) return 'reminder' in op.before ? { reminder: op.before.reminder, repeat: op.before.repeat } : undefined;
+  return op.before[Object.keys(op.before).find((key) => fieldOf(op.id, key) === field) as keyof NotePatch];
+}
+
+/** `op` as if it had found `value` in `field`, so its undo puts that there. */
+export function withBefore(op: Op, field: string, value: unknown): Op {
+  if (op.type === 'batch') return { ...op, ops: op.ops.map((part) => withBefore(part, field, value)) };
+  if (op.type === 'labels') return { ...op, before: op.before.map((l) => (nameOf(l.id) === field ? { ...l, name: value as string } : l)) };
+  if (op.type !== 'update' || !field.startsWith(`${op.id}/`)) return op;
+  if (field.startsWith(labelOn(op.id, ''))) {
+    const label = field.slice(labelOn(op.id, '').length);
+    const others = (op.before.labelIds ?? []).filter((id) => id !== label);
+    return { ...op, before: { ...op.before, labelIds: value ? [...others, label] : others } };
+  }
+  const key = Object.keys(op.before).find((k) => fieldOf(op.id, k) === field);
+  if (!key) return op;
+  return { ...op, before: { ...op.before, ...(REMINDER.includes(key) ? (value as NotePatch) : { [key]: value }) } };
+}
+
 /** What onlyMine() leaves of an operation: null when nothing, and how many changes of another tab it kept. */
 export type Mine = { op: Op | null; kept: number };
 
@@ -83,21 +128,27 @@ export function myLabelIds(note: Note, before: string[], after: string[], labels
 export const nameTaken = (labels: Label[], name: string, id: string) =>
   labels.some((l) => l.id !== id && l.name.toLocaleLowerCase() === name.toLocaleLowerCase());
 
-function myUpdate(op: Extract<Op, { type: 'update' }>, snapshot: Snapshot): Mine {
+function myUpdate(op: Extract<Op, { type: 'update' }>, snapshot: Snapshot, holds: Holds): Mine {
   const note = snapshot.notes.find((n) => n.id === op.id);
   if (!note) return { op: null, kept: 1 };
   const keys = Object.keys(op.after) as (keyof NotePatch)[];
-  const theirs = (key: keyof NotePatch) => !same(note[key], op.before[key]);
+  const theirs = (key: keyof NotePatch) => !holds(fieldOf(op.id, key)) || !same(note[key], op.before[key]);
   const reminderTheirs = keys.some((key) => REMINDER.includes(key) && theirs(key));
+  // The step below was undone and left what this one wrote: nothing to put back.
+  const idle = (key: keyof NotePatch) => (REMINDER.includes(key) ? REMINDER : [key]).every((k) => same(op.before[k as keyof NotePatch], op.after[k as keyof NotePatch]));
   const before: NotePatch = {};
   const after: NotePatch = {};
   let kept = 0;
   let reminderKept = false;
   for (const key of keys) {
     let value: unknown = op.after[key];
+    if (idle(key)) continue;
     if (key === 'labelIds') {
-      const mine = myLabelIds(note, op.before.labelIds ?? [], op.after.labelIds ?? [], snapshot.labels);
-      kept += mine.kept;
+      const [was, goal] = [op.before.labelIds ?? [], op.after.labelIds ?? []];
+      const held = (label: string) => holds(labelOn(op.id, label));
+      const mine = myLabelIds(note, was.filter(held), goal.filter(held), snapshot.labels);
+      const taken = [...new Set([...was, ...goal])].filter((l) => !held(l) && note.labelIds.includes(l) !== goal.includes(l));
+      kept += mine.kept + taken.length;
       value = mine.ids;
       if (same(note.labelIds, value)) continue;
     } else if (REMINDER.includes(key) ? reminderTheirs : theirs(key)) {
@@ -115,7 +166,8 @@ function myUpdate(op: Extract<Op, { type: 'update' }>, snapshot: Snapshot): Mine
   return { op: left.length && !onlyBookkeeping ? { type: 'update', id: op.id, before, after } : null, kept };
 }
 
-function myLabels(op: Extract<Op, { type: 'labels' }>, { notes, labels: now }: Snapshot): Mine {
+function myLabels(op: Extract<Op, { type: 'labels' }>, { notes, labels: now }: Snapshot, holds: Holds): Mine {
+  if (same(op.before, op.after)) return { op: null, kept: 0 };
   let next = now;
   let kept = 0;
   for (const old of op.before) {
@@ -128,7 +180,7 @@ function myLabels(op: Extract<Op, { type: 'labels' }>, { notes, labels: now }: S
       if (current.name !== old.name || notes.some((n) => n.labelIds.includes(old.id))) kept += 1;
       else next = next.filter((l) => l.id !== old.id);
     } else if (current?.name !== target.name) {
-      if (current?.name !== old.name || nameTaken(now, target.name, old.id)) kept += 1;
+      if (current?.name !== old.name || !holds(nameOf(old.id)) || nameTaken(now, target.name, old.id)) kept += 1;
       else next = next.map((l) => (l.id === old.id ? { ...l, name: target.name } : l));
     }
   }
@@ -149,16 +201,17 @@ function rewritten(now: Note, made: Note): boolean {
 
 /**
  * The part of `op` (an undo or a redo about to run) that is still this tab's to
- * change (ADR 0052). A value that is no longer what the step left there was
- * changed in another tab: it stays, and counts in `kept`. A batch must not change
- * one note twice: no bulk action does (tests/twoTabs.test.ts).
+ * change (ADR 0052). A value that is no longer what the step left there, or that
+ * another step has written since (`holds`, ADR 0066), was changed in another tab:
+ * it stays, and counts in `kept`. A batch must not change one note twice: no bulk
+ * action does (tests/twoTabs.test.ts).
  */
-export function onlyMine(op: Op, snapshot: Snapshot): Mine {
+export function onlyMine(op: Op, snapshot: Snapshot, holds: Holds = () => true): Mine {
   switch (op.type) {
     case 'update':
-      return myUpdate(op, snapshot);
+      return myUpdate(op, snapshot, holds);
     case 'labels':
-      return myLabels(op, snapshot);
+      return myLabels(op, snapshot, holds);
     case 'create':
       return { op: snapshot.notes.some((n) => n.id === op.note.id) ? null : op, kept: 0 };
     case 'delete': {
@@ -171,7 +224,7 @@ export function onlyMine(op: Op, snapshot: Snapshot): Mine {
       let kept = 0;
       let now = snapshot;
       for (const part of op.ops) {
-        const mine = onlyMine(part, now);
+        const mine = onlyMine(part, now, holds);
         kept += mine.kept;
         if (!mine.op) continue;
         ops.push(mine.op);
