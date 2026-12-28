@@ -4,10 +4,12 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '../alat/gerbang/fixture.ts';
 import seed from '../src/data/seed.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { card, putRawNote, rawNote, ready, reloadSaved, saved, settled } from './support/app.ts';
+import { card, putRawNote, rawNote, ready, reloadSaved, saved, settled, shot } from './support/app.ts';
 
 const NAME = seed.labels[1]!;
 const NOTE = 'Small controls';
+/** A window as narrow as a phone's, with a mouse: the most empty space below a card's content, and the least a button may measure. */
+const NARROW = { widths: [360, 320], height: 740, maxGapPx: 24, minButtonPx: 24 };
 const cross = (note: Locator) => note.getByRole('button', { name: ui.card.removeLabel.replace('{name}', NAME) });
 
 /** Labels the stored note has: read from the database, not from the page. */
@@ -109,5 +111,84 @@ test.describe('with a mouse', () => {
     await expect(note.getByTestId('label-chip')).toHaveCount(0);
     await saved(page);
     expect(await storedLabels(page)).toEqual([]);
+  });
+});
+
+test.describe('with a mouse in a narrow window', () => {
+  test.use({ viewport: { width: NARROW.widths[0]!, height: NARROW.height }, isMobile: false, hasTouch: false });
+
+  /** What a card shows, without its floating row: the text and chips that must stay readable. */
+  const content = (note: Locator) =>
+    note.evaluate((el) =>
+      [...el.children]
+        .filter((c) => c.getAttribute('data-testid') !== 'card-tools' && getComputedStyle(c).position !== 'absolute')
+        .map((c) => {
+          const { top, bottom } = c.getBoundingClientRect();
+          return { top, bottom };
+        }),
+    );
+
+  test('the hidden tools leave no empty space, and the shown ones cover no text', async ({ page }, info) => {
+    await ready(page);
+    expect(await page.evaluate(() => matchMedia('(hover: hover)').matches)).toBe(true);
+    for (const width of NARROW.widths) {
+      await page.setViewportSize({ width, height: NARROW.height });
+      await page.mouse.move(1, 1);
+      await settled(page);
+      const cards = page.getByTestId('note-card');
+      const count = await cards.count();
+      expect(count).toBeGreaterThan(3);
+      for (let i = 0; i < count; i++) {
+        const box = (await cards.nth(i).boundingBox())!;
+        const last = Math.max(...(await content(cards.nth(i))).map((c) => c.bottom));
+        expect(box.y + box.height - last, `card ${i} at ${width} px`).toBeLessThanOrEqual(NARROW.maxGapPx);
+      }
+      // One card with another right below it.
+      const upper = card(page, 'Trip to Penang');
+      const lower = card(page, 'Birthday');
+      const tools = upper.getByTestId('card-tools');
+      await expect(tools).toHaveCSS('opacity', '0');
+      const seam = (await lower.boundingBox())!;
+      /** The title of the card under a point in the middle of the column, or null. */
+      const over = (y: number) =>
+        page.evaluate(
+          ([px, py]) => document.elementFromPoint(px, py)?.closest('[data-testid="note-card"]')?.getAttribute('aria-label') ?? null,
+          [seam.x + seam.width / 2, y] as const,
+        );
+      expect(await over(seam.y + 4), 'a hidden row is not above the next card').toBe('Birthday');
+      expect(await over(seam.y + seam.height + 4), 'nor does it take the pointer below the last card').toBe(null);
+      await upper.hover();
+      await expect(tools).toHaveCSS('opacity', '1');
+      expect(await over(seam.y + 4), 'the shown row is above the next card').toBe('Trip to Penang');
+      const row = (await tools.boundingBox())!;
+      for (const c of [...(await content(upper)), ...(await content(lower))]) expect(c.bottom <= row.y + 0.5 || c.top >= row.y + row.height - 0.5).toBe(true);
+      const buttons = await tools.getByRole('button').evaluateAll((els) =>
+        els.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { w: r.width, h: r.height, right: r.right, hit: el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)) };
+        }),
+      );
+      expect(buttons).toHaveLength(5);
+      for (const b of buttons) {
+        expect(Math.min(b.w, b.h)).toBeGreaterThanOrEqual(NARROW.minButtonPx);
+        expect(b.right).toBeLessThanOrEqual(row.x + row.width);
+        expect(b.hit).toBe(true);
+      }
+      await shot(page, info, `narrow-mouse-${width}`);
+    }
+  });
+
+  test('the floating row works with the mouse and shows for the keyboard', async ({ page }) => {
+    await ready(page);
+    const note = card(page, 'Trip to Penang');
+    const tools = note.getByTestId('card-tools');
+    await note.focus();
+    await expect(tools).toHaveCSS('opacity', '1');
+    await note.hover();
+    await tools.getByTestId('color-trigger').click();
+    await expect(page.getByTestId('color-panel')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await tools.getByRole('button', { name: ui.card.archive, exact: true }).click();
+    await expect(note).toHaveCount(0);
   });
 });

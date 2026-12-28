@@ -63,7 +63,7 @@ export function Drawer({ open, compact, labels, onClose, onEditLabels }: Props) 
         tabIndex={hidden ? -1 : undefined}
       >
         <Icon name={it.icon} />
-        <span className={styles.text}>{it.text}</span>
+        <span className={styles.text} data-keep-clear>{it.text}</span>
       </NavLink>
     </li>
   );
@@ -104,7 +104,7 @@ export function Drawer({ open, compact, labels, onClose, onEditLabels }: Props) 
               data-testid="edit-labels"
             >
               <Icon name="edit" />
-              <span className={styles.text}>{ui.nav.editLabels}</span>
+              <span className={styles.text} data-keep-clear>{ui.nav.editLabels}</span>
             </button>
           </li>
           {tail.map(link)}

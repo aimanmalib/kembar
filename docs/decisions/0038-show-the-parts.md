@@ -24,7 +24,8 @@ the site showed that the running page is built from those components.
    phone drawer dims the notes, so those are left out; the header stays.
 6. Only the first component of a kind in sight gets the file and state; the
    others get the name. `src/parts/place.ts` keeps names inside the window, apart,
-   and off the event label, the settings button and the button on `/about`. If
+   and off the event label, the settings button and the button on `/about`
+   (ADR 0065 adds the logo, the menu button and the drawer's items). If
    the window is full, a name is left out rather than drawn over another.
 7. Escape turns the mode off, after anything it would close first: a dialog, a
    panel, the composer, a selection, the drawer.

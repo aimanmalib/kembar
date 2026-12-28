@@ -24,9 +24,10 @@ const FRONT = 'dialog[open], [data-radix-popper-content-wrapper]';
 const DRAWER = '[data-part="Drawer"][data-over]';
 /** Things Escape closes or cancels first. */
 const BUSY = `${FRONT}, ${DRAWER}, [data-part="Composer"][data-open="true"], [data-part="SelectionBar"], [data-dragging]`;
-/** Never covered by a name: the event label and the two controls that turn this off. */
+/** Never covered by a name: the event label, the two controls that turn this off, and what
+    says where you are (data-keep-clear: the menu button, the logo and the drawer's items). */
 const LABEL = '[data-part="LabelBar"]';
-const CLEAR = `${LABEL}, [data-testid="parts-toggle"], [data-part="SettingsMenu"]`;
+const CLEAR = `${LABEL}, [data-testid="parts-toggle"], [data-part="SettingsMenu"], [data-keep-clear]`;
 
 const boxOf = (el: Element): Box => {
   const r = el.getBoundingClientRect();
@@ -116,7 +117,7 @@ function Layer() {
 
   useLayoutEffect(() => {
     const names = [...(layer.current?.querySelectorAll<HTMLElement>('[data-part-name]') ?? [])];
-    const clear = [...document.querySelectorAll(front ? LABEL : CLEAR)].map(boxOf);
+    const clear = [...document.querySelectorAll(front ? LABEL : CLEAR)].map(boxOf).filter((b) => b.w > 0);
     const parts = marks.map(({ box }, i) => ({ box, size: sizeOf(names[i]) }));
     placeLabels(parts, windowBox(), clear, data.overlay).forEach((at, i) => {
       const el = names[i];

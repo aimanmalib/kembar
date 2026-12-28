@@ -153,12 +153,6 @@
   margin: 4px -8px -8px;
 }
 
-/* A narrow window with a mouse: two thin columns cannot hold the tool row,
-   so it wraps instead of spilling past the card (seen at 320 px). */
-[data-compact='true'] .tools {
-  flex-wrap: wrap;
-}
-
 /* Hover devices reveal pin and tools on hover or focus; touch shows neither
    (the editor carries the same actions). */
 @media (hover: hover) {
@@ -180,6 +174,45 @@
     .tools {
       transition: opacity var(--k-tool-fade);
     }
+  }
+}
+
+/* A narrow window with a mouse: the row floats on the seam below the card, so a
+   hidden row leaves no empty space. It is as tall as the two paddings and the
+   gap between them: it covers no text of this card or of the next one. Hidden,
+   it takes no pointer: the space below a card is not the card. */
+@media (hover: hover) {
+  [data-compact='true'] .tools {
+    --k-icon-hit-small: 28px;
+    position: absolute;
+    top: calc(100% - var(--k-card-pad-y));
+    left: 0;
+    box-sizing: border-box;
+    justify-content: space-between;
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: 2px;
+    border-radius: var(--k-chip-radius);
+    background: var(--k-bg);
+    box-shadow: var(--k-shadow-hover);
+    pointer-events: none;
+  }
+
+  [data-compact='true'] .card[data-trashed='true'] .tools {
+    width: auto;
+  }
+
+  [data-compact='true'] .card:hover,
+  [data-compact='true'] .card:focus-within,
+  [data-compact='true'] .card:has([data-state='open']) {
+    z-index: 1;
+  }
+
+  [data-compact='true'] .card:hover .tools,
+  [data-compact='true'] .card:focus-within .tools,
+  [data-compact='true'] .tools:has([data-state='open']) {
+    pointer-events: auto;
   }
 }
 

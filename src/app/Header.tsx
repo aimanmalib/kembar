@@ -40,9 +40,10 @@ export function Header({ compact, drawerOpen, onMenu, layout, onToggleLayout, on
           aria-controls="drawer"
           onClick={onMenu}
           data-testid="main-menu"
+          data-keep-clear
         />
         {!(compact && searching) && (
-          <span className={styles.brand}>
+          <span className={styles.brand} data-keep-clear>
             <img className={styles.logo} src={logo} alt="" data-testid="logo" />
             <span className={styles.wordmark}>{label.appName}</span>
           </span>

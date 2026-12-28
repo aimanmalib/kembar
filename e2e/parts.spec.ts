@@ -46,11 +46,17 @@ const reading = (page: Page) =>
       crossing: boxes.filter((a, i) => boxes.some((b, j) => j > i && hits(a, b))).length,
       // Behind a dialog the gear cannot be used anyway; the label is never covered.
       onControls: boxes.filter((b) => hits(b, bar) || (!front && hits(b, gear))).length,
+      // The menu button, the logo with its name, and the words of the drawer stay readable.
+      onPlace: front
+        ? 0
+        : [...document.querySelectorAll('[data-testid="main-menu"], [data-testid="logo"], [data-testid="logo"] + span, [data-testid="drawer"] li span')]
+            .map(rect)
+            .filter((k) => k.w > 0 && boxes.some((b) => hits(b, k))).length,
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     };
   });
 
-/** Every part in sight has a line and a name; names are in the window, apart, and off the event label and the settings gear. */
+/** Every part in sight has a line and a name; names are in the window, apart, and off the event label, the settings gear, the logo and the drawer's items. */
 async function labelled(page: Page, ...must: string[]) {
   await still(page);
   await expect(async () => {
@@ -59,7 +65,13 @@ async function labelled(page: Page, ...must: string[]) {
     expect(missing, 'parts without a name').toEqual([]);
     expect(r.named, 'each line has a name').toEqual(r.lines);
     for (const name of must) expect(r.named).toContain(name);
-    expect({ outside: r.outside, crossing: r.crossing, onControls: r.onControls, overflow: r.overflow }).toEqual({ outside: 0, crossing: 0, onControls: 0, overflow: false });
+    expect({ outside: r.outside, crossing: r.crossing, onControls: r.onControls, onPlace: r.onPlace, overflow: r.overflow }).toEqual({
+      outside: 0,
+      crossing: 0,
+      onControls: 0,
+      onPlace: 0,
+      overflow: false,
+    });
   }).toPass({ timeout: 10_000 });
 }
 
@@ -197,5 +209,8 @@ for (const theme of ['light', 'dark'] as const) {
     await show(page);
     await labelled(page, 'NoteCard', 'Header');
     await shot(page, info, `parts-320-${theme}`);
+    await page.getByTestId('main-menu').click();
+    await labelled(page, 'Drawer', 'Header');
+    await shot(page, info, `parts-320-drawer-${theme}`);
   });
 }
