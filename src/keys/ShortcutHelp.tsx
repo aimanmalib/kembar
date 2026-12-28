@@ -1,13 +1,13 @@
 // M07 help: every shortcut from the official list, grouped as on the help
 // page, and our own two for undo and redo, with the keys for this platform. Ones this build does not do yet stay
 // listed and say so, rather than vanishing.
-import { useNavigate } from 'react-router';
 import { useStore } from 'zustand';
 import about from '../data/about.json';
 import doc from '../data/shortcuts.json';
 import ui from '../data/ui.json';
 import { formatCombo, type ShortcutDoc } from '../data/shortcuts.ts';
 import { ABOUT } from '../app/address.ts';
+import { useNavigate } from '../app/links.tsx';
 import { Modal } from '../ui/Modal.tsx';
 import { BUILT, helpStore } from './actions.ts';
 import shared from '../notes/Composer.module.css';

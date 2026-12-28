@@ -13,10 +13,12 @@ const newSeed = () => String(Math.floor(Math.random() * (settings.seedMax + 1)))
 
 type Run = { results: Results; seconds: number | null };
 
-export function CheckPanel() {
+/** With `start`, the checks run on arrival, in sight. */
+export function CheckPanel({ start: atOnce }: { start: boolean }) {
   const [seed, setSeed] = useState(newSeed);
   const [run, setRun] = useState<Run | null>(null);
   const gone = useRef(false);
+  const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     gone.current = false;
     return () => {
@@ -46,6 +48,14 @@ export function CheckPanel() {
     if (!gone.current) setRun({ results: { ...results }, seconds: Number(((performance.now() - since) / 1000).toFixed(1)) });
   }
 
+  useEffect(() => {
+    if (!atOnce) return;
+    button.current?.focus({ preventScroll: true });
+    button.current?.form?.scrollIntoView({ block: 'start' });
+    void start();
+    // Once, on arrival: a new render must not start another run.
+  }, [atOnce]);
+
   const summary = !run
     ? ''
     : running
@@ -64,7 +74,7 @@ export function CheckPanel() {
           void start();
         }}
       >
-        <button type="submit" className={styles.run} aria-disabled={running || undefined} data-testid="run-checks">
+        <button ref={button} type="submit" className={styles.run} aria-disabled={running || undefined} data-testid="run-checks">
           {words.run}
         </button>
         <label className={styles.seed}>

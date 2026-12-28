@@ -1,6 +1,6 @@
 // W07 search start screen: filter tiles for the types, labels and colours the
 // notes actually have. Each tile is a link to the filtered search URL.
-import { Link } from 'react-router';
+import { Link } from '../app/links.tsx';
 import ui from '../data/ui.json';
 import type { Label, Note } from '../store/model.ts';
 import { Icon, type IconName } from '../ui/Icon.tsx';

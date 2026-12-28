@@ -2,7 +2,7 @@
 // refresh, grid/list toggle, settings. Search is W07; on a phone the search
 // icon opens the search page, where the box takes the wordmark's place.
 import { useRef, useState, type CSSProperties } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation } from 'react-router';
 import logo from '../../brand/logo.svg';
 import label from '../data/label.json';
 import ui from '../data/ui.json';
@@ -12,6 +12,7 @@ import { IconButton } from '../ui/IconButton.tsx';
 import { SearchBox } from './SearchBox.tsx';
 import { SettingsMenu } from './SettingsMenu.tsx';
 import { isAt, SEARCH } from './address.ts';
+import { useNavigate } from './links.tsx';
 import styles from './Header.module.css';
 
 type Props = {
@@ -20,7 +21,8 @@ type Props = {
   onMenu: () => void;
   layout: 'grid' | 'list';
   onToggleLayout: () => void;
-  onResetDemo: () => void;
+  /** Left out where there is nothing to reset: the dossier starts over with every reload. */
+  onResetDemo?: (() => void) | undefined;
   resetting: boolean;
 };
 

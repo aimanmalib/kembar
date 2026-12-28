@@ -3,7 +3,10 @@
 // `npm run laporan`. It is not part of the studied product, so the links to it
 // stay outside the notes: the settings menu, the shortcut help and the event label.
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router';
+import { useLocation } from 'react-router';
+import { DOSSIER_HOME } from '../app/dossier.ts';
+import type { RunChecks } from '../app/DossierBar.tsx';
+import { Link } from '../app/links.tsx';
 import about from '../data/about.json';
 import checks from '../data/checks.json';
 import layout from '../data/layout.json';
@@ -38,17 +41,25 @@ function Sentence({ text, values = {} }: { text: string; values?: Values }) {
 
 export function AboutPage() {
   const title = useRef<HTMLHeadingElement>(null);
+  const run = (useLocation().state as RunChecks)?.runChecks === true;
   useEffect(() => {
+    // Sent here to run the checks: the panel shows itself.
+    if (run) return;
     // A new page: start at its top and let a screen reader announce its name.
     window.scrollTo(0, 0);
     title.current?.focus({ preventScroll: true });
-  }, []);
+  }, [run]);
   return (
     <article className={styles.page} data-part="AboutPage" data-testid="about-page">
       <h1 ref={title} tabIndex={-1} className={styles.title}>
         {about.title}
       </h1>
       <p>{about.lead}</p>
+      <p>
+        <a className={styles.link} href={DOSSIER_HOME} data-testid="about-dossier">
+          {about.dossier}
+        </a>
+      </p>
 
       <h2>{about.try.heading}</h2>
       <ul className={styles.steps}>
@@ -66,7 +77,7 @@ export function AboutPage() {
       <PartsButton className={styles.toggle} />
 
       <h2>{about.checks.heading}</h2>
-      <CheckPanel />
+      <CheckPanel start={run} />
 
       <h2>{about.checked.heading}</h2>
       <p data-testid="about-results">{fill(about.checked.text, RESULTS)}</p>

@@ -2,8 +2,9 @@
 // leaving the page, a reload opens it again, and the address can be shared
 // between tabs. Opening adds one step to the history; closing takes it back.
 import { useLayoutEffect, useRef } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation } from 'react-router';
 import { NOTE } from '../app/address.ts';
+import { useNavigate } from '../app/links.tsx';
 
 /** Kept with the history step that opening a note added. */
 type Step = { openedNote?: boolean } | null;

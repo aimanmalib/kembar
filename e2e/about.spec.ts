@@ -67,6 +67,8 @@ test('works from the keyboard alone', async ({ page, browserName }) => {
   await page.keyboard.press('Enter');
   await expect(heading(page)).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.getByTestId('about-dossier')).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'the notes' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByTestId('parts-toggle')).toBeFocused();

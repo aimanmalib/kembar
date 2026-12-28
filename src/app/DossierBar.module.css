@@ -1,0 +1,59 @@
+/* The tint of the open view in the drawer: this says which notes are open. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin: 16px 16px 0;
+  padding: 12px 16px;
+  border-radius: var(--k-search-radius);
+  background: var(--k-active);
+  color: var(--k-fg);
+  font: var(--k-card-body-font);
+}
+
+[data-compact='true'] .bar {
+  margin: 8px 8px 0;
+  padding: 8px 12px;
+}
+
+.text {
+  flex: 1 1 280px;
+  max-width: var(--k-composer-w);
+  margin: 0;
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+}
+
+.run,
+.out {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--k-selbar-hit-compact);
+  border-radius: 4px;
+  font: var(--k-button-font);
+}
+
+.run {
+  padding: 0 24px;
+  background: var(--k-focus);
+  color: var(--k-bg);
+  text-decoration: none;
+}
+
+.out {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.run:focus-visible,
+.out:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 2px;
+}

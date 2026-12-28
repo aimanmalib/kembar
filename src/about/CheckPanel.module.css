@@ -1,4 +1,6 @@
 .controls {
+  /* A run that starts on arrival scrolls here, below the header: the results grow downwards. */
+  scroll-margin-top: calc(var(--shell-header-h) + 16px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

@@ -6,7 +6,7 @@ import list from '../alat/tangkap/pictures.json' with { type: 'json' };
 
 test('the picture tool refuses a cut card, a hidden logo or label, and a sign-in page', async ({ page }) => {
   const parts = ['logo', 'event-label'];
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: 1440, height: 940 });
   await page.goto('/');
   await expect(page.locator(list.card).first()).toBeVisible();
   await expect.poll(() => cutOff(page, list.card)).toEqual([]);

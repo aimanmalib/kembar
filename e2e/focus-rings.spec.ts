@@ -37,7 +37,7 @@ async function expectRings(page: Page, root: Locator, where: string) {
   expect(bare, `${where}: controls without a ${RING_PX} px ring`).toEqual([]);
 }
 
-for (const path of ['/', '/search', '/archive', '/trash', '/label/Personal']) {
+for (const path of ['/', '/?dossier', '/search', '/archive', '/trash', '/label/Personal']) {
   test(`every card, button and link on ${path} has a focus ring`, async ({ page }) => {
     await ready(page, path);
     await expectRings(page, page.locator('body'), path);

@@ -1,7 +1,7 @@
 // App frame: header, drawer and the routed views (H06 addresses: home,
 // reminders, archive, trash, label/<name>), plus the fixed event label.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router';
+import { BrowserRouter, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router';
 import label from './data/label.json';
 import ui from './data/ui.json';
 import { actions, useNotes, useNotesInit } from './store/useNotes.ts';
@@ -9,6 +9,9 @@ import { prefsStore } from './store/prefs.ts';
 import { usePrefs, useThemeAttribute } from './store/usePrefs.ts';
 import { LoadingSkeleton } from './notes/LoadingSkeleton.tsx';
 import { ABOUT, isAt, listQuery } from './app/address.ts';
+import { DossierBar } from './app/DossierBar.tsx';
+import { inDossier } from './app/dossier.ts';
+import { Navigate } from './app/links.tsx';
 import { withLabel } from './app/title.ts';
 import about from './data/about.json';
 import { AboutPage } from './about/AboutPage.tsx';
@@ -76,7 +79,8 @@ function Frame() {
 
   const onAbout = isAt(pathname, ABOUT);
   useEffect(() => {
-    document.title = withLabel(onAbout ? `${about.title} · ${label.appName}` : label.appName, label.titleSuffix);
+    const name = onAbout ? about.title : inDossier ? ui.dossier.title : '';
+    document.title = withLabel(name ? `${name} · ${label.appName}` : label.appName, label.titleSuffix);
   }, [onAbout]);
 
   async function onReset() {
@@ -98,7 +102,7 @@ function Frame() {
         onMenu={() => (compact ? setPhoneOpen(!open) : prefsStore.set({ drawer: open ? 'rail' : 'open' }))}
         layout={mode}
         onToggleLayout={() => prefsStore.set({ layout: mode === 'grid' ? 'list' : 'grid' })}
-        onResetDemo={onReset}
+        onResetDemo={inDossier ? undefined : onReset}
         resetting={resetting}
       />
       <div className={styles.body}>
@@ -128,6 +132,7 @@ function Frame() {
             </p>
           )}
           <SaveAlert place="page" />
+          {inDossier && !onAbout && <DossierBar />}
           {status === 'loading' && !onAbout && <LoadingSkeleton />}
           <Routes>
             <Route index element={page({ kind: 'notes' })} />

@@ -23,6 +23,7 @@
     "pictures": "node alat/tangkap/pictures.ts",
     "sebelah": "node alat/sebelah/cli.ts",
     "video": "node alat/video/cli.ts",
+    "dossier": "node alat/dossier/cli.ts",
     "benih": "node alat/benih/cli.ts",
     "rajah": "node alat/dek/cli.ts"
   },

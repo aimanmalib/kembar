@@ -1,8 +1,11 @@
 // The app's single notes store: IndexedDB storage (memory mode when it cannot
-// open, C05) and a BroadcastChannel for two-tab sync (W14).
+// open, C05) and a BroadcastChannel for two-tab sync (W14). `/?dossier` has
+// its own notes, in memory only (ADR 0061).
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
+import { inDossier } from '../app/dossier.ts';
 import { webFonts } from '../app/webFonts.ts';
+import dossierJson from '../data/dossier.json';
 import rules from '../data/rules.json';
 import seedJson from '../data/seed.json';
 import type { Seed } from '../data/seed.ts';
@@ -19,16 +22,27 @@ function channel() {
   }
 }
 
-export const notesStore = createNotesStore({
+const demo = () => ({
   // The font loads while the database opens, so the skeleton covers both.
   open: async () => {
     const [db] = await Promise.all([openKembarDb(), webFonts()]);
     return idbStorage(db);
   },
-  memory: () => memoryStorage(),
   channel: channel(),
   seed: seedJson as Seed,
 });
+
+/** The dossier never opens the visitor's database and tells no other tab: a reload brings its notes back. */
+const dossier = () => ({
+  open: async () => {
+    await webFonts();
+    return memoryStorage();
+  },
+  channel: null,
+  seed: dossierJson as Seed,
+});
+
+export const notesStore = createNotesStore({ ...(inDossier ? dossier() : demo()), memory: () => memoryStorage() });
 
 // The Undo button of a toast undoes the newest step, so the toast stays only as
 // long as its own step is the newest. It goes when another change is made after

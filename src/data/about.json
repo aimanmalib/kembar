@@ -1,6 +1,7 @@
 {
   "title": "About this build",
   "lead": "Kembar is a clean-room rehearsal for Clone Hackathon (haX.baby): a study of Google Keep on the web, built from the text of its public help pages in a repository that started empty. It is not affiliated with Google.",
+  "dossier": "Read the Round 1 dossier as notes in this app",
   "try": {
     "heading": "Try it in a minute",
     "steps": [
@@ -57,6 +58,7 @@
     "heading": "Links",
     "items": [
       { "text": "Source code", "url": "https://github.com/aimanmalib/kembar" },
+      { "text": "Round 1 dossier (text)", "url": "https://github.com/aimanmalib/kembar/blob/main/docs/ROUND-1.md" },
       { "text": "Round 1 deck (PDF)", "url": "https://github.com/aimanmalib/kembar/blob/main/docs/deck.pdf" },
       { "text": "Module map", "url": "https://github.com/aimanmalib/kembar/blob/main/NOTES.md" },
       { "text": "AI disclosure", "url": "https://github.com/aimanmalib/kembar/blob/main/AI_USAGE.md" }

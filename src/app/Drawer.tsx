@@ -4,11 +4,11 @@
 // over the page after a short delay (data-peek); the phone drawer slides in. Edit labels opens
 // the W06 dialog.
 import { useEffect, useRef, useState } from 'react';
-import { NavLink } from 'react-router';
 import ui from '../data/ui.json';
 import type { Label } from '../store/model.ts';
 import { Icon, type IconName } from '../ui/Icon.tsx';
 import { labelPath } from '../notes/views.ts';
+import { NavLink } from './links.tsx';
 import { durationMs } from '../ui/motion.ts';
 import styles from './Drawer.module.css';
 

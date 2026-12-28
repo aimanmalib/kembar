@@ -5,10 +5,10 @@
 // is, because the text wraps on a narrow screen or in a larger font. After the
 // label comes a link to /about, for a visitor who wants to know more.
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router';
 import about from '../data/about.json';
 import label from '../data/label.json';
 import { ABOUT } from '../app/address.ts';
+import { Link } from '../app/links.tsx';
 import styles from './LabelBar.module.css';
 
 export function LabelBar() {

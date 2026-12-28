@@ -2,7 +2,6 @@
 // element, which the site's CSP (style-src via default-src 'self') would block.
 import * as Menu from '@radix-ui/react-dropdown-menu';
 import { useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
 import about from '../data/about.json';
 import ui from '../data/ui.json';
 import { aboveLabel } from '../label/labelHeight.ts';
@@ -12,10 +11,11 @@ import { helpStore } from '../keys/actions.ts';
 import { ConfirmDialog } from '../notes/ConfirmDialog.tsx';
 import { PartsMenuItem } from '../parts/PartsToggle.tsx';
 import { ABOUT } from './address.ts';
+import { useNavigate } from './links.tsx';
 import { SettingsDialog } from './SettingsDialog.tsx';
 import styles from './Shell.module.css';
 
-type Props = { onResetDemo: () => void; busy: boolean };
+type Props = { onResetDemo?: (() => void) | undefined; busy: boolean };
 
 export function SettingsMenu({ onResetDemo, busy }: Props) {
   const { theme } = usePrefs();
@@ -50,9 +50,11 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
               leaving.current = false;
             }}
           >
-            <Menu.Item className={styles.menuItem} disabled={busy} onSelect={() => setAskReset(true)} data-testid="reset-demo">
-              {ui.reset.open}
-            </Menu.Item>
+            {onResetDemo && (
+              <Menu.Item className={styles.menuItem} disabled={busy} onSelect={() => setAskReset(true)} data-testid="reset-demo">
+                {ui.reset.open}
+              </Menu.Item>
+            )}
             <Menu.Item className={styles.menuItem} onSelect={() => setOpen(true)} data-testid="settings-open">
               {ui.settings.open}
             </Menu.Item>
@@ -89,7 +91,7 @@ export function SettingsMenu({ onResetDemo, busy }: Props) {
           onCancel={() => setAskReset(false)}
           onConfirm={() => {
             setAskReset(false);
-            onResetDemo();
+            onResetDemo?.();
           }}
         />
       )}

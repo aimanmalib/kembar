@@ -2,12 +2,13 @@
 // /search URL (replacing history while on the page); focusing it opens the
 // search page; the cross or Escape closes search and returns to Notes.
 import { startTransition, useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation } from 'react-router';
 import ui from '../data/ui.json';
 import { emptyQuery, readQuery, writeQuery } from '../notes/search.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { IconButton } from '../ui/IconButton.tsx';
 import { isAt, SEARCH } from './address.ts';
+import { useNavigate } from './links.tsx';
 import styles from './Header.module.css';
 
 /**

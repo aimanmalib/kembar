@@ -64,6 +64,10 @@ the repository.
   ([ADR 0042](../docs/decisions/0042-open-without-a-connection.md)).
 - `alat/headers/`: gives the local preview, and so every browser test, the same
   security headers as the deployed site.
+- `alat/dossier/`, `npm run dossier`: writes the notes of `/?dossier` from
+  `docs/ROUND-1.md`. Its `config.json` names the first and last words of each passage;
+  a unit test fails when the notes are out of date
+  ([ADR 0061](../docs/decisions/0061-the-dossier-opens-as-notes.md)).
 - `alat/ikon/`: writes `src/data/icons.json` from the Material Symbols npm package.
 - `alat/dek/`, `npm run rajah`: draws the deck's diagrams and the table of parts in
   [NOTES.md](../NOTES.md) from the source

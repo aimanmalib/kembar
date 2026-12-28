@@ -3,7 +3,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, putRawNote, rawNote, ready, reloadSaved, settled, shot, still } from './support/app.ts';
+import { addNote, card, putRawNote, rawNote, ready, readyWithoutTour, reloadSaved, settled, shot, still } from './support/app.ts';
 
 const long = `https://example.com/${'timetable-'.repeat(20)}end`;
 
@@ -152,7 +152,8 @@ test('a note can be dragged by its link without opening it', async ({ page, cont
 });
 
 test('search offers URLs once a note has an address and finds that note', async ({ page }, info) => {
-  await ready(page, '/search');
+  await readyWithoutTour(page); // the tour has an address of its own
+  await page.goto('/search');
   const urls = page.getByTestId('facet-type').filter({ hasText: ui.search.type.urls });
   await expect(page.getByTestId('facet-type').first()).toBeVisible();
   await expect(urls).toHaveCount(0);

@@ -8,7 +8,8 @@
         ["Press Undo: it goes back", false],
         ["Edit one note in two tabs", false],
         ["Keys: J to move, X to select, E to archive, Ctrl+Z", false],
-        ["About this build: run the checks", false]
+        ["About this build: run the checks", false],
+        ["Round 1 dossier: https://kembar.sasateguh.com/?dossier", false]
       ],
       "pinned": true,
       "color": "orange"

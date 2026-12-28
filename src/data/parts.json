@@ -33,7 +33,7 @@
     { "name": "SettingsDialog", "file": "src/app/SettingsDialog.tsx", "in": ["SettingsMenu"], "state": ["none"] },
     { "name": "SearchFacets", "file": "src/notes/SearchFacets.tsx", "in": ["NotesPage"], "state": ["none"] },
     { "name": "ConfirmDialog", "file": "src/notes/ConfirmDialog.tsx", "in": ["NotesPage", "SelectionBar", "EditLabels", "SettingsMenu"], "state": ["none"] },
-    { "name": "AboutPage", "file": "src/about/AboutPage.tsx", "in": ["App"], "state": ["none"] },
+    { "name": "AboutPage", "file": "src/about/AboutPage.tsx", "in": ["App"], "state": ["address"] },
     { "name": "CheckPanel", "file": "src/about/CheckPanel.tsx", "in": ["AboutPage"], "state": ["none"] },
     { "name": "ColorPicker", "file": "src/notes/ColorPicker.tsx", "in": ["NoteEditor", "Composer", "SelectionBar"], "state": ["none"] },
     { "name": "ReminderPicker", "file": "src/notes/ReminderPicker.tsx", "in": ["NoteEditor", "Composer", "SelectionBar"], "state": ["none"] },

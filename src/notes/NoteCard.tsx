@@ -4,7 +4,7 @@
 // W11: the check in the corner (or a touch hold, NoteGrid) selects the card; while any card is selected,
 // clicking a card selects it instead of opening it.
 import type { CSSProperties, KeyboardEvent, MouseEvent, Ref } from 'react';
-import { Link } from 'react-router';
+import { Link } from '../app/links.tsx';
 import { actions } from '../store/useNotes.ts';
 import { NoteTools, PinButton } from './CardTools.tsx';
 import ui from '../data/ui.json';

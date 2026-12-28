@@ -1,0 +1,168 @@
+{
+  "maxWords": 60,
+  "repo": "https://github.com/aimanmalib/kembar/blob/main/",
+  "start": {
+    "title": "Start here",
+    "text": "The Round 1 dossier, in the app it describes. Each label is one scoring criterion: press one to see its notes.",
+    "proof": "https://kembar.sasateguh.com/about"
+  },
+  "criteria": {
+    "Architectural Clarity": { "color": "blue" },
+    "Builder Profile & Proof": { "color": "green" },
+    "Edge-Case Thinking": { "color": "pink" },
+    "Stack & Squad Fit": { "color": "purple" }
+  },
+  "notes": [
+    {
+      "title": "Kembar, a notes workspace",
+      "criterion": "Builder Profile & Proof",
+      "from": "My rehearsal for this event",
+      "to": "browser tests pass.",
+      "proof": "https://kembar.sasateguh.com/about",
+      "pinned": true
+    },
+    {
+      "title": "One path for every change",
+      "criterion": "Architectural Clarity",
+      "from": "Every change is one operation:",
+      "to": "one undo step.",
+      "proof": "src/store/ops.ts",
+      "pinned": true
+    },
+    {
+      "title": "Hardest: reordering a card",
+      "criterion": "Edge-Case Thinking",
+      "from": "Heights differ, so one move",
+      "to": "where cards rest.",
+      "proof": "docs/HARDEST-WORKFLOW.md",
+      "pinned": true
+    },
+    {
+      "title": "Primary stack",
+      "criterion": "Stack & Squad Fit",
+      "from": "React 19, TypeScript (strict)",
+      "to": "Docker and nginx deploy",
+      "proof": "package.json",
+      "pinned": true
+    },
+    {
+      "title": "Kekal",
+      "criterion": "Builder Profile & Proof",
+      "from": "1st in Malaysia and 7th of 551",
+      "to": "no sign-up.",
+      "proof": "https://kekal.sasateguh.com"
+    },
+    {
+      "title": "Data model",
+      "criterion": "Architectural Clarity",
+      "from": "Note { id, title",
+      "to": "Label { id, name }",
+      "proof": "src/store/model.ts"
+    },
+    {
+      "title": "A note saved during a drag",
+      "criterion": "Edge-Case Thinking",
+      "from": "A later review found",
+      "to": "follows the note's id.",
+      "proof": "src/notes/useCardDrag.ts"
+    },
+    {
+      "title": "Kawal",
+      "criterion": "Builder Profile & Proof",
+      "from": "Best Student Team at QIE Mainnet Hackathon 3.0. Paste",
+      "to": "No wallet needed.",
+      "proof": "https://kawal.sasateguh.com"
+    },
+    {
+      "title": "Routes",
+      "criterion": "Architectural Clarity",
+      "from": "/, /reminders, /archive",
+      "to": "Reload and Back work on each.",
+      "proof": "src/App.tsx"
+    },
+    {
+      "title": "Loading, empty, errors",
+      "criterion": "Edge-Case Thinking",
+      "from": "- Loading: a skeleton",
+      "to": "an alert offers Try again.",
+      "proof": "docs/EDGE-CASES.md"
+    },
+    {
+      "title": "The 72 hours",
+      "criterion": "Stack & Squad Fit",
+      "from": "I am solo, so the 72 hours",
+      "to": "three nights of sleep.",
+      "proof": "docs/FINALE.md"
+    },
+    {
+      "title": "Where state lives",
+      "criterion": "Architectural Clarity",
+      "from": "- Notes and labels: one Zustand store",
+      "to": "its own undo history.",
+      "proof": "NOTES.md"
+    },
+    {
+      "title": "Finishing on a clock",
+      "criterion": "Builder Profile & Proof",
+      "from": "Terkini took two days",
+      "to": "Best Student Team at QIE.",
+      "proof": "docs/PROOF.md"
+    },
+    {
+      "title": "Two tabs",
+      "criterion": "Architectural Clarity",
+      "from": "An open editor writes only the fields",
+      "to": "and says so.",
+      "proof": "docs/decisions/0052-undo-with-two-tabs.md"
+    },
+    {
+      "title": "Verification",
+      "criterion": "Edge-Case Thinking",
+      "from": "477 unit tests and 311 browser tests pass:",
+      "to": "axe findings in 77 views.",
+      "proof": "laporan/gerbang.json"
+    },
+    {
+      "title": "AI tools",
+      "criterion": "Stack & Squad Fit",
+      "from": "Tool: Claude Code",
+      "to": "first project brief.",
+      "proof": "AI_USAGE.md"
+    },
+    {
+      "title": "Grid",
+      "criterion": "Architectural Clarity",
+      "from": "Cards are 240 px wide",
+      "to": "not the columns.",
+      "proof": "src/notes/masonry.ts"
+    },
+    {
+      "title": "Drafts, offline, reduced motion",
+      "criterion": "Edge-Case Thinking",
+      "from": "- Drafts: a reload keeps",
+      "to": "nothing slides.",
+      "proof": "docs/EDGE-CASES.md"
+    },
+    {
+      "title": "Tokens",
+      "criterion": "Architectural Clarity",
+      "from": "One CSS file holds every size",
+      "to": "in both themes.",
+      "proof": "src/styles/tokens.css"
+    },
+    {
+      "title": "Keyboard",
+      "criterion": "Edge-Case Thinking",
+      "from": "The 26 shortcuts are one data file",
+      "to": "opens help.",
+      "proof": "src/data/shortcuts.json"
+    },
+    {
+      "title": "Measuring",
+      "criterion": "Architectural Clarity",
+      "from": "I tested the measuring step on Memos",
+      "to": "at 390 px.",
+      "proof": "docs/VISUAL-DRILL.md"
+    }
+  ]
+}
