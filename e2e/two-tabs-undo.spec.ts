@@ -2,6 +2,7 @@
 // tab did and leaves what the other tab has done since, on screen and stored.
 import type { Page } from '@playwright/test';
 import { expect, openSecondTab, test } from '../alat/gerbang/fixture.ts';
+import dossier from '../src/data/dossier.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
 import { addNote, card, ready, reloadSaved, saved, settled, shot, still } from './support/app.ts';
 
@@ -151,4 +152,60 @@ test('a bulk change: undo brings back the rest and keeps what the other tab did'
   await expect.poll(() => colors(other)).toEqual(['default', 'teal', 'default']);
   await reloadSaved(page);
   expect(await colors(page)).toEqual(['default', 'teal', 'default']);
+});
+
+test('the "Try it" note of the dossier, step by step, gives what it says', async ({ page }, info) => {
+  // The note is what a judge follows, so a change to its steps has to come through here.
+  const { text } = dossier.notes.find((n) => n.title.startsWith('Try it'))!;
+  for (const step of [
+    'Tab A: select Groceries, Ideas and Quotes, and colour them yellow.',
+    'Tab B: rename Ideas to Weekend ideas, and colour Quotes green.',
+    'Tab A: press Ctrl+Z. The yellow goes, the new title stays, Quotes stays green, and a message says so.',
+  ])
+    expect(text).toContain(step);
+
+  // By its whole title: "Ideas" is also inside "Weekend ideas".
+  const titled = (tab: Page, title: string) => tab.getByTestId('note-card').filter({ has: tab.getByRole('heading', { name: title, exact: true }) });
+  const color = (tab: Page, title: string) => titled(tab, title).getAttribute('data-color');
+
+  await ready(page);
+  const other = await openSecondTab(page);
+  await settled(other);
+  const all = ['Groceries', 'Ideas', 'Quotes'];
+  const before = await Promise.all(all.map((title) => color(page, title)));
+
+  await page.bringToFront();
+  for (const title of all) {
+    await titled(page, title).focus();
+    await page.keyboard.press('x');
+  }
+  await page.getByTestId('selection-bar').getByTestId('color-trigger').click();
+  await page.getByTestId('color-panel').getByRole('radio', { name: 'Yellow' }).click();
+  await saved(page);
+  for (const title of all) await expect.poll(() => color(other, title)).toBe('yellow');
+
+  await other.bringToFront();
+  await titled(other, 'Ideas').getByRole('heading').click();
+  const editor = other.getByTestId('note-editor');
+  await editor.getByRole('textbox', { name: 'Title' }).fill('Weekend ideas');
+  await other.getByTestId('editor-close').click();
+  await expect(editor).toHaveCount(0);
+  await saved(other);
+  await paint(other, 'Quotes', 'Green');
+  await expect.poll(() => color(page, 'Quotes')).toBe('green');
+  await expect(titled(page, 'Weekend ideas')).toHaveCount(1);
+
+  // As written: Ctrl+Z straight away, with the three notes still selected and the colours still open.
+  await undo(page);
+  await expect(toast(page)).toContainText(kept(names.color));
+  await still(page);
+  await shot(page, info, 'try-it');
+  const now = ['Groceries', 'Weekend ideas', 'Quotes'];
+  const colors = (tab: Page) => Promise.all(now.map((title) => color(tab, title)));
+  const after = [before[0], before[1], 'green'];
+  await expect.poll(() => colors(page)).toEqual(after);
+  await expect.poll(() => colors(other)).toEqual(after);
+  await expect(titled(page, 'Ideas')).toHaveCount(0);
+  await reloadSaved(page);
+  expect(await colors(page)).toEqual(after);
 });

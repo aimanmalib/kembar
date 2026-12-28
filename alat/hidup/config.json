@@ -1,7 +1,7 @@
 {
   "hosts": ["kembar.sasateguh.com", "127.0.0.1", "localhost"],
   "defaultUrl": "https://kembar.sasateguh.com",
-  "specs": ["alat/hidup/live.spec.ts", "e2e/about.spec.ts", "e2e/addresses.spec.ts", "e2e/drag-list-changes.spec.ts", "e2e/dossier.spec.ts", "e2e/event-label.spec.ts", "e2e/first-screen.spec.ts", "e2e/focus-rings.spec.ts", "e2e/grid-undo.spec.ts", "e2e/images.spec.ts", "e2e/offline.spec.ts", "e2e/open-note.spec.ts", "e2e/phone-card.spec.ts", "e2e/selection-keys.spec.ts", "e2e/two-tabs-together.spec.ts", "e2e/two-tabs-undo.spec.ts", "e2e/undo-and-ask.spec.ts"],
+  "specs": ["alat/hidup/live.spec.ts", "e2e/about.spec.ts", "e2e/addresses.spec.ts", "e2e/drag-list-changes.spec.ts", "e2e/dossier.spec.ts", "e2e/event-label.spec.ts", "e2e/first-screen.spec.ts", "e2e/focus-rings.spec.ts", "e2e/grid-undo.spec.ts", "e2e/images.spec.ts", "e2e/many-notes.spec.ts", "e2e/offline.spec.ts", "e2e/open-note.spec.ts", "e2e/phone-card.spec.ts", "e2e/selection-keys.spec.ts", "e2e/two-tabs-together.spec.ts", "e2e/two-tabs-undo.spec.ts", "e2e/undo-and-ask.spec.ts"],
   "leaveOut": "from one build to the next",
   "workers": 4,
   "testTimeoutMs": 60000,
