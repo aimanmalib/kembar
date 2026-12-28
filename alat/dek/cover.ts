@@ -8,7 +8,7 @@ const BAR = 48;
 /** The links under this figure make it smaller, so its text is larger than in the others. */
 const TEXT = 31;
 const DESKTOP = { x: 4, y: 104, width: 830 };
-const PHONE = { x: 675, width: 255, bezel: 12, radius: 34 };
+const PHONE = { x: 694, width: 236, bezel: 12, radius: 34 };
 const NOTE = { x: 980, gap: 24, pad: 24 };
 const RESULT = 38;
 const RESULT_LINE = 46;

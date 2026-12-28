@@ -24,7 +24,7 @@ The question under each project: WHAT DOES THIS PROVE?
 
 ### Kembar, a notes workspace
 
-Live deployed app: https://kembar.sasateguh.com
+Live deployed app: https://kembar.sasateguh.com/?dossier
 
 My rehearsal for this event, rebuilt from the text of Google Keep's public help pages. Open /about and press Run the checks here: your browser makes 2,000 random changes, then undoes them all. 477 unit and 311 browser tests pass. It works offline after one visit. No sign-in. Press ? for shortcuts.
 
