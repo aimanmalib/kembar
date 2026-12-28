@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { main } from '../../alat/sebelah/cli.ts';
+import { joinFrames } from '../../alat/latihan-visual/bingkai.ts';
 import { assertReference } from '../../alat/sebelah/guard.ts';
 import type { GitRunner } from '../../alat/sebelah/guard.ts';
 import { measureMotion, measureShot, percent } from '../../alat/sebelah/measure.ts';
@@ -190,6 +191,26 @@ describe('--ukur on folders', () => {
     expect(readFileSync(out, 'utf8')).not.toContain(refs);
     expect(said).toContain('without a partner: ours 0, reference 1');
   }, 30_000); // Writes and reads about 90 PNG files; a busy machine needs more than the default 5 s.
+
+  it('gives a strip the same numbers as its frames in separate files', () => {
+    const [ours, refs, out] = [mk(), mk(), join(mk(), 'sebelah.json')];
+    const frames = slide(200, 50);
+    for (const dir of [ours, refs]) mkdirSync(join(dir, 'open'));
+    frames.forEach((p, i) => write(join(ours, 'open', `${i + 1}.png`), p as Picture & { data: Buffer }));
+    writeFileSync(join(ours, 'open/frames.json'), '{"framesPerSecond": 50}');
+    const { strip, shownFor } = joinFrames(frames);
+    write(join(refs, 'open/strip.png'), strip as Picture & { data: Buffer });
+    writeFileSync(join(refs, 'open/frames.json'), JSON.stringify({ framesPerSecond: 50, shownFor }));
+
+    const { code, said } = run(ours, refs, out);
+    expect(code, said).toBe(0);
+    const [pair] = (JSON.parse(readFileSync(out, 'utf8')) as SebelahReport).motion;
+    expect(pair!.reference).toEqual(pair!.ours);
+    expect(pair!.reference.frames).toBe(frames.length);
+
+    write(join(refs, 'open/1.png'), page(160, 40, { ...card, y: 10 }));
+    expect(run(ours, refs, out)).toMatchObject({ code: 1, said: expect.stringContaining('holds 2 PNG files') });
+  }, 30_000);
 
   it('names every problem and writes no file', () => {
     const [ours, refs, out] = [mk(), mk(), join(mk(), 'sebelah.json')];

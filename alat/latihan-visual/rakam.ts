@@ -13,15 +13,15 @@ import type { BrowserContext } from '@playwright/test';
 import { PNG } from 'pngjs';
 import { measureMotion } from '../sebelah/measure.ts';
 import type { MeasureConfig } from '../sebelah/measure.ts';
-import { assertLocal, atFullSpeed, middleTake, resample } from './bingkai.ts';
-import type { TimedFrame } from './bingkai.ts';
+import { assertLocal, atFullSpeed, joinFrames, middleTake, resample } from './bingkai.ts';
+import type { StripNote, TimedFrame } from './bingkai.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LIMITS = (JSON.parse(readFileSync(join(HERE, '../sebelah/config.json'), 'utf8')) as { measure: MeasureConfig }).measure;
 
 interface Still { file: string; width: number; height: number }
 interface Motion {
-  folder: string; width: number; height: number;
+  folder: string; strip: string; width: number; height: number;
   click: { x: number; y: number };
   beforeMs: number; afterMs: number; framesPerSecond: number; slowdown: number; minPaintedFrames: number; takes: number;
 }
@@ -65,7 +65,7 @@ async function record(context: BrowserContext, url: string, motion: Motion, conf
 }
 
 /** Records the movement once and times it with the limits of the side-by-side tool. */
-async function take(context: BrowserContext, url: string, config: DrillConfig, n: number, raw?: string): Promise<{ n: number; milliseconds: number; even: Buffer[] }> {
+async function take(context: BrowserContext, url: string, config: DrillConfig, n: number, raw?: string): Promise<{ n: number; milliseconds: number; even: PNG[] }> {
   const { motion } = config;
   const { frames, clicked } = await record(context, url, motion, config);
   const start = clicked - motion.beforeMs;
@@ -78,8 +78,8 @@ async function take(context: BrowserContext, url: string, config: DrillConfig, n
   if (painted < motion.minPaintedFrames) {
     throw new Error(`rakam: take ${n} painted ${painted} frames and ${motion.minPaintedFrames} are needed; run it again on a quieter machine`);
   }
-  const even = resample(frames, start, motion.beforeMs + motion.afterMs, motion.framesPerSecond);
-  const { milliseconds, cutOff } = measureMotion(even.map((png) => PNG.sync.read(png)), motion.framesPerSecond, LIMITS, `take ${n}`);
+  const even = resample(frames, start, motion.beforeMs + motion.afterMs, motion.framesPerSecond).map((png) => PNG.sync.read(png));
+  const { milliseconds, cutOff } = measureMotion(even, motion.framesPerSecond, LIMITS, `take ${n}`);
   console.log(`rakam: take ${n}, ${painted} frames painted, ${milliseconds} ms${cutOff ? ' (cut off)' : ''}`);
   if (cutOff) throw new Error(`rakam: take ${n} starts or ends inside the movement`);
   return { n, milliseconds, even };
@@ -114,8 +114,12 @@ export async function main(argv: string[]): Promise<number> {
     const kept = middleTake(takes);
     console.log(`rakam: kept take ${kept.n}`);
     for (const old of readdirSync(moving)) if (/^\d+\.png$/.test(old)) rmSync(join(moving, old));
-    kept.even.forEach((png, i) => writeFileSync(join(moving, `${String(i).padStart(3, '0')}.png`), png));
-    writeFileSync(join(moving, 'frames.json'), `${JSON.stringify({ framesPerSecond: motion.framesPerSecond })}\n`);
+    const { strip, shownFor } = joinFrames(kept.even);
+    const picture = new PNG({ width: strip.width, height: strip.height });
+    picture.data = Buffer.from(strip.data);
+    writeFileSync(join(moving, motion.strip), PNG.sync.write(picture, { colorType: 2 }));
+    const note: StripNote = { framesPerSecond: motion.framesPerSecond, shownFor };
+    writeFileSync(join(moving, 'frames.json'), `${JSON.stringify(note)}\n`);
     return 0;
   } finally {
     await context.close();

@@ -16,7 +16,7 @@ from the project's repository on 2026-12-26). This drill is not affiliated with 
 |---|---|
 | `skrin-1440.png` | The home screen with five notes, 1440 × 900 |
 | `skrin-390.png` | The same screen, 390 × 844 |
-| `gerak-laci/` | At 390 px the menu button is pressed and the side panel slides in: 51 frames, 100 per second |
+| `gerak-laci/` | At 390 px the menu button is pressed and the side panel slides in: 51 frames, 100 per second. `strip.png` holds the 14 different ones from top to bottom, and `frames.json` how many frames each stayed |
 
 The movement lasts 130 ms. It was recorded five times (140, 130, 130, 130 and 130 ms)
 and the take in the middle was kept.

@@ -8,6 +8,7 @@
   ],
   "motion": {
     "folder": "gerak-laci",
+    "strip": "strip.png",
     "width": 390,
     "height": 844,
     "click": { "x": 24, "y": 24 },

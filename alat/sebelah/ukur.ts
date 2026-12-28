@@ -4,6 +4,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
+import { splitFrames } from '../latihan-visual/bingkai.ts';
+import type { StripNote } from '../latihan-visual/bingkai.ts';
 import type { ParityDoc } from '../pariti/schema.ts';
 import { measureMotion, measureShot } from './measure.ts';
 import type { MotionNumbers, Picture, ShotNumbers } from './measure.ts';
@@ -31,13 +33,19 @@ function readPicture(path: string): Picture {
 
 const inOrder = (a: string, b: string) => a.localeCompare(b, 'en', { numeric: true });
 
-/** Folders of numbered PNG frames; an optional frames.json holds {"framesPerSecond": 60}. */
+/**
+ * Folders of numbered PNG frames; an optional frames.json holds {"framesPerSecond": 60}.
+ * With "shownFor" in it, the folder holds one PNG: the frames as a strip (`joinFrames`).
+ */
 function motionOf(dir: string, config: SebelahConfig): MotionNumbers {
   const names = readdirSync(dir).filter((f) => PNG_NAME.test(f)).sort(inOrder);
   const own = join(dir, 'frames.json');
-  const rate = existsSync(own)
-    ? Number((JSON.parse(readFileSync(own, 'utf8')) as { framesPerSecond?: unknown }).framesPerSecond)
-    : config.measure.motion.framesPerSecond;
+  const note = existsSync(own) ? (JSON.parse(readFileSync(own, 'utf8')) as Partial<StripNote>) : undefined;
+  const rate = note ? Number(note.framesPerSecond) : config.measure.motion.framesPerSecond;
+  if (note?.shownFor) {
+    if (names.length !== 1) throw new Error(`${dir}: frames.json describes one strip and the folder holds ${names.length} PNG files`);
+    return measureMotion(splitFrames(readPicture(join(dir, names[0]!)), note.shownFor, dir), rate, config.measure, dir);
+  }
   // One frame at a time: a recording at 1440 px does not fit in memory comfortably.
   function* frames(): Generator<Picture> {
     for (const name of names) yield readPicture(join(dir, name));

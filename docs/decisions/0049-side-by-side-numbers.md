@@ -44,6 +44,12 @@ the last change made the copy closer, or by how much.
    a screen is background, so that empty page scores high on pixels and 0 on edges.
    Published numbers are shown next to it.
 
+11. **A movement may be one picture** (added 2026-12-28). The recorder of the drill saves
+   the frames as a strip, one below the other, and a frame that did not change is kept
+   once. `shownFor` in `frames.json` says how many frames each picture stayed. The
+   tool unrolls the strip before it measures, so the numbers are those of the separate
+   files, which it still reads. The 51 files of the drill's reference became one.
+
 PNG files are decoded with `pngjs` (MIT, no dependencies of its own), used by the
 tools only; it is not part of the site.
 
