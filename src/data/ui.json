@@ -13,9 +13,10 @@
     "steps": [
       "Left: colour Groceries, Ideas and Quotes yellow.",
       "Right: rename Ideas to Weekend ideas, and colour Quotes green.",
-      "Left: press Ctrl+Z."
+      "Left: undo (Ctrl+Z, or Undo in the message). What Right did stays.",
+      "Right: undo too. Quotes gets its first colour back, not the yellow that Left took back."
     ],
-    "play": "Play the three steps",
+    "play": "Play the four steps",
     "playing": "Playing…",
     "byHand": "Or do them by hand.",
     "copies": { "left": "Left", "right": "Right" },
@@ -30,7 +31,8 @@
         "after": "no colour, and the new title stays",
         "end": { "title": "Weekend ideas", "color": "default" }
       },
-      { "note": "Quotes", "left": "yellow", "right": "green", "after": "stays green", "end": { "title": "Quotes", "color": "green" } }
+      { "note": "Quotes", "left": "yellow", "right": "green", "after": "stays green", "end": { "title": "Quotes", "color": "green" },
+        "both": { "after": "its first colour, purple", "color": "purple" } }
     ],
     "now": "Now: {what}",
     "nowApart": "Now: left {left}, right {right}",
@@ -38,6 +40,7 @@
     "gone": "not in the notes",
     "matches": "As written, in both copies",
     "done": "All three rows are as written, in both copies.",
+    "doneBoth": "Both copies undid. Quotes has its first colour, and the yellow did not come back.",
     "notDone": "Not every row is as written. The table shows what the notes hold.",
     "stuck": "The two copies did not come to show the same notes. Reload the page to try again.",
     "blocked": "This browser does not let the page store notes, so there is nothing for two copies to share. Private windows often do that."

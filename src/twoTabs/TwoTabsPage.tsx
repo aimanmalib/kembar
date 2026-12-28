@@ -9,13 +9,13 @@ import ui from '../data/ui.json';
 import { LabelBar } from '../label/LabelBar.tsx';
 import { usePrefs, useThemeAttribute } from '../store/usePrefs.ts';
 import { Icon } from '../ui/Icon.tsx';
-import { asWritten, fillTestStore, nowText, playSteps, ROWS, showRows, untouched, watchCopy, type Views } from './copies.ts';
+import { afterText, asWritten, bothUndid, fillTestStore, nowText, playSteps, ROWS, showRows, untouched, watchCopy, type Views } from './copies.ts';
 import styles from './TwoTabsPage.module.css';
 
 const words = ui.twoTabs;
 const SIDES = ['left', 'right'] as const;
 /** Which copy does each step. */
-const ACTS: Side[] = ['left', 'right', 'left'];
+const ACTS: Side[] = ['left', 'right', 'left', 'right'];
 const NOTHING_YET: Views = { left: null, right: null };
 
 type Phase = 'filling' | 'open' | 'blocked';
@@ -30,6 +30,7 @@ export function TwoTabsPage() {
   const [playing, setPlaying] = useState(false);
   const [step, setStep] = useState(0);
   const [outcome, setOutcome] = useState('');
+  const result = useRef<HTMLParagraphElement>(null);
   const ready = views.left !== null && views.right !== null;
 
   useEffect(() => {
@@ -46,6 +47,8 @@ export function TwoTabsPage() {
     } finally {
       setPlaying(false);
       setStep(0);
+      // On a phone the last line of the table is below the edge of the screen.
+      result.current?.scrollIntoView({ block: 'nearest' });
     }
   }, []);
 
@@ -96,7 +99,7 @@ export function TwoTabsPage() {
   }
 
   const all = ROWS.every((_, i) => asWritten(views, i));
-  const status = phase === 'blocked' ? words.blocked : playing ? '' : all ? words.done : outcome === 'played' ? words.notDone : outcome;
+  const status = phase === 'blocked' ? words.blocked : playing && !all ? '' : all ? (bothUndid(views) ? words.doneBoth : words.done) : outcome === 'played' ? words.notDone : outcome;
   return (
     <>
       <main className={styles.page} data-testid="two-tabs-page" data-phase={phase} data-ready={ready}>
@@ -152,7 +155,7 @@ export function TwoTabsPage() {
                               <Icon name="check" size={18} />
                             </span>
                           )}
-                          {row.after}
+                          {afterText(views, row)}
                         </span>
                         <span className={styles.now}>{nowText(views, i)}</span>
                       </td>
@@ -161,7 +164,7 @@ export function TwoTabsPage() {
                 })}
               </tbody>
             </table>
-            <p className={styles.status} role="status" data-testid="two-tabs-status">
+            <p ref={result} className={styles.status} role="status" data-testid="two-tabs-status">
               {status}
             </p>
           </div>

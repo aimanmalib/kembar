@@ -46,7 +46,8 @@ export async function fillTestStore(): Promise<void> {
   channel.close();
 }
 
-export type Row = (typeof ui.twoTabs.rows)[number];
+/** `both`: what the row holds once the right copy has undone its change too, where that differs. */
+export type Row = Omit<(typeof ui.twoTabs.rows)[number], 'both'> & { both?: { after: string; color: string } | undefined };
 export const ROWS: Row[] = ui.twoTabs.rows;
 
 /** The id each row's note has in the demo notes (see materialize); it stays when the note is renamed. */
@@ -68,9 +69,20 @@ export type Views = Record<Side, View | null>;
 
 const same = (a: Seen | undefined, b: Seen | undefined) => a?.title === b?.title && a?.color === b?.color;
 
+/** Both copies have undone their newest change. */
+export const bothUndid = ({ left, right }: Views): boolean => left?.undone === true && right?.undone === true;
+
+/** What undo leaves in a row, now that one copy, or both, has undone. */
+export const afterText = (views: Views, row: Row): string => (bothUndid(views) && row.both ? row.both.after : row.after);
+
 /** Whether row `i` holds, in both copies, what the table says undo leaves. */
-export const asWritten = ({ left, right }: Views, i: number): boolean =>
-  left?.undone === true && [left, right].every((v) => same(v?.rows[i], ROWS[i]?.end));
+export function asWritten(views: Views, i: number): boolean {
+  const { left, right } = views;
+  const row = ROWS[i];
+  if (!row || left?.undone !== true) return false;
+  const end = bothUndid(views) && row.both ? { ...row.end, color: row.both.color } : row.end;
+  return [left, right].every((v) => same(v?.rows[i], end));
+}
 
 const words = ui.twoTabs;
 
@@ -136,7 +148,7 @@ export async function showRows(frames: Frames): Promise<void> {
   }
 }
 
-/** The three steps, one after the other; `at` hears the number of each as it begins. */
+/** The four steps, one after the other; `at` hears the number of each as it begins. */
 export async function playSteps(frames: Frames, at: (step: number) => void): Promise<void> {
   const left = copyIn(frames.left);
   const right = copyIn(frames.right);
@@ -160,4 +172,7 @@ export async function playSteps(frames: Frames, at: (step: number) => void): Pro
     await patch(idOf(quotes), { color: quotes.right });
   });
   await step(3, () => left.undo());
+  // Time to read the table before the last step changes it.
+  await pause(rules.twoTabs.readMs);
+  await step(4, () => right.undo());
 }

@@ -31,15 +31,17 @@ async function open(page: Page) {
   await expect(play(page)).toBeEnabled();
 }
 
-async function expectAsWritten(page: Page) {
-  await expect(status(page)).toHaveText(words.done, { timeout: 20_000 }); // the steps are paced for the eye
+/** The left copy has undone its change; with `both`, the right one has too. */
+async function expectAsWritten(page: Page, both = false) {
+  await expect(status(page)).toHaveText(both ? words.doneBoth : words.done, { timeout: 20_000 }); // the steps are paced for the eye
   for (const [i, row] of words.rows.entries()) {
+    const last = both ? row.both : undefined;
     await expect(rows(page).nth(i)).toHaveAttribute('data-ok', 'true');
-    await expect(rows(page).nth(i)).toContainText(row.after);
+    await expect(rows(page).nth(i)).toContainText(last?.after ?? row.after);
     for (const side of ['left', 'right'] as const) {
       const note = noteIn(copy(page, side), row.end.title);
       await expect(note).toHaveCount(1);
-      await expect(note).toHaveAttribute('data-color', row.end.color);
+      await expect(note).toHaveAttribute('data-color', last?.color ?? row.end.color);
     }
   }
 }
@@ -58,8 +60,8 @@ async function colour(page: Page, side: Side, titles: string[], name: string) {
   await storedIn(frame);
 }
 
-async function undoLeft(page: Page) {
-  await noteIn(copy(page, 'left'), 'Groceries').focus();
+async function undo(page: Page, side: Side) {
+  await noteIn(copy(page, side), 'Groceries').focus();
   await page.keyboard.press('ControlOrMeta+z');
 }
 
@@ -88,14 +90,16 @@ test('played, the three rows come out as written, twice, and the visitor’s not
     await expect(noteIn(copy(page, side), 'My own note')).toHaveCount(0);
   }
   await play(page).click();
-  await expectAsWritten(page);
+  await expect(status(page)).toHaveText(words.done, { timeout: 20_000 });
   await expect(copy(page, 'left').getByTestId('toast')).toContainText('A change from another tab was kept.');
+  await expectAsWritten(page, true);
+  await expect(status(page)).toBeInViewport({ ratio: 1 });
   await shot(page, info, 'two-tabs-page');
 
   // Once more: it starts over from the demo notes.
   await play(page).click();
   await expect(rows(page).nth(2)).toHaveAttribute('data-ok', 'false');
-  await expectAsWritten(page);
+  await expectAsWritten(page, true);
 
   // A setting changed inside a copy is not the visitor's either.
   await copy(page, 'left').getByTestId('settings-trigger').click();
@@ -107,7 +111,7 @@ test('played, the three rows come out as written, twice, and the visitor’s not
 test('on a first visit it does not make the visitor’s notes', async ({ page }) => {
   await open(page);
   await play(page).click();
-  await expectAsWritten(page);
+  await expectAsWritten(page, true);
   const { names, local } = JSON.parse(await kept(page)) as { names: string[]; local: object };
   expect(names).toEqual(['kembar-two-tabs']);
   expect(local).toEqual({});
@@ -129,15 +133,18 @@ test('done by hand, the steps give the same rows, and each copy keeps to its own
   await expect(rows(page).nth(2)).toContainText('Now: green');
   for (const row of await rows(page).all()) await expect(row).toHaveAttribute('data-ok', 'false');
 
-  await undoLeft(page);
+  await undo(page, 'left');
   await expectAsWritten(page);
+  // The yellow under the green was the left copy's, and it took that back (ADR 0066).
+  await undo(page, 'right');
+  await expectAsWritten(page, true);
 });
 
 test('a row that does not come out as written shows what the note holds, without a tick', async ({ page }) => {
   await open(page);
   await expect(rows(page).nth(2)).toContainText('Now: purple');
   await colour(page, 'left', ['Groceries', 'Ideas', 'Quotes'], 'Yellow');
-  await undoLeft(page); // too early: the other copy did nothing
+  await undo(page, 'left'); // too early: the other copy did nothing
   await expect(rows(page).nth(0)).toHaveAttribute('data-ok', 'true');
   await expect(rows(page).nth(1)).toHaveAttribute('data-ok', 'false');
   await expect(rows(page).nth(2)).toHaveAttribute('data-ok', 'false');

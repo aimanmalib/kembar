@@ -17,6 +17,7 @@
 
 .page h1 {
   font: var(--k-wordmark);
+  font-weight: 500;
   text-wrap: balance;
 }
 
@@ -159,6 +160,7 @@
 .status {
   min-height: 20px;
   padding-top: 8px;
+  scroll-margin-bottom: 8px;
 }
 
 .copies {
