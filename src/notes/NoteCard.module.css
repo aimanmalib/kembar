@@ -40,7 +40,7 @@
 
 .item {
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* the box stays with the first line of a long item */
   gap: 8px;
   font: var(--k-card-body-font);
   color: var(--k-fg);

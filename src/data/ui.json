@@ -2,7 +2,8 @@
   "notBuilt": "Not in this build",
   "dossier": {
     "title": "Round 1 dossier",
-    "text": "Kembar rebuilds Google Keep's behaviour from its public help pages. These notes are the Round 1 dossier. Edits here last until you reload. Your own notes are not touched.",
+    "lead": "Clean-room rebuild of Google Keep",
+    "text": "These notes are the Round 1 dossier. Edits here last until you reload.",
     "run": "Run the checks",
     "out": "Open the demo notes"
   },

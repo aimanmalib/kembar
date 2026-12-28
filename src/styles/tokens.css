@@ -181,6 +181,7 @@
   --k-muted-on-color: #dadce0;
   --k-icon: #9aa0a6;
   --k-line: #5f6368;
+  --k-shadow-1: 0 0 0 1px #5f6368; /* a shadow does not show on a dark page: an edge does */
   --k-hover: rgb(232 234 237 / 0.08);
   --k-focus: #8ab4f8;
   --k-active: #41331c;
