@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const folders = ['.depot', 'alat', 'brand', 'deck', 'deploy', 'docs', 'e2e', 'scripts', 'src', 'tests', 'video'];
+const folders = ['.depot', '.github', 'alat', 'brand', 'deck', 'deploy', 'docs', 'e2e', 'scripts', 'src', 'tests', 'video'];
 const rootFiles = ['.dockerignore', '.gitignore', 'AI_USAGE.md', 'NOTES.md', 'README.md', 'index.html', 'package.json'];
 const textFile = /(\.(cjs|conf|css|env|html|js|json|md|mjs|py|sh|srt|svg|ts|tsx|txt|vtt|yaml|yml)|Dockerfile|ignore)$/;
 // Spelled in pieces, or this file would find itself.

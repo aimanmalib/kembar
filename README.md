@@ -2,7 +2,7 @@
 
 <h1 align="center">Kembar</h1>
 
-<p align="center">Clone Hackathon rehearsal · clean-room study of Google Keep · not affiliated with Google<br><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a></p>
+<p align="center">Clone Hackathon rehearsal · clean-room study of Google Keep · not affiliated with Google<br><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a> <a href="https://github.com/aimanmalib/kembar/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kembar/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI: types, unit tests and Chromium browser tests"></a></p>
 
 <p align="center"><b>Google Keep's documented behaviour, rebuilt in a repository that started empty</b><br>
 <a href="https://kembar.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">Round 1 deck (PDF)</a> · <a href="docs/ROUND-1.md">Round 1 dossier</a> · <a href="#quick-start">Quick start</a> · <a href="#known-gaps-and-limitations">Limits</a><br>
