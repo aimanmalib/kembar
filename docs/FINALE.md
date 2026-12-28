@@ -2,7 +2,7 @@
 
 The finale target is announced on Sunday 3 January 2027 at 11:47 UTC. Nothing for it is written before then. The finale repository is created after kickoff from the starter in `alat/benih`: build settings, the test runner and deploy files. It has no component, no stylesheet and no state code. The tools that compare pictures and score the checklist stay in this repository and run from here.
 
-| Hours | Frontend craft | System logic | Done when |
+| Hours | Frontend craft | System logic | QA · Done when |
 |---|---|---|---|
 | 0 to 2 | Captures by hand, checklist | First labelled deploy | The live URL opens |
 | 2 to 6 | Tokens from the captures, layout at 1440 and 390 px | Routes and types | The layout is measured against the captures |

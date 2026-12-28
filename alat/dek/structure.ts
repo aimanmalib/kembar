@@ -123,7 +123,7 @@ export function readOps(source: string): string[] {
   return [...block.matchAll(/type: '(\w+)'/g)].map((m) => m[1] as string);
 }
 
-export function stateFlow({ tokens, ops, dbVersion }: Input): string {
+export function stateFlow({ words, tokens, ops, dbVersion }: Input): string {
   const ink = pick(tokens, '--k-muted');
   const c = (name: string) => pick(tokens, `--k-note-${name}`);
   const parts: string[] = [];
@@ -142,17 +142,30 @@ export function stateFlow({ tokens, ops, dbVersion }: Input): string {
   parts.push(line([[424, 112], [506, 112]], ink, true), line([[912, 112], [994, 112]], ink, true));
   parts.push(line([[712, 200], [712, 258]], ink, true), line([[912, 335], [994, 335]], ink, true));
   parts.push(line([[160, 200], [160, 258]], ink, true), line([[280, 264], [280, 206]], ink, true));
-  const facts: [string, ...string[]][] = [
-    ['Upgrades', `The schema is at version ${dbVersion} and upgrades step by step, so notes from an older build survive.`],
-    ['Two tabs', 'An open editor writes only the fields it changed. In one field the last write wins.', 'Undo leaves alone what another tab changed since.'],
-    ['No storage', 'If IndexedDB cannot open, the app runs from memory and says so.'],
-    ['Bulk actions', 'A batch is one operation, so moving ten notes to Trash is one undo step.'],
+  const facts: [string, string][] = [
+    ['Upgrades', `The schema is at version ${dbVersion} and upgrades step by step.`],
+    ['Two tabs', 'An open editor writes only the fields it changed.'],
+    ['No storage', 'The app runs from memory and says so.'],
+    ['Bulk actions', 'A batch is one operation and one undo step.'],
   ];
-  let y = 494;
-  for (const [k, ...lines] of facts) {
-    parts.push(line([[24, y - 44], [W - 24, y - 44]], pick(tokens, '--k-line')), text(24, y, k, { bold: true }));
-    lines.forEach((l, i) => parts.push(text(230, y + i * 36, l)));
-    y += 34 + lines.length * 36;
-  }
+  facts.forEach(([k, l], i) => {
+    const y = 478 + i * 84;
+    parts.push(text(24, y, k, { bold: true }), text(24, y + 36, l, { size: 26 }));
+  });
+  // What each note must look like after undo, with two tabs open.
+  const left = 730;
+  const places = [left, left + 150, left + 275, left + 415];
+  parts.push(text(left, 478, words.undo.title, { size: 32, bold: true }));
+  words.undo.columns.forEach((s, i) => parts.push(text(places[i] as number, 526, s, { size: 26, fill: ink })));
+  words.undo.rows.forEach((row, n) => {
+    const y = 544 + n * 60;
+    parts.push(line([[left, y], [W - 24, y]], pick(tokens, '--k-line')));
+    row.forEach((s, i) => {
+      const color = i > 0 && i < 3 ? tokens[`--k-note-${s}`] : undefined;
+      if (color) parts.push(box((places[i] as number) - 10, y + 10, 112, 42, { fill: color, radius: 8 }));
+      parts.push(text(places[i] as number, y + 40, s, { size: 26, bold: i === 0 }));
+    });
+  });
+  parts.push(text(left, 768, words.undo.message, { size: 26, fill: ink }));
   return figure('State and persistence', tokens, parts);
 }

@@ -18,7 +18,7 @@ const RESULT_LINES = 4;
 export function proofCards({ words, tokens, proof }: Pick<Input, 'words' | 'tokens' | 'proof'>): string {
   const width = (W - GAP * (words.proof.length - 1)) / words.proof.length;
   const outline = pick(tokens, '--k-muted');
-  const parts = words.proof.flatMap(({ name, sentence, result }, i) => {
+  const parts = words.proof.flatMap(({ name, commits, sentence, result }, i) => {
     const x = i * (width + GAP);
     const png = proof[name];
     if (!png) throw new Error(`dek: no picture of ${name}`);
@@ -28,15 +28,17 @@ export function proofCards({ words, tokens, proof }: Pick<Input, 'words' | 'toke
     // A card without a result may use those lines for its sentence.
     const room = result ? SENTENCE_LINES : SENTENCE_LINES + RESULT_LINES;
     if (said.length > room || won.length > RESULT_LINES) throw new Error(`dek: too many words on the card of ${name}`);
-    const top = shot.height + 48;
+    const top = shot.height + 46;
+    if (commits.length > MAX) throw new Error(`dek: too many words on the card of ${name}`);
     const last = H - PAD - 6;
-    if (top + 42 + (SENTENCE_LINES + RESULT_LINES - 1) * LINE > last) throw new Error(`dek: the picture of ${name} is too tall`);
+    if (top + 80 + (SENTENCE_LINES + RESULT_LINES - 1) * LINE > last) throw new Error(`dek: the picture of ${name} is too tall`);
     return [
       // A tint marks a project that won something.
       box(x + 1, 1, width - 2, H - 2, { fill: pick(tokens, result ? '--k-note-yellow' : '--k-bg'), radius: 0 }),
       shot.svg,
       text(x + PAD, top, name, { size: 38, bold: true }),
-      ...said.map((l, n) => text(x + PAD, top + 42 + n * LINE, l, { size: TEXT })),
+      text(x + PAD, top + 40, commits, { size: TEXT, fill: outline }),
+      ...said.map((l, n) => text(x + PAD, top + 80 + n * LINE, l, { size: TEXT })),
       ...won.map((l, n) => text(x + PAD, last - (won.length - 1 - n) * LINE, l, { size: TEXT, bold: true })),
       box(x + 1, 1, width - 2, H - 2, { stroke: outline, radius: 0 }),
     ];

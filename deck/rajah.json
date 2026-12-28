@@ -29,7 +29,7 @@
     ["--k-section-font", "Section label"]
   ],
   "screens": [
-    { "width": 1440, "height": 900, "note": "drawer open" },
+    { "width": 1440, "height": 900, "note": "drawer" },
     { "width": 1024, "height": 768, "note": "icon rail" },
     { "width": 768, "height": 1024, "note": "icon rail" },
     { "width": 390, "height": 844, "note": "drawer overlays" }
@@ -57,7 +57,21 @@
     ["search", "search"],
     ["help", "help"]
   ],
-  "drill": "Memos: reference left, rebuild right",
+  "drill": {
+    "above": "Memos, an open-source app",
+    "below": "My rebuild, from pictures",
+    "edge": ["An edge is the outline of a letter, an icon or a box. The score is the edges both pictures share, out of all edges in either. One pixel to the side counts as wrong."]
+  },
+  "undo": {
+    "title": "Undo with two tabs open",
+    "columns": ["Note", "Tab A", "Tab B", "After undo in tab A"],
+    "rows": [
+      ["Groceries", "yellow", "", "no colour"],
+      ["Ideas", "yellow", "new title", "new title, no colour"],
+      ["Quotes", "yellow", "green", "still green"]
+    ],
+    "message": "It says: A change from another tab was kept."
+  },
   "cover": [
     "1st in Malaysia and 7th of 551, Dev3pack Global Hackathon",
     "Tavily track winner, Global AI Hackathon",
@@ -72,13 +86,13 @@
     ["Reminders", "A date, a time and a repeat, with their own view."]
   ],
   "proof": [
-    { "name": "Kekal", "sentence": "A warranty that pays the buyer if the shop goes silent.", "result": "1st in Malaysia, 7th of 551 ranked projects, Dev3pack Global Hackathon" },
-    { "name": "Kawal", "sentence": "Shows what a transaction will do before you sign it.", "result": "Best Student Team, QIE Mainnet Hackathon 3.0" },
-    { "name": "Terkini", "sentence": "Checks AI answers about Malaysian rules against official pages.", "result": "Tavily track winner, Global AI Hackathon" },
-    { "name": "Rangka", "sentence": "One skeleton, two school apps: room booking and attendance. Press X to see the shared parts." }
+    { "name": "Kekal", "commits": "203 commits", "sentence": "A warranty that pays the buyer if the shop goes silent.", "result": "1st in Malaysia, 7th of 551 ranked projects, Dev3pack Global Hackathon" },
+    { "name": "Kawal", "commits": "287 commits", "sentence": "Shows what a transaction will do before you sign it.", "result": "Best Student Team, QIE Mainnet Hackathon 3.0" },
+    { "name": "Terkini", "commits": "74 commits, 19 hours", "sentence": "Checks AI answers about Malaysian rules against official pages.", "result": "Tavily track winner, Global AI Hackathon" },
+    { "name": "Rangka", "commits": "331 commits", "sentence": "One skeleton, two school apps: room booking and attendance. Press X to see the shared parts." }
   ],
   "plan": {
-    "columns": ["Hours", "Frontend craft", "System logic", "Done when"],
+    "columns": ["Hours", "Frontend craft", "System logic", "QA · Done when"],
     "rows": [
       ["0 to 2", "Captures by hand, checklist", "First labelled deploy", "The live URL opens"],
       ["2 to 6", "Tokens from the captures, layout at 1440 and 390 px", "Routes and types", "The layout is measured against the captures"],

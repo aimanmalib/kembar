@@ -2,7 +2,7 @@
 // the four states of a dragged card, and the edge cases with their tests.
 // Column counts and card places come from the app's own masonry functions.
 import { gridFor, place, type Grid } from '../../src/notes/masonry.ts';
-import { box, figure, H, line, pick, picture, text, W } from './svg.ts';
+import { box, figure, line, pick, text } from './svg.ts';
 import type { Input } from './figures.ts';
 
 const HEIGHTS = [150, 110, 130, 180, 120, 160, 100, 140, 130, 110, 150, 120];
@@ -10,6 +10,8 @@ const COLORS = ['yellow', 'default', 'blue', 'green', 'default', 'purple', 'defa
 
 /** Type samples are enlarged by this, so the smallest stays readable on a slide. */
 const TYPE_SCALE = 2.4;
+/** Screens are drawn at a quarter of their size. */
+const SCREEN_SCALE = 0.25;
 
 /** The grid the app would lay out in a window of this width. */
 export function gridAt(width: number, { tokens, layout }: Pick<Input, 'tokens' | 'layout'>): { grid: Grid; side: number; pad: number } {
@@ -43,17 +45,18 @@ export function visualSystem(input: Input): string {
     parts.push(text(24, y, use, { size: size * TYPE_SCALE, bold: weight === '500' }));
     parts.push(text(690, y, `${size}/${leading} px, weight ${weight}`, { size: 26, fill: muted, anchor: 'end' }));
   });
-  // Two screens with the label above, two with the label beside them.
-  const spots = [[730, 100], [1134, 100], [730, 300], [1095, 300]] as const;
+  // Four screens to scale, each with the measures the app would lay out at that width.
+  const px = (n: number) => n * SCREEN_SCALE;
+  const spots = [[730, 46], [1134, 46], [730, 408], [1134, 408]] as const;
   words.screens.forEach((s, i) => {
     const { grid, side, pad } = gridAt(s.width, input);
-    const [x, y] = spots[i] as readonly [number, number];
-    const px = (n: number) => n * 0.2;
-    const columns = `${grid.columns} columns`;
-    const [tx, lines] = i < 2 ? [x, [`${columns}, ${s.note}`]] : [x + px(s.width) + 20, [columns, s.note]];
-    const top = i < 2 ? 46 : y + 28;
-    parts.push(text(tx, top, `${s.width} px`, { size: 32, bold: true }));
-    lines.forEach((l, n) => parts.push(text(tx, top + 36 + n * 34, l, { size: 26, fill: muted })));
+    const [x, top] = spots[i] as readonly [number, number];
+    const y = top + 88;
+    // The widths this layout covers.
+    const { compactMaxWidth, railMaxWidth } = input.layout;
+    const range = s.width <= compactMaxWidth ? `up to ${compactMaxWidth}` : s.width <= railMaxWidth ? `${compactMaxWidth + 1} to ${railMaxWidth}` : `above ${railMaxWidth}`;
+    parts.push(text(x, top, `${s.width} px`, { size: 32, bold: true }), text(x + 126, top, range, { size: 26, fill: muted }));
+    [side ? `${s.note} ${side}` : s.note, `${grid.columns} columns × ${grid.cardWidth}, gap ${grid.gutter}`].forEach((l, n) => parts.push(text(x, top + 36 + n * 34, l, { size: 26, fill: muted })));
     const clip = `s${s.width}`;
     const head = 64;
     parts.push(`<clipPath id="${clip}"><rect x="${x}" y="${y}" width="${px(s.width)}" height="${px(s.height)}"/></clipPath><g clip-path="url(#${clip})">`);
@@ -65,11 +68,14 @@ export function visualSystem(input: Input): string {
     const left = side + pad + (s.width - side - 2 * pad - used) / 2;
     const { at } = place(HEIGHTS, grid);
     at.forEach((p, n) => parts.push(box(x + px(left + p.x), y + px(head + 40 + p.y), px(grid.cardWidth), px(HEIGHTS[n] as number), { fill: card(input, n), stroke: muted, radius: 4 })));
+    // Two widths written in the sketch, where there is room for them.
+    const inside = (from: number, wide: number, middle: number) => {
+      if (px(wide) >= 50) parts.push(text(x + px(from + wide / 2), y + px(middle) + 9, String(wide), { size: 26, anchor: 'middle' }));
+    };
+    inside(0, side, s.height / 2);
+    inside(left, grid.cardWidth, head + 40 + (HEIGHTS[0] as number) / 2);
     parts.push('</g>', box(x, y, px(s.width), px(s.height), { stroke: muted, radius: 4 }));
   });
-  const drill = picture(730, 572, W - 730 - 24, input.drill);
-  if (572 + drill.height > H) throw new Error('dek: the drill picture is too tall for the slide');
-  parts.push(text(730, 556, words.drill, { size: 32, bold: true }), drill.svg, box(730, 572, W - 754, drill.height, { stroke: muted, radius: 0 }));
   return figure('Visual system and breakpoints', tokens, parts);
 }
 

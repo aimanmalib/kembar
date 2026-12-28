@@ -37,7 +37,7 @@
       "tajuk": "Builder profile & proof",
       "kriteria": "Builder Profile & Proof",
       "permukaan": "cerah",
-      "lead": "All four repositories are public, with CI.",
+      "lead": "All public, CI passing: https://github.com/aimanmalib",
       "gambar": "img/proof-cards.svg",
       "kaki": [
         "https://kekal.sasateguh.com · https://kawal.sasateguh.com · https://aimanmalib.github.io/terkini/ · https://rangka.sasateguh.com/en",
@@ -70,7 +70,7 @@
       "jenis": "gambar",
       "tajuk": "Visual system",
       "kriteria": "Architectural Clarity",
-      "lead": "No pictures of Keep, so these sizes are estimates. Measuring was tested on Memos (icon shapes from Lucide): 99.26 % of edges matched at 1440 px and 99.30 % at 390 px. A Kanban board, 25 minutes: 98.86 % and 99.51 %.",
+      "lead": "No pictures of Keep, so these are starting values. In the finale a measurement replaces each one, on one line of one CSS file.",
       "gambar": "img/visual-system.svg"
     },
     {
@@ -98,10 +98,12 @@
       "gambar": "img/edge-cases.svg"
     },
     {
-      "jenis": "angka",
+      "jenis": "gambar",
       "tajuk": "Verification",
       "kriteria": "Builder Profile & Proof",
       "permukaan": "cerah",
+      "lead": "Finale practice: another app's screen, rebuilt from pictures in 32 minutes. 99.26 % of edges match at 1440 px and 99.30 % at 390 px, with Lucide icons.",
+      "gambar": "img/verification.svg",
       "angka": [
         {
           "nilai": "477",
@@ -121,7 +123,7 @@
         }
       ],
       "kaki": [
-        "Rerun the core checks in your own browser: https://kembar.sasateguh.com/about",
+        "Second practice. A Kanban board, 25 minutes: 98.86 % and 99.51 %. Rerun the core checks: https://kembar.sasateguh.com/about",
         "Clean room: the target was studied only as the text of Google's public help pages, read through web search. No automated browser opens it, and nothing is downloaded from it."
       ]
     },

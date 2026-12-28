@@ -11,6 +11,7 @@ import { rulesPicture } from './rules.ts';
 import type { Marks } from './rules.ts';
 import { componentTree, routesAndModel, stateFlow } from './structure.ts';
 import { readTokens } from './svg.ts';
+import { verification } from './verify.ts';
 import { siteBase } from '../tangkap/plan.ts';
 import type { CaptureConfig } from '../tangkap/plan.ts';
 
@@ -25,12 +26,14 @@ export type Words = {
   screens: { width: number; height: number; note: string }[];
   edges: [string, string, string][];
   keys: [string, string][];
-  /** Heading of the small drill picture. */
-  drill: string;
+  /** The drill on the verification slide: a label for each picture, and what an edge is. */
+  drill: { above: string; below: string; edge: string[] };
+  /** Undo with two tabs: heading, columns, rows and the message. */
+  undo: { title: string; columns: string[]; rows: string[][]; message: string };
   /** The 72-hour plan, the same table as docs/FINALE.md. */
   plan: { columns: string[]; rows: string[][] };
   /** The projects on the proof slide. */
-  proof: { name: string; sentence: string; result?: string }[];
+  proof: { name: string; commits: string; sentence: string; result?: string }[];
   /** The results on the cover. */
   cover: string[];
   /** Rules of the target: a short name and one sentence. */
@@ -56,6 +59,8 @@ export type Input = {
   dbVersion: number;
   /** The visual drill, reference and rebuild in one PNG. */
   drill: Buffer;
+  /** The four numbers of the verification slide, from deck/kandungan.json. */
+  numbers: { nilai: string; label: string }[];
   /** Project name → picture of its live site. */
   proof: Record<string, Buffer>;
   /** The README pictures of the clone, and its address. */
@@ -93,6 +98,7 @@ export function loadInput(): Input {
     ops: read('src/store/ops.ts'),
     dbVersion: Number(version),
     drill: readFileSync('docs/images/drill-side-by-side.png'),
+    numbers: (JSON.parse(read('deck/kandungan.json')) as { slaid: { angka?: Input['numbers'] }[] }).slaid.flatMap((s) => s.angka ?? []),
     proof: Object.fromEntries(words.proof.map(({ name }) => [name, readFileSync(`deck/img/proof-${name.toLowerCase()}.png`)])),
     desktop: readFileSync('docs/images/screenshot-desktop.png'),
     phone: readFileSync('docs/images/screenshot-mobile.png'),
@@ -114,5 +120,6 @@ export function figures(input: Input): Record<string, string> {
     'cover.svg': cover(input),
     'rules.svg': rulesPicture(input),
     'proof-cards.svg': proofCards(input),
+    'verification.svg': verification(input),
   };
 }

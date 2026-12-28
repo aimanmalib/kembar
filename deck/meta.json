@@ -26,8 +26,15 @@
   ]
  },
  {
-  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nBUILDER PROFILE & PROOF\n\nAll four repositories are public, with CI.\n\nhttps://kekal.sasateguh.com · https://kawal.sasateguh.com · https://aimanmalib.github.io/terkini/ · https://rangka.sasateguh.com/en\n\nResults: https://app.dev3pack.xyz/hackathon/leaderboard · https://hackathon.qie.digital/#previous-winners · https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
+  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nBUILDER PROFILE & PROOF\n\nAll public, CI passing: https://github.com/aimanmalib\n\nhttps://kekal.sasateguh.com · https://kawal.sasateguh.com · https://aimanmalib.github.io/terkini/ · https://rangka.sasateguh.com/en\n\nResults: https://app.dev3pack.xyz/hackathon/leaderboard · https://hackathon.qie.digital/#previous-winners · https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
   "links": [
+   {
+    "href": "https://github.com/aimanmalib",
+    "x": 1297.28125,
+    "y": 135.046875,
+    "w": 444,
+    "h": 41
+   },
    {
     "href": "https://kekal.sasateguh.com/",
     "x": 136,
@@ -92,7 +99,7 @@
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nVISUAL SYSTEM\n\nNo pictures of Keep, so these sizes are estimates. Measuring was tested on Memos (icon shapes from Lucide): 99.26 % of edges matched at 1440 px and 99.30 % at 390 px. A Kanban board, 25 minutes: 98.86 % and 99.51 %.",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nVISUAL SYSTEM\n\nNo pictures of Keep, so these are starting values. In the finale a measurement replaces each one, on one line of one CSS file.",
   "links": []
  },
  {
@@ -116,12 +123,12 @@
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nVERIFICATION\n477\nunit tests passed\n311\nbrowser tests passed: 180 in Chromium at 1440 px, 131 in WebKit as iPhone 13\n0\nconsole errors or warnings in the browser tests\n77\nviews checked with axe, with no serious or critical finding\n\nRerun the core checks in your own browser: https://kembar.sasateguh.com/about\n\nClean room: the target was studied only as the text of Google's public help pages, read through web search. No automated browser opens it, and nothing is downloaded from it.",
+  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nVERIFICATION\n\nFinale practice: another app's screen, rebuilt from pictures in 32 minutes. 99.26 % of edges match at 1440 px and 99.30 % at 390 px, with Lucide icons.\n\nSecond practice. A Kanban board, 25 minutes: 98.86 % and 99.51 %. Rerun the core checks: https://kembar.sasateguh.com/about\n\nClean room: the target was studied only as the text of Google's public help pages, read through web search. No automated browser opens it, and nothing is downloaded from it.",
   "links": [
    {
     "href": "https://kembar.sasateguh.com/about",
-    "x": 644,
-    "y": 829.828125,
+    "x": 1200,
+    "y": 869.828125,
     "w": 434,
     "h": 33
    }
