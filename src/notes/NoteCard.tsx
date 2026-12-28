@@ -3,7 +3,8 @@
 // action row (CardTools), ticking list items and opening the editor (W03).
 // W11: the check in the corner (or a touch hold, NoteGrid) selects the card; while any card is selected,
 // clicking a card selects it instead of opening it.
-import type { CSSProperties, KeyboardEvent, MouseEvent, Ref } from 'react';
+// The card is in two parts, so a card that only moves does not draw its content again (ADR 0062).
+import { memo, useCallback, useLayoutEffect, type KeyboardEvent, type MouseEvent } from 'react';
 import { Link } from '../app/links.tsx';
 import { actions } from '../store/useNotes.ts';
 import { NoteTools, PinButton } from './CardTools.tsx';
@@ -23,11 +24,17 @@ import styles from './NoteCard.module.css';
 type Props = {
   note: Note;
   labels: Label[];
-  style?: CSSProperties;
-  ref?: Ref<HTMLElement>;
+  /** Its place in the grid; a card of the list view has none. */
+  width?: number;
+  x?: number;
+  y?: number;
+  /** Gets the card's element when it appears; returns what to do when it goes. */
+  onElement: (id: string, el: HTMLElement) => () => void;
   /** M08: false = reachable by the arrow keys but not by Tab (roving focus). */
   tabbable?: boolean;
-  onFocus?: () => void;
+  onFocus: (id: string) => void;
+  /** Its content was drawn: its height may be another one. */
+  onDrawn: (id: string) => void;
   /** M09: this card is being dragged (it follows the pointer). */
   dragging?: boolean;
   onOpen: (id: string) => void;
@@ -48,14 +55,11 @@ function tick(note: Note, itemId: string) {
   void actions().patch(note.id, { body: { kind: 'list', items } });
 }
 
-export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, dragging, onOpen, onDeleteForever }: Props) {
+export function NoteCard(props: Props) {
+  const { note, labels, width, x, y, onElement, tabbable = true, onFocus, onDrawn, dragging, onOpen, onDeleteForever } = props;
   const inTrash = note.trashedAt !== null;
-  const reminder = reminderOf(note);
-  const onNote = note.labelIds.map((id) => labels.find((l) => l.id === id)).filter((l): l is Label => l !== undefined);
-  const { checkedItemsBottom: split } = usePrefs();
-  const listItems = note.body.kind === 'list' ? note.body.items : [];
-  // With "Move checked items to bottom" off, ticked items show in place and there is no count line.
-  const checked = split ? listItems.filter((i) => i.checked).length : 0;
+  const { id } = note;
+  const ref = useCallback((el: HTMLElement | null) => (el ? onElement(id, el) : undefined), [onElement, id]);
   const selected = useSelection((s) => s.ids.includes(note.id));
   const selecting = useSelection((s) => s.ids.length > 0);
   return (
@@ -63,7 +67,7 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
       ref={ref}
       className={styles.card}
       style={{
-        ...style,
+        ...(width === undefined ? undefined : { position: 'absolute', width, transform: `translate(${x}px, ${y}px)` }),
         background: `var(--k-note-${note.color}, var(--k-note-default))`,
       }}
       data-part="NoteCard"
@@ -78,7 +82,7 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
       data-pictured={note.images ? true : undefined}
       tabIndex={inTrash ? undefined : tabbable ? 0 : -1}
       onFocus={(e) => {
-        if (e.target === e.currentTarget) onFocus?.();
+        if (e.target === e.currentTarget) onFocus(id);
       }}
       onClick={(e) => {
         // While notes are being selected, a click on a link selects its note too.
@@ -94,6 +98,25 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
         else onOpen(note.id);
       }}
     >
+      <Content note={note} labels={labels} selected={selected} onDrawn={onDrawn} onDeleteForever={onDeleteForever} />
+    </article>
+  );
+}
+
+type ContentProps = Pick<Props, 'note' | 'labels' | 'onDrawn' | 'onDeleteForever'> & { selected: boolean };
+
+const Content = memo(function Content({ note, labels, selected, onDrawn, onDeleteForever }: ContentProps) {
+  // The grid reads the card's height again: its note, a label's name or a setting may have changed it.
+  useLayoutEffect(() => onDrawn(note.id));
+  const inTrash = note.trashedAt !== null;
+  const reminder = reminderOf(note);
+  const onNote = note.labelIds.map((id) => labels.find((l) => l.id === id)).filter((l): l is Label => l !== undefined);
+  const { checkedItemsBottom: split } = usePrefs();
+  const listItems = note.body.kind === 'list' ? note.body.items : [];
+  // With "Move checked items to bottom" off, ticked items show in place and there is no count line.
+  const checked = split ? listItems.filter((i) => i.checked).length : 0;
+  return (
+    <>
       <button
         type="button"
         className={styles.select}
@@ -176,6 +199,6 @@ export function NoteCard({ note, labels, style, ref, tabbable = true, onFocus, d
         </div>
       )}
       <NoteTools note={note} labels={labels} onDeleteForever={onDeleteForever} />
-    </article>
+    </>
   );
-}
+});

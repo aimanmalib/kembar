@@ -1,6 +1,6 @@
 # Edge cases
 
-74 cases that are easy to miss, what Kembar does in each, and the test that
+75 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -73,6 +73,7 @@ filled in by the test file, which runs that test once for each value.
 | A monthly reminder is set on the 31st | A shorter month uses its last day; the next long month goes back to the 31st. | [`tests/reminders.test.ts`](../tests/reminders.test.ts): `uses the last day of a short month, then returns to the first day chosen` |
 | The dossier at `/?dossier` is edited by a visitor who has notes here | The change stays in that page's memory. The visitor's notes, and their other tabs, are as they were, and a reload brings the dossier back. | [`e2e/dossier.spec.ts`](../e2e/dossier.spec.ts): `using the dossier changes nothing in the visitor’s own notes, and a reload brings it back` |
 | An address in the dossier names no page or no label | The dossier opens, not the visitor's notes. | [`e2e/dossier.spec.ts`](../e2e/dossier.spec.ts): `an address with no page or no label opens the dossier, not the demo notes` |
+| A note is added to a grid of 500 | It shows at once. Only its own card is measured and drawn; the others only move. | [`e2e/many-notes.spec.ts`](../e2e/many-notes.spec.ts): `with ${many.notes} notes, a new note shows at once and only its own card is measured and drawn` |
 
 ## Keyboard
 

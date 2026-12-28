@@ -224,4 +224,7 @@ Apache-2.0, installed from npm. The rules are in [ADR 0002](docs/decisions/0002-
   hand-written lines. The report now measures this.
 - A refused write is kept in memory only (question 3).
 - Drawing, collaborators, place reminders and custom repeat rules are not built.
+- Large collections are not windowed. The grid draws every card. With 500 notes a
+  new note appears in 0.3 seconds on a two-core machine, and with 1,000 in up to
+  0.7; beyond that it slows down.
 - WebKit was tested as an emulated iPhone 13, not on a real phone.

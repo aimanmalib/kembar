@@ -1,12 +1,13 @@
 // V05 masonry grid and V06 list view. Cards are measured after render and
 // placed by `place()`; the grid reports data-laid-out once every card has a
-// measured height, which the e2e tests wait for.
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+// measured height, which the e2e tests wait for. A change reads the height of
+// the cards it changed, not of all of them, and redraws only those (ADR 0062).
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import layout from '../data/layout.json';
 import type { Label, Note } from '../store/model.ts';
 import { selection } from '../store/selection.ts';
 import { blockLeft, gridFor, place, type Slot } from './masonry.ts';
-import { NoteCard } from './NoteCard.tsx';
+import { NoteCard as Card } from './NoteCard.tsx';
 import { durationMs } from '../ui/motion.ts';
 import { ARROWS, neighbour, type Arrow } from './roving.ts';
 import { arrayMove, useCardDrag } from './useCardDrag.ts';
@@ -40,6 +41,8 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
   const notes = drag ? arrayMove(given, ids.indexOf(drag.id), drag.to) : given;
   const box = useRef<HTMLDivElement>(null);
   const cards = useRef(new Map<string, HTMLElement>());
+  // Cards drawn since their heights were last read.
+  const drawn = useRef(new Set<string>());
   const [width, setWidth] = useState(0);
   const [heights, setHeights] = useState<Record<string, number>>({});
   // M08: the one card in the Tab order (first card until another is focused).
@@ -66,25 +69,40 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
   const grid = gridFor(width, layout, compact);
   const { cardWidth } = grid;
 
-  // Runs again when the card width changes: heights read at the old width would
-  // place the cards wrongly for a frame, which a first visit would show.
-  useLayoutEffect(() => {
+  // Reads the cards that were drawn again; all of them with `all`.
+  const measure = useRef((_all: boolean) => {});
+  measure.current = (all) => {
     const el = box.current;
     if (!el) return;
-    const measure = () => {
-      setWidth(el.clientWidth);
-      const next: Record<string, number> = {};
-      cards.current.forEach((c, id) => {
-        next[id] = c.offsetHeight;
-      });
-      setHeights((prev) => (same(prev, next) ? prev : next));
-    };
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    cards.current.forEach((c) => ro.observe(c));
-    measure();
-    return () => ro.disconnect();
-  }, [notes, mode, cardWidth]);
+    setWidth(el.clientWidth);
+    const next: Record<string, number> = {};
+    for (const id of all ? cards.current.keys() : drawn.current) {
+      const card = cards.current.get(id);
+      if (card) next[id] = card.offsetHeight;
+    }
+    drawn.current.clear();
+    setHeights((prev) => merged(prev, next));
+  };
+  // Heights read at the old card width would place the cards wrongly for a frame, which a first visit would show.
+  useLayoutEffect(() => measure.current(true), [mode, cardWidth]);
+  // Before the browser paints the changed notes, so no card shows at the wrong place for a frame.
+  useLayoutEffect(() => measure.current(false));
+
+  // One observer for the life of the grid, for what changes without a new note: a late font, a resized window.
+  const [observer] = useState(
+    () =>
+      new ResizeObserver((entries) => {
+        const el = box.current;
+        if (!el) return;
+        const next: Record<string, number> = {};
+        for (const { target } of entries) {
+          const id = (target as HTMLElement).dataset.noteId;
+          if (target === el) setWidth(el.clientWidth);
+          else if (id && target.isConnected) next[id] = (target as HTMLElement).offsetHeight;
+        }
+        setHeights((prev) => merged(prev, next));
+      }),
+  );
 
   // M09 list view: the dragged card stays under the pointer while the list reorders around it.
   useLayoutEffect(() => {
@@ -101,13 +119,15 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
   const gridRef = useCallback(
     (el: HTMLDivElement | null) => {
       box.current = el;
+      if (el) observer.observe(el);
       const stop = touchRef(el);
       return () => {
+        if (el) observer.unobserve(el);
         box.current = null;
         stop?.();
       };
     },
-    [touchRef],
+    [touchRef, observer],
   );
 
   const measured = mode === 'list' || (width > 0 && notes.every((n) => heights[n.id] !== undefined));
@@ -146,18 +166,29 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
     const id = notes[to]?.id;
     if (id) cards.current.get(id)?.focus();
   };
+  // The same functions on every render, so a card whose note did not change is not drawn again.
+  const latest = useRef({ onOpen, onDeleteForever });
+  latest.current = { onOpen, onDeleteForever };
+  const [calls] = useState(() => ({
+    onOpen: (id: string) => latest.current.onOpen(id),
+    onDeleteForever: (note: Note) => latest.current.onDeleteForever(note),
+    onFocus: setCurrent,
+    onDrawn: (id: string) => void drawn.current.add(id),
+    onElement: (id: string, el: HTMLElement) => {
+      cards.current.set(id, el);
+      observer.observe(el);
+      return () => {
+        observer.unobserve(el);
+        cards.current.delete(id);
+      };
+    },
+  }));
   const card = (n: Note) => ({
     note: n,
     labels,
-    onOpen,
-    onDeleteForever,
+    ...calls,
     tabbable: n.id === active,
     dragging: drag?.id === n.id,
-    onFocus: () => setCurrent(n.id),
-    ref: (el: HTMLElement | null) => {
-      if (el) cards.current.set(n.id, el);
-      else cards.current.delete(n.id);
-    },
   });
 
   const title = heading && (
@@ -211,7 +242,9 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
         onKeyDown={onKeyDown}
         {...handlers}
       >
-        <div className={styles.stage} style={{ height, visibility: measured ? 'visible' : 'hidden' }}>
+        {/* Hidden before the first layout only. A later card is measured before the browser paints,
+            and hiding the stage for it would style every element of every card again. */}
+        <div className={styles.stage} style={{ height, visibility: measured || settled ? 'visible' : 'hidden' }}>
           {notes.map((n, i) => {
             const followed = drag?.id === n.id;
             const x = followed ? drag.x : offset + (at[i]?.x ?? 0);
@@ -220,7 +253,9 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
               <NoteCard
                 key={n.id}
                 {...card(n)}
-                style={{ position: 'absolute', width: grid.cardWidth, transform: `translate(${x}px, ${y}px)` }}
+                width={grid.cardWidth}
+                x={x}
+                y={y}
               />
             );
           })}
@@ -229,6 +264,9 @@ export function NoteGrid({ notes: given, labels, mode, compact, testId, heading,
     </>
   );
 }
+
+/** A card is drawn again only when something it shows has changed. */
+const NoteCard = memo(Card);
 
 /** How long after a change of notes their cards may still be re-placed (heights measured). */
 const GLIDE_WINDOW_MS = layout.glideWindowMs;
@@ -239,7 +277,7 @@ function fadeIn(el: HTMLElement | undefined) {
   el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: durationMs('--k-dur-fade'), easing: 'linear' });
 }
 
-function same(a: Record<string, number>, b: Record<string, number>): boolean {
-  const ka = Object.keys(a);
-  return ka.length === Object.keys(b).length && ka.every((k) => a[k] === b[k]);
+/** `prev` with the heights in `next`; the same object when none of them is new. */
+function merged(prev: Record<string, number>, next: Record<string, number>): Record<string, number> {
+  return Object.keys(next).some((id) => prev[id] !== next[id]) ? { ...prev, ...next } : prev;
 }

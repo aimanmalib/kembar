@@ -1,0 +1,6 @@
+{
+  "notes": 500,
+  "limitMs": 1500,
+  "cardsMeasured": 3,
+  "testTimeoutMs": 120000
+}
