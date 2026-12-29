@@ -12,6 +12,8 @@ export type SeedNote = {
   labels?: string[];
   color?: string;
   reminder?: { inDays: number; time: string };
+  /** A file of this site, by its address. */
+  picture?: { src: string; width: number; height: number; alt: string };
 };
 
 export type Seed = { labels: string[]; notes: SeedNote[] };
@@ -26,6 +28,7 @@ export function checkSeed(seed: Seed): Seed {
     const where = `seed note ${i + 1} (${n.title || 'untitled'})`;
     if ((n.text === undefined) === (n.list === undefined)) throw new Error(`${where}: needs exactly one of text or list`);
     for (const l of n.labels ?? []) if (!labels.has(l)) throw new Error(`${where}: unknown label ${l}`);
+    if (n.picture && !n.picture.src.startsWith('/')) throw new Error(`${where}: a picture must be a file of this site`);
     if (n.reminder && (!TIME.test(n.reminder.time) || !Number.isInteger(n.reminder.inDays))) {
       throw new Error(`${where}: reminder needs whole inDays and HH:MM time`);
     }
@@ -61,6 +64,7 @@ export function materialize(seed: Seed, now: Date): { notes: Note[]; labels: Lab
       archived: false,
       trashedAt: null,
       color: n.color ?? 'default',
+      ...(n.picture && { images: [{ id: n.picture.src, width: n.picture.width, height: n.picture.height, alt: n.picture.alt }] }),
       labelIds: (n.labels ?? []).map((name) => idOf.get(name) as string),
       reminder: n.reminder ? reminderAt(now, n.reminder.inDays, n.reminder.time) : null,
       order: t - i * 60_000,

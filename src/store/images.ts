@@ -33,6 +33,7 @@ export function imageUrls(storage: () => NoteStorage | null) {
   const urls = new Map<string, string>();
   return {
     async get(id: string): Promise<string | null> {
+      if (id.startsWith('/')) return id;
       const known = urls.get(id);
       if (known) return known;
       const record = await storage()?.getImage(id);

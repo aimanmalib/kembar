@@ -42,6 +42,17 @@ describe('the dossier as notes', () => {
     }
   });
 
+  it('shows the projects with the pictures of the deck, each with a description', () => {
+    const shown = seed.notes.flatMap((n) => (n.picture ? [n.picture] : []));
+    expect(shown.map((p) => p.src)).toEqual(['/pictures/kekal.png', '/pictures/kawal.png', '/pictures/terkini.png']);
+    for (const { src, width, height, alt } of shown) {
+      const file = readFileSync(`public${src}`);
+      expect(file.equals(readFileSync(`deck/img/proof-${src.split('/').at(-1)}`)), src).toBe(true);
+      expect([width, height]).toEqual([file.readUInt32BE(16), file.readUInt32BE(20)]);
+      expect(wordsIn(alt)).toBeGreaterThan(5);
+    }
+  });
+
   it('refuses words that are not in the dossier, words that are there twice, and a note that is too long', () => {
     const find = (from: string, to: string) => () => passage('One two. One three. End.', { title: 'x', from, to });
     expect(find('One three', 'End.')()).toBe('One three. End.');

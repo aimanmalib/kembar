@@ -53,9 +53,11 @@ describe('what a judge can run or open', () => {
     const { changes } = json<{ changes: number }>('src/data/checkRun.json');
     const cases = readFileSync('docs/EDGE-CASES.md', 'utf8').match(/^\| .*`(?:e2e|tests)\//gm)?.length;
     const amounts = (page: string) => new Set([...page.matchAll(/([\d,]+) random changes/g)].map((m) => Number(m[1]?.replace(',', ''))));
-    for (const page of [readme, dossier]) expect([...amounts(page)]).toEqual([changes]);
+    const bar = json<{ dossier: { text: string } }>('src/data/ui.json').dossier.text;
+    for (const page of [readme, dossier, bar]) expect([...amounts(page)]).toEqual([changes]);
     expect(said(readme, /\[(\d+) edge cases\]/g)).toEqual([cases]);
     expect(said(read('docs/EDGE-CASES.md'), /(\d+) cases that are easy/g)).toEqual([cases]);
+    expect(said(dossier, /all (\d+) with tests/g)).toEqual([cases]);
   });
 });
 
@@ -154,8 +156,11 @@ describe('the hours of the finale', () => {
     expect(readme).toContain(`The feature list closes at hour ${check.to}. Hours ${last.from} to ${last.to} hold only fixes`);
     expect(Number(spare.to) - Number(spare.from)).toBe(2);
     expect(readme).toContain('the last two are spare');
-    expect(note).toMatch(new RegExp(`- ${check.from} to ${check.to} h\\. QA: .* Then a freeze\\.`));
-    expect(note).toContain(`- ${last.from} to ${last.to} h: fixes, setup guide, video. 2 h spare.`);
+    expect(note).toMatch(new RegExp(`- ${check.from} to ${check.to} h\\. QA: .* Freeze\\.`));
+    expect(note).toContain(`- ${last.from} to ${last.to} h: fixes, setup guide, video.`);
+    const nights = /starting at hours ([\d, and]+)\./.exec(readFileSync('docs/FINALE.md', 'utf8'))?.[1];
+    expect(nights).toBeTruthy();
+    expect(note).toContain(`three nights of sleep at ${nights} h.`);
   });
 });
 

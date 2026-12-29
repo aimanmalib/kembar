@@ -14,7 +14,7 @@ The finale target is announced on Sunday 3 January 2027 at 11:47 UTC. Nothing fo
 
 I work alone, so each block is split by pass: how it looks, then how it works. The same table is in the [Round 1 deck](deck.pdf).
 
-Three nights of about five hours are inside these blocks. If a block runs over, things go in this order: settings, secondary views, extra shortcuts. The core flow, its error states and the event label always stay.
+Three nights of about five hours are inside these blocks, starting at hours 6, 30 and 54. If a block runs over, things go in this order: settings, secondary views, extra shortcuts. The core flow, its error states and the event label always stay.
 
 ## If the target is another kind of product
 

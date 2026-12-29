@@ -3,7 +3,7 @@
   "dossier": {
     "title": "Round 1 dossier",
     "lead": "Clean-room rebuild of Google Keep",
-    "text": "These notes are the Round 1 dossier. Edits here last until you reload.",
+    "text": "Run the checks: your browser makes 2,000 random changes, undoes them all and compares the notes. This is the Round 1 dossier. Edits here last until you reload.",
     "run": "Run the checks",
     "out": "Open the demo notes"
   },

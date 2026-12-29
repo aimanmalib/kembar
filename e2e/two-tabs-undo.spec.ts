@@ -159,9 +159,9 @@ test('the "Try it" note of the dossier, step by step, gives what it says', async
   const { text } = dossier.notes.find((n) => n.title.startsWith('Try it'))!;
   for (const step of [
     'Left: colour Groceries, Ideas and Quotes yellow.',
-    'Right: rename Ideas to Weekend ideas, and colour Quotes green.',
-    'Left: undo. The yellow goes, the new title stays, and Quotes stays green.',
-    'Right: undo too. Quotes gets its first colour back, not the yellow that Left took back.',
+    'Right: rename Ideas, and colour Quotes green.',
+    'Left: undo. The yellow goes. The new title and the green stay.',
+    'Right: undo. Quotes gets its first colour back: Left already undid the yellow.',
   ])
     expect(text).toContain(step);
 

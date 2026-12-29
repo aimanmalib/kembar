@@ -17,7 +17,7 @@
       "title": "Try it: undo in two tabs",
       "criterion": "Edge-Case Thinking",
       "from": "1. Left: colour Groceries",
-      "to": "not the yellow that Left took back.",
+      "to": "Left already undid the yellow.",
       "proof": "https://kembar.sasateguh.com/two-tabs",
       "pinned": true
     },
@@ -30,9 +30,18 @@
       "pinned": true
     },
     {
+      "title": "Kekal",
+      "criterion": "Builder Profile & Proof",
+      "from": "A warranty that pays the buyer",
+      "to": "Dev3pack Global Hackathon 2026",
+      "proof": "https://kekal.sasateguh.com",
+      "pinned": true,
+      "picture": { "src": "/pictures/kekal.png", "alt": "The Kekal site: a warranty card on a phone, stamped Paid after the shop went silent." }
+    },
+    {
       "title": "One path for every change",
       "criterion": "Architectural Clarity",
-      "from": "Every change is one operation:",
+      "from": "Every change is one operation.",
       "to": "one undo step.",
       "proof": "src/store/ops.ts",
       "pinned": true
@@ -40,25 +49,27 @@
     {
       "title": "Hardest: reordering a card",
       "criterion": "Edge-Case Thinking",
-      "from": "One move shifts the others",
+      "from": "One move changes layout",
       "to": "where cards rest.",
       "proof": "docs/HARDEST-WORKFLOW.md",
       "pinned": true
     },
     {
-      "title": "Primary stack",
-      "criterion": "Stack & Squad Fit",
-      "from": "React 19, TypeScript (strict)",
-      "to": "Docker and nginx deploy",
-      "proof": "package.json",
-      "pinned": true
+      "title": "Kawal",
+      "criterion": "Builder Profile & Proof",
+      "from": "Best Student Team at QIE Mainnet Hackathon 3.0",
+      "to": "No wallet needed.",
+      "proof": "https://kawal.sasateguh.com",
+      "pinned": true,
+      "picture": { "src": "/pictures/kawal.png", "alt": "The Kawal site: a field for a transaction, and two warnings about it in plain words." }
     },
     {
-      "title": "Kekal",
-      "criterion": "Builder Profile & Proof",
-      "from": "1st in Malaysia and 7th of 551",
-      "to": "no sign-up.",
-      "proof": "https://kekal.sasateguh.com"
+      "title": "Primary stack",
+      "criterion": "Stack & Squad Fit",
+      "from": "React 19, strict TypeScript",
+      "to": "deploy static files",
+      "proof": "package.json",
+      "pinned": true
     },
     {
       "title": "Data model",
@@ -75,13 +86,6 @@
       "proof": "src/notes/useCardDrag.ts"
     },
     {
-      "title": "Kawal",
-      "criterion": "Builder Profile & Proof",
-      "from": "Best Student Team at QIE Mainnet Hackathon 3.0. Paste",
-      "to": "No wallet needed.",
-      "proof": "https://kawal.sasateguh.com"
-    },
-    {
       "title": "Routes",
       "criterion": "Architectural Clarity",
       "from": "/, /reminders, /archive",
@@ -93,14 +97,14 @@
       "criterion": "Edge-Case Thinking",
       "from": "- Loading: skeleton cards",
       "to": "an alert offers Try again.",
-      "proof": "docs/EDGE-CASES.md"
+      "proof": "https://kembar.sasateguh.com/?case=slow"
     },
     {
       "title": "The 72 hours",
       "criterion": "Stack & Squad Fit",
-      "from": "I am solo: every block",
-      "to": "three nights of sleep.",
-      "also": { "from": "- 48 to 60 h. QA:", "to": "2 h spare." },
+      "from": "I am solo: each block",
+      "to": "three nights of sleep at 6, 30 and 54 h.",
+      "also": { "from": "- 48 to 60 h. QA:", "to": "fixes, setup guide, video." },
       "proof": "docs/FINALE.md"
     },
     {
@@ -111,24 +115,25 @@
       "proof": "NOTES.md"
     },
     {
-      "title": "Finishing on a clock",
+      "title": "On a clock, and in other repositories",
       "criterion": "Builder Profile & Proof",
       "from": "Terkini: 74 commits in 19 hours",
-      "to": "Kawal was Best Student Team.",
-      "proof": "docs/PROOF.md"
+      "to": "(docs/PROOF.md).",
+      "proof": "docs/PROOF.md",
+      "picture": { "src": "/pictures/terkini.png", "alt": "The Terkini site, built in 19 hours." }
     },
     {
       "title": "Two tabs",
       "criterion": "Architectural Clarity",
       "from": "An open editor writes only the fields",
-      "to": "nobody has undone.",
+      "to": "changed since, and says so.",
       "proof": "docs/decisions/0052-undo-with-two-tabs.md"
     },
     {
       "title": "Verification",
       "criterion": "Edge-Case Thinking",
       "from": "477 unit tests and 311 browser tests pass:",
-      "to": "axe findings in 77 views.",
+      "to": "pages, dialogs and menus.",
       "proof": "laporan/gerbang.json"
     },
     {
@@ -142,7 +147,7 @@
       "title": "Grid",
       "criterion": "Architectural Clarity",
       "from": "Cards are 240 px wide",
-      "to": "follow the notes.",
+      "to": "J, K and screen readers.",
       "proof": "src/notes/masonry.ts"
     },
     {
@@ -156,7 +161,7 @@
       "title": "Tokens",
       "criterion": "Architectural Clarity",
       "from": "One CSS file holds every size",
-      "to": "on one line.",
+      "to": "a measured value replaces each.",
       "proof": "src/styles/tokens.css"
     },
     {
@@ -169,9 +174,9 @@
     {
       "title": "Measuring",
       "criterion": "Architectural Clarity",
-      "from": "I practised on two open-source apps.",
+      "from": "Two timed drills with Claude Code",
       "to": "with Lucide icons.",
-      "proof": "docs/VISUAL-DRILL.md"
+      "proof": "https://kembar.sasateguh.com/drill/"
     }
   ]
 }

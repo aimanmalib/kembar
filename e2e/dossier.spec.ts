@@ -196,3 +196,13 @@ test('the page about this build leads to the dossier, and does not start the che
   await settled(page);
   await expect(bar(page)).toBeVisible();
 });
+
+test('the notes about shipped projects show a picture of each, with its description', async ({ page }) => {
+  await ready(page, HOME);
+  for (const { title, picture } of dossier.notes as { title: string; picture?: { alt: string; width: number } }[]) {
+    if (!picture) continue;
+    const image = card(page, title).getByRole('img', { name: picture.alt });
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBe(picture.width);
+  }
+});

@@ -19,7 +19,7 @@ export function NoteImages({ images, place, onRemove }: Props) {
   return (
     <div className={styles.images} data-place={place} data-count={images.length} data-testid="note-images">
       {images.map((image, i) => {
-        const name = ui.images.alt.replace('{i}', String(i + 1)).replace('{n}', String(images.length));
+        const name = image.alt ?? ui.images.alt.replace('{i}', String(i + 1)).replace('{n}', String(images.length));
         return (
           <div key={image.id} className={styles.frame}>
             <Picture image={image} alt={name} />

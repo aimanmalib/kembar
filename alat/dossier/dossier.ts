@@ -9,7 +9,7 @@ export const OUT = 'src/data/dossier.json';
 
 type Span = { from: string; to: string };
 /** `also`: a second passage of the dossier, on its own lines after the first. */
-type Passage = Span & { title: string; also?: Span; proof: string; pinned?: boolean };
+type Passage = Span & { title: string; also?: Span; proof: string; pinned?: boolean; picture?: { src: string; alt: string } };
 export type DossierConfig = {
   maxWords: number;
   /** Repository paths in `proof` get this in front. */
@@ -43,6 +43,12 @@ export function passage(source: string, { title, from, to }: Pick<Passage, 'titl
 export const passagesOf = (source: string, { title, from, to, also }: Pick<Passage, 'title' | 'from' | 'to' | 'also'>): string[] =>
   [{ from, to }, ...(also ? [also] : [])].map((span) => passage(source, { title, ...span }));
 
+/** Width and height, from the header of a PNG in `public/`. */
+function sizeOf(src: string): { width: number; height: number } {
+  const head = readFileSync(`public${src}`);
+  return { width: head.readUInt32BE(16), height: head.readUInt32BE(20) };
+}
+
 export function buildDossier(markdown: string, config: DossierConfig): Seed {
   const source = plain(markdown);
   const note = (title: string, text: string, proof: string, rest: Partial<SeedNote>): SeedNote => {
@@ -63,6 +69,7 @@ export function buildDossier(markdown: string, config: DossierConfig): Seed {
           ...(n.pinned && { pinned: true }),
           labels: [n.criterion],
           color: criterion.color,
+          ...(n.picture && { picture: { src: n.picture.src, ...sizeOf(n.picture.src), alt: n.picture.alt } }),
         });
       }),
     ],

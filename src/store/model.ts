@@ -7,8 +7,8 @@ export type ListItem = { id: string; text: string; checked: boolean; indented?: 
 
 export type NoteBody = { kind: 'text'; text: string } | { kind: 'list'; items: ListItem[] };
 
-/** A picture on a note; its bytes are the StoredImage with the same id. */
-export type NoteImage = { id: string; width: number; height: number };
+/** A picture on a note; its bytes are the StoredImage with the same id. An id that starts with `/` is a file of this site. */
+export type NoteImage = { id: string; width: number; height: number; alt?: string | undefined };
 
 /** Bytes are an ArrayBuffer, not a Blob: WebKit private windows cannot store Blobs. */
 export type StoredImage = NoteImage & { type: string; bytes: ArrayBuffer; at: string };
