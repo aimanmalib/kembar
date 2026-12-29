@@ -30,11 +30,7 @@ See [docs/OBSERVATION.md](docs/OBSERVATION.md) (written at T+2).
 
 ## Parity report
 
-Written by the report tool of the `kembar` repository (`npm run laporan -- --repo <this folder>`), never by hand.
-
-<!-- pariti:mula (npm run laporan) -->
-Not run yet.
-<!-- pariti:tamat -->
+See [docs/PARITY.md](docs/PARITY.md).
 
 ## Known gaps
 

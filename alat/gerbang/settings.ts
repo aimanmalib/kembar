@@ -23,8 +23,8 @@ export interface GateConfig {
     testDir: string;
     /** Our screenshots (bukti.kita names are relative to this). */
     kitaDir: string;
-    /** C03: sections the README must have and its companion files; markers around the generated parity table. `size`: markers and folders of the file count. */
-    readme: { file: string; mustContain: string[]; files: string[]; tableStart: string; tableEnd: string; size: { start: string; end: string; app: string[]; tests: string[]; tools: string[] } };
+    /** C03: sections the README must have and its companion files; `table…`: the file with the generated parity table and the markers around it. `size`: markers and folders of the file count. */
+    readme: { file: string; mustContain: string[]; files: string[]; tableFile: string; tableStart: string; tableEnd: string; size: { start: string; end: string; app: string[]; tests: string[]; tools: string[] } };
     /** C04: what counts as a small, meaningful commit (ADR 0031). */
     commits: CommitRules;
     /** C06: unit test files for the store and the operation log. */

@@ -130,7 +130,7 @@ describe('everyItemE2ePasses', () => {
   });
 });
 
-describe('README parity table', () => {
+describe('the parity table', () => {
   const { start, end } = { start: gate.report.readme.tableStart, end: gate.report.readme.tableEnd };
 
   it('replaces only the text between the markers and refuses missing markers', () => {
@@ -146,10 +146,10 @@ describe('README parity table', () => {
     expect(readmeHolds('## A', ['## A'], [false])).toBe(false);
   });
 
-  it('in README.md equals the table rendered from the committed laporan/pariti.json', () => {
+  it('in docs/PARITY.md equals the table rendered from the committed laporan/pariti.json', () => {
     const parity = JSON.parse(readFileSync('laporan/pariti.json', 'utf8'));
-    const readme = readFileSync(gate.report.readme.file, 'utf8');
-    expect(between(readme, start, end)).toBe(renderParityTable(parity));
+    const page = readFileSync(gate.report.readme.tableFile, 'utf8');
+    expect(between(page, start, end)).toBe(renderParityTable(parity));
   });
 
   it('the committed parity report scores the checklist with derived statuses', () => {

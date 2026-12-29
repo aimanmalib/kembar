@@ -13,7 +13,8 @@ the repository.
 - `alat/gerbang/`: shared e2e fixture. Console errors/warnings fail every
   spec, axe per view (serious/critical fail), keyboard-only, reduced-motion,
   reload and two-tab checks. `npm run laporan` writes `laporan/gerbang.json`
-  and `laporan/pariti.json`. Rules: [docs/decisions/0004-gate-kit.md](../docs/decisions/0004-gate-kit.md).
+  and `laporan/pariti.json`, and the table in [docs/PARITY.md](../docs/PARITY.md). Rules:
+  [docs/decisions/0004-gate-kit.md](../docs/decisions/0004-gate-kit.md).
 - `npm run saiz-repo`: counts the files in git and writes the sentence about the
   size of this repository in the main README. A unit test fails when it is out of date.
 - `alat/hidup/`, `npm run hidup`: after a deploy, runs the About, address, undo and offline

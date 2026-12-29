@@ -49,7 +49,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 | `laporan/` | Test and parity numbers, written by scripts |
 
 <!-- size:start (npm run saiz-repo) -->
-The app is 155 files in `src/`. Tests are 116 files. The tools are 103 files, kept apart in `alat/`.
+The app is 155 files in `src/`. Tests are 116 files. The tools are 104 files, kept apart in `alat/`.
 <!-- size:end -->
 
 Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `sebelah` side by side, `tangkap` capture, `pariti` parity, `latihan` rehearsal. Each tool is described in [alat/README.md](alat/README.md).
@@ -58,7 +58,7 @@ Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `
 
 - Rehearsal tags: `latihan-72j` (`7e56d4d`, the state after 72 hours) and
   `latihan-akhir` (the repairs after it). Between them: the retrospective,
-  a script that measures commit size (C04), and a deck with the final
+  a script that measures commit size, and a deck with the final
   numbers and current screenshots. The app itself did not change.
 - More commits came after the 72 hours than inside them: drafts stored while they are typed, a tablet layout, `/about` with checks that run in your browser, Show the parts, undo from the grid, and use without a connection. To see only the 72 hours, check out `latihan-72j`.
 - What the 72 hours taught: [the retrospective](docs/RETRO.md)
@@ -103,28 +103,8 @@ Every source we looked at, with dates and what it was used for, is in
 
 ## Parity report
 
-Produced by `npm run laporan` from `laporan/pariti.json` (with
-`laporan/gerbang.json`), never written by hand. Item status comes from the e2e
-run: an item passes when every e2e test it names passed and our screenshot of
-it exists; code-quality items pass on gate measures (C01 console, C02 axe).
-Items without a reference are not counted, so the 15 visual items wait for
-captures. C04 (small, meaningful commits) is measured from git and does not
-pass: 17 of the 32 commits inside the 72 hours changed more than 400
-hand-written lines, and so did 3 of the commits after them.
-Counting every item without a reference as zero, parity is 43.3 %
-([ADR 0018](docs/decisions/0018-parity-status-from-evidence.md),
-[ADR 0031](docs/decisions/0031-measure-commit-size.md)).
-
-<!-- pariti:mula (npm run laporan) -->
-| Category | Weight | Items | Counted | Passed | Passed / counted |
-|---|---:|---:|---:|---:|---:|
-| V Visual | 35 | 15 | 0 | 0 | not counted |
-| W Workflow | 25 | 15 | 14 | 14 | 100 % |
-| M Motion and input | 25 | 10 | 3 | 3 | 100 % |
-| C Code quality | 15 | 6 | 6 | 5 | 83.3 % |
-
-Weighted parity: **96.2 %** over 65 % of the category weight (22 of 23 counted items pass; 46 items in total). Generated 2026-12-27 04:56 UTC.
-<!-- pariti:tamat -->
+What was counted, what passes and what does not: [docs/PARITY.md](docs/PARITY.md).
+`npm run laporan` writes its table from the test results.
 
 ## Known gaps and limitations
 

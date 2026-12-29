@@ -1,4 +1,4 @@
-// README parity table: rendered from laporan/pariti.json and
+// The parity table of docs/PARITY.md: rendered from laporan/pariti.json and
 // written between two markers by `npm run laporan`, never by hand. Pure functions.
 
 export interface ParityCategoryRow {

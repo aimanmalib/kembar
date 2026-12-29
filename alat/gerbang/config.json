@@ -28,6 +28,7 @@
       "file": "README.md",
       "mustContain": ["Clone Hackathon", "## AI disclosure", "## Clean-room method", "## Parity report", "## Known gaps", "## Built during Clone Hackathon", "## License"],
       "files": ["AI_USAGE.md", "LICENSE", "docs/OBSERVATION.md"],
+      "tableFile": "docs/PARITY.md",
       "tableStart": "<!-- pariti:mula (npm run laporan) -->",
       "tableEnd": "<!-- pariti:tamat -->",
       "size": {

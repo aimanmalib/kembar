@@ -13,6 +13,7 @@ const read = (file: string) => readFileSync(file, 'utf8').replace(/\s+/g, ' ');
 const json = <T>(file: string) => JSON.parse(readFileSync(file, 'utf8')) as T;
 
 const readme = read('README.md');
+const parityPage = read('docs/PARITY.md');
 const notes = read('NOTES.md');
 const dossier = read('docs/ROUND-1.md');
 const deck = read('deck/kandungan.json');
@@ -110,9 +111,9 @@ describe('numbers a judge reads', () => {
     expect(said(notes, /There are (\d+) checklist items/g)).toEqual([sum((c) => c.items)]);
     expect(said(notes, /and (\d+) have a reference/g)).toEqual([sum((c) => c.counted)]);
     expect(said(notes, /Of those, (\d+) pass/g)).toEqual([sum((c) => c.passed)]);
-    expect(said(readme, /Weighted parity: \*\*([\d.]+) %/g)).toEqual([percent]);
+    expect(said(parityPage, /Weighted parity: \*\*([\d.]+) %/g)).toEqual([percent]);
     expect(said(notes, /which gives ([\d.]+) % by weight/g)).toEqual([percent]);
-    expect(said(readme, /as zero, parity is ([\d.]+) %/g)).toEqual([strict]);
+    expect(said(parityPage, /as zero, parity is ([\d.]+) %/g)).toEqual([strict]);
     expect(said(notes, /counted as zero it is ([\d.]+) %/g)).toEqual([strict]);
   });
 
@@ -153,10 +154,10 @@ describe('the way into the repository', () => {
     expect(folders.filter((name) => !text.includes(`alat/${name}/`))).toEqual([]);
   });
 
-  it.each(['README.md', 'alat/README.md', 'NOTES.md'])('has no dead link to a file in %s', (file) => {
+  it.each([['README.md', 5], ['alat/README.md', 5], ['NOTES.md', 5], ['docs/PARITY.md', 3]] as const)('has no dead link to a file in %s', (file, moreThan) => {
     const text = readFileSync(file, 'utf8');
     const links = [...text.matchAll(/\]\(([^)#\s]+)|(?:href|src)="([^"#]+)/g)].map((m) => (m[1] ?? m[2])!).filter((to) => !/^[a-z]+:/.test(to));
-    expect(links.length).toBeGreaterThan(5);
+    expect(links.length).toBeGreaterThan(moreThan);
     expect(links.filter((to) => !existsSync(join(dirname(file), to)))).toEqual([]);
   });
 });

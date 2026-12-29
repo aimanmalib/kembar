@@ -87,7 +87,7 @@ describe('the tools on another repository', () => {
   }, 60_000);
 
   it('write its report there and leave this repository alone', () => {
-    const ours = ['laporan/gerbang.json', 'laporan/pariti.json', 'src/data/checks.json', 'README.md'];
+    const ours = ['laporan/gerbang.json', 'laporan/pariti.json', 'src/data/checks.json', 'README.md', 'docs/PARITY.md'];
     const before = ours.map((f) => readFileSync(f, 'utf8'));
     // Full reports and a src/data folder: all that would make the kit write its own /about numbers.
     mkdirSync(join(repo, 'src/data'));
@@ -98,7 +98,7 @@ describe('the tools on another repository', () => {
     expect(r.status, r.stderr).toBe(0);
     expect(r.stdout).toContain('e2e=1/1');
     expect(JSON.parse(readFileSync(join(repo, 'laporan/pariti.json'), 'utf8')).items).toBe(1);
-    expect(readFileSync(join(repo, 'README.md'), 'utf8')).toContain('1 items in total');
+    expect(readFileSync(join(repo, 'docs/PARITY.md'), 'utf8')).toContain('1 items in total');
     expect(readdirSync(join(repo, 'src/data'))).toEqual([]);
     expect(ours.map((f) => readFileSync(f, 'utf8'))).toEqual(before);
   }, 60_000);

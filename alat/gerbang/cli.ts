@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // `npm run laporan` writes every number the README and deck may quote. Usage:
-//   node alat/gerbang/cli.ts [--e2e test-results/e2e.json[,more.json]] [--unit node_modules/.tmp/unit.json] [--out laporan] [--doc alat/pariti/latihan.json] [--readme README.md] [--site src/data/checks.json]
+//   node alat/gerbang/cli.ts [--e2e test-results/e2e.json[,more.json]] [--unit node_modules/.tmp/unit.json] [--out laporan] [--doc alat/pariti/latihan.json] [--readme README.md] [--parity docs/PARITY.md] [--site src/data/checks.json]
 //   … --repo <folder> --doc <checklist> reports on another clone, with the settings in its own alat/gerbang/config.json (ADR 0055)
 // Writes <out>/gerbang.json and <out>/pariti.json, and the parity table between
-// the README markers. A missing e2e report is not an error: C01/C02 are written
+// the markers in docs/PARITY.md (ADR 0067). A missing e2e report is not an error: C01/C02 are written
 // as null so nobody reads them as zero, and no e2e-based item passes. A missing
 // unit report likewise writes `unit` as null (scripts/gerbang-ujian.sh makes it).
 // Item statuses come from evidence (status.ts), not from the checklist.
@@ -64,6 +64,7 @@ function main(args: string[]): number {
   const unitPath = resolve(root, flag(argv, '--unit', gate.report.unitJson));
   const outDir = resolve(root, flag(argv, '--out', gate.report.outDir));
   const readmePath = resolve(root, flag(argv, '--readme', gate.report.readme.file));
+  const tablePath = resolve(root, flag(argv, '--parity', gate.report.readme.tableFile));
   const now = new Date().toISOString();
 
   const config = loadConfig();
@@ -124,9 +125,10 @@ function main(args: string[]): number {
   if (site && shown && existsSync(dirname(resolve(root, site)))) writeFileSync(resolve(root, site), `${JSON.stringify(shown, null, 2)}\n`);
   else if (site && !shown) console.error(`laporan: ${site} left as it was (a report is missing)`);
   const table = renderParityTable(parity);
-  const updated = replaceBetween(readme, rm.tableStart, rm.tableEnd, table);
-  if (updated === null) console.error(`laporan: parity table markers not found in ${relative(root, readmePath)}`);
-  else if (between(readme, rm.tableStart, rm.tableEnd) !== table) writeFileSync(readmePath, updated);
+  const page = existsSync(tablePath) ? readFileSync(tablePath, 'utf8') : '';
+  const updated = replaceBetween(page, rm.tableStart, rm.tableEnd, table);
+  if (updated === null) console.error(`laporan: parity table markers not found in ${relative(root, tablePath)}`);
+  else if (between(page, rm.tableStart, rm.tableEnd) !== table) writeFileSync(tablePath, updated);
   console.log(
     `laporan: C01=${gateReport.C01} C02=${gateReport.C02} C04=${gateReport.C04 ? `${gateReport.C04.small}/${gateReport.C04.measured}` : '-'} unit=${gateReport.unit?.passed ?? '-'} e2e=${gateReport.e2e?.passed ?? '-'}/${gateReport.e2e?.total ?? '-'} ` +
       `parity=${parity.percent ?? '-'}% (${parity.counted}/${parity.items} counted) -> ${relative(root, outDir) || '.'}`,
