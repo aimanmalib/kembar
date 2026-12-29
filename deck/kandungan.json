@@ -63,7 +63,7 @@
       "jenis": "gambar",
       "tajuk": "Routes and data model",
       "kriteria": "Architectural Clarity",
-      "lead": "Six routes that hold notes, and the two main types, read from the source. Each change is one operation in a log: create, update, delete, labels or a batch.",
+      "lead": "Six routes that hold notes, and two types, read from the source. Each change is one operation in a log.",
       "gambar": "img/routes-model.svg"
     },
     {
@@ -129,7 +129,7 @@
     },
     {
       "jenis": "gambar",
-      "tajuk": "Stack & squad fit: the 72 hours",
+      "tajuk": "The 72 hours",
       "kriteria": "Stack & Squad Fit",
       "permukaan": "cerah",
       "lead": "Solo, split by pass. Three nights of sleep are in the plan, at hours 6, 30 and 54. If behind, settings go first, then secondary views.",
