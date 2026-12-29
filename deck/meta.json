@@ -26,12 +26,12 @@
   ]
  },
  {
-  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nBUILDER PROFILE & PROOF\n\nAll public, CI passing: https://github.com/aimanmalib\n\nhttps://kekal.sasateguh.com · https://kawal.sasateguh.com · https://aimanmalib.github.io/terkini/ · https://rangka.sasateguh.com/en\n\nResults: https://app.dev3pack.xyz/hackathon/leaderboard · https://hackathon.qie.digital/#previous-winners · https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
+  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nBUILDER PROFILE & PROOF\n\nAll public, CI passing: https://github.com/aimanmalib · 28 pull requests merged in 11 other repositories.\n\nhttps://kekal.sasateguh.com · https://kawal.sasateguh.com · https://aimanmalib.github.io/terkini/ · https://rangka.sasateguh.com/en\n\nResults: https://app.dev3pack.xyz/hackathon/leaderboard · https://hackathon.qie.digital/#previous-winners · https://www.linkedin.com/feed/update/urn:li:activity:7532736890186436608/",
   "links": [
    {
     "href": "https://github.com/aimanmalib",
     "x": 1297.28125,
-    "y": 135.046875,
+    "y": 112,
     "w": 444,
     "h": 41
    },
@@ -95,7 +95,7 @@
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nROUTES AND DATA MODEL\n\nSix routes that hold notes, and the two main types, read from the source. /about is where you rerun the checks.",
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nROUTES AND DATA MODEL\n\nSix routes that hold notes, and the two main types, read from the source. Each change is one operation in a log: create, update, delete, labels or a batch.",
   "links": []
  },
  {
@@ -103,8 +103,16 @@
   "links": []
  },
  {
-  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nSTATE AND PERSISTENCE\n\nUndo, bulk actions and storage share one path.",
-  "links": []
+  "text": "CLONE HACKATHON\nARCHITECTURAL CLARITY\nSTATE AND PERSISTENCE\n\nUndo, bulk actions and storage share one path. Watch undo in two tabs: https://kembar.sasateguh.com/two-tabs",
+  "links": [
+   {
+    "href": "https://kembar.sasateguh.com/two-tabs",
+    "x": 1203.5625,
+    "y": 151.671875,
+    "w": 575,
+    "h": 41
+   }
+  ]
  },
  {
   "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nHARDEST WORKFLOW\n\nReorder a card: one move can shift every other card. Each change of state names its test in docs/HARDEST-WORKFLOW.md.\n\nTable of states: https://github.com/aimanmalib/kembar/blob/main/docs/HARDEST-WORKFLOW.md",
@@ -119,15 +127,30 @@
   ]
  },
  {
-  "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nEDGE CASES AND KEYS\n\nEach case names the test in e2e/ that covers it.",
-  "links": []
- },
- {
-  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nVERIFICATION\n\nFinale practice: another app's screen, rebuilt from pictures in 32 minutes. 99.26 % of edges match at 1440 px and 99.30 % at 390 px, with Lucide icons.\n\nSecond practice. A Kanban board, 25 minutes: 98.86 % and 99.51 %. Rerun the core checks: https://kembar.sasateguh.com/about\n\nClean room: the target was studied only as the text of Google's public help pages, read through web search. No automated browser opens it, and nothing is downloaded from it.",
+  "text": "CLONE HACKATHON\nEDGE-CASE THINKING\nEDGE CASES AND KEYS\n\nEach case names the test in e2e/ that covers it. Four open live: https://kembar.sasateguh.com/?case=slow",
   "links": [
    {
+    "href": "https://kembar.sasateguh.com/?case=slow",
+    "x": 873.84375,
+    "y": 151.671875,
+    "w": 616,
+    "h": 41
+   }
+  ]
+ },
+ {
+  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nVERIFICATION\n\nFinale practice: another app's screen, rebuilt from pictures in 32 minutes. 99.26 % of edges match at 1440 px and 99.30 % at 390 px, with Lucide icons.\n\nSecond practice. A Kanban board, 25 minutes: 98.86 % and 99.51 %. Both beside the originals: https://kembar.sasateguh.com/drill · Rerun the core checks: https://kembar.sasateguh.com/about\n\nClean room: the target was studied only as the text of Google's public help pages, read through web search. No automated browser opens it, and nothing is downloaded from it.",
+  "links": [
+   {
+    "href": "https://kembar.sasateguh.com/drill",
+    "x": 1231,
+    "y": 833.4375,
+    "w": 412,
+    "h": 33
+   },
+   {
     "href": "https://kembar.sasateguh.com/about",
-    "x": 1200,
+    "x": 406,
     "y": 869.828125,
     "w": 434,
     "h": 33
@@ -135,7 +158,7 @@
   ]
  },
  {
-  "text": "CLONE HACKATHON\nSTACK & SQUAD FIT\nSTACK & SQUAD FIT: THE 72 HOURS\n\nSolo, split by pass. Three nights of sleep are in the plan. If behind, settings go first, then secondary views.",
+  "text": "CLONE HACKATHON\nSTACK & SQUAD FIT\nSTACK & SQUAD FIT: THE 72 HOURS\n\nSolo, split by pass. Three nights of sleep are in the plan, at hours 6, 30 and 54. If behind, settings go first, then secondary views.\n\nIf the finale app has several users, operations get an author and a second tab plays the second person. For a canvas, one SVG layer replaces the grid.",
   "links": []
  },
  {

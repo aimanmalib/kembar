@@ -37,7 +37,7 @@
       "tajuk": "Builder profile & proof",
       "kriteria": "Builder Profile & Proof",
       "permukaan": "cerah",
-      "lead": "All public, CI passing: https://github.com/aimanmalib",
+      "lead": "All public, CI passing: https://github.com/aimanmalib · 28 pull requests merged in 11 other repositories.",
       "gambar": "img/proof-cards.svg",
       "kaki": [
         "https://kekal.sasateguh.com · https://kawal.sasateguh.com · https://aimanmalib.github.io/terkini/ · https://rangka.sasateguh.com/en",
@@ -63,7 +63,7 @@
       "jenis": "gambar",
       "tajuk": "Routes and data model",
       "kriteria": "Architectural Clarity",
-      "lead": "Six routes that hold notes, and the two main types, read from the source. /about is where you rerun the checks.",
+      "lead": "Six routes that hold notes, and the two main types, read from the source. Each change is one operation in a log: create, update, delete, labels or a batch.",
       "gambar": "img/routes-model.svg"
     },
     {
@@ -77,7 +77,7 @@
       "jenis": "gambar",
       "tajuk": "State and persistence",
       "kriteria": "Architectural Clarity",
-      "lead": "Undo, bulk actions and storage share one path.",
+      "lead": "Undo, bulk actions and storage share one path. Watch undo in two tabs: https://kembar.sasateguh.com/two-tabs",
       "gambar": "img/state-flow.svg"
     },
     {
@@ -94,7 +94,7 @@
       "jenis": "gambar",
       "tajuk": "Edge cases and keys",
       "kriteria": "Edge-Case Thinking",
-      "lead": "Each case names the test in e2e/ that covers it.",
+      "lead": "Each case names the test in e2e/ that covers it. Four open live: https://kembar.sasateguh.com/?case=slow",
       "gambar": "img/edge-cases.svg"
     },
     {
@@ -123,7 +123,7 @@
         }
       ],
       "kaki": [
-        "Second practice. A Kanban board, 25 minutes: 98.86 % and 99.51 %. Rerun the core checks: https://kembar.sasateguh.com/about",
+        "Second practice. A Kanban board, 25 minutes: 98.86 % and 99.51 %. Both beside the originals: https://kembar.sasateguh.com/drill · Rerun the core checks: https://kembar.sasateguh.com/about",
         "Clean room: the target was studied only as the text of Google's public help pages, read through web search. No automated browser opens it, and nothing is downloaded from it."
       ]
     },
@@ -132,8 +132,11 @@
       "tajuk": "Stack & squad fit: the 72 hours",
       "kriteria": "Stack & Squad Fit",
       "permukaan": "cerah",
-      "lead": "Solo, split by pass. Three nights of sleep are in the plan. If behind, settings go first, then secondary views.",
-      "gambar": "img/plan-72h.svg"
+      "lead": "Solo, split by pass. Three nights of sleep are in the plan, at hours 6, 30 and 54. If behind, settings go first, then secondary views.",
+      "gambar": "img/plan-72h.svg",
+      "kaki": [
+        "If the finale app has several users, operations get an author and a second tab plays the second person. For a canvas, one SVG layer replaces the grid."
+      ]
     },
     {
       "jenis": "seterusnya",
