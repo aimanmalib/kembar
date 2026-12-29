@@ -1,23 +1,23 @@
 {
-  "width": 1080,
+  "width": 1300,
   "marks": {
     "Capture": {
-      "x": 380,
-      "y": 98,
-      "width": 452,
-      "height": 48
+      "x": 490,
+      "y": 96,
+      "width": 458,
+      "height": 46
     },
     "Editor": {
-      "x": 816,
-      "y": 204,
+      "x": 926,
+      "y": 213,
       "width": 240,
-      "height": 140
+      "height": 158
     },
     "Lists": {
-      "x": 304,
-      "y": 564,
+      "x": 414,
+      "y": 684,
       "width": 240,
-      "height": 168
+      "height": 212
     },
     "Labels": {
       "x": 0,

@@ -5,26 +5,26 @@
     {
       "file": "docs/images/screenshot-desktop.png",
       "engine": "chromium",
-      "viewport": { "width": 1440, "height": 940 },
+      "viewport": { "width": 1440, "height": 1160 },
       "scale": 1
     },
     {
       "file": "docs/images/screenshot-mobile.png",
       "engine": "webkit",
       "device": "iPhone 13",
-      "viewport": { "width": 390, "height": 1210 }
+      "viewport": { "width": 390, "height": 1190 }
     },
     {
       "file": "public/og.png",
       "engine": "chromium",
-      "viewport": { "width": 1760, "height": 924 },
-      "scale": 0.6818181818181818,
+      "viewport": { "width": 2000, "height": 1050 },
+      "scale": 0.6,
       "maxBytes": 307200
     },
     {
       "file": "deck/img/rules.png",
       "engine": "chromium",
-      "viewport": { "width": 1080, "height": 1060 },
+      "viewport": { "width": 1300, "height": 1280 },
       "scale": 2,
       "marks": {
         "Capture": "[data-testid='composer-open']",
