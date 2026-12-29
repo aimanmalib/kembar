@@ -22,7 +22,7 @@
     },
     {
       "title": "Kembar, a notes workspace",
-      "text": "My rehearsal for this event, rebuilt from the text of Google Keep's public help pages. Open /about and press Run the checks here: your browser makes 2,000 random changes, then undoes them all. 477 unit and 311 browser tests pass.\nhttps://kembar.sasateguh.com/about",
+      "text": "My rehearsal for this event, rebuilt from the text of Google Keep's public help pages. Open /about and press Run the checks here: your browser makes 2,000 random changes, then undoes them all. 587 unit and 460 browser tests pass.\nhttps://kembar.sasateguh.com/about",
       "pinned": true,
       "labels": [
         "Builder Profile & Proof"
@@ -158,7 +158,7 @@
     },
     {
       "title": "Verification",
-      "text": "477 unit tests and 311 browser tests pass: 180 in Chromium at 1440 px and 131 in WebKit as iPhone 13. Any console error fails them. axe finds nothing serious or critical in 77 views of pages, dialogs and menus.\nhttps://github.com/aimanmalib/kembar/blob/main/laporan/gerbang.json",
+      "text": "587 unit tests and 460 browser tests pass: 257 in Chromium at 1440 px and 203 in WebKit as iPhone 13. Any console error fails them. axe finds nothing serious or critical in 101 views of pages, dialogs and menus.\nhttps://github.com/aimanmalib/kembar/blob/main/laporan/gerbang.json",
       "labels": [
         "Edge-Case Thinking"
       ],

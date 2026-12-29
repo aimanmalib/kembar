@@ -10,7 +10,7 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href
 
 <p align="center">From the same maker: <a href="https://kekal.sasateguh.com">Kekal</a>, 1st in Malaysia and 7th of 551 at Dev3pack · <a href="https://kawal.sasateguh.com">Kawal</a>, Best Student Team at QIE Hackathon 3.0 · <a href="https://aimanmalib.github.io/terkini">Terkini</a>, Tavily track winner at Global AI Hackathon. <a href="docs/PROOF.md">Sources</a>.</p>
 
-<p align="center">477 unit tests and 311 browser tests pass. The browser tests run in Chromium and in WebKit as iPhone 13. <a href="https://kembar.sasateguh.com/about">Rerun the core checks in your own browser</a>.</p>
+<p align="center">587 unit tests and 460 browser tests pass. The browser tests run in Chromium and in WebKit as iPhone 13. <a href="https://kembar.sasateguh.com/about">Rerun the core checks in your own browser</a>.</p>
 
 Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal for **Clone Hackathon** (haX.baby): 72 hours on the clock, then additions and repairs.
 
@@ -31,10 +31,10 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 
 | Check | Result |
 |---|---|
-| Unit tests | 477 pass |
-| Browser tests | 311 pass (180 in Chromium at 1440 px, 131 in WebKit as iPhone 13) |
+| Unit tests | 587 pass |
+| Browser tests | 460 pass (257 in Chromium at 1440 px, 203 in WebKit as iPhone 13) |
 | Console errors or warnings in those tests | 0 |
-| Serious or critical axe findings | 0 in 77 views |
+| Serious or critical axe findings | 0 in 101 views |
 
 **Measured on two other apps.** The Keep rehearsal had no pictures of its target, so its sizes are estimates and the 15 visual checklist items are unscored. To test the missing step I rebuilt one screen of Memos, an open-source notes app, from pictures, with icon shapes from the Lucide library, not from the pictures: 99.26 % of edges match at 1440 px and 99.30 % at 390 px, after 32 minutes. A second drill rebuilt one screen of Kanboard, an open-source Kanban board, in 25 minutes: 98.86 % of edges match at 1440 px and 99.51 % at 390 px. [How it was measured, and what still differs](docs/VISUAL-DRILL.md).
 

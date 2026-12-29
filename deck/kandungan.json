@@ -106,19 +106,19 @@
       "gambar": "img/verification.svg",
       "angka": [
         {
-          "nilai": "477",
+          "nilai": "587",
           "label": "unit tests passed"
         },
         {
-          "nilai": "311",
-          "label": "browser tests passed: 180 in Chromium at 1440 px, 131 in WebKit as iPhone 13"
+          "nilai": "460",
+          "label": "browser tests passed: 257 in Chromium at 1440 px, 203 in WebKit as iPhone 13"
         },
         {
           "nilai": "0",
           "label": "console errors or warnings in the browser tests"
         },
         {
-          "nilai": "77",
+          "nilai": "101",
           "label": "views checked with axe, with no serious or critical finding"
         }
       ],
