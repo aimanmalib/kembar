@@ -27,7 +27,7 @@ test.beforeEach(() => test.slow()); // three copies of the app in one test
 
 async function open(page: Page) {
   await page.goto(HOME);
-  await expect(page.getByTestId('two-tabs-page')).toHaveAttribute('data-ready', 'true');
+  await expect(page.getByTestId('two-tabs-page')).toHaveAttribute('data-ready', 'true', { timeout: 20_000 }); // two more copies of the app load here
   await expect(play(page)).toBeEnabled();
 }
 
