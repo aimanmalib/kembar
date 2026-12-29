@@ -106,12 +106,12 @@
       "gambar": "img/verification.svg",
       "angka": [
         {
-          "nilai": "587",
+          "nilai": "599",
           "label": "unit tests passed"
         },
         {
-          "nilai": "462",
-          "label": "browser tests passed: 258 in Chromium at 1440 px, 204 in WebKit as iPhone 13"
+          "nilai": "469",
+          "label": "browser tests passed: 262 in Chromium at 1440 px, 207 in WebKit as iPhone 13"
         },
         {
           "nilai": "0",

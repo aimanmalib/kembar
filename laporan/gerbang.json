@@ -1,36 +1,36 @@
 {
   "versi": 1,
-  "dijana": "2026-12-29T17:09:24.003Z",
+  "dijana": "2026-12-29T21:00:37.099Z",
   "C01": 0,
   "C02": 0,
   "unit": {
-    "files": 65,
-    "passed": 587,
+    "files": 67,
+    "passed": 599,
     "failed": 0,
     "skipped": 0
   },
   "e2e": {
     "projects": {
       "chromium-1440": {
-        "passed": 258,
+        "passed": 262,
         "failed": 0,
         "flaky": 0,
         "skipped": 6
       },
       "webkit-iphone13": {
-        "passed": 204,
+        "passed": 207,
         "failed": 0,
         "flaky": 0,
-        "skipped": 60
+        "skipped": 61
       }
     },
-    "passed": 462,
-    "total": 528,
+    "passed": 469,
+    "total": 536,
     "expectedFailures": 2,
     "console": {
       "errors": 0,
       "warnings": 0,
-      "testsChecked": 522
+      "testsChecked": 530
     },
     "axe": {
       "serious": 0,
@@ -38,26 +38,26 @@
       "views": 101
     }
   },
-  "e2eSource": "test-results/jk7/chromium-1440-1.json,test-results/jk7/chromium-1440-2.json,test-results/jk7/chromium-1440-3.json,test-results/jk7/webkit-iphone13-1.json,test-results/jk7/webkit-iphone13-2.json,test-results/jk7/webkit-iphone13-3.json",
+  "e2eSource": "test-results/jl5/chromium-1440-1/e2e.json,test-results/jl5/chromium-1440-2/e2e.json,test-results/jl5/chromium-1440-3/e2e.json,test-results/jl5/webkit-iphone13-1/e2e.json,test-results/jl5/webkit-iphone13-2/e2e.json,test-results/jl5/webkit-iphone13-3/e2e.json,test-results/jl5/webkit-iphone13-4/e2e.json",
   "komit": {
-    "count": 189,
+    "count": 195,
     "shallow": false,
     "first": {
       "sha": "aa9cb1487345e7d1f3c8415e85f7576670558f3c",
       "date": "2026-12-02T19:01:56+00:00"
     },
     "last": {
-      "sha": "3c4fbacdc8a891edbc3762a69377630c2655be55",
-      "date": "2026-12-29T17:08:53+00:00"
+      "sha": "0dcf993d68273640eaf9d4b8f1507b2eaf480620",
+      "date": "2026-12-29T20:56:40+00:00"
     }
   },
   "C04": {
     "since": "2026-12-19T20:49:00Z",
     "maxLines": 400,
-    "measured": 169,
-    "small": 141,
-    "meaningful": 169,
-    "medianLines": 148,
+    "measured": 175,
+    "small": 146,
+    "meaningful": 175,
+    "medianLines": 146,
     "largest": {
       "sha": "258f4b8",
       "lines": 2112
@@ -174,6 +174,10 @@
       {
         "sha": "59ee2d4",
         "lines": 402
+      },
+      {
+        "sha": "4b339b0",
+        "lines": 502
       }
     ]
   }

@@ -139,7 +139,7 @@
     {
       "title": "Verification",
       "criterion": "Edge-Case Thinking",
-      "from": "587 unit tests and 462 browser tests pass:",
+      "from": "599 unit tests and 469 browser tests pass:",
       "to": "in 101 views.",
       "proof": "laporan/gerbang.json"
     },
