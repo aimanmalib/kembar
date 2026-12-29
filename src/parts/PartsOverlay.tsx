@@ -40,6 +40,12 @@ const sizeOf = (el: Element | undefined) => {
   return { w: Math.ceil(r?.width ?? 0), h: Math.ceil(r?.height ?? 0) };
 };
 
+/** What no name may cover now. Behind a dialog only the event label counts. */
+const clearBoxes = (front: Element | null): Box[] =>
+  [...document.querySelectorAll(front ? LABEL : CLEAR)].map(boxOf).filter((b) => b.w > 0);
+
+const namesIn = (layer: HTMLElement | null) => [...(layer?.querySelectorAll<HTMLElement>('[data-part-name]') ?? [])];
+
 const windowBox = (): Box => ({ x: 0, y: 0, w: document.documentElement.clientWidth, h: window.innerHeight });
 
 const inside = (a: Box, b: Box) => a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;
@@ -89,13 +95,14 @@ function Layer() {
   const [{ marks, front }, setSeen] = useState<Seen>(look);
 
   // Anything may move the page (scrolling, a drag, a card growing), so look again on each frame.
+  // The words on the page and the names can change size while every part keeps its box (a font that arrives late).
   useEffect(() => {
     let last = '';
     let before: Element | null = null;
     let frame = requestAnimationFrame(function next() {
       const seen = look();
       const { w, h } = windowBox();
-      const now = JSON.stringify([seen.marks, w, h]);
+      const now = JSON.stringify([seen.marks, clearBoxes(seen.front), namesIn(layer.current).map(sizeOf), w, h]);
       if (now !== last || seen.front !== before) setSeen(seen);
       last = now;
       before = seen.front;
@@ -116,10 +123,9 @@ function Layer() {
   }, [front]);
 
   useLayoutEffect(() => {
-    const names = [...(layer.current?.querySelectorAll<HTMLElement>('[data-part-name]') ?? [])];
-    const clear = [...document.querySelectorAll(front ? LABEL : CLEAR)].map(boxOf).filter((b) => b.w > 0);
+    const names = namesIn(layer.current);
     const parts = marks.map(({ box }, i) => ({ box, size: sizeOf(names[i]) }));
-    placeLabels(parts, windowBox(), clear, data.overlay).forEach((at, i) => {
+    placeLabels(parts, windowBox(), clearBoxes(front), data.overlay).forEach((at, i) => {
       const el = names[i];
       if (!el) return;
       el.style.visibility = at ? 'visible' : 'hidden';

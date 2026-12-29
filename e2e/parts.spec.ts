@@ -214,3 +214,43 @@ for (const theme of ['light', 'dark'] as const) {
     await shot(page, info, `parts-320-drawer-${theme}`);
   });
 }
+
+test('names move off words that move or grow under them, though no part changes its box', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await ready(page);
+  await show(page);
+  await page.getByTestId('main-menu').click();
+  await labelled(page, 'Drawer', 'Header');
+  // A font that arrives late does this to every word at once; here one word goes exactly under a name.
+  const moved = await page.evaluate(() => {
+    const name = document.querySelector('[data-part-name="Drawer"]')!.getBoundingClientRect();
+    const word = document.querySelector<HTMLElement>('[data-testid="drawer"] li span')!;
+    const at = word.getBoundingClientRect();
+    word.style.translate = `${name.x - at.x}px ${name.y - at.y}px`;
+    return Math.abs(name.x - at.x) + Math.abs(name.y - at.y);
+  });
+  expect(moved).toBeGreaterThan(0);
+  await labelled(page, 'Drawer', 'Header');
+});
+
+test('names stay off the words of the drawer when the font arrives late', async ({ page }) => {
+  test.slow(); // the app starts while its fonts are held back
+  let release = () => {};
+  const held = new Promise<void>((done) => {
+    release = done;
+  });
+  await page.route('**/*.woff2', async (r) => {
+    await held;
+    await r.continue();
+  });
+  await page.setViewportSize({ width: 320, height: 800 });
+  // Not ready(): a held font keeps the load event from firing.
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByTestId('app-shell')).toHaveAttribute('data-status', 'ready', { timeout: 20_000 });
+  await show(page);
+  await page.getByTestId('main-menu').click();
+  await labelled(page, 'Drawer', 'Header');
+  release();
+  await page.evaluate(() => document.fonts.ready);
+  await labelled(page, 'Drawer', 'Header');
+});

@@ -5,7 +5,7 @@ import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import ui from '../src/data/ui.json' with { type: 'json' };
 import rules from '../src/data/rules.json' with { type: 'json' };
 import type { Locator } from '@playwright/test';
-import { addNote, card, noteCount, putRawNote, rawNote, ready, reloadSaved, settled, shot } from './support/app.ts';
+import { addNote, card, noteCount, putRawNote, rawNote, ready, reloadSaved, saved, settled, shot } from './support/app.ts';
 
 test.skip(({ isMobile }) => isMobile, 'desktop workflows; the phone editor has its own test in storage.spec.ts');
 
@@ -299,6 +299,7 @@ test('W09: trash, restore, delete forever and Empty Trash (confirmed); old trash
     await n.getByRole('button', { name: ui.card.trash }).click();
     await expect(card(page, t)).toHaveCount(0);
   }
+  await saved(page);
   await page.goto('/trash');
   await settled(page);
   await expect(page.getByTestId('note-card')).toHaveCount(3);
