@@ -7,7 +7,9 @@ import type { Seed, SeedNote } from '../../src/data/seed.ts';
 export const SOURCE = 'docs/ROUND-1.md';
 export const OUT = 'src/data/dossier.json';
 
-type Passage = { title: string; from: string; to: string; proof: string; pinned?: boolean };
+type Span = { from: string; to: string };
+/** `also`: a second passage of the dossier, on its own lines after the first. */
+type Passage = Span & { title: string; also?: Span; proof: string; pinned?: boolean };
 export type DossierConfig = {
   maxWords: number;
   /** Repository paths in `proof` get this in front. */
@@ -37,6 +39,10 @@ export function passage(source: string, { title, from, to }: Pick<Passage, 'titl
   return source.slice(start, end + to.length);
 }
 
+/** What a note takes from the dossier: one passage, or two that do not follow each other there. */
+export const passagesOf = (source: string, { title, from, to, also }: Pick<Passage, 'title' | 'from' | 'to' | 'also'>): string[] =>
+  [{ from, to }, ...(also ? [also] : [])].map((span) => passage(source, { title, ...span }));
+
 export function buildDossier(markdown: string, config: DossierConfig): Seed {
   const source = plain(markdown);
   const note = (title: string, text: string, proof: string, rest: Partial<SeedNote>): SeedNote => {
@@ -53,7 +59,7 @@ export function buildDossier(markdown: string, config: DossierConfig): Seed {
       ...config.notes.map((n) => {
         const criterion = config.criteria[n.criterion];
         if (!criterion) throw new Error(`dossier: "${n.title}" has an unknown criterion: ${n.criterion}`);
-        return note(n.title, passage(source, n), n.proof, {
+        return note(n.title, passagesOf(source, n).join('\n'), n.proof, {
           ...(n.pinned && { pinned: true }),
           labels: [n.criterion],
           color: criterion.color,

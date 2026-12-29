@@ -100,6 +100,7 @@
       "criterion": "Stack & Squad Fit",
       "from": "I am solo: every block",
       "to": "three nights of sleep.",
+      "also": { "from": "- 48 to 60 h. QA:", "to": "2 h spare." },
       "proof": "docs/FINALE.md"
     },
     {

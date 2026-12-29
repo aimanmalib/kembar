@@ -106,7 +106,7 @@
     },
     {
       "title": "The 72 hours",
-      "text": "I am solo: every block is craft and logic, then QA, with three nights of sleep.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/FINALE.md",
+      "text": "I am solo: every block is craft and logic, then QA, with three nights of sleep.\n- 48 to 60 h. QA: side by side with the captures. Done at 0 console errors and 0 serious axe findings. Then a freeze.\n- 60 to 70 h: fixes, setup guide, video. 2 h spare.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/FINALE.md",
       "labels": [
         "Stack & Squad Fit"
       ],

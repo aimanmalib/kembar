@@ -2,7 +2,7 @@
 // the app leaves them for the visitor's own notes by accident.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { asFile, buildDossier, OUT, passage, plain, readConfig, SOURCE, wordsIn, type DossierConfig } from '../../alat/dossier/dossier.ts';
+import { asFile, buildDossier, OUT, passage, passagesOf, plain, readConfig, SOURCE, wordsIn, type DossierConfig } from '../../alat/dossier/dossier.ts';
 import { asksForDossier, sideIn, withWord } from '../../src/app/dossier.ts';
 import { checkSeed, type Seed } from '../../src/data/seed.ts';
 
@@ -17,9 +17,11 @@ describe('the dossier as notes', () => {
 
   it('copies every note but the first from the dossier, word for word', () => {
     expect(() => checkSeed(seed)).not.toThrow();
-    for (const { title, text = '' } of seed.notes.slice(1)) {
+    for (const [i, { title, text = '' }] of seed.notes.slice(1).entries()) {
       const body = text.split('\n').slice(0, -1).join('\n');
-      expect(plain(source).includes(body), title).toBe(true);
+      const parts = passagesOf(plain(source), config.notes[i]!);
+      expect(parts.join('\n'), title).toBe(body);
+      for (const part of parts) expect(plain(source).includes(part), title).toBe(true);
       expect(wordsIn(body), title).toBeGreaterThan(5);
     }
   });

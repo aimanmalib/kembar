@@ -135,6 +135,30 @@ describe('numbers a judge reads', () => {
   });
 });
 
+describe('the hours of the finale', () => {
+  const row = (words: string) => {
+    const found = readFileSync('docs/FINALE.md', 'utf8').split('\n').filter((l) => l.startsWith('| ') && l.includes(words));
+    expect(found, words).toHaveLength(1);
+    const [, from, to] = /^\| (\d+) to (\d+) \|/.exec(found[0] as string) ?? [];
+    return { from, to };
+  };
+  const note = json<{ notes: { title: string; text: string }[] }>('src/data/dossier.json').notes.find((n) => n.title === 'The 72 hours')?.text ?? '';
+
+  it('are those of the plan in the README and in the dossier note: the last full check, the freeze and what is left after it', () => {
+    const check = row('feature freeze');
+    const last = row('Submitted');
+    const spare = row('Nothing is planned here');
+    expect(last.from).toBe(check.to);
+    expect(readme).toContain(`final pass ${check.from} to ${check.to} |`);
+    for (const role of ['Frontend craft', 'System logic']) expect(readme).toContain(`| ${role} | 0 to ${check.to} |`);
+    expect(readme).toContain(`The feature list closes at hour ${check.to}. Hours ${last.from} to ${last.to} hold only fixes`);
+    expect(Number(spare.to) - Number(spare.from)).toBe(2);
+    expect(readme).toContain('the last two are spare');
+    expect(note).toMatch(new RegExp(`- ${check.from} to ${check.to} h\\. QA: .* Then a freeze\\.`));
+    expect(note).toContain(`- ${last.from} to ${last.to} h: fixes, setup guide, video. 2 h spare.`);
+  });
+});
+
 describe('the way into the repository', () => {
   it('gives the number of files that are there (npm run saiz-repo)', () => {
     const { file, size } = gate.report.readme;

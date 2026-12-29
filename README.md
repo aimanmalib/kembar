@@ -140,6 +140,18 @@ What is built, feature by feature, is in [the feature list](NOTES.md#what-is-bui
   in up to 0.7; beyond that it slows down
   ([ADR 0062](docs/decisions/0062-one-new-note-measures-one-card.md)).
 
+## Who does what in the 72 hours
+
+I work alone, so I hold all three roles, and each block of the finale is split between them.
+
+| Role | Hours | Work |
+|---|---|---|
+| Frontend craft | 0 to 60 | Captures by hand, tokens, layout, core screens, motion, side-by-side polish |
+| System logic | 0 to 60 | Routes, operations, store, storage, undo, shortcuts, error states |
+| QA | End of every block; final pass 48 to 60 | Side by side with the captures, 0 console errors, 0 serious axe findings |
+
+The feature list closes at hour 60. Hours 60 to 70 hold only fixes, the setup guide, the video and the submission; the last two are spare. [The full plan](docs/FINALE.md) gives each block its "Done when".
+
 ## Built during Clone Hackathon
 
 This repository is the rehearsal and kit for Clone Hackathon, started with
