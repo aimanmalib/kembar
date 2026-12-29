@@ -11,7 +11,7 @@
 // Touch (ADR 0026): a finger that moves at once scrolls the page. A finger held
 // still selects the card (W11); moving it after that drags the card instead.
 // Near the top or bottom edge the page scrolls (ADR 0027, edgeScroll.ts).
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import layout from '../data/layout.json';
 import { labelHeight } from '../label/labelHeight.ts';
 import { startEdgeScroll } from './edgeScroll.ts';
@@ -79,6 +79,8 @@ export function useCardDrag(ids: string[], { slots, onMove, onHold }: Options) {
   const dragRef = useRef<Drag | null>(null);
   const box = useRef<HTMLElement | null>(null);
   const swallowClick = useRef(false);
+  /** The card under the press, and where the press was. */
+  const pressed = useRef<{ card: HTMLElement; x: number; y: number } | null>(null);
   const holdTimer = useRef(0);
   const stopScroll = useRef<(() => void) | null>(null);
   const latest = useRef({ ids, slots, onMove, onHold });
@@ -203,14 +205,17 @@ export function useCardDrag(ids: string[], { slots, onMove, onHold }: Options) {
 
   const onPointerDown = (e: PointerEvent<HTMLElement>) => {
     swallowClick.current = false;
+    pressed.current = null;
     if (start.current) end(false); // a second finger: a pinch, not a hold
     const touch = e.pointerType === 'touch';
-    if (e.button !== 0 || !e.isPrimary || (!touch && !onMove)) return;
+    if (e.button !== 0 || !e.isPrimary) return;
     const target = e.target as Element;
     if (target.closest(CONTROL)) return;
     const card = target.closest<HTMLElement>(CARD);
     const id = card?.dataset.noteId;
     if (!card || !id || !latest.current.ids.includes(id)) return;
+    pressed.current = { card, x: e.clientX, y: e.clientY };
+    if (!touch && !onMove) return;
     box.current = e.currentTarget;
     const now = { x: e.clientX, y: e.clientY };
     const corner = card.getBoundingClientRect();
@@ -230,12 +235,23 @@ export function useCardDrag(ids: string[], { slots, onMove, onHold }: Options) {
     if (start.current?.touch) e.preventDefault();
   };
 
-  /** The click that ends a drag or a hold must not open the note (a key press, detail 0, is never one). */
-  const onClickCapture = (e: { detail: number; stopPropagation(): void; preventDefault(): void }) => {
-    if (!swallowClick.current || e.detail === 0) return;
-    swallowClick.current = false;
-    e.stopPropagation();
-    e.preventDefault();
+  /**
+   * The click that ends a drag or a hold must not open the note (a key press, detail 0, is never one).
+   * While cards glide, a press can begin on one card and end on another that passes over it. The browser
+   * then sends the click to the grid, and no card would hear it: it belongs to the card that was pressed.
+   */
+  const onClickCapture = (e: MouseEvent<HTMLElement>) => {
+    if (e.detail === 0) return;
+    const press = pressed.current;
+    pressed.current = null;
+    if (swallowClick.current) {
+      swallowClick.current = false;
+      e.stopPropagation();
+      e.preventDefault();
+      return;
+    }
+    if (!press?.card.isConnected || (e.target as Element).closest(CARD)) return;
+    if (Math.hypot(e.clientX - press.x, e.clientY - press.y) < layout.drag.thresholdPx) press.card.click();
   };
 
   return { drag, touchRef, handlers: { onPointerDown, onContextMenu, onClickCapture } };

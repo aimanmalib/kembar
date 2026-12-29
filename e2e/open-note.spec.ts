@@ -97,6 +97,37 @@ test('another card pressed the moment the editor goes opens that note, and Back 
   await expect.poll(() => at(page)).toBe('/');
 });
 
+test('a card that glides away under the press still opens, and a press that slides off a card opens nothing', async ({ page }) => {
+  await ready(page);
+  const pressed = card(page, TITLE);
+  await pressed.scrollIntoViewIfNeeded();
+  await still(page);
+  const box = (await pressed.boundingBox())!;
+  const x = box.x + 60;
+  const y = box.y + 16;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  // What a card does while the others make room for a new note: it is elsewhere when the button comes up.
+  await pressed.evaluate((el) => {
+    el.style.transition = 'none';
+    el.style.translate = '0 -2000px';
+  });
+  expect(await pressed.evaluate((el, at) => el.contains(document.elementFromPoint(at.x, at.y)), { x, y })).toBe(false);
+  await page.mouse.up();
+  await expect.poll(() => at(page)).toBe(`/?note=${ID}`);
+  await expect(editor(page).locator('input').first()).toHaveValue(TITLE);
+
+  // Search results cannot be dragged, so a press that moves there is only a change of mind.
+  await ready(page, '/search?q=agenda');
+  const found = (await card(page, 'Meeting notes').boundingBox())!;
+  await page.mouse.move(found.x + 60, found.y + 16);
+  await page.mouse.down();
+  await page.mouse.move(found.x + found.width + 40, found.y + 16, { steps: 4 });
+  await page.mouse.up();
+  expect(at(page)).toBe('/search?q=agenda');
+  await expect(editor(page)).toHaveCount(0);
+});
+
 test('a reload keeps the note open, and Back still closes it', async ({ page }) => {
   await ready(page);
   await open(page);
