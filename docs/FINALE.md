@@ -16,6 +16,16 @@ I work alone, so each block is split by pass: how it looks, then how it works. T
 
 Three nights of about five hours are inside these blocks. If a block runs over, things go in this order: settings, secondary views, extra shortcuts. The core flow, its error states and the event label always stay.
 
+## If the target is another kind of product
+
+The rehearsal was an app for one person with cards. The first two hours decide which line applies. No line brings code from the rehearsal, only the way it was built. Operations, undo, shortcuts and tokens stay in all of them.
+
+- **Several users.** Each operation gets an author, and a second tab plays the second person. There is no server and no sign-in, and the site says so. Secondary views are cut to pay for it.
+- **A canvas.** One SVG layer that pans and zooms takes the place of the grid. Settings and secondary views are cut.
+- **A table or a very long list.** Only the rows in sight are drawn. Extra shortcuts are cut.
+
+## Rules that do not change
+
 Every commit after the generated first one changes at most 400 hand-written lines. A git hook in the starter refuses a larger one ([ADR 0044](decisions/0044-commit-size-limit.md)).
 
 Clean room: no automated browser, `curl` or download touches the target ([ADR 0002](decisions/0002-clean-room.md)). Controls that are not built say so and are listed under known gaps.

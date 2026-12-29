@@ -11,7 +11,8 @@ it exists; code-quality items pass on gate measures (C01 console, C02 axe).
 Items without a reference are not counted, so the 15 visual items wait for
 captures. C04 (small, meaningful commits) is measured from git and does not
 pass: 17 of the 32 commits inside the 72 hours changed more than 400
-hand-written lines, and so did 3 of the commits after them.
+hand-written lines. So did 10 of the 122 commits after them, counted up to
+`cc58042` on 29 December. The middle commit went from 431 lines to 142.
 Counting every item without a reference as zero, parity is 43.3 %
 ([ADR 0018](decisions/0018-parity-status-from-evidence.md),
 [ADR 0031](decisions/0031-measure-commit-size.md)).
