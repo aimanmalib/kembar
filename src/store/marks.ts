@@ -21,9 +21,15 @@ export function settle(steps: Step[], gone: Gone[]): Step[] {
 
 export function createMarks(tab: string) {
   const by = new Map<string, string | null>();
+  /** Fields as they were before a reload: another tab that is open knows better. */
+  const old = new Set<string>();
   let made = 0;
   const at = (field: string) => by.get(field) ?? null;
-  const write = (marks: Marks) => Object.entries(marks).forEach(([field, step]) => by.set(field, step));
+  const write = (marks: Marks) =>
+    Object.entries(marks).forEach(([field, step]) => {
+      by.set(field, step);
+      old.delete(field);
+    });
 
   return {
     /** Makes `op`, already applied, the newest step on each of its fields. */
@@ -56,8 +62,16 @@ export function createMarks(tab: string) {
 
     hear: write,
     /** For a tab that has just opened; what it did in the meantime is newer. */
-    learn: (marks: Marks) => write(Object.fromEntries(Object.entries(marks).filter(([field]) => !by.has(field)))),
+    learn: (marks: Marks) => write(Object.fromEntries(Object.entries(marks).filter(([field]) => !by.has(field) || old.has(field)))),
     all: (): Marks => Object.fromEntries(by),
-    clear: () => by.clear(),
+    /** After a reload: what this tab knew before it. */
+    recall(marks: Marks) {
+      write(marks);
+      Object.keys(marks).forEach((field) => old.add(field));
+    },
+    clear() {
+      by.clear();
+      old.clear();
+    },
   };
 }

@@ -271,6 +271,15 @@ export function without(op: Op, ids: ReadonlySet<string>): Op | null {
   return ops.length ? { type: 'batch', ops } : null;
 }
 
+/** The notes `op` is about, and those of them it makes. */
+export function about(op: Op): { all: string[]; made: string[] } {
+  if (op.type === 'labels') return { all: [], made: [] };
+  if (op.type === 'update') return { all: [op.id], made: [] };
+  if (op.type !== 'batch') return { all: [op.note.id], made: op.type === 'create' ? [op.note.id] : [] };
+  const parts = op.ops.map(about);
+  return { all: parts.flatMap((p) => p.all), made: parts.flatMap((p) => p.made) };
+}
+
 /** An update op for `patch`, recording only the fields that change (a reminder is one field); null when nothing does. */
 export function updateOp(note: Note, patch: NotePatch): Op | null {
   const before: NotePatch = {};

@@ -13,6 +13,7 @@ import seedJson from '../data/seed.json';
 import type { Seed } from '../data/seed.ts';
 import { closeKembarDb, idbStorage, openKembarDb } from './db.ts';
 import { caseStore } from './hardCases.ts';
+import { leave, take } from './kept.ts';
 import { memoryStorage } from './memory.ts';
 import { createNotesStore, type NotesState } from './notesStore.ts';
 import { toastStore } from './toast.ts';
@@ -28,6 +29,23 @@ function channel() {
   }
 }
 
+/** Only the visitor's own notes wait out a reload, so only their undo history does. */
+const keeps = typeof window !== 'undefined' && !hardCase && !inDossier && !side;
+
+/** Reading the property itself throws where the browser blocks storage. */
+function tabStorage(): Storage | null {
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
+const kept = () => {
+  const tab = keeps ? tabStorage() : null;
+  return tab && take(tab);
+};
+
 const demo = () => ({
   // The font loads while the database opens, so the skeleton covers both.
   open: async () => {
@@ -36,6 +54,7 @@ const demo = () => ({
   },
   channel: channel(),
   seed: seedJson as Seed,
+  kept,
 });
 
 /** The dossier never opens the visitor's database and tells no other tab: a reload brings its notes back. */
@@ -73,7 +92,11 @@ notesStore.subscribe(() => {
 // Back/forward cache: a hidden page must not keep the database open (it can
 // stall the next page's transactions in WebKit); a restored page reloads.
 if (typeof window !== 'undefined') {
-  window.addEventListener('pagehide', closeKembarDb);
+  window.addEventListener('pagehide', () => {
+    const tab = keeps ? tabStorage() : null;
+    if (tab) leave(tab, notesStore.getState().keep());
+    closeKembarDb();
+  });
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) location.reload();
   });

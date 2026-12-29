@@ -11,10 +11,11 @@ import { imageUrls, usedImages, type Picture } from './images.ts';
 import type { Note, NoteBody, NoteImage, NoteStorage, Reminder, Snapshot } from './model.ts';
 import { copyNote, patchManyOp, pinTarget, toggledBody, toggleLabelManyOp } from './bulk.ts';
 import { createLabelOp, deleteLabelOp, findByName, renameLabelOp, toggleLabelOp } from './labels.ts';
-import { apply, expiredTrash, invert, isEmptyNote, onlyMine, without, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
+import { about, apply, expiredTrash, invert, isEmptyNote, onlyMine, without, updateOp, type LogEntry, type NotePatch, type Op } from './ops.ts';
 import { loadOrSeed, resetDemo } from './seeding.ts';
 import { moveOp, topOrder } from './order.ts';
 import { createBacklog } from './backlog.ts';
+import type { Kept } from './kept.ts';
 import { createMarks, settle, type News, type Step } from './marks.ts';
 
 export type LoadStatus = 'loading' | 'ready' | 'memory';
@@ -49,9 +50,11 @@ export type Deps = {
   newLabelId?: () => string;
   newItemId?: () => string;
   newImageId?: () => string;
+  /** The undo history the last page of this tab left (kept.ts). */
+  kept?: () => Kept | null;
 };
 
-/** Operations this tab can undo and redo (session only; the stored log is the record). */
+/** Operations this tab can undo and redo. It waits out a reload (kept.ts) and ends with the tab; the stored log is the record. */
 export type History = { undo: Step[]; redo: Step[] };
 
 /** One step of undo or redo: the step, the part of it that ran, and how many changes of another tab stayed. */
@@ -120,6 +123,8 @@ export type NotesState = {
   retrySave(): Promise<void>;
   /** Resolves once every queued write has reached storage. */
   flushed(): Promise<void>;
+  /** The undo history for the next page of this tab; null when a change on screen is not stored, or there is no history. */
+  keep(): Kept | null;
 };
 
 export function createNotesStore(deps: Deps) {
@@ -215,6 +220,15 @@ export function createNotesStore(deps: Deps) {
         const loaded = await loadOrSeed(storage, deps.seed, now());
         let snapshot: Snapshot = { notes: loaded.notes, labels: loaded.labels };
         set({ snapshot, status });
+        const kept = deps.kept?.() ?? null;
+        if (kept && status === 'ready') {
+          marks.recall(kept.marks);
+          set({ history: kept.history });
+          // A note deleted for good while this page was away takes its steps with it. One that Redo makes again was not.
+          const [undo, redo] = [kept.history.undo, kept.history.redo].map((steps) => steps.map((step) => about(step.op)));
+          const here = new Set([...snapshot.notes.map((n) => n.id), ...redo!.flatMap((s) => s.made)]);
+          forget(new Set([...undo!, ...redo!].flatMap((s) => s.all).filter((id) => !here.has(id))));
+        }
         const expired = expiredTrash(snapshot.notes, now(), rules.trashDays);
         if (expired) {
           snapshot = apply(snapshot, expired);
@@ -478,6 +492,11 @@ export function createNotesStore(deps: Deps) {
 
       flushed() {
         return queue;
+      },
+
+      keep() {
+        const { history, unsaved } = get();
+        return unsaved || history.undo.length + history.redo.length === 0 ? null : { history, marks: marks.all() };
       },
     };
   });

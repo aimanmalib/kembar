@@ -49,7 +49,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 | `laporan/` | Test and parity numbers, written by scripts |
 
 <!-- size:start (npm run saiz-repo) -->
-The app is 157 files in `src/`. Tests are 121 files. The tools are 104 files, kept apart in `alat/`.
+The app is 158 files in `src/`. Tests are 123 files. The tools are 104 files, kept apart in `alat/`.
 <!-- size:end -->
 
 Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `sebelah` side by side, `tangkap` capture, `pariti` parity, `latihan` rehearsal. Each tool is described in [alat/README.md](alat/README.md).

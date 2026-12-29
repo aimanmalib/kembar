@@ -29,6 +29,7 @@ only the stored value still left 122.
    changed. A tab that opens asks the others for the list.
 6. `apply`, `invert` and the stored log keep their form. The list is not stored:
    the undo history does not outlive a reload either.
+   (Since [0069](0069-undo-outlives-a-reload.md) both outlive a reload of their tab.)
 
 ## Consequences
 

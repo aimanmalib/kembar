@@ -42,3 +42,4 @@ so details the pages do not describe are our own choices, listed here.
 - Rollback: revert the commit; IndexedDB stays at v2 (no schema change),
   and older builds ignore nothing new except labels they already read.
 - Undo after a reload starts empty; the stored log still has every operation.
+  Since [0069](0069-undo-outlives-a-reload.md) the tab keeps its undo steps over a reload.
