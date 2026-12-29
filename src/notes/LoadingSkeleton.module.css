@@ -3,23 +3,44 @@
   padding: var(--k-page-pad);
 }
 
+[data-compact='true'] .skeleton {
+  padding: var(--k-page-pad-compact);
+}
+
 .composer {
   max-width: var(--k-composer-w);
-  height: var(--k-search-h);
+  height: calc(var(--k-composer-hit) + 2 * var(--k-composer-pad-y));
   margin: 0 auto var(--k-composer-gap);
   border-radius: var(--k-composer-radius);
   background: var(--k-skeleton);
 }
 
+/* The columns of the note grid (layout.json): 240 px and 16 px apart, two on a phone. */
 .grid {
-  display: flex;
-  flex-wrap: wrap;
+  --gutter: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 240px);
+  align-items: start;
   justify-content: center;
-  gap: 16px;
+  gap: var(--gutter);
+}
+
+[data-compact='true'] .grid {
+  --gutter: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* One line of a section title, and the space below it. */
+.title {
+  grid-column: 1 / -1;
+  width: 48px;
+  height: 16px;
+  margin-bottom: calc(var(--k-section-title-gap) - var(--gutter));
+  border-radius: var(--k-composer-radius);
+  background: var(--k-skeleton);
 }
 
 .card {
-  width: 240px;
   border-radius: var(--k-card-radius);
   background: var(--k-skeleton);
 }

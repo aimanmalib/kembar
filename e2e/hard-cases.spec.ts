@@ -21,6 +21,20 @@ test('slow: grey cards hold the place until storage opens', async ({ page }, inf
   expect(await noteCount(page)).toBeGreaterThan(5);
 });
 
+test('slow: the composer and the first card do not move when the notes arrive', async ({ page }) => {
+  await page.goto('/?case=slow');
+  const grey = { composer: page.getByTestId('loading-skeleton').locator('div').first(), card: page.getByTestId('skeleton-card').first() };
+  await expect(grey.card).toBeVisible();
+  const before = [await grey.composer.boundingBox(), await grey.card.boundingBox()].map((q) => q!);
+  await settled(page);
+  const after = [await page.getByTestId('composer').boundingBox(), await page.getByTestId('note-card').first().boundingBox()].map((q) => q!);
+  for (const [i, now] of after.entries()) {
+    expect(Math.abs(now.x - before[i]!.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(now.y - before[i]!.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(now.width - before[i]!.width)).toBeLessThanOrEqual(1);
+  }
+});
+
 test('empty: each view says what belongs there, and the word stays in the address', async ({ page }, info) => {
   await ready(page, '/?case=empty');
   await expect(page.getByTestId('empty-state')).toContainText(ui.empty.notes);

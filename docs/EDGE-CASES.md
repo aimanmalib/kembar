@@ -19,7 +19,7 @@ Four of them open at an address, with storage that makes the case happen:
 
 | Case | What happens | Test |
 |---|---|---|
-| The database is slow to open or blocked by an older tab | Skeleton cards show and the page is marked busy. | [`e2e/storage.spec.ts`](../e2e/storage.spec.ts): `C05: a loading skeleton shows while the database is still opening` |
+| The database is slow to open or blocked by an older tab | Skeleton cards show where the first notes will be, and the page is marked busy. | [`e2e/storage.spec.ts`](../e2e/storage.spec.ts): `C05: a loading skeleton shows while the database is still opening`<br>[`e2e/hard-cases.spec.ts`](../e2e/hard-cases.spec.ts): `slow: the composer and the first card do not move when the notes arrive` |
 | The font arrives after the notes are ready to draw | The first cards wait for it, so they do not move when it arrives. | [`e2e/fonts.spec.ts`](../e2e/fonts.spec.ts): `the first cards are drawn in Roboto and do not move, though the font is slower than the database` |
 | The font arrives even later, while a long note is open | The text field measures its height again. | [`e2e/fonts.spec.ts`](../e2e/fonts.spec.ts): `a long note fits its text again when the font arrives late` |
 | The page is reloaded with no connection | The app opens from its own copy, and edits made offline are stored. | [`e2e/offline.spec.ts`](../e2e/offline.spec.ts): `without a connection the app reloads, keeps its notes and saves new ones` |
