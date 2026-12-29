@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test';
 import { checkA11y, expect, test } from '../alat/gerbang/fixture.ts';
 import about from '../src/data/about.json' with { type: 'json' };
 import ui from '../src/data/ui.json' with { type: 'json' };
-import { addNote, card, noteCount, ready, saved, settled, shot } from './support/app.ts';
+import { addNote, card, noteCount, ready, saved, settled, shot, still } from './support/app.ts';
 
 const bar = (page: Page) => page.getByTestId('case-bar');
 const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
@@ -48,6 +48,7 @@ test('refused: the alert shows, and Try again stores the change', async ({ page 
   await addNote(page, 'Refused once');
   const alert = page.getByTestId('save-alert-page');
   await expect(alert).toContainText(ui.status.unsaved);
+  await still(page); // the new card fades in
   await checkA11y(page, info, 'case refused');
   await shot(page, info, 'case-refused');
   await page.getByTestId('save-retry-page').click();
