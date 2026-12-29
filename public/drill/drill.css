@@ -1,0 +1,219 @@
+/* The two drills, each as one picture cut in two by a line the reader moves.
+   Each file holds the original (left), a 24 px gap and the rebuild (right). */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-bottom: 48px;
+  background: #ffffff;
+  color: #202124;
+  font: 400 16px/24px Roboto, Arial, sans-serif;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 500;
+}
+
+h2 {
+  margin: 48px 0 12px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+p {
+  max-width: 68ch;
+  margin: 12px 0;
+}
+
+a {
+  color: #1967d2;
+}
+
+:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.back {
+  margin: 0;
+}
+
+.lead {
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.pair {
+  --part: 0.5;
+  --grip: 40px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 1440 / 900;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #dadce0;
+}
+
+.pair img {
+  position: absolute;
+  top: 0;
+  width: calc(100% * 2904 / 1440);
+  max-width: none;
+  height: 100%;
+}
+
+.pair .original {
+  left: 0;
+  /* Only the share left of the line. The picture is wider than the frame, so the share is of the frame. */
+  clip-path: inset(0 calc(100% - (var(--grip) / 2 + var(--part) * (100% * 1440 / 2904 - var(--grip)))) 0 0);
+}
+
+.pair .rebuild {
+  left: calc(-100% * 1464 / 1440);
+}
+
+.pair input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: ew-resize;
+  /* A finger that moves up or down still scrolls the page. */
+  touch-action: pan-y;
+}
+
+.pair input::-webkit-slider-runnable-track {
+  height: 100%;
+}
+
+.pair input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--grip);
+  height: 100%;
+  border: 0;
+  background:
+    radial-gradient(circle at center, #1a73e8 0 13px, #ffffff 13.5px 15px, transparent 15.5px),
+    linear-gradient(to right, transparent 19px, #1a73e8 19px 21px, transparent 21px);
+}
+
+.pair input::-moz-range-thumb {
+  width: var(--grip);
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at center, #1a73e8 0 13px, #ffffff 13.5px 15px, transparent 15.5px),
+    linear-gradient(to right, transparent 19px, #1a73e8 19px 21px, transparent 21px);
+}
+
+.pair.differs {
+  filter: invert(1);
+}
+
+.pair.differs .original {
+  clip-path: inset(0 calc(100% - 100% * 1440 / 2904) 0 0);
+  mix-blend-mode: difference;
+}
+
+.pair.differs input {
+  visibility: hidden;
+}
+
+.under {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
+  color: #5f6368;
+  font-size: 14px;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #dadce0;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #1967d2;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:hover,
+button[aria-pressed='true'] {
+  background: #e8f0fe;
+}
+
+.hint {
+  margin: 0;
+  color: #5f6368;
+  font-size: 14px;
+}
+
+table {
+  width: 100%;
+  max-width: 560px;
+  margin: 16px 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 8px 0;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: right;
+  font-weight: 400;
+}
+
+thead th {
+  color: #5f6368;
+  font-size: 14px;
+}
+
+tbody th {
+  text-align: left;
+}
+
+tbody tr:first-child > * {
+  font-weight: 500;
+}
+
+.notice {
+  margin-top: 32px;
+  color: #5f6368;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* The event's label, as in the app: a bar along the bottom edge. */
+.event-label {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #e0e0e0;
+  background: #ffffff;
+  color: #5f6368;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}

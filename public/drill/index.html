@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two visual drills · Kembar · Clone Hackathon rehearsal</title>
+  <meta name="description" content="Two screens rebuilt from pictures against the clock, each next to its original, with the measured result.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/drill/drill.css">
+  <script src="/drill/drill.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="/about">About this build</a></p>
+    <h1>Rebuilt from pictures, then measured</h1>
+    <p class="lead">The finale's first hard step, practised twice: rebuild a screen that was only seen in pictures, against the clock. Claude Code wrote both rebuilds and never opened the source of either app. Drag the line, or use the arrow keys.</p>
+
+    <section aria-labelledby="notes">
+      <h2 id="notes">A notes app, in 32 minutes</h2>
+      <div class="pair">
+        <img class="rebuild" src="/drill/notes.png" width="2904" height="900" alt="One screen of the Memos notes app, original and rebuild in one picture: a side panel with a calendar and five notes.">
+        <img class="original" src="/drill/notes.png" width="2904" height="900" alt="">
+        <input type="range" min="0" max="100" value="50" aria-label="Notes app: how much of the original shows">
+      </div>
+      <div class="under"><span>Original</span><button type="button" aria-pressed="false">Show what differs</button><span>Rebuild</span></div>
+      <p class="hint" hidden>White is the same in both. Dark is what differs.</p>
+      <table>
+        <thead><tr><td></td><th scope="col">1440 px</th><th scope="col">390 px</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Edges that match</th><td>99.26 %</td><td>99.30 %</td></tr>
+          <tr><th scope="row">Pixels that match</th><td>99.89 %</td><td>99.67 %</td></tr>
+          <tr><th scope="row">Edges, for a blank page</th><td>0 %</td><td>0 %</td></tr>
+        </tbody>
+      </table>
+      <p>The rebuild is a page of <a href="https://github.com/aimanmalib/kembar/tree/main/alat/latihan-visual/bina">HTML and CSS</a> without a script. What still differs: five icons, the card corners and one word that sits a fraction of a pixel off.</p>
+    </section>
+
+    <section aria-labelledby="board">
+      <h2 id="board">A Kanban board, in 25 minutes</h2>
+      <div class="pair">
+        <img class="rebuild" src="/drill/board.png" width="2904" height="900" alt="One screen of the Kanboard project board, original and rebuild in one picture: four columns of cards.">
+        <img class="original" src="/drill/board.png" width="2904" height="900" alt="">
+        <input type="range" min="0" max="100" value="50" aria-label="Kanban board: how much of the original shows">
+      </div>
+      <div class="under"><span>Original</span><button type="button" aria-pressed="false">Show what differs</button><span>Rebuild</span></div>
+      <p class="hint" hidden>White is the same in both. Dark is what differs.</p>
+      <table>
+        <thead><tr><td></td><th scope="col">1440 px</th><th scope="col">390 px</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Edges that match</th><td>98.86 %</td><td>99.51 %</td></tr>
+          <tr><th scope="row">Pixels that match</th><td>99.80 %</td><td>99.80 %</td></tr>
+          <tr><th scope="row">Edges, for a blank page</th><td>0 %</td><td>0 %</td></tr>
+        </tbody>
+      </table>
+      <p>Its cards also move between columns by mouse, touch and keyboard, with undo. No number here measures that part.</p>
+    </section>
+
+    <h2>How to read the numbers</h2>
+    <p>An edge is a pixel where the picture changes: the outline of a letter, an icon or a box. Most of a screen is empty, so a blank page already gets a high pixel number. It gets 0 % of the edges.</p>
+    <p>What this does not prove: both sides were drawn by the same browser with the same system font, and the model may have met these public projects in its training. <a href="https://github.com/aimanmalib/kembar/blob/main/docs/VISUAL-DRILL.md">The full record</a> has the rules, the timing and the rest of the differences.</p>
+    <p class="notice"><a href="https://github.com/usememos/memos">Memos</a> and <a href="https://github.com/kanboard/kanboard">Kanboard</a> are open-source apps under the MIT licence, copyright their authors. Icon shapes come from <a href="https://github.com/aimanmalib/kembar/blob/main/alat/latihan-visual/bina/LICENSE-lucide.txt">Lucide</a> and Font Awesome 4 (SIL OFL 1.1).</p>
+  </main>
+  <aside class="event-label" aria-label="About this site">Clone Hackathon rehearsal · practice on two open-source apps · not affiliated with Memos or Kanboard</aside>
+</body>
+</html>

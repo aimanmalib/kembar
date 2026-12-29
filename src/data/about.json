@@ -58,6 +58,7 @@
   "links": {
     "heading": "Links",
     "items": [
+      { "text": "Two visual drills: original and rebuild, one over the other", "url": "/drill/" },
       { "text": "Source code", "url": "https://github.com/aimanmalib/kembar" },
       { "text": "Round 1 dossier (text)", "url": "https://github.com/aimanmalib/kembar/blob/main/docs/ROUND-1.md" },
       { "text": "Round 1 deck (PDF)", "url": "https://github.com/aimanmalib/kembar/blob/main/docs/deck.pdf" },
