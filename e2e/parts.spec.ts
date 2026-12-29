@@ -254,3 +254,44 @@ test('names stay off the words of the drawer when the font arrives late', async 
   await page.evaluate(() => document.fonts.ready);
   await labelled(page, 'Drawer', 'Header');
 });
+
+test('names move off words again when the drawing was made with an old position of them', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await ready(page);
+  await show(page);
+  await page.getByTestId('main-menu').click();
+  await labelled(page, 'Drawer', 'Header');
+  // WebKit does this at the end of the drawer's slide: a frame sees the word at rest, and the drawing
+  // right after it still reads the place before. Here one drawing is given the old place of a moved word.
+  await page.evaluate(() => {
+    const name = document.querySelector('[data-part-name="Drawer"]')!.getBoundingClientRect();
+    const word = document.querySelector<HTMLElement>('[data-testid="drawer"] li span')!;
+    const old = word.getBoundingClientRect();
+    let inFrame = false;
+    let given = false;
+    const real = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (run) =>
+      real((time) => {
+        if (given) {
+          delete (word as Partial<HTMLElement>).getBoundingClientRect;
+          document.documentElement.dataset.oldPlaceGiven = '';
+        }
+        inFrame = true;
+        run(time);
+        inFrame = false;
+      });
+    // Two frames on, the layer's own loop runs inside the wrapper above.
+    real(() =>
+      real(() => {
+        word.getBoundingClientRect = () => {
+          if (inFrame) return Element.prototype.getBoundingClientRect.call(word);
+          given = true;
+          return old;
+        };
+        word.style.translate = `${name.x - old.x}px ${name.y - old.y}px`;
+      }),
+    );
+  });
+  await expect(page.locator('html')).toHaveAttribute('data-old-place-given', '');
+  await labelled(page, 'Drawer', 'Header');
+});

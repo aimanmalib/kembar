@@ -8,11 +8,14 @@ import data from '../data/parts.json';
 import { isTyping } from '../keys/match.ts';
 import { labelHeight } from '../label/labelHeight.ts';
 import { partsStore } from './partsStore.ts';
-import { clip, placeLabels, type Box } from './place.ts';
+import { clip, placeLabels, type Box, type Size } from './place.ts';
 import styles from './PartsOverlay.module.css';
 
 type Mark = { name: string; box: Box; full: boolean };
 type Seen = { marks: Mark[]; front: Element | null };
+
+/** All that decides where the names go, as one string. */
+const inputs = (marks: Mark[], clear: Box[], sizes: Size[], area: Box) => JSON.stringify([marks, clear, sizes, area]);
 
 const known = new Map(data.parts.map((p) => [p.name, p]));
 const states: Record<string, { color: string; label: string }> = data.states;
@@ -92,19 +95,20 @@ export function PartsOverlay() {
 
 function Layer() {
   const layer = useRef<HTMLDivElement>(null);
+  /** What the names on the page were placed with. */
+  const placed = useRef('');
   const [{ marks, front }, setSeen] = useState<Seen>(look);
 
   // Anything may move the page (scrolling, a drag, a card growing), so look again on each frame.
   // The words on the page and the names can change size while every part keeps its box (a font that arrives late).
+  // Compared with what the names were placed with, not with the last frame: the page may move between a frame and
+  // the drawing that follows it, and a name would then stay on a word for good.
   useEffect(() => {
-    let last = '';
     let before: Element | null = null;
     let frame = requestAnimationFrame(function next() {
       const seen = look();
-      const { w, h } = windowBox();
-      const now = JSON.stringify([seen.marks, clearBoxes(seen.front), namesIn(layer.current).map(sizeOf), w, h]);
-      if (now !== last || seen.front !== before) setSeen(seen);
-      last = now;
+      const now = inputs(seen.marks, clearBoxes(seen.front), namesIn(layer.current).map(sizeOf), windowBox());
+      if (now !== placed.current || seen.front !== before) setSeen(seen);
       before = seen.front;
       frame = requestAnimationFrame(next);
     });
@@ -124,8 +128,12 @@ function Layer() {
 
   useLayoutEffect(() => {
     const names = namesIn(layer.current);
-    const parts = marks.map(({ box }, i) => ({ box, size: sizeOf(names[i]) }));
-    placeLabels(parts, windowBox(), clearBoxes(front), data.overlay).forEach((at, i) => {
+    const sizes = names.map(sizeOf);
+    const area = windowBox();
+    const clear = clearBoxes(front);
+    placed.current = inputs(marks, clear, sizes, area);
+    const parts = marks.map(({ box }, i) => ({ box, size: sizes[i] ?? sizeOf(undefined) }));
+    placeLabels(parts, area, clear, data.overlay).forEach((at, i) => {
       const el = names[i];
       if (!el) return;
       el.style.visibility = at ? 'visible' : 'hidden';

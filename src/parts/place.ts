@@ -1,6 +1,6 @@
 // Where the name of each part goes. Pure: boxes and label sizes in, corners out.
 export type Box = { x: number; y: number; w: number; h: number };
-type Size = { w: number; h: number };
+export type Size = { w: number; h: number };
 
 const overlaps = (a: Box, b: Box, gap: number) =>
   a.x < b.x + b.w + gap && b.x < a.x + a.w + gap && a.y < b.y + b.h + gap && b.y < a.y + a.h + gap;
