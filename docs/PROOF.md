@@ -12,11 +12,11 @@ The leaderboard is live, so a position can change after that date.
 
 ## Merged in other people's repositories
 
-28 pull requests in 11 repositories, counted on 29 December 2026. [The same list on GitHub](https://github.com/search?q=author%3Aaimanmalib+is%3Apr+is%3Amerged+-user%3Aaimanmalib+-user%3Asasateguh&type=pullrequests) is live, so its number can grow.
+29 pull requests in 11 repositories, counted on 30 December 2026. [The same list on GitHub](https://github.com/search?q=author%3Aaimanmalib+is%3Apr+is%3Amerged+-user%3Aaimanmalib+-user%3Asasateguh&type=pullrequests) is live, so its number can grow.
 
 - [Lance](https://github.com/lance-format/lance): [#7226](https://github.com/lance-format/lance/pull/7226), [#10554](https://github.com/lance-format/lance/pull/10554), [#11115](https://github.com/lance-format/lance/pull/11115), [#11236](https://github.com/lance-format/lance/pull/11236), [#11546](https://github.com/lance-format/lance/pull/11546), [#11602](https://github.com/lance-format/lance/pull/11602)
 - [SolidCash](https://github.com/solidcash/solidcash): [#8](https://github.com/solidcash/solidcash/pull/8), [#9](https://github.com/solidcash/solidcash/pull/9), [#10](https://github.com/solidcash/solidcash/pull/10), [#15](https://github.com/solidcash/solidcash/pull/15)
-- [Headroom](https://github.com/headroomlabs-ai/headroom): [#4739](https://github.com/headroomlabs-ai/headroom/pull/4739), [#4898](https://github.com/headroomlabs-ai/headroom/pull/4898), [#5082](https://github.com/headroomlabs-ai/headroom/pull/5082)
+- [Headroom](https://github.com/headroomlabs-ai/headroom): [#4739](https://github.com/headroomlabs-ai/headroom/pull/4739), [#4898](https://github.com/headroomlabs-ai/headroom/pull/4898), [#5082](https://github.com/headroomlabs-ai/headroom/pull/5082), [#5208](https://github.com/headroomlabs-ai/headroom/pull/5208)
 - [LanceDB](https://github.com/lancedb/lancedb): [#5089](https://github.com/lancedb/lancedb/pull/5089), [#5156](https://github.com/lancedb/lancedb/pull/5156), [#5252](https://github.com/lancedb/lancedb/pull/5252)
 - [bio-sim](https://github.com/baochip/bio-sim): [#9](https://github.com/baochip/bio-sim/pull/9), [#11](https://github.com/baochip/bio-sim/pull/11)
 - [Vouch](https://github.com/defiprince-bit/vouch): [#1](https://github.com/defiprince-bit/vouch/pull/1), [#2](https://github.com/defiprince-bit/vouch/pull/2)

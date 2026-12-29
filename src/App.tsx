@@ -1,6 +1,6 @@
 // App frame: header, drawer and the routed views (H06 addresses: home,
 // reminders, archive, trash, label/<name>), plus the fixed event label.
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useSearchParams } from 'react-router';
 import label from './data/label.json';
 import ui from './data/ui.json';
@@ -79,7 +79,8 @@ function Frame() {
   const open = compact ? phoneOpen : chosen ? chosen === 'open' : !railWidth;
   const closePhone = useCallback(() => setPhoneOpen(false), []);
 
-  useEffect(() => {
+  // Before the first paint: the sizes of the phone layout hang on it (tokens.css).
+  useLayoutEffect(() => {
     document.documentElement.dataset.compact = String(compact);
   }, [compact]);
 

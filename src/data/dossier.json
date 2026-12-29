@@ -13,7 +13,7 @@
     },
     {
       "title": "Try it: undo in two tabs",
-      "text": "1. Left: colour Groceries, Ideas and Quotes yellow.\n2. Right: rename Ideas, and colour Quotes green.\n3. Left: undo. The yellow goes. The new title and the green stay.\n4. Right: undo. Quotes gets its first colour back: Left already undid the yellow.\nhttps://kembar.sasateguh.com/two-tabs",
+      "text": "1. Left: colour Groceries, Ideas and Quotes yellow.\n2. Right: rename Ideas, and colour Quotes green.\n3. Left: undo. The yellow goes. The new title and the green stay.\n4. Right: undo. Quotes gets its first colour back, not yellow: Left already undid the yellow.\nhttps://kembar.sasateguh.com/two-tabs",
       "pinned": true,
       "labels": [
         "Edge-Case Thinking"
@@ -46,7 +46,7 @@
     },
     {
       "title": "One path for every change",
-      "text": "Every change is one operation. Two pure functions, apply and invert, run it both ways, so moving ten notes to Trash is one undo step.\nhttps://github.com/aimanmalib/kembar/blob/main/src/store/ops.ts",
+      "text": "Every change is one operation: key or click > apply() > store > screen > one IndexedDB transaction (notes, log) > BroadcastChannel > other tabs reread. invert() runs it back, so ten notes moved to Trash are one undo step.\nhttps://github.com/aimanmalib/kembar/blob/main/src/store/ops.ts",
       "pinned": true,
       "labels": [
         "Architectural Clarity"
@@ -87,6 +87,14 @@
       "color": "purple"
     },
     {
+      "title": "Sizes, measured",
+      "text": "The Chrome Web Store shows Google's app in four screenshots. 22 desktop sizes here are within 1 px of theirs: docs/KEEP-MEASURED.md. None shows a phone: those sizes are my estimates.\nhttps://github.com/aimanmalib/kembar/blob/main/docs/KEEP-MEASURED.md",
+      "labels": [
+        "Architectural Clarity"
+      ],
+      "color": "blue"
+    },
+    {
       "title": "Data model",
       "text": "Note { id, title, body: text | checklist items, pinned, archived, trashedAt, color, labelIds, images, reminder, repeat, order, createdAt, updatedAt }\nLabel { id, name }\nhttps://github.com/aimanmalib/kembar/blob/main/src/store/model.ts",
       "labels": [
@@ -96,7 +104,7 @@
     },
     {
       "title": "A note saved during a drag",
-      "text": "Later, a note saved during a drag moved the wrong card. A drag now follows the note's id.\nhttps://github.com/aimanmalib/kembar/blob/main/src/notes/useCardDrag.ts",
+      "text": "Later, a note saved during a drag moved the wrong card, so a drag now follows the note's id.\nhttps://github.com/aimanmalib/kembar/blob/main/src/notes/useCardDrag.ts",
       "labels": [
         "Edge-Case Thinking"
       ],
@@ -112,7 +120,7 @@
     },
     {
       "title": "Loading, empty, errors",
-      "text": "- Loading: skeleton cards while storage opens.\n- Empty: each view says why, like \"No notes with this label yet\".\n- Errors: a duplicate label name is refused under its field. If a write fails, an alert offers Try again.\nhttps://kembar.sasateguh.com/?case=slow",
+      "text": "- Loading: skeleton cards where the notes will be.\n- Empty: each view says why, like \"No notes with this label yet\".\n- Errors: a duplicate label name is refused under its field. If a write fails, an alert offers Try again.\nhttps://kembar.sasateguh.com/?case=slow",
       "labels": [
         "Edge-Case Thinking"
       ],
@@ -128,7 +136,7 @@
     },
     {
       "title": "Where state lives",
-      "text": "- Notes and labels: one Zustand store. App passes them down as props.\n- View, search text, filters: the address.\n- Theme and layout: localStorage.\n- An open draft: the editor, with its own undo history.\nhttps://github.com/aimanmalib/kembar/blob/main/NOTES.md",
+      "text": "- Notes and labels: one Zustand store. App passes them down as props.\n- View, search, filters: the address.\n- Theme and layout: localStorage.\n- An open draft: the editor, with its own undo history.\nhttps://github.com/aimanmalib/kembar/blob/main/NOTES.md",
       "labels": [
         "Architectural Clarity"
       ],
@@ -136,7 +144,7 @@
     },
     {
       "title": "On a clock, and in other repositories",
-      "text": "Terkini: 74 commits in 19 hours.\nIn other people's code: 28 merged pull requests in 11 projects (docs/PROOF.md).\nhttps://github.com/aimanmalib/kembar/blob/main/docs/PROOF.md",
+      "text": "Terkini: 74 commits in 19 hours.\nIn other people's code: 29 merged pull requests in 11 projects, among them Hermes Agent, Headroom and LanceDB (docs/PROOF.md).\nhttps://github.com/aimanmalib/kembar/blob/main/docs/PROOF.md",
       "labels": [
         "Builder Profile & Proof"
       ],
@@ -158,7 +166,7 @@
     },
     {
       "title": "Verification",
-      "text": "587 unit tests and 462 browser tests pass: 258 in Chromium at 1440 px and 204 in WebKit as iPhone 13. Any console error fails them. axe finds nothing serious or critical in 101 views of pages, dialogs and menus.\nhttps://github.com/aimanmalib/kembar/blob/main/laporan/gerbang.json",
+      "text": "587 unit tests and 462 browser tests pass: 258 in Chromium at 1440 px and 204 in WebKit as iPhone 13. Any console error fails them. axe finds nothing serious or critical in 101 views.\nhttps://github.com/aimanmalib/kembar/blob/main/laporan/gerbang.json",
       "labels": [
         "Edge-Case Thinking"
       ],
@@ -174,7 +182,7 @@
     },
     {
       "title": "Grid",
-      "text": "Cards are 240 px wide with a 16 px gap. A pure, unit-tested function puts each card in the shortest column. CSS columns would run notes down, not across. The page keeps note order for J, K and screen readers.\nhttps://github.com/aimanmalib/kembar/blob/main/src/notes/masonry.ts",
+      "text": "Cards are 240 px wide, 16 px apart. A pure, unit-tested function puts each card in the shortest column. CSS columns would run notes down, not across. The page keeps note order for J, K and screen readers.\nhttps://github.com/aimanmalib/kembar/blob/main/src/notes/masonry.ts",
       "labels": [
         "Architectural Clarity"
       ],
@@ -190,7 +198,7 @@
     },
     {
       "title": "Tokens",
-      "text": "One CSS file holds every size, colour, font, shadow and duration: 136 custom properties. Colours follow Google's public palette; sizes are my estimates. In the finale a measured value replaces each.\nhttps://github.com/aimanmalib/kembar/blob/main/src/styles/tokens.css",
+      "text": "One CSS file holds every size, colour, font, shadow and duration: 152 custom properties.\nhttps://github.com/aimanmalib/kembar/blob/main/src/styles/tokens.css",
       "labels": [
         "Architectural Clarity"
       ],
@@ -206,7 +214,7 @@
     },
     {
       "title": "Measuring",
-      "text": "Two timed drills with Claude Code on open-source apps, source unopened. One Memos screen, rebuilt from pictures in 32 minutes: 99.26 % of edges (outlines of text, icons and boxes) match at 1440 px and 99.30 % at 390 px, with Lucide icons.\nhttps://kembar.sasateguh.com/drill/",
+      "text": "Two timed drills with Claude Code on open-source apps, source unopened. One Memos screen, rebuilt from pictures in 32 minutes: 99.26 % of edges (outlines of text, icons and boxes; a blank page gets 0 %) match at 1440 px and 99.30 % at 390 px, with Lucide icons.\nhttps://kembar.sasateguh.com/drill/",
       "labels": [
         "Architectural Clarity"
       ],

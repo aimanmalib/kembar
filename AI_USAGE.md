@@ -21,7 +21,8 @@ How it is used:
 - For the rehearsal the agent read eleven public Google Keep help pages as
   text, through web search tools (Exa and Claude Code's own search). No page
   or image from them is stored in this repository.
-- The rehearsal had no reference screenshots. In the finale the owner takes them
-  by hand, and they stay off git.
+- The agent measured four screenshots of Keep that Google shows on its Chrome Web
+  Store page ([docs/KEEP-MEASURED.md](docs/KEEP-MEASURED.md)). The pictures stay off
+  git. In the finale the owner takes captures by hand, and those stay off git too.
 
 The Opus rows come from the agent's session logs. The Fable row comes from the settings of the planning step. One early commit, `df60e90`, was made by a setup script and its trailer names Claude Fable 5.1; it only adds two files of quality limits.

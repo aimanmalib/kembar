@@ -5,10 +5,10 @@
  */
 :root {
   /*
-   * Rehearsal tokens. ESTIMATED, not measured: no reference capture has
-   * arrived (ADR 0009), so these follow the target's publicly known layout and
-   * are listed as estimates in README "Known gaps". A capture re-points them
-   * here without code changes.
+   * Rehearsal tokens. Desktop sizes of the header, the composer, sections,
+   * cards and the editor are measured on four screenshots that Google published
+   * (docs/KEEP-MEASURED.md, ADR 0070). Everything else, the phone layout
+   * included, is an estimate and is listed in README "Known gaps".
    */
   --k-bg: #ffffff;
   --k-fg: #202124;
@@ -53,7 +53,9 @@
   --k-page-pad-compact: 16px 8px 64px;
   --k-composer-w: 600px;
   --k-composer-radius: 8px;
-  --k-composer-gap: 32px;
+  --k-composer-hit: 46px;
+  --k-composer-pad-y: 0px;
+  --k-composer-gap: 38px;
   --k-composer-font: 500 16px/24px var(--k-font);
   --k-composer-title-font: 500 16px/24px var(--k-font);
 
@@ -68,14 +70,28 @@
   --k-image-tile-ratio: 1 / 1;
   --k-image-wide-ratio: 2 / 1;
   --k-card-title-font: 500 16px/24px var(--k-font);
+  --k-card-title-min-h: 27px;
   --k-card-body-font: 400 14px/20px var(--k-font-body);
+  --k-card-tracking: 0.2px;
+  --k-card-tools-top: 15px;
+  /* Checklist rows on a card: 20 px of text and the space to the next row. */
+  --k-rows-top: 16px;
+  --k-rows-gap: 9px;
+  --k-row-box-left: -2px;
+  --k-row-text-gap: 11px;
   --k-card-body-lines: 18;
   --k-chip-font: 500 12px/16px var(--k-font-body);
   --k-chip-radius: 12px;
   --k-chip-bg: rgb(0 0 0 / 0.08);
+  --k-chip-pad-y: 4px;
+  --k-chips-top: 22px;
+  --k-chips-left: -6px;
+  --k-chips-tools: 9px;
   --k-section-font: 500 11px/16px var(--k-font);
   --k-section-tracking: 0.07em;
-  --k-section-gap: 32px;
+  --k-section-gap: 63px;
+  --k-section-title-gap: 17px;
+  --k-section-title-pad: 0px;
   --k-list-gap: 16px;
   /* One level of checklist indent (H08); provisional like the other shell sizes. */
   --k-list-indent: 24px;
@@ -147,6 +163,7 @@
   --k-button-font: 500 14px/20px var(--k-font);
   --k-meta-font: 400 12px/16px var(--k-font-body);
   --k-editor-title-font: 400 22px/28px var(--k-font);
+  --k-editor-row-h: 36px;
   --k-confirm-w: 432px;
 
   /* Snackbar, label picker, edit-labels dialog, search chips (estimated, ADR 0012). */
@@ -170,6 +187,28 @@
   --k-select-check: 22px;
   --k-selbar-hit-compact: 44px;
   --k-selbar-font: 400 22px/28px var(--k-font);
+}
+
+/* No published picture shows the phone layout: these sizes stay estimates. */
+:root[data-compact='true'] {
+  --k-composer-hit: 48px;
+  --k-composer-pad-y: 2px;
+  --k-composer-gap: 32px;
+  --k-card-title-min-h: 0px;
+  --k-card-tracking: normal;
+  --k-card-tools-top: 4px;
+  --k-rows-top: 4px;
+  --k-rows-gap: 0px;
+  --k-row-box-left: 0px;
+  --k-row-text-gap: 8px;
+  --k-chip-pad-y: 3px;
+  --k-chips-top: 12px;
+  --k-chips-left: 0px;
+  --k-chips-tools: 4px;
+  --k-section-gap: 32px;
+  --k-section-title-gap: 8px;
+  --k-section-title-pad: 16px;
+  --k-editor-row-h: 34px;
 }
 
 /* W13 dark theme: the switch persists now; V13 checks the palette. */

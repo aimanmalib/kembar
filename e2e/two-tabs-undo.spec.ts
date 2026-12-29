@@ -161,7 +161,7 @@ test('the "Try it" note of the dossier, step by step, gives what it says', async
     'Left: colour Groceries, Ideas and Quotes yellow.',
     'Right: rename Ideas, and colour Quotes green.',
     'Left: undo. The yellow goes. The new title and the green stay.',
-    'Right: undo. Quotes gets its first colour back: Left already undid the yellow.',
+    'Right: undo. Quotes gets its first colour back, not yellow: Left already undid the yellow.',
   ])
     expect(text).toContain(step);
 

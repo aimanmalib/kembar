@@ -1,0 +1,30 @@
+{
+  "read": "Four screenshots of Google Keep on its Chrome Web Store page, read on 30 December 2026",
+  "page": "https://chromewebstore.google.com/detail/hmjkmjkepdijhoojdojkdfohbdgmmhki",
+  "picturePxPerCssPx": 0.62194,
+  "withinPx": 1,
+  "sizes": [
+    { "id": "header", "what": "Header, to the line under it", "google": 64.4 },
+    { "id": "headerToComposer", "what": "Header line to the composer", "google": 33.0 },
+    { "id": "composerWidth", "what": "Composer, width", "google": 601.0 },
+    { "id": "composerHeight", "what": "Composer, height", "google": 46.7 },
+    { "id": "composerToTitle", "what": "Composer to the letters of PINNED", "google": 49.4 },
+    { "id": "titleToCards", "what": "Letters of a section title to its cards", "google": 21.6 },
+    { "id": "sectionToSection", "what": "Tallest pinned card to the first card of OTHERS", "google": 96.0 },
+    { "id": "cardWidth", "what": "Card, width", "google": 240.0 },
+    { "id": "columnGap", "what": "Space between columns", "google": 16.0 },
+    { "id": "rowGap", "what": "Space between cards in a column", "google": 16.0 },
+    { "id": "noteTitle", "what": "Top of a card to its title", "google": 30.5 },
+    { "id": "titleToText", "what": "Title to the first line of text", "google": 28.4 },
+    { "id": "textLine", "what": "One line of text to the next", "google": 19.9 },
+    { "id": "titleToRow", "what": "Title to the first checklist row", "google": 40.3 },
+    { "id": "rowToRow", "what": "One checklist row to the next", "google": 29.0 },
+    { "id": "textToEnd", "what": "Last line to the bottom of the card", "google": 59.2 },
+    { "id": "rowToChip", "what": "Last line to the label chip", "google": 26.8 },
+    { "id": "chipHeight", "what": "Label chip, height", "google": 24.0 },
+    { "id": "chipLeft", "what": "Side of the card to the label chip", "google": 11.0 },
+    { "id": "chipToEnd", "what": "Label chip to the bottom of the card", "google": 47.6 },
+    { "id": "editorWidth", "what": "Open note, width", "google": 601.0 },
+    { "id": "editorRow", "what": "Open note, one checklist row to the next", "google": 35.9 }
+  ]
+}

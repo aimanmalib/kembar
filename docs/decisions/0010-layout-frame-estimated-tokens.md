@@ -36,6 +36,8 @@ pair our captures with.
    opens and closes and keeps its draft; saving (W01) arrives with the store.
    Grid/list mode is in memory until W13 (ADR 0011) persists it.
 
+Since [0070](0070-sizes-measured-on-published-pictures.md) the desktop sizes are measured.
+
 ## Consequences
 
 - V items gain e2e names and our captures (`laporan/kita/`) but stay

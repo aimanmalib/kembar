@@ -25,7 +25,7 @@
       "Left: colour Groceries, Ideas and Quotes yellow.",
       "Right: rename Ideas to Weekend ideas, and colour Quotes green.",
       "Left: undo (Ctrl+Z, or Undo in the message). What Right did stays.",
-      "Right: undo too. Quotes gets its first colour back: Left already undid the yellow."
+      "Right: undo too. Quotes gets its first colour back, not yellow: Left already undid the yellow."
     ],
     "play": "Play the four steps",
     "playing": "Playing…",

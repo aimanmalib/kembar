@@ -1,6 +1,6 @@
 # A visual drill with a number
 
-The Keep rehearsal had no pictures of its target. So I practised the step that was missing: measure a screen from pictures, rebuild it, and compare. Both pairs are also [on one live page](https://kembar.sasateguh.com/drill/), with a line to drag between original and rebuild.
+The Keep rehearsal started without pictures of its target. So I practised the step that was missing: measure a screen from pictures, rebuild it, and compare. Both pairs are also [on one live page](https://kembar.sasateguh.com/drill/), with a line to drag between original and rebuild.
 
 - Reference: one screen of [Memos](https://github.com/usememos/memos) 26.11.3, an open-source notes app under the MIT licence, run on my own machine with demo notes.
 - What the rebuild could use: two pictures, at 1440 and 390 px, and the frames of one recorded movement. Not the source, the page structure or the styles. The icon shapes come from the [Lucide](https://lucide.dev) set, not from the pictures.

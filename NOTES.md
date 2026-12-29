@@ -209,12 +209,15 @@ still moving at rest.
 There are 46 checklist items, and 23 have a reference to compare with. Of those,
 22 pass, which gives 96.2 % by weight. With the other 23 counted as zero it is
 43.3 %. No visual item counts yet, because the planned captures of Google Keep
-never arrived. Sizes and colours are estimates. Quote both numbers together.
+never arrived. Desktop sizes are measured on Google's own store screenshots
+([docs/KEEP-MEASURED.md](docs/KEEP-MEASURED.md)); colours are estimates. Quote both
+numbers together.
 
 **10. How do we know nothing was copied?**
-No automated browser opened Google Keep and nothing was downloaded from it. The
-sources were eleven public help pages, text only, listed with dates in the
-[observation log](docs/OBSERVATION.md). The font is
+No automated browser opened Google Keep, and none of its code, styles or images is
+in this repository. The sources were eleven public help pages, read as text, and four
+screenshots on its Chrome Web Store page, which were measured. The
+[observation log](docs/OBSERVATION.md) lists both with dates. The font is
 Roboto (OFL-1.1), served by this site from the official `@fontsource/roboto`
 package. Icons are Material Symbols, an open set Google publishes under
 Apache-2.0, installed from npm. The rules are in [ADR 0002](docs/decisions/0002-clean-room.md).

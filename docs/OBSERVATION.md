@@ -16,8 +16,8 @@ commit before it.
 The plan was 31 hand-made captures from a clean Google account holding only the
 demo content in `src/data/seed.json`: 24 desktop views, 5 views at 390 px and 2
 recordings. They were not received by the fallback deadline (2026-12-12 23:59
-MYT), and none has arrived since, so the rehearsal used public help pages only
-and nothing here was measured on a capture. The measuring step was practised on two
+MYT), and none has arrived since, so the rehearsal was built from public help pages
+and nothing here was measured on a capture of our own. The measuring step was practised on two
 other apps instead, a notes app and then a Kanban board: see the second part of
 [VISUAL-DRILL.md](VISUAL-DRILL.md).
 
@@ -42,6 +42,14 @@ downloaded, so they give **no pixel measurements**.
 | H09 | Search for notes & lists — `/keep/answer/2888263` (read 2026-12-21) | Search bar; filter by type (reminders, URLs and more), label and colour; click a result to open it | W07 |
 | H10 | Change list & sharing settings — `/keep/answer/6358550` (read 2026-12-22) | A Settings window with list behaviour (where new and checked items show), applied with Save | W02 |
 | H11 | Take image notes — `/keep/answer/6395566` (read 2026-12-22) | "New note with image" and "Add image" choose a photo from the computer; more can be added; an image can be removed | none in the 46-item list |
+
+## Screenshots on the Chrome Web Store
+
+Read on 2026-12-30 by the coding agent: the four 1280 x 800 px pictures of Google
+Keep on its Chrome Web Store page, `/detail/hmjkmjkepdijhoojdojkdfohbdgmmhki`. Used for
+desktop sizes only, in [KEEP-MEASURED.md](KEEP-MEASURED.md). The pictures are not kept
+in this repository. Pictures in Google's blog posts and on its product page were
+looked at too and not used: they are drawings of the app, and no single scale fits them.
 
 ## Accuracy limits
 

@@ -54,7 +54,7 @@
   },
   "gap": {
     "heading": "What is not proven",
-    "text": "Visual fidelity of this app. The rehearsal had no pictures of Keep, so every size here is an estimate. The measuring step was tested on two other apps: docs/VISUAL-DRILL.md."
+    "text": "Colours, motion and the phone layout. 22 desktop sizes are within 1 px of four screenshots Google published: docs/KEEP-MEASURED.md. The rest are estimates. The measuring step was practised on two other apps: docs/VISUAL-DRILL.md."
   },
   "links": {
     "heading": "Links",

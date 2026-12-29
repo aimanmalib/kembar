@@ -41,7 +41,7 @@
     {
       "title": "One path for every change",
       "criterion": "Architectural Clarity",
-      "from": "Every change is one operation.",
+      "from": "Every change is one operation:",
       "to": "one undo step.",
       "proof": "src/store/ops.ts",
       "pinned": true
@@ -70,6 +70,13 @@
       "to": "deploy static files",
       "proof": "package.json",
       "pinned": true
+    },
+    {
+      "title": "Sizes, measured",
+      "criterion": "Architectural Clarity",
+      "from": "The Chrome Web Store shows",
+      "to": "sizes are my estimates.",
+      "proof": "docs/KEEP-MEASURED.md"
     },
     {
       "title": "Data model",
@@ -133,7 +140,7 @@
       "title": "Verification",
       "criterion": "Edge-Case Thinking",
       "from": "587 unit tests and 462 browser tests pass:",
-      "to": "pages, dialogs and menus.",
+      "to": "in 101 views.",
       "proof": "laporan/gerbang.json"
     },
     {
@@ -161,7 +168,7 @@
       "title": "Tokens",
       "criterion": "Architectural Clarity",
       "from": "One CSS file holds every size",
-      "to": "a measured value replaces each.",
+      "to": "152 custom properties.",
       "proof": "src/styles/tokens.css"
     },
     {

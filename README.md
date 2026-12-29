@@ -27,7 +27,8 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 4. On the same page, **Show the parts** draws a line around each main component of the running app, with its file and the state it reads.
 5. Open a note and press Back: it closes, and you stay in the app. Reload, open a second tab, or turn the network off: the notes are still there, and both tabs agree. Or watch two tabs side by side at [/two-tabs](https://kembar.sasateguh.com/two-tabs).
 6. Narrow the window below 600 px, or open it on a phone: two columns, a drawer, a full-screen editor.
-7. Read the code from [the module map and ten questions](NOTES.md). The hardest workflow is [a table of states](docs/HARDEST-WORKFLOW.md), and [79 edge cases](docs/EDGE-CASES.md) each name their test. The dossier is here [as text](docs/ROUND-1.md) too.
+7. Make it fail: [slow storage](https://kembar.sasateguh.com/?case=slow), [no notes](https://kembar.sasateguh.com/?case=empty), [blocked storage](https://kembar.sasateguh.com/?case=blocked) and [a refused save](https://kembar.sasateguh.com/?case=refused) each open at their own address. Your notes stay as they were.
+8. Read the code from [the module map and ten questions](NOTES.md). The hardest workflow is [a table of states](docs/HARDEST-WORKFLOW.md), and [80 edge cases](docs/EDGE-CASES.md) each name their test. The dossier is here [as text](docs/ROUND-1.md) too.
 
 | Check | Result |
 |---|---|
@@ -36,7 +37,9 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 | Console errors or warnings in those tests | 0 |
 | Serious or critical axe findings | 0 in 101 views |
 
-**Measured on two other apps.** The Keep rehearsal had no pictures of its target, so its sizes are estimates and the 15 visual checklist items are unscored. To test the missing step I rebuilt one screen of Memos, an open-source notes app, from pictures, with icon shapes from the Lucide library, not from the pictures: 99.26 % of edges match at 1440 px and 99.30 % at 390 px, after 32 minutes. A second drill rebuilt one screen of Kanboard, an open-source Kanban board, in 25 minutes: 98.86 % of edges match at 1440 px and 99.51 % at 390 px. [How it was measured, and what still differs](docs/VISUAL-DRILL.md).
+**Measured against Google's own screenshots.** Google shows Keep in four pictures on the Chrome Web Store. 22 desktop sizes of Kembar, from the card to the space between sections, are within 1 px of theirs: [the table and the method](docs/KEEP-MEASURED.md). The captures I planned to take by hand never came, so the 15 visual checklist items stay unscored.
+
+**Practised on two other apps.** I rebuilt one screen of Memos, an open-source notes app, from pictures, with icon shapes from the Lucide library, not from the pictures: 99.26 % of edges match at 1440 px and 99.30 % at 390 px, after 32 minutes. A second drill rebuilt one screen of Kanboard, an open-source Kanban board, in 25 minutes: 98.86 % of edges match at 1440 px and 99.51 % at 390 px. A blank page gets 0 % on the same measure. [Drag a line between original and rebuild](https://kembar.sasateguh.com/drill/), or read [how it was measured and what still differs](docs/VISUAL-DRILL.md).
 
 ## Where things are
 
@@ -49,7 +52,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 | `laporan/` | Test and parity numbers, written by scripts |
 
 <!-- size:start (npm run saiz-repo) -->
-The app is 158 files in `src/`. Tests are 123 files. The tools are 104 files, kept apart in `alat/`.
+The app is 158 files in `src/`. Tests are 125 files. The tools are 104 files, kept apart in `alat/`.
 <!-- size:end -->
 
 Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `sebelah` side by side, `tangkap` capture, `pariti` parity, `latihan` rehearsal. Each tool is described in [alat/README.md](alat/README.md).
@@ -90,11 +93,12 @@ Built with Claude Code running Claude Opus 5.5 and Opus 5.6. A Claude Fable mode
 
 ## Clean-room method
 
-No code, styles, fonts, icons or assets are taken from Google's servers, and
-no automated browser ever opens the target. For this rehearsal the only source
-was the text of eleven public Google Keep help pages, which the coding agent
-read through web search. No screenshots of the target were available or used.
-In the finale the owner takes them by hand, and they are never committed.
+None of the target's code, styles or images is in this repository, and no
+automated browser ever opens it. This rehearsal has two sources: the
+text of eleven public Google Keep help pages, which the coding agent read through
+web search, and four screenshots on Keep's Chrome Web Store page, which it
+measured. The font and the icons are open packages from npm. In the finale the
+owner takes captures by hand, and they are never committed.
 
 Details:
 [docs/decisions/0002-clean-room.md](docs/decisions/0002-clean-room.md).
@@ -110,12 +114,12 @@ What was counted, what passes and what does not: [docs/PARITY.md](docs/PARITY.md
 
 What is built, feature by feature, is in [the feature list](NOTES.md#what-is-built).
 
-- **Nothing visual is measured.** The rehearsal started (T0 2026-12-19 20:49 UTC)
-  without the planned manual captures. The references are eleven public help
-  pages, text only. Visual and most motion items have no reference yet, so the
-  parity score covers documented behaviour and code quality ([ADR 0009](docs/decisions/0009-rehearsal-fallback-references.md)). All
-  sizes and colours are estimates ([ADR 0010](docs/decisions/0010-layout-frame-estimated-tokens.md)),
-  and the proprietary typeface is replaced by Roboto, served by this site
+- **Colours, motion and the phone layout are not measured.** The planned manual
+  captures never came. Desktop sizes come from four screenshots Google published
+  ([ADR 0070](docs/decisions/0070-sizes-measured-on-published-pictures.md)); the rest are estimates
+  ([ADR 0010](docs/decisions/0010-layout-frame-estimated-tokens.md)). Visual and most motion items still have no
+  capture, so the parity score covers documented behaviour and code quality ([ADR 0009](docs/decisions/0009-rehearsal-fallback-references.md)).
+  The proprietary typeface is replaced by Roboto, served by this site
   ([ADR 0033](docs/decisions/0033-self-hosted-roboto.md)).
 - **Some controls do nothing.** Drawing, collaborators, place reminders and custom
   repeat rules are not built; those controls say "Not in this build"

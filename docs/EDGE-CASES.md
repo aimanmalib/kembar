@@ -1,6 +1,6 @@
 # Edge cases
 
-79 cases that are easy to miss, what Kembar does in each, and the test that
+80 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -61,6 +61,7 @@ Four of them open at an address, with storage that makes the case happen:
 | The page is reloaded while a note is still being typed | The draft was stored while typing and comes back as a note. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W01: a note typed in the open composer survives a reload and has no card before that` |
 | Back is pressed while a note is open | The note closes with what was typed in it stored, and the app stays. The next Back goes to the page before. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `Back closes an open note on the first page of a visit, keeps what was typed and does not leave the app`<br>[`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `${path}: closing with the button takes the step back, so Back goes to the page before` |
 | The page is reloaded while a note is open | The same note opens again over its list. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `a reload keeps the note open, and Back still closes it` |
+| The page is reloaded after a change | Undo still takes the change back, and redo still brings it again. A new tab starts with nothing to undo. | [`e2e/undo-reload.spec.ts`](../e2e/undo-reload.spec.ts): `undo and redo still work after a reload, and a new tab has nothing to undo` |
 | Another card is pressed the moment the editor closes, before the browser has gone back | That note opens. The step back finishes first. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `another card pressed the moment the editor goes opens that note, and Back closes it` |
 | Letters are typed right after Enter opens a note | They go into the note. None of them reaches the grid, where `e` archives. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `letters typed right after Enter go into the note, not to the shortcuts of the grid` |
 | A card is double-clicked | The note opens once and stays open, also when the second press lands beside it. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `a double click opens the note once and leaves it open` |

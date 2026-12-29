@@ -7,10 +7,14 @@
   width: 100%;
   max-width: var(--k-composer-w);
   margin: 0 auto var(--k-composer-gap);
-  padding: 2px 4px 2px 0;
+  padding: var(--k-composer-pad-y) 4px var(--k-composer-pad-y) 0;
   border-radius: var(--k-composer-radius);
   background: var(--k-bg);
   box-shadow: var(--k-shadow-1);
+}
+
+.composer:not([data-open='true']) {
+  --k-icon-hit: var(--k-composer-hit);
 }
 
 .composer[data-open='true'] {

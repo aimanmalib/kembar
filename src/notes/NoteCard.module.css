@@ -17,6 +17,7 @@
 }
 
 .title {
+  min-height: var(--k-card-title-min-h);
   margin: 0;
   font: var(--k-card-title-font);
 }
@@ -25,6 +26,7 @@
   display: -webkit-box;
   margin: 4px 0 0;
   font: var(--k-card-body-font);
+  letter-spacing: var(--k-card-tracking);
   white-space: pre-wrap;
   unicode-bidi: plaintext; /* each line runs the way its own first letter does, as in the text field */
   -webkit-box-orient: vertical;
@@ -34,15 +36,23 @@
 }
 
 .items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-rows-gap);
   margin: 4px 0 0;
   padding: 0;
   list-style: none;
+  letter-spacing: var(--k-card-tracking);
+}
+
+.title + .items {
+  margin-top: var(--k-rows-top);
 }
 
 .item {
   display: flex;
   align-items: flex-start; /* the box stays with the first line of a long item */
-  gap: 8px;
+  gap: var(--k-row-text-gap);
   font: var(--k-card-body-font);
   color: var(--k-fg);
 }
@@ -75,7 +85,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 12px;
+  margin: var(--k-chips-top) var(--k-chips-left) 0;
 }
 
 .chip > svg {
@@ -87,7 +97,7 @@
   align-items: center;
   gap: 4px;
   max-width: 100%;
-  padding: 3px 10px;
+  padding: var(--k-chip-pad-y) 10px;
   border-radius: var(--k-chip-radius);
   background: var(--k-chip-bg);
   font: var(--k-chip-font);
@@ -140,7 +150,7 @@
   display: grid;
   place-items: center;
   flex: none;
-  margin: 0;
+  margin: 0 0 0 var(--k-row-box-left);
   padding: 0;
   border: 0;
   background: transparent;
@@ -155,7 +165,11 @@
 .tools {
   display: flex;
   gap: 4px;
-  margin: 4px -8px -8px;
+  margin: var(--k-card-tools-top) -8px -8px;
+}
+
+.chips + .tools {
+  margin-top: var(--k-chips-tools);
 }
 
 /* Hover devices reveal pin and tools on hover or focus; touch shows neither
@@ -232,7 +246,12 @@
   }
 
   /* A larger box to press; the drawn tick and the text stay where they are
-     across the row. The row grows with it, so two boxes never overlap. */
+     across the row. The row grows with it, so two boxes never overlap, and the
+     space between two rows shrinks by as much. */
+  .items {
+    gap: max(0px, var(--k-rows-gap) - 4px);
+  }
+
   .tick {
     --drawn: 18px;
     --pressed: 24px;
@@ -257,7 +276,7 @@
 .chipLink {
   flex: 1;
   min-width: 0;
-  padding: 3px 10px;
+  padding: var(--k-chip-pad-y) 10px;
   overflow: hidden;
   color: inherit;
   text-decoration: none;
