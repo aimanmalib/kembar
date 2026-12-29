@@ -9,8 +9,9 @@ import { prefsStore } from './store/prefs.ts';
 import { usePrefs, useThemeAttribute } from './store/usePrefs.ts';
 import { LoadingSkeleton } from './notes/LoadingSkeleton.tsx';
 import { ABOUT, isAt, listQuery, TWO_TABS } from './app/address.ts';
+import { CaseBar } from './app/CaseBar.tsx';
 import { DossierBar } from './app/DossierBar.tsx';
-import { inDossier, side } from './app/dossier.ts';
+import { hardCase, inDossier, side } from './app/dossier.ts';
 import { Navigate } from './app/links.tsx';
 import { withLabel } from './app/title.ts';
 import about from './data/about.json';
@@ -89,7 +90,7 @@ function Frame() {
 
   const onAbout = isAt(pathname, ABOUT);
   useEffect(() => {
-    const name = onAbout ? about.title : inDossier ? ui.dossier.title : '';
+    const name = onAbout ? about.title : inDossier ? ui.dossier.title : hardCase ? ui.cases.names[hardCase] : '';
     document.title = withLabel(name ? `${name} · ${label.appName}` : label.appName, label.titleSuffix);
   }, [onAbout]);
 
@@ -112,7 +113,7 @@ function Frame() {
         onMenu={() => (compact ? setPhoneOpen(!open) : prefsStore.set({ drawer: open ? 'rail' : 'open' }))}
         layout={mode}
         onToggleLayout={() => prefsStore.set({ layout: mode === 'grid' ? 'list' : 'grid' })}
-        onResetDemo={inDossier ? undefined : onReset}
+        onResetDemo={inDossier || hardCase ? undefined : onReset}
         resetting={resetting}
       />
       <div className={styles.body}>
@@ -143,6 +144,7 @@ function Frame() {
           )}
           <SaveAlert place="page" />
           {inDossier && !onAbout && <DossierBar />}
+          {hardCase && !onAbout && <CaseBar name={hardCase} />}
           {status === 'loading' && !onAbout && <LoadingSkeleton />}
           <Routes>
             <Route index element={page({ kind: 'notes' })} />

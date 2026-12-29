@@ -1,16 +1,18 @@
 // The app's single notes store: IndexedDB storage (memory mode when it cannot
 // open, C05) and a BroadcastChannel for two-tab sync (W14). `/?dossier` has
-// its own notes, in memory only (ADR 0061). The two copies on /two-tabs share a
-// database and a channel that nothing else uses (ADR 0064).
+// its own notes, in memory only (ADR 0061), and so has each hard case (ADR
+// 0068). The two copies on /two-tabs share a database and a channel that
+// nothing else uses (ADR 0064).
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
-import { inDossier, side } from '../app/dossier.ts';
+import { hardCase, inDossier, side } from '../app/dossier.ts';
 import { webFonts } from '../app/webFonts.ts';
 import dossierJson from '../data/dossier.json';
 import rules from '../data/rules.json';
 import seedJson from '../data/seed.json';
 import type { Seed } from '../data/seed.ts';
 import { closeKembarDb, idbStorage, openKembarDb } from './db.ts';
+import { caseStore } from './hardCases.ts';
 import { memoryStorage } from './memory.ts';
 import { createNotesStore, type NotesState } from './notesStore.ts';
 import { toastStore } from './toast.ts';
@@ -46,7 +48,9 @@ const dossier = () => ({
   seed: dossierJson as Seed,
 });
 
-export const notesStore = createNotesStore({ ...(inDossier ? dossier() : demo()), memory: () => memoryStorage() });
+const deps = () => (hardCase ? caseStore(hardCase, seedJson as Seed) : inDossier ? dossier() : demo());
+
+export const notesStore = createNotesStore({ ...deps(), memory: () => memoryStorage() });
 
 // The Undo button of a toast undoes the newest step, so the toast stays only as
 // long as its own step is the newest. It goes when another change is made after

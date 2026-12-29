@@ -2,6 +2,7 @@
   "trashDays": 7,
   "syncChannel": "kembar-sync",
   "twoTabs": { "suffix": "-two-tabs", "stepMs": 1200, "readMs": 2400, "pollMs": 40, "waitMs": 15000, "gapPx": 12 },
+  "hardCases": { "slowMs": 4000, "refusedWrites": 2 },
   "prefsKey": "kembar-prefs",
   "logLimit": 500,
   "labelMaxLength": 50,

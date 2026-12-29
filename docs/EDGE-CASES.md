@@ -9,6 +9,12 @@ iPhone 13, or both. A test that needs a mouse, a finger or one browser says so
 in its own file. Files under `tests/` are unit tests. A `${…}` in a name is
 filled in by the test file, which runs that test once for each value.
 
+Four of them open at an address, with storage that makes the case happen:
+[slow storage](https://kembar.sasateguh.com/?case=slow),
+[no notes](https://kembar.sasateguh.com/?case=empty),
+[blocked storage](https://kembar.sasateguh.com/?case=blocked) and
+[a refused save](https://kembar.sasateguh.com/?case=refused).
+
 ## Loading
 
 | Case | What happens | Test |

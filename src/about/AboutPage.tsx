@@ -5,7 +5,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 import { TWO_TABS } from '../app/address.ts';
-import { DOSSIER_HOME, side } from '../app/dossier.ts';
+import { caseHome, DOSSIER_HOME, side } from '../app/dossier.ts';
 import type { RunChecks } from '../app/DossierBar.tsx';
 import { Link } from '../app/links.tsx';
 import about from '../data/about.json';
@@ -16,7 +16,7 @@ import { CheckPanel } from './CheckPanel.tsx';
 import { countOrNo, fill, pieces, type Values } from './text.ts';
 import styles from './AboutPage.module.css';
 
-/** These two pages have their own notes, so they load the page again; out of the frame when this is a copy on /two-tabs. */
+/** These pages have their own notes, so they load the page again; out of the frame when this is a copy on /two-tabs. */
 const APART = side ? { target: '_top' } : {};
 
 const RESULTS: Values = {
@@ -67,6 +67,11 @@ export function AboutPage() {
       <p>
         <a className={styles.link} href={TWO_TABS} {...APART} data-testid="about-two-tabs">
           {about.twoTabs}
+        </a>
+      </p>
+      <p>
+        <a className={styles.link} href={caseHome('slow')} {...APART} data-testid="about-cases">
+          {about.cases}
         </a>
       </p>
 

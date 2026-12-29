@@ -7,6 +7,16 @@
     "run": "Run the checks",
     "out": "Open the demo notes"
   },
+  "cases": {
+    "title": "Hard cases",
+    "names": { "slow": "Slow storage", "empty": "No notes", "blocked": "Blocked storage", "refused": "Refused save" },
+    "text": {
+      "slow": "Storage takes four seconds to open here. Grey cards hold the place until then.",
+      "empty": "There are no notes and no labels here. Open Reminders, Archive and Trash: each says what belongs there.",
+      "blocked": "Storage cannot open here, as in some private windows. The app says so and works from memory.",
+      "refused": "The first save is refused here, as on a full disk. Change a colour, read the alert, then choose Try again."
+    }
+  },
   "twoTabs": {
     "name": "Undo in two tabs",
     "title": "Undo takes back only your own change",
@@ -15,7 +25,7 @@
       "Left: colour Groceries, Ideas and Quotes yellow.",
       "Right: rename Ideas to Weekend ideas, and colour Quotes green.",
       "Left: undo (Ctrl+Z, or Undo in the message). What Right did stays.",
-      "Right: undo too. Quotes gets its first colour back, not the yellow that Left took back."
+      "Right: undo too. Quotes gets its first colour back: Left already undid the yellow."
     ],
     "play": "Play the four steps",
     "playing": "Playing…",
