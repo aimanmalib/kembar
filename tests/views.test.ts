@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { notesFor, sectionsFor } from '../src/notes/views.ts';
+import { labelIn, labelPath, notesFor, sectionsFor } from '../src/notes/views.ts';
 import type { Label, Note } from '../src/store/model.ts';
 
 const labels: Label[] = [{ id: 'l1', name: 'Work' }];
@@ -50,5 +50,25 @@ describe('sectionsFor', () => {
     const archive = sectionsFor({ kind: 'archive' }, notes.slice(0, 2));
     expect(archive.pinned).toEqual([]);
     expect(ids(archive.others)).toEqual(['plain', 'pinned']);
+  });
+});
+
+describe('the address of a label', () => {
+  /** What the browser makes of an address: it removes `.` and `..`. */
+  const opened = (name: string) => new URL(labelPath(name), 'https://example.test').pathname;
+
+  it.each(['Work', 'Trips 2027', '.', '..', '...', '~', '~.', '~Work', '%2F', '%2f', '%', '100%', '50%25 off', 'a/b', '/', '?', '#', 'a?b#c', '购物', 'עבודה', '🛒'])('gives the name back: %s', (name) => {
+    expect(labelIn(opened(name))).toBe(name);
+  });
+
+  it('leaves an ordinary name as it was before', () => {
+    expect(labelPath('Trips 2027')).toBe('/label/Trips%202027');
+    expect(labelPath('a/b')).toBe('/label/a%2Fb');
+  });
+
+  it('does not fail on an address typed by hand', () => {
+    expect(labelIn('/label/%E0%A4%A')).toBe('%E0%A4%A');
+    expect(labelIn('/label/Work/')).toBe('Work');
+    expect(labelIn('/label')).toBe('');
   });
 });

@@ -12,8 +12,24 @@ export type View =
   | { kind: 'label'; name: string }
   | { kind: 'search'; query: Query };
 
+/** A browser removes `.` and `..` from an address, so those two names get a mark in front, and so does a name that begins with the mark. */
+const MARK = '~';
+const NEEDS_MARK = /^(\.{1,2}$|~)/;
+
 /** Address of a label's view. */
-export const labelPath = (name: string) => `/label/${encodeURIComponent(name)}`;
+export const labelPath = (name: string) => `/label/${encodeURIComponent(NEEDS_MARK.test(name) ? MARK + name : name)}`;
+
+/** The label's name in such an address. Read from the address itself: the router's own parameter turns `%2F` in a name into `/`. */
+export function labelIn(pathname: string): string {
+  const part = pathname.split('/')[2] ?? '';
+  let name = part;
+  try {
+    name = decodeURIComponent(part);
+  } catch {
+    // Typed by hand and not valid: no label has this name, so Notes opens.
+  }
+  return name.startsWith(MARK) ? name.slice(MARK.length) : name;
+}
 
 export type Sections = { pinned: Note[]; others: Note[] };
 

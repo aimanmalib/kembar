@@ -128,6 +128,7 @@ function OpenComposer({ start, viewLabel, onClose }: { start: Start; viewLabel?:
       <div className={styles.titleRow}>
         <input
           className={styles.title}
+          dir="auto"
           placeholder={ui.composer.title}
           aria-label={ui.composer.title}
           value={title}

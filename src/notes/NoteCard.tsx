@@ -134,7 +134,11 @@ const Content = memo(function Content({ note, labels, selected, onDrawn, onDelet
         </div>
       )}
       <NoteImages images={note.images} place="card" />
-      {note.title && <h3 className={styles.title}>{note.title}</h3>}
+      {note.title && (
+        <h3 className={styles.title} dir="auto">
+          {note.title}
+        </h3>
+      )}
       {note.body.kind === 'text' ? (
         note.body.text && <CardText text={note.body.text} className={styles.text} />
       ) : (
@@ -159,7 +163,7 @@ const Content = memo(function Content({ note, labels, selected, onDrawn, onDelet
                 >
                   <Icon name={i.checked ? 'check_box' : 'check_box_outline_blank'} size={18} />
                 </button>
-                <span>
+                <span dir="auto">
                   <LinkedText text={i.text} />
                 </span>
               </li>

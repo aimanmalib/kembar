@@ -1,6 +1,6 @@
 # Edge cases
 
-77 cases that are easy to miss, what Kembar does in each, and the test that
+79 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -33,6 +33,8 @@ filled in by the test file, which runs that test once for each value.
 | Undo or redo with no step left | A toast says there is nothing to undo or redo, and the notes stay. | [`e2e/grid-undo.spec.ts`](../e2e/grid-undo.spec.ts): `with nothing to undo or redo the toast says so and the notes stay` |
 | Reset demo is chosen by accident | It asks first. Cancel keeps every note. | [`e2e/undo-and-ask.spec.ts`](../e2e/undo-and-ask.spec.ts): `Reset demo asks first: Cancel keeps the notes, Reset brings the ten demo notes back` |
 | A label is given an empty name, or one that exists in other capitals | The name is refused. | [`tests/labels.test.ts`](../tests/labels.test.ts): `cleans names and refuses empty or duplicate (any case) names` |
+| A label is named `.`, `..`, `%2F` or `50%25 off`, which an address cannot hold as they are | It opens its own view, and a reload stays there. | [`e2e/labels-search.spec.ts`](../e2e/labels-search.spec.ts): `labels named ".", "..", "%2F" and "50%25 off" open their own view, and a reload stays there` |
+| A note mixes Hebrew or Arabic with English | Hebrew and Arabic run from the right, on the card and in the field. English in the same note still reads from the left. | [`e2e/right-to-left.spec.ts`](../e2e/right-to-left.spec.ts): `a note in Hebrew or Arabic runs from the right, and English in it still reads from the left` |
 
 ## Errors
 

@@ -101,6 +101,7 @@ function EditorBody({ note, leaving, onClose }: Omit<Props, 'id'> & { note: Note
         <div className={shared.titleRow}>
           <input
             className={`${shared.title} ${styles.title}`}
+            dir="auto"
             value={title}
             placeholder={ui.composer.title}
             aria-label={ui.composer.title}

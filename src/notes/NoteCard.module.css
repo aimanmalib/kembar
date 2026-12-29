@@ -26,6 +26,7 @@
   margin: 4px 0 0;
   font: var(--k-card-body-font);
   white-space: pre-wrap;
+  unicode-bidi: plaintext; /* each line runs the way its own first letter does, as in the text field */
   -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--k-card-body-lines);
   line-clamp: var(--k-card-body-lines);
@@ -50,6 +51,10 @@
   padding-left: var(--k-list-indent);
 }
 
+.item > span {
+  flex: 1;
+  min-width: 0;
+}
 .item[data-checked='true'] > span {
   color: var(--k-muted);
   text-decoration: line-through;
@@ -245,10 +250,12 @@
    removes the label from this note and shows on hover or focus. */
 .labelChip {
   position: relative;
+  min-width: 48px; /* a one-letter name keeps 24 px to press beside the cross */
   padding: 0;
 }
 
 .chipLink {
+  flex: 1;
   min-width: 0;
   padding: 3px 10px;
   overflow: hidden;

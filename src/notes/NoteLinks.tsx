@@ -45,7 +45,7 @@ export function CardText({ text, className }: { text: string; className?: string
     return () => watch.disconnect();
   }, [text]);
   return (
-    <p ref={ref} className={className} data-testid="card-text" onScroll={(e) => (e.currentTarget.scrollTop = 0)}>
+    <p ref={ref} className={className} dir="auto" data-testid="card-text" onScroll={(e) => (e.currentTarget.scrollTop = 0)}>
       <LinkedText text={text} />
       {/* WebKit moves a link that is the whole last line up to the cut, over the end of the line
           there. With an empty element after it, the link stays in its place. */}

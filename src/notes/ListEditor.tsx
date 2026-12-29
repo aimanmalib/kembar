@@ -185,6 +185,7 @@ export function ListEditor({ items, onChange, autoFocus }: Props) {
             else inputs.current.delete(item.id);
           }}
           className={styles.text}
+          dir="auto"
           value={item.text}
           aria-label={ui.editor.listItem}
           aria-keyshortcuts={inMain ? 'Alt+ArrowUp Alt+ArrowDown Control+] Control+[' : undefined}

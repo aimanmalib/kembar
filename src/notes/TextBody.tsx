@@ -25,6 +25,7 @@ export function TextBody({ value, onChange, className, autoFocus }: Props) {
     <textarea
       ref={ref}
       className={className}
+      dir="auto"
       placeholder={ui.composer.placeholder}
       aria-label={ui.composer.placeholder}
       rows={1}

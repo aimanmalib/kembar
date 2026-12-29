@@ -1,7 +1,7 @@
 // App frame: header, drawer and the routed views (H06 addresses: home,
 // reminders, archive, trash, label/<name>), plus the fixed event label.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router';
+import { BrowserRouter, Route, Routes, useLocation, useSearchParams } from 'react-router';
 import label from './data/label.json';
 import ui from './data/ui.json';
 import { actions, useNotes, useNotesInit } from './store/useNotes.ts';
@@ -22,7 +22,7 @@ import { Header } from './app/Header.tsx';
 import { Drawer } from './app/Drawer.tsx';
 import { useCompact, useRailWidth } from './app/useWidth.ts';
 import { NotesPage } from './notes/NotesPage.tsx';
-import { labelPath, type View } from './notes/views.ts';
+import { labelIn, labelPath, type View } from './notes/views.ts';
 import { readQuery } from './notes/search.ts';
 import { SaveAlert } from './ui/SaveAlert.tsx';
 import { Toast } from './ui/Toast.tsx';
@@ -179,7 +179,7 @@ function Page({ view, snapshot, mode, compact }: PageProps) {
 }
 
 function LabelPage({ snapshot, mode, compact }: Omit<PageProps, 'view'>) {
-  const { name = '' } = useParams();
+  const name = labelIn(useLocation().pathname);
   const label = snapshot?.labels.find((l) => l.name === name);
   const [last, setLast] = useState(label);
   if (label && label !== last) setLast(label);

@@ -157,3 +157,31 @@ test.describe('phone', () => {
     await expect(page).toHaveURL(/\/$/);
   });
 });
+
+test('labels named ".", "..", "%2F" and "50%25 off" open their own view, and a reload stays there', async ({ page, isMobile }) => {
+  test.slow(); // four labels, each with a reload
+  await ready(page);
+  const note = await addNote(page, 'Odd label names', 'body');
+  if (isMobile) await note.click();
+  const place = isMobile ? page.getByTestId('note-editor') : note;
+  if (!isMobile) await note.hover();
+  await place.getByTestId('more-trigger').click();
+  await page.getByTestId('more-labels').click();
+  for (const name of ['.', '..', '%2F', '50%25 off']) {
+    await page.getByTestId('label-picker-input').fill(name);
+    await page.getByTestId('label-picker-create').click();
+    await expect(page.getByTestId('label-picker').getByRole('checkbox', { name, exact: true })).toHaveAttribute('aria-checked', 'true');
+  }
+  await page.keyboard.press('Escape');
+  if (isMobile) await page.keyboard.press('Escape');
+  for (const name of ['.', '..', '%2F', '50%25 off']) {
+    await page.goto('/');
+    await settled(page);
+    await card(page, 'Odd label names').getByRole('link', { name, exact: true }).click();
+    await expect(page.getByTestId('notes-page')).toHaveAttribute('data-view', 'label');
+    await settled(page);
+    await reloadSaved(page);
+    await expect(page.getByTestId('notes-page')).toHaveAttribute('data-view', 'label');
+    await expect(card(page, 'Odd label names')).toHaveCount(1);
+  }
+});
