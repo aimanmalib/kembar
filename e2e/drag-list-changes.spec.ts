@@ -24,10 +24,38 @@ async function threeNotes(page: Page, textOfC = '') {
   expect(await order(page, 3)).toEqual(['Held C', 'Held B', 'Held A']);
 }
 
-/** Presses a card and moves just far enough to pick it up. */
+/** Frames a card must stay under the pointer before it is pressed. */
+const RESTING_FRAMES = 20;
+
+/** Whether the card is under this point now and in each of the next frames. */
+const staysUnder = (note: Locator, at: { x: number; y: number }) =>
+  note.evaluate(
+    async (el, [x, y, frames]) => {
+      for (let i = 0; i < frames; i += 1) {
+        if (!el.contains(document.elementFromPoint(x, y))) return false;
+        await new Promise(requestAnimationFrame);
+      }
+      return el.contains(document.elementFromPoint(x, y));
+    },
+    [at.x, at.y, RESTING_FRAMES] as const,
+  );
+
+/**
+ * Presses a card and moves just far enough to pick it up. While a field has the
+ * focus, WebKit can scroll back to it after the card was measured, so the card is
+ * brought to the middle of the window (never left under the header) and measured
+ * again until it stays there.
+ */
 async function pickUp(page: Page, note: Locator) {
-  const at = await middle(note);
-  await page.mouse.move(at.x, at.y);
+  let at = { x: 0, y: 0 };
+  await expect
+    .poll(async () => {
+      await note.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      at = await middle(note);
+      await page.mouse.move(at.x, at.y);
+      return staysUnder(note, at);
+    })
+    .toBe(true);
   await page.mouse.down();
   await page.mouse.move(at.x + layout.drag.thresholdPx + 2, at.y, { steps: 2 });
   await expect(note).toHaveAttribute('data-dragging', 'true');
