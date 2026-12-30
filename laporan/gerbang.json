@@ -1,18 +1,18 @@
 {
   "versi": 1,
-  "dijana": "2026-12-29T21:00:37.099Z",
+  "dijana": "2026-12-30T07:16:53.032Z",
   "C01": 0,
   "C02": 0,
   "unit": {
-    "files": 67,
-    "passed": 599,
+    "files": 69,
+    "passed": 608,
     "failed": 0,
     "skipped": 0
   },
   "e2e": {
     "projects": {
       "chromium-1440": {
-        "passed": 262,
+        "passed": 265,
         "failed": 0,
         "flaky": 0,
         "skipped": 6
@@ -21,16 +21,16 @@
         "passed": 207,
         "failed": 0,
         "flaky": 0,
-        "skipped": 61
+        "skipped": 64
       }
     },
-    "passed": 469,
-    "total": 536,
+    "passed": 472,
+    "total": 542,
     "expectedFailures": 2,
     "console": {
       "errors": 0,
       "warnings": 0,
-      "testsChecked": 530
+      "testsChecked": 536
     },
     "axe": {
       "serious": 0,
@@ -38,26 +38,49 @@
       "views": 101
     }
   },
-  "e2eSource": "test-results/jl5/chromium-1440-1/e2e.json,test-results/jl5/chromium-1440-2/e2e.json,test-results/jl5/chromium-1440-3/e2e.json,test-results/jl5/webkit-iphone13-1/e2e.json,test-results/jl5/webkit-iphone13-2/e2e.json,test-results/jl5/webkit-iphone13-3/e2e.json,test-results/jl5/webkit-iphone13-4/e2e.json",
+  "smoke": {
+    "projects": {
+      "firefox-1440": {
+        "passed": 87,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 1
+      }
+    },
+    "passed": 87,
+    "total": 88,
+    "expectedFailures": 0,
+    "console": {
+      "errors": 0,
+      "warnings": 0,
+      "testsChecked": 88
+    },
+    "axe": {
+      "serious": 0,
+      "critical": 0,
+      "views": 19
+    }
+  },
+  "e2eSource": "test-results/jk9/chromium-1440-1/e2e.json,test-results/jk9/chromium-1440-2/e2e.json,test-results/jk9/chromium-1440-3/e2e.json,test-results/jk9/firefox-1440-1/e2e.json,test-results/jk9/webkit-iphone13-1/e2e.json,test-results/jk9/webkit-iphone13-2/e2e.json,test-results/jk9/webkit-iphone13-3/e2e.json,test-results/jk9/webkit-iphone13-4/e2e.json",
   "komit": {
-    "count": 195,
+    "count": 204,
     "shallow": false,
     "first": {
       "sha": "aa9cb1487345e7d1f3c8415e85f7576670558f3c",
       "date": "2026-12-02T19:01:56+00:00"
     },
     "last": {
-      "sha": "0dcf993d68273640eaf9d4b8f1507b2eaf480620",
-      "date": "2026-12-29T20:56:40+00:00"
+      "sha": "a5154991ef7f1b4dac538aea2873b1ed29d352ad",
+      "date": "2026-12-30T05:33:24+00:00"
     }
   },
   "C04": {
     "since": "2026-12-19T20:49:00Z",
     "maxLines": 400,
-    "measured": 175,
-    "small": 146,
-    "meaningful": 175,
-    "medianLines": 146,
+    "measured": 184,
+    "small": 154,
+    "meaningful": 184,
+    "medianLines": 141.5,
     "largest": {
       "sha": "258f4b8",
       "lines": 2112
@@ -178,6 +201,10 @@
       {
         "sha": "4b339b0",
         "lines": 502
+      },
+      {
+        "sha": "2288fec",
+        "lines": 588
       }
     ]
   }

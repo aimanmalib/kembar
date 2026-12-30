@@ -26,7 +26,7 @@ The question under each project: WHAT DOES THIS PROVE?
 
 Live deployed app: https://kembar.sasateguh.com/?dossier
 
-My rehearsal for this event, rebuilt from the text of Google Keep's public help pages. Open /about and press Run the checks here: your browser makes 2,000 random changes, then undoes them all. 599 unit and 469 browser tests pass. It works offline after one visit. No sign-in. Press ? for shortcuts.
+My rehearsal for this event, rebuilt from the text of Google Keep's public help pages. Open /about and press Run the checks here: your browser makes 2,000 random changes, then undoes them all. 608 unit and 472 browser tests pass. It works offline after one visit. No sign-in. Press ? for shortcuts.
 
 ### Kekal, a warranty that outlives the shop
 
@@ -142,7 +142,7 @@ Edge cases (all 81 with tests: docs/EDGE-CASES.md; four live: kembar.sasateguh.c
 - Reduced motion: the editor cross-fades and nothing slides.
 - Focus rings: 2 px on every card, button and link.
 
-Verification. 599 unit tests and 469 browser tests pass: 262 in Chromium at 1440 px and 207 in WebKit as iPhone 13. Any console error fails them. axe finds nothing serious or critical in 101 views. Run the core checks yourself: kembar.sasateguh.com/about.
+Verification. 608 unit tests and 472 browser tests pass: 265 in Chromium at 1440 px and 207 in WebKit as iPhone 13. Any console error fails them. axe finds nothing serious or critical in 101 views. Run the core checks yourself: kembar.sasateguh.com/about.
 
 Roles. I am solo: each block has craft and logic, then QA, with three nights of sleep at 6, 30 and 54 h.
 - 0 to 6 h. Craft: screenshots, tokens, layout. Logic: routes, types. Done when the live layout matches the screenshots.
