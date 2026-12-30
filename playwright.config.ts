@@ -23,7 +23,7 @@ export default defineConfig({
     },
     {
       // A part of the suite only, counted apart (ADR 0072). The list is in alat/gerbang/config.json.
-      name: gate.report.smoke.project,
+      name: 'firefox-1440',
       testMatch: gate.report.smoke.specs.map((file) => `**/${file}`),
       use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
     },
