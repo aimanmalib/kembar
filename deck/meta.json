@@ -139,7 +139,7 @@
   ]
  },
  {
-  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nVERIFICATION\n\nFinale practice: another app's screen, rebuilt from pictures in 32 minutes. 99.26 % of edges match at 1440 px and 99.30 % at 390 px, with Lucide icons.\n\nSecond practice. A Kanban board, 25 minutes: 98.86 % and 99.51 %. Both beside the originals: https://kembar.sasateguh.com/drill · Rerun the core checks: https://kembar.sasateguh.com/about\n\nClean room: the target was studied as the text of Google's public help pages and on four screenshots Google published. No automated browser opens it, and none of its code, styles or images is in the repository.",
+  "text": "CLONE HACKATHON\nBUILDER PROFILE & PROOF\nVERIFICATION\n\nFinale practice: another app's screen, rebuilt from pictures in 32 minutes. 99.26 % of edges match at 1440 px and 99.30 % at 390 px, with Lucide icons.\n\nSecond practice. A Kanban board, 25 minutes: 98.86 % and 99.51 %. Both beside the originals: https://kembar.sasateguh.com/drill · Rerun the core checks: https://kembar.sasateguh.com/about\n\nClean room: the target was studied as the text of Google's public help pages and on four screenshots Google published. No automated browser opened it in this rehearsal, and none of its code, styles or images is in the repository.",
   "links": [
    {
     "href": "https://kembar.sasateguh.com/drill",
