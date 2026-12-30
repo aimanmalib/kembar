@@ -15,7 +15,7 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href
 Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal for **Clone Hackathon** (haX.baby): 72 hours on the clock, then additions and repairs.
 
 <p align="center"><img src="docs/images/drag-reorder.gif" width="760" alt="The Meeting notes card is dragged to the front of the grid while the other notes make room, then Shift+J moves it on one place, twice"><br>
-<sub>Recorded on the live demo. The recorder draws the pointer and the key names. A <a href="video/demo.mp4">60-second film</a> without sound shows undo in two tabs and a refused save.</sub></p>
+<sub>Recorded on the live demo. The recorder draws the pointer and the key names. A <a href="video/demo.mp4">60-second film (MP4, about 3 MB, downloads)</a> without sound shows undo in two tabs and a refused save.</sub></p>
 
 <p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="Kembar on desktop: pinned and other notes in a grid"> <img src="docs/images/screenshot-mobile.png" width="180" alt="Kembar at iPhone width: all ten notes in two columns"></p>
 
