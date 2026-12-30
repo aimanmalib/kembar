@@ -25,6 +25,12 @@ export function pieces(text: string): Piece[] {
 /** Zero of something reads "No …" at the start of a sentence. */
 export const countOrNo = (n: number): number | string => (n === 0 ? 'No' : n);
 
+/** How long a run took: whole milliseconds below `secondsFrom`, else seconds with one decimal. */
+export function duration(ms: number, words: { short: string; long: string }, secondsFrom: number): string {
+  const whole = Math.round(ms);
+  return whole < secondsFrom ? fill(words.short, { ms: whole }) : fill(words.long, { s: Number((ms / 1000).toFixed(1)) });
+}
+
 /** The seed typed by a visitor, or null when it is not a whole number within the limit. */
 export function readSeed(text: string, max: number): number | null {
   const n = /^\d+$/.test(text.trim()) ? Number(text) : NaN;

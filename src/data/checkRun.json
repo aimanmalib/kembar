@@ -14,6 +14,7 @@
   "seedMax": 999999,
   "sliceMs": 8,
   "targetSeconds": 3,
+  "secondsFromMs": 1000,
   "database": "kembar-check",
   "storageTimeoutMs": 5000
 }

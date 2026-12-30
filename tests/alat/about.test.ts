@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { siteChecks } from '../../alat/gerbang/report.ts';
-import { countOrNo, fill, pieces, readSeed } from '../../src/about/text.ts';
+import { countOrNo, duration, fill, pieces, readSeed } from '../../src/about/text.ts';
 import about from '../../src/data/about.json' with { type: 'json' };
 import settings from '../../src/data/checkRun.json' with { type: 'json' };
 import checks from '../../src/data/checks.json' with { type: 'json' };
@@ -42,6 +42,11 @@ describe('sentences', () => {
     expect(fill('{n} changes', { n: 2000 })).toBe('2,000 changes');
     expect(() => fill('{n} changes', {})).toThrow('{n}');
     expect([countOrNo(0), countOrNo(3)]).toEqual(['No', 3]);
+  });
+
+  it('say how long the checks took: milliseconds below one second, never "0 s"', () => {
+    const said = [49, 126.4, 999, 999.6, 1000, 1200, 2960].map((ms) => duration(ms, about.checks.time, settings.secondsFromMs));
+    expect(said).toEqual(['49 ms', '126 ms', '999 ms', '1 s', '1 s', '1.2 s', '3 s']);
   });
 
   it('split into text, keys and links', () => {

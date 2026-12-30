@@ -5,13 +5,13 @@ import about from '../data/about.json';
 import settings from '../data/checkRun.json';
 import { CHECK_IDS, runChecks, type CheckId, type Results } from '../checks/run.ts';
 import { Icon } from '../ui/Icon.tsx';
-import { fill, readSeed } from './text.ts';
+import { duration, fill, readSeed } from './text.ts';
 import styles from './CheckPanel.module.css';
 
 const words = about.checks;
 const newSeed = () => String(Math.floor(Math.random() * (settings.seedMax + 1)));
 
-type Run = { results: Results; seconds: number | null };
+type Run = { results: Results; ms: number | null };
 
 /** With `start`, the checks run on arrival, in sight. */
 export function CheckPanel({ start: atOnce }: { start: boolean }) {
@@ -26,7 +26,7 @@ export function CheckPanel({ start: atOnce }: { start: boolean }) {
     };
   }, []);
 
-  const running = run !== null && run.seconds === null;
+  const running = run !== null && run.ms === null;
   const failures = Object.values(run?.results ?? {}).filter((r) => !r.ok).length;
   const state = !run || running ? 'open' : failures ? 'failed' : 'passed';
 
@@ -35,17 +35,17 @@ export function CheckPanel({ start: atOnce }: { start: boolean }) {
     const used = readSeed(seed, settings.seedMax) ?? Number(newSeed());
     setSeed(String(used));
     const results: Results = {};
-    setRun({ results, seconds: null });
+    setRun({ results, ms: null });
     const since = performance.now();
     await runChecks(
       used,
       (id: CheckId, outcome) => {
         results[id] = outcome;
-        setRun({ results: { ...results }, seconds: null });
+        setRun({ results: { ...results }, ms: null });
       },
       () => gone.current,
     );
-    if (!gone.current) setRun({ results: { ...results }, seconds: Number(((performance.now() - since) / 1000).toFixed(1)) });
+    if (!gone.current) setRun({ results: { ...results }, ms: performance.now() - since });
   }
 
   useEffect(() => {
@@ -62,7 +62,7 @@ export function CheckPanel({ start: atOnce }: { start: boolean }) {
       ? words.running
       : failures
         ? fill(words.failed, { count: failures, total: CHECK_IDS.length })
-        : fill(words.passed, { total: CHECK_IDS.length, seconds: run.seconds ?? 0 });
+        : fill(words.passed, { total: CHECK_IDS.length, time: duration(run.ms ?? 0, words.time, settings.secondsFromMs) });
 
   return (
     <div data-part="CheckPanel">

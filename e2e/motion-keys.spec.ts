@@ -244,6 +244,7 @@ test.describe('desktop', () => {
     await expect(probe).toBeFocused();
     await page.keyboard.press('f');
     await expect(probe).toHaveAttribute('data-pinned', 'false');
+    await expect(probe).toBeFocused();
 
     await probe.focus();
     await page.keyboard.press('x');
@@ -257,12 +258,16 @@ test.describe('desktop', () => {
     await expect(page.locator('#app [data-testid="note-card"][data-selected="true"]')).toHaveCount(all);
     await page.keyboard.press('Escape');
 
+    const before = await cardIds(page);
+    const next = before[before.indexOf((await probe.getAttribute('data-note-id')) ?? undefined) + 1];
+    expect(next).toBeTruthy();
     await probe.focus();
     await page.keyboard.press('e');
     await expect(probe).toHaveCount(0);
     await expect(page.getByTestId('toast')).toContainText(ui.toast.archived);
-    // Focus stays in the grid, on the card that took its place.
-    expect(await focusedNoteId(page)).not.toBeNull();
+    // Focus stays in the grid, on the card that took its place. It moves there in
+    // the frame after the card and the toast are drawn, so one reading can be early.
+    await expect.poll(() => focusedNoteId(page)).toBe(next);
 
     await addNote(page, 'Trash probe');
     await card(page, 'Trash probe').focus();

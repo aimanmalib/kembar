@@ -32,7 +32,8 @@
       "storage": "Write, read and delete in a temporary database",
       "tabs": "Undo in one of two tabs, {pairs} times"
     },
-    "passed": "All {total} checks passed in {seconds} s.",
+    "passed": "All {total} checks passed in {time}.",
+    "time": { "short": "{ms} ms", "long": "{s} s" },
     "failed": "{count} of {total} checks failed.",
     "outcomes": {
       "replayPassed": "The notes matched at all {points} checkpoints on the way back.",

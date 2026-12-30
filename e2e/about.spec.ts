@@ -93,10 +93,11 @@ test('the checks pass, repeat with the same seed and leave the notes alone', asy
 
   await page.getByTestId('check-seed').fill('4821');
   await page.getByTestId('run-checks').click();
-  await expect(summary(page)).toContainText(/All 4 checks passed in [\d.]+ s/, { timeout: 20_000 });
+  await expect(summary(page)).toContainText(/All 4 checks passed in (?!0 )[\d.]+ m?s\./, { timeout: 20_000 });
   await expect(page.getByTestId('check-results')).toHaveAttribute('data-state', 'passed');
   // Timed on the test machine only: a busy desktop says nothing about the page.
-  const seconds = Number(/in ([\d.]+) s/.exec(await summary(page).innerText())?.[1]);
+  const [, amount, unit] = /in ([\d.]+) (m?s)\./.exec(await summary(page).innerText())!;
+  const seconds = Number(amount) / (unit === 'ms' ? 1000 : 1);
   if (process.env.CI) expect(seconds).toBeLessThanOrEqual(settings.targetSeconds);
   await expect(page.getByTestId('check-seed')).toHaveValue('4821');
   const layout = await page.getByTestId('check-layout').innerText();
