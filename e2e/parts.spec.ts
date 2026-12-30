@@ -46,17 +46,17 @@ const reading = (page: Page) =>
       crossing: boxes.filter((a, i) => boxes.some((b, j) => j > i && hits(a, b))).length,
       // Behind a dialog the gear cannot be used anyway; the label is never covered.
       onControls: boxes.filter((b) => hits(b, bar) || (!front && hits(b, gear))).length,
-      // The menu button, the logo with its name, and the words of the drawer stay readable.
+      // The menu button, the logo with its name, the words of the drawer and the title of /about stay readable.
       onPlace: front
         ? 0
-        : [...document.querySelectorAll('[data-testid="main-menu"], [data-testid="logo"], [data-testid="logo"] + span, [data-testid="drawer"] li span')]
+        : [...document.querySelectorAll('[data-testid="main-menu"], [data-testid="logo"], [data-testid="logo"] + span, [data-testid="drawer"] li span, [data-testid="about-page"] h1')]
             .map(rect)
             .filter((k) => k.w > 0 && boxes.some((b) => hits(b, k))).length,
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     };
   });
 
-/** Every part in sight has a line and a name; names are in the window, apart, and off the event label, the settings gear, the logo and the drawer's items. */
+/** Every part in sight has a line and a name; names are in the window, apart, and off the event label, the settings gear, the logo, the drawer's items and the title of /about. */
 async function labelled(page: Page, ...must: string[]) {
   await still(page);
   await expect(async () => {

@@ -28,7 +28,7 @@ const DRAWER = '[data-part="Drawer"][data-over]';
 /** Things Escape closes or cancels first. */
 const BUSY = `${FRONT}, ${DRAWER}, [data-part="Composer"][data-open="true"], [data-part="SelectionBar"], [data-dragging]`;
 /** Never covered by a name: the event label, the two controls that turn this off, and what
-    says where you are (data-keep-clear: the menu button, the logo and the drawer's items). */
+    says where you are (data-keep-clear: the menu button, the logo, the drawer's items and the title of /about). */
 const LABEL = '[data-part="LabelBar"]';
 const CLEAR = `${LABEL}, [data-testid="parts-toggle"], [data-part="SettingsMenu"], [data-keep-clear]`;
 

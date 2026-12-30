@@ -55,7 +55,7 @@ export function AboutPage() {
   }, [run]);
   return (
     <article className={styles.page} data-part="AboutPage" data-testid="about-page">
-      <h1 ref={title} tabIndex={-1} className={styles.title}>
+      <h1 ref={title} tabIndex={-1} className={styles.title} data-keep-clear>
         {about.title}
       </h1>
       <p>{about.lead}</p>
