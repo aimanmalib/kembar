@@ -1,96 +1,52 @@
 {
- "enjin": "pakej-juri",
- "versi": "15e597a0ee08",
- "masa": "2026-12-22T02:09:02Z",
+ "enjin": "alat/video/cut.ts",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "51ea17e3658d0e13caa1a5dc9c93b0a796d65737ed68605d141a6b2a0978d8b4",
- "bait_mp4": 5579206,
+ "sha256_mp4": "aae915cf346682f27db397be785b824d0148a38590fb3765d37919f9108df172",
+ "bait_mp4": 2662535,
  "ukur": {
-  "fail": "video/demo.mp4",
-  "tempoh_video": 59.5,
-  "tempoh_audio": 59.498,
-  "lufs": -16.4,
-  "puncak_dbtp": -3.8,
+  "tempoh_video": 60,
   "lebar": 1920,
   "tinggi": 1080,
-  "semak": {
-   "V3": true,
-   "V4": true,
-   "V5": true
-  },
-  "lulus": true
- },
- "sebelum": {
-  "lufs": -13.9,
-  "puncak_dbtp": -1.2
+  "bingkai_sesaat": 25
  },
  "suara": {
-  "penjana": "vp",
-  "id": "Ote1SdIQw1HEueVQdGnX",
-  "model": "eleven_v3",
-  "bahasa": "en",
-  "baris": [
-   {
-    "id": "open",
-    "sha256": "49ba2d5fc93fb645a3c5de972e34583fcf9fb79676856608338bc35bec84fbbd"
-   },
-   {
-    "id": "create",
-    "sha256": "b0cc5e5985351a379aeac3fbe7c273ce573ae1a94c0016655f0d57db6c9e8dab"
-   },
-   {
-    "id": "organise",
-    "sha256": "ca3e42e0faeb0ef22533722a67ded9ba20754989127479446aecd47548de5e97"
-   },
-   {
-    "id": "undo",
-    "sha256": "a4a0095695ef574cf39825ba0e714bb18d4d3a4793e306a2b8f07f0a75bcd712"
-   },
-   {
-    "id": "search",
-    "sha256": "f62fba3984c3526c8a8e75bec5043613fe65ccc4569af8c1b04ee19ef7c3b0d5"
-   },
-   {
-    "id": "keys",
-    "sha256": "c49a3adc15a18853300c79ba8d0d180ea6bb557b5610fd865bf27b6c6fef2fa1"
-   },
-   {
-    "id": "keep",
-    "sha256": "10c12fd7c4a1a9d7dc219d10fa2b874a00bbb14514372d9327c5c9da9fae7b97"
-   },
-   {
-    "id": "phone",
-    "sha256": "98a73b74de1cb10c1db7e9dca395d9a25811289940501b9851ce869cecdd8c7b"
-   },
-   {
-    "id": "proof",
-    "sha256": "3af886b0c60ca215dcdb29ffce140c65595d3a5127b7891701455e3462ac2eef"
-   },
-   {
-    "id": "end",
-    "sha256": "d5a35bff67ae3a83276c8be611880dfbd18d7796c529380eaa103331af327184"
-   }
-  ]
+  "penjana": "tiada"
  },
- "hyperframes": "0.9.52",
- "filem": {
-  "fail": "video/filem.json",
-  "sha256": "fe97709704aa9505eaa93a54ffccdf03dceed8e7135688ac374acd43d5ee7a58"
- },
- "tema": {
-  "fail": [
-   "deck/tema.css"
-  ],
-  "token": {
-   "latar": "--paper",
-   "dakwat": "--ink",
-   "aksen": "--accent",
-   "lembut": "--muted",
-   "garis": "--line",
-   "fon_teks": "sandaran",
-   "fon_paparan": "sandaran",
-   "fon_mono": "sandaran"
+ "babak": [
+  {
+   "id": "checks",
+   "saat": 8,
+   "sari": "Run the checks: this browser makes 2,000 random changes, then undoes them all."
   },
-  "fon_dibuang": []
- }
+  {
+   "id": "tabs",
+   "saat": 6,
+   "sari": "Two copies of the app share one store. Left colours three notes; Right changes two of them."
+  },
+  {
+   "id": "tabs-undo",
+   "saat": 8,
+   "sari": "Left undoes, and the work of Right stays. Right undoes, and the yellow does not come back."
+  },
+  {
+   "id": "keys",
+   "saat": 13,
+   "sari": "Drag a note, or move it with Shift+J. Ctrl+Z puts it back."
+  },
+  {
+   "id": "drill",
+   "saat": 11,
+   "sari": "Practice for the finale: two screens rebuilt from pictures. Original on the left, rebuild on the right."
+  },
+  {
+   "id": "refused",
+   "saat": 9,
+   "sari": "A save is refused, as on a full disk. The app says so, keeps the change and offers Try again."
+  },
+  {
+   "id": "end",
+   "saat": 5,
+   "sari": "Try it, then read the code."
+  }
+ ]
 }

@@ -44,12 +44,14 @@ the repository.
   [`laporan/sebelah-kanban.json`](../laporan/sebelah-kanban.json).
 - `alat/video/`, `npm run video -- [base-url] [--rancang]`: acts out and records the 55–60 s
   walkthrough of this clone (desktop, then 390 px) plus `.srt`/`.vtt` captions
-  and draft narration JSON in `laporan/video/`. The film made from it is
+  and draft narration JSON in `laporan/video/`. How to narrate it is
   described in [video/README.md](../video/README.md)
   ([ADR 0022](../docs/decisions/0022-walkthrough-film.md)).
   With `--config alat/video/drag-reorder.json` it records the clip at the top of
   the main README and writes the ffmpeg command that turns it into a GIF
   ([ADR 0043](../docs/decisions/0043-readme-animation.md)).
+  With `--config alat/video/round1.json` it records the silent film
+  `video/demo.mp4` ([ADR 0071](../docs/decisions/0071-a-silent-film-in-the-repository.md)).
 - `alat/benih/`, `npm run benih -- <folder> --nama … --tajuk … --sasaran … --domain …`:
   writes the starter of the finale repository: build settings, the test runner,
   deploy files and a README skeleton, with no component, stylesheet or state code.

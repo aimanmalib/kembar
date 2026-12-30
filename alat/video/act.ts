@@ -64,6 +64,13 @@ export async function showPointer(context: BrowserContext, touch: boolean, colou
   );
 }
 
+/** `Control+z` as it is written on the keyboard and in the shortcut list. */
+export const keyName = (key: string): string =>
+  key
+    .split('+')
+    .map((k) => (k === 'Control' ? 'Ctrl' : k.length === 1 ? k.toUpperCase() : k))
+    .join(' + ');
+
 /** Names the pressed key at the foot of the recording: a viewer cannot see a keyboard. */
 async function showKey(page: Page, key: string, ms: number): Promise<void> {
   await page.evaluate(
@@ -74,7 +81,7 @@ async function showKey(page: Page, key: string, ms: number): Promise<void> {
       Object.assign(badge.style, {
         position: 'fixed',
         left: '72px', // over the empty foot of the drawer, clear of the notes
-        bottom: '72px',
+        bottom: '120px', // above the message at the foot of the page
         padding: '10px 20px',
         borderRadius: '8px',
         background: '#202124',
@@ -86,7 +93,7 @@ async function showKey(page: Page, key: string, ms: number): Promise<void> {
       document.documentElement.append(badge);
       setTimeout(() => badge.remove(), time);
     },
-    [key.replaceAll('+', ' + '), ms] as const,
+    [keyName(key), ms] as const,
   );
 }
 
@@ -97,6 +104,20 @@ async function centre(page: Page, selector: string): Promise<{ x: number; y: num
   if (!box) throw new Error(`video: ${selector} is not on screen`);
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 }
+
+/** Moves the pointer over `ms`, or as fast as the browser takes the points when no time is given. */
+async function glide(page: Page, from: { x: number; y: number }, to: { x: number; y: number }, steps: number, ms?: number): Promise<void> {
+  if (!ms) return page.mouse.move(to.x, to.y, { steps });
+  const began = Date.now();
+  for (let n = 1; n <= steps; n += 1) {
+    const part = n / steps;
+    await page.mouse.move(from.x + (to.x - from.x) * part, from.y + (to.y - from.y) * part);
+    await page.waitForTimeout(Math.max(0, began + ms * part - Date.now()));
+  }
+}
+
+/** Where the pointer was left, per page. */
+const pointer = new WeakMap<Page, { x: number; y: number }>();
 
 export async function act(page: Page, step: VideoStep, cfg: ActConfig, touch: boolean): Promise<void> {
   if ('jeda' in step) return page.waitForTimeout(step.jeda);
@@ -110,12 +131,18 @@ export async function act(page: Page, step: VideoStep, cfg: ActConfig, touch: bo
   if (touch && 'klik' in step) return page.locator(step.klik).first().tap();
   if (touch) throw new Error('video: a phone scene has no hover or mouse drag');
   const to = await centre(page, 'klik' in step ? step.klik : 'arah' in step ? step.arah : step.seret);
-  await page.mouse.move(to.x, to.y, { steps: cfg.moveSteps });
+  await glide(page, pointer.get(page) ?? to, to, cfg.moveSteps, cfg.moveMs);
+  pointer.set(page, to);
   if ('klik' in step) await page.mouse.click(to.x, to.y);
   if ('seret' in step) {
     await page.mouse.down();
     const end = 'ke' in step ? await centre(page, step.ke) : { x: to.x + step.dx, y: to.y };
-    await page.mouse.move(end.x, end.y, { steps: cfg.moveSteps });
+    const ms = ('ms' in step ? step.ms : undefined) ?? cfg.moveMs;
+    await glide(page, to, end, cfg.moveSteps, ms);
+    if ('balik' in step) {
+      await page.waitForTimeout(cfg.dropMs);
+      await glide(page, end, to, cfg.moveSteps, ms);
+    } else pointer.set(page, end);
     await page.waitForTimeout(cfg.dropMs);
     await page.mouse.up();
   }

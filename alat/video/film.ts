@@ -16,6 +16,8 @@ export interface Mark {
   file: string;
   start: number;
   seconds: number;
+  /** When the recording stopped, on the same clock as `start`. Its first frame comes later than the clock's zero. */
+  stopped?: number;
 }
 
 export interface FilmTimes {

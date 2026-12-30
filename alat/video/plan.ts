@@ -5,13 +5,13 @@
 import { shotUrl } from '../tangkap/plan.ts';
 import type { CaptureConfig, Step } from '../tangkap/plan.ts';
 
-/** Capture steps plus the ones only a film needs: hover, typing, a pause, a drag (sideways or onto a target), a reload. */
+/** Capture steps plus the ones only a film needs: hover, typing, a pause, a drag (sideways, there and back, or onto a target), a reload. */
 export type VideoStep =
   | Step
   | { arah: string }
   | { taip: string }
   | { jeda: number }
-  | { seret: string; dx: number }
+  | { seret: string; dx: number; balik?: true; ms?: number }
   | { seret: string; ke: string }
   | { muat: true };
 
@@ -20,6 +20,8 @@ export interface ActConfig {
   typeMs: number;
   /** Points on the pointer's path to a target. */
   moveSteps: number;
+  /** Time for one path, ms, the same on a fast and a slow machine; absent = as fast as the browser takes the points. */
+  moveMs?: number;
   /** Pause at the end of a drag before the drop, ms. */
   dropMs: number;
   /** Colour of the touch dot on the phone. */
@@ -35,6 +37,27 @@ export interface GifConfig {
   fps: number;
   width: number;
   colours: number;
+  maxBytes: number;
+}
+
+/** Turns the recording into a silent film with a caption strip under the app. */
+export interface FilmConfig {
+  /** Path from the repo root. */
+  file: string;
+  fps: number;
+  crf: number;
+  width: number;
+  height: number;
+  /** Height of the caption strip; the recording fills the frame above it. */
+  stripPx: number;
+  fontPx: number;
+  fontDir: string;
+  paper: string;
+  ink: string;
+  line: string;
+  /** The end card: name, then the scene's caption, then these addresses. */
+  title: string;
+  links: string[];
   maxBytes: number;
 }
 
@@ -55,6 +78,8 @@ export interface Scene {
   seconds: number;
   /** On-screen caption, in English for the judges. */
   sari: string;
+  /** Selector that must be on screen before the scene's time starts. */
+  siap?: string;
   steps: VideoStep[];
 }
 
@@ -72,6 +97,7 @@ export interface VideoConfig {
   phases: Record<string, PhaseConfig>;
   scenes: Scene[];
   gif?: GifConfig;
+  film?: FilmConfig;
 }
 
 export interface TimedScene extends Scene {

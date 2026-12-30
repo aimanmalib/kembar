@@ -17,13 +17,12 @@ node_modules/.tmp/
 laporan/kita/
 laporan/video/
 
-# Film: sources and JANA.json (measurements) are tracked; footage, voice and renders are not.
+# Film: the plan, the finished video/demo.mp4 and its measurements are tracked; footage, voice and renders are not.
 video/assets/
 video/work/
 video/out/
 video/index.html
 video/garis.json
-video/demo.mp4
 video/.hyperframes/
 
 # Deploy state written by deploy/deploy.sh (host-only)

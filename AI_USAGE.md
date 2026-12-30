@@ -8,7 +8,7 @@ updated when a new tool or model is used; it is not a template.
 | Claude Code (Anthropic CLI agent) | A Claude Fable model | The first project brief, 2 December 2026, before any code |
 | Claude Code (Anthropic CLI agent) | Claude Opus 5.5 (`claude-opus-5-5`) | Planning, scaffolding, writing code, tests, docs and commits |
 | Claude Code (Anthropic CLI agent) | Claude Opus 5.6 (`claude-opus-5-6`) | Same work, from 2026-12-22 on |
-| ElevenLabs text to speech | `eleven_v3`, a clone of the owner's own voice | Narration of the rehearsal walkthrough film (`video/`), which is not part of the Round 1 submission |
+| ElevenLabs text to speech | `eleven_v3`, a clone of the owner's own voice | Narration of an earlier practice film, which was never published. The film in this repository, `video/demo.mp4`, has no sound |
 
 How it is used:
 

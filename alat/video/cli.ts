@@ -4,7 +4,7 @@
 //   --repo <folder> --config <file>  films another clone of ours; relative paths start in that folder (ADR 0055)
 //   --rancang  plan only: validate, write captions + pakej drafts, no browser.
 // Output: <phase>.webm per recorded phase, marks.json (where each scene starts in
-// it), gif.sh when the config has a "gif" block, sari.srt, sari.vtt, skrip-draf.json + filem-draf.json (input for `pakej video`). Our clone only.
+// it), gif.sh when the config has a "gif" block, film.sh and still-*.png when it has a "film" block, sari.srt, sari.vtt, skrip-draf.json + filem-draf.json (input for `pakej video`). Our clone only.
 
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -15,6 +15,7 @@ import { assertAllowed, captureFor } from '../tangkap/plan.ts';
 import type { CaptureConfig } from '../tangkap/plan.ts';
 import { blockForeignHosts } from '../tangkap/steps.ts';
 import { act, showPointer } from './act.ts';
+import { cutCommand, drawStills } from './cut.ts';
 import type { Mark } from './film.ts';
 import { gifCommand } from './gif.ts';
 import { timeline, validateVideo } from './plan.ts';
@@ -55,6 +56,7 @@ async function recordPhase(name: string, phase: PhaseConfig, config: VideoConfig
     for (const scene of own) {
       if (scene.url !== current) await page.goto(scene.url, { waitUntil: 'networkidle' });
       current = scene.url;
+      if (scene.siap) await page.waitForSelector(scene.siap);
       const began = Date.now();
       for (const [n, step] of scene.steps.entries()) {
         await act(page, step, config.act, touch).catch((e: unknown) => {
@@ -67,6 +69,8 @@ async function recordPhase(name: string, phase: PhaseConfig, config: VideoConfig
       if (left < 0) late.push(`${scene.id} ran ${(-left / 1000).toFixed(1)} s over its ${scene.seconds} s`);
       marks.push({ id: scene.id, file, start: (began - zero) / 1000, seconds: scene.seconds });
     }
+    const stopped = (Date.now() - zero) / 1000;
+    for (const mark of marks) mark.stopped = stopped;
     const video = page.video();
     await context.close();
     if (video) renameSync(await video.path(), join(outDir, file));
@@ -115,6 +119,11 @@ async function main(argv: string[]): Promise<number> {
   const marks = await record(config, capture, scenes, outDir);
   writeFileSync(join(outDir, 'marks.json'), json(marks));
   if (config.gif) writeFileSync(join(outDir, 'gif.sh'), `#!/bin/sh\n${gifCommand(config.gif, marks)}\n`);
+  if (config.film) {
+    const browser = await chromium.launch();
+    await drawStills(browser, config, config.film, outDir).finally(() => browser.close());
+    writeFileSync(join(outDir, 'film.sh'), `#!/bin/sh\n${cutCommand(config, config.film, marks)}\n`);
+  }
   console.log(`video: recorded ${marks.length} scene(s) of ${scenes.length}, film ${scenes.at(-1)?.end ?? 0} s -> ${outDir}`);
   return 0;
 }
