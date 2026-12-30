@@ -7,6 +7,12 @@ about the help pages. A person did not read them by hand: the coding agent read
 their text through web search tools. The pages are listed in
 [the observation log](../OBSERVATION.md).
 
+Corrected 2026-12-30: for the finale, points 1 and 2 change in one way. An AI tool
+may also take screenshots of the target in a browser, unless the kickoff rules
+forbid it. When they forbid it or are unclear, the owner takes them by hand.
+Nothing else changes: no HTML, CSS, script, font or other asset of the target is
+fetched or stored, and the README of the finale build says who took the screenshots.
+
 ## Context
 
 Clone Hackathon rules disqualify automated scraping, downloaded target code

@@ -72,9 +72,9 @@ Depth. Four shadow tokens: resting, hover, dragged, dialog.
 
 Motion. The editor opens from its card in 250 ms and closes in 200. Cards glide to new slots in 220 ms. With reduced motion nothing slides.
 
-Measuring. Two timed drills with Claude Code on open-source apps, source unopened. One Memos screen, rebuilt from pictures in 32 minutes: 99.26 % of edges (outlines of text, icons and boxes; a blank page gets 0 %) match at 1440 px and 99.30 % at 390 px, with Lucide icons. A second drill rebuilt one Kanban screen from pictures in 25 minutes: 98.86 % of edges at 1440 px and 99.51 % at 390 px.  
-See both beside the originals: kembar.sasateguh.com/drill  
-In the finale: captures by hand, then tokens, then screens, compared at four widths.
+Measuring. Two timed drills with Claude Code on open-source apps, source unopened. One Memos screen, rebuilt from pictures in 32 minutes: 99.26 % of edges (outlines of text, icons and boxes; a blank page gets 0 %) match to the pixel at 1440 px and 99.30 % at 390 px, with Lucide icons. A second drill rebuilt one Kanban screen from pictures in 25 minutes: 98.86 % of edges at 1440 px and 99.51 % at 390 px.  
+Side by side: kembar.sasateguh.com/drill  
+In the finale: screenshots, then tokens, then screens, compared at four widths.
 
 ### COMPONENT TREE, STATE PERSISTENCE & KEYBOARD SHORTCUTS
 
@@ -145,7 +145,7 @@ Edge cases (all 81 with tests: docs/EDGE-CASES.md; four live: kembar.sasateguh.c
 Verification. 599 unit tests and 469 browser tests pass: 262 in Chromium at 1440 px and 207 in WebKit as iPhone 13. Any console error fails them. axe finds nothing serious or critical in 101 views. Run the core checks yourself: kembar.sasateguh.com/about.
 
 Roles. I am solo: each block has craft and logic, then QA, with three nights of sleep at 6, 30 and 54 h.
-- 0 to 6 h. Craft: captures by hand, tokens, layout. Logic: routes, types. Done when the live layout matches my captures.
+- 0 to 6 h. Craft: screenshots, tokens, layout. Logic: routes, types. Done when the live layout matches the screenshots.
 - 6 to 24 h. Logic: operations, store, storage. Craft: core screens. Done when the core flow survives a reload.
 - 24 to 48 h. Logic: undo, shortcuts, errors. Craft: motion, empty states. Done when every core flow works from the keyboard.
 - 48 to 60 h. QA: side by side, 0 console errors, 0 serious axe findings. Freeze.
@@ -166,12 +166,12 @@ React 19, strict TypeScript, Vite, React Router, CSS Modules, Radix UI, Zustand,
 
 Tool: Claude Code, running Claude Opus 5.5 and Claude Opus 5.6. A Claude Fable model drafted the first project brief.
 
-What I do. I set the scope and decide what to cut. In the finale I capture the target by hand.
+What I do. I set the scope and decide what to cut.
 
 What it does. It writes the code, tests, docs and commits, one slice at a time from a written plan. A slice is accepted only after type checks, unit tests and browser tests pass in Chromium and WebKit. A separate agent session then reviews it. In the rehearsal that review rejected four slices. NOTES.md maps the modules and answers ten questions about why they work as they do.
 
 What it read. In the rehearsal it read Google's public help pages as text, through web search, and measured four screenshots on Google's Chrome Web Store page.
 
-What no tool does. No AI tool or automated browser opens the target product. None of its code, CSS or images is in the repo.
+What no tool did. No AI tool or automated browser opened Google Keep. None of its code, CSS or images is in the repo.
 
-In the finale I plan to work the same way. If a tool or model changes, the final submission will say so.
+In the finale I screenshot the target by hand, or an AI tool does in a browser unless the kickoff rules forbid it. The final submission will say which.

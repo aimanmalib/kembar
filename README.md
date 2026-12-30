@@ -94,11 +94,15 @@ Built with Claude Code running Claude Opus 5.5 and Opus 5.6. A Claude Fable mode
 ## Clean-room method
 
 None of the target's code, styles or images is in this repository, and no
-automated browser ever opens it. This rehearsal has two sources: the
+automated browser ever opened Google Keep. This rehearsal has two sources: the
 text of eleven public Google Keep help pages, which the coding agent read through
 web search, and four screenshots on Keep's Chrome Web Store page, which it
-measured. The font and the icons are open packages from npm. In the finale the
-owner takes captures by hand, and they are never committed.
+measured. The font and the icons are open packages from npm.
+
+In the finale the target is studied from screenshots only. The owner takes them
+by hand, or an AI tool takes them in a browser unless the kickoff rules forbid
+it. The README of that build says which. The pictures are never committed, and
+nothing else of the target is saved.
 
 Details:
 [docs/decisions/0002-clean-room.md](docs/decisions/0002-clean-room.md).
@@ -150,7 +154,7 @@ I work alone, so I hold all three roles, and each block of the finale is split b
 
 | Role | Hours | Work |
 |---|---|---|
-| Frontend craft | 0 to 60 | Captures by hand, tokens, layout, core screens, motion, side-by-side polish |
+| Frontend craft | 0 to 60 | Screenshots of the target, tokens, layout, core screens, motion, side-by-side polish |
 | System logic | 0 to 60 | Routes, operations, store, storage, undo, shortcuts, error states |
 | QA | End of every block; final pass 48 to 60 | Side by side with the captures, 0 console errors, 0 serious axe findings |
 

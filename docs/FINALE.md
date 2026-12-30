@@ -4,7 +4,7 @@ The finale target is announced on Sunday 3 January 2027 at 11:47 UTC. Nothing fo
 
 | Hours | Frontend craft | System logic | QA · Done when |
 |---|---|---|---|
-| 0 to 2 | Captures by hand, checklist | First labelled deploy | The live URL opens |
+| 0 to 2 | Screenshots, checklist | First labelled deploy | The live URL opens |
 | 2 to 6 | Tokens from the captures, layout at 1440 and 390 px | Routes and types | The layout is measured against the captures |
 | 6 to 24 | Core screens | Operations, store, storage | The core flow works end to end and survives a reload |
 | 24 to 48 | Motion, empty states | Undo, shortcuts, error states | Every core flow also works from the keyboard |
@@ -28,4 +28,4 @@ The rehearsal was an app for one person with cards. The first two hours decide w
 
 Every commit after the generated first one changes at most 400 hand-written lines. A git hook in the starter refuses a larger one ([ADR 0044](decisions/0044-commit-size-limit.md)).
 
-Clean room: no automated browser, `curl` or download touches the target ([ADR 0002](decisions/0002-clean-room.md)). Controls that are not built say so and are listed under known gaps.
+Clean room: nothing is downloaded from the target, and no `curl`, mirror or page dump touches it ([ADR 0002](decisions/0002-clean-room.md)). It is studied from screenshots only. The owner takes them by hand, or an AI tool takes them in a browser unless the kickoff rules forbid it, and the README of the build says which. Controls that are not built say so and are listed under known gaps.

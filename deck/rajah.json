@@ -94,7 +94,7 @@
   "plan": {
     "columns": ["Hours", "Frontend craft", "System logic", "QA · Done when"],
     "rows": [
-      ["0 to 2", "Captures by hand, checklist", "First labelled deploy", "The live URL opens"],
+      ["0 to 2", "Screenshots, checklist", "First labelled deploy", "The live URL opens"],
       ["2 to 6", "Tokens from the captures, layout at 1440 and 390 px", "Routes and types", "The layout is measured against the captures"],
       ["6 to 24", "Core screens", "Operations, store, storage", "The core flow works end to end and survives a reload"],
       ["24 to 48", "Motion, empty states", "Undo, shortcuts, error states", "Every core flow also works from the keyboard"],
