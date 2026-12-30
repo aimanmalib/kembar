@@ -1,6 +1,6 @@
 # Edge cases
 
-80 cases that are easy to miss, what Kembar does in each, and the test that
+81 cases that are easy to miss, what Kembar does in each, and the test that
 shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
@@ -66,6 +66,7 @@ Four of them open at an address, with storage that makes the case happen:
 | Letters are typed right after Enter opens a note | They go into the note. None of them reaches the grid, where `e` archives. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `letters typed right after Enter go into the note, not to the shortcuts of the grid` |
 | A card is double-clicked | The note opens once and stays open, also when the second press lands beside it. | [`e2e/open-note.spec.ts`](../e2e/open-note.spec.ts): `a double click opens the note once and leaves it open` |
 | The tab is hidden before the save timer fires | The draft is stored at once. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W01: hiding the page stores the draft without waiting for the timer` |
+| The tab dies while it is saving five notes archived together | All five are stored with their one undo step, or none of it is. The next save works. | [`e2e/tab-crash.spec.ts`](../e2e/tab-crash.spec.ts): `a tab that dies around a save of five notes leaves all five and their undo step, or nothing`<br>[`e2e/tab-crash.spec.ts`](../e2e/tab-crash.spec.ts): `a tab that dies while it is writing ${at} leaves nothing of that save, and the next save works` |
 | Two tabs edit the title and the text of one note | Both edits are kept, and the tabs do not answer each other with endless writes. | [`e2e/drafts.spec.ts`](../e2e/drafts.spec.ts): `W14: two tabs editing one note keep both fields and stop writing` |
 | Two tabs change the same text or the same colour, and the first undoes | The newer change stays, and a toast says why nothing was undone. | [`e2e/two-tabs-undo.spec.ts`](../e2e/two-tabs-undo.spec.ts): `the same ${what} in two tabs: undo leaves the newer one and says so` |
 | The first tab has undone its change, and then the second tab undoes the newer one | The field goes back past both, to the last value nobody has undone. | [`tests/twoTabsHistory.test.ts`](../tests/twoTabsHistory.test.ts): `does not bring back a change the other tab has already undone` |

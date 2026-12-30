@@ -1,0 +1,8 @@
+{
+  "notes": 5,
+  "delaysMs": [0, 1, 2, 4, 6, 8, 12, 16, 24, 40],
+  "holds": [
+    { "at": "the undo step", "store": "ops", "method": "add", "nth": 1, "by": "crash" },
+    { "at": "the third note", "store": "notes", "method": "put", "nth": 3, "by": "kill" }
+  ]
+}

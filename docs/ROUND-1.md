@@ -133,7 +133,7 @@ At kembar.sasateguh.com/two-tabs, undo takes back only what is still mine.
 3. Left: undo. The yellow goes. The new title and the green stay.
 4. Right: undo. Quotes gets its first colour back, not yellow: Left already undid the yellow.
 
-Edge cases (all 80 with tests: docs/EDGE-CASES.md; four live: kembar.sasateguh.com/?case=slow):
+Edge cases (all 81 with tests: docs/EDGE-CASES.md; four live: kembar.sasateguh.com/?case=slow):
 - Loading: skeleton cards where the notes will be.
 - Empty: each view says why, like "No notes with this label yet".
 - Errors: a duplicate label name is refused under its field. If a write fails, an alert offers Try again.
