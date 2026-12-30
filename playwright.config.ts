@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { gate } from './alat/gerbang/settings.ts';
 
 const port = Number(process.env.E2E_PORT ?? 4173);
 
@@ -19,6 +20,12 @@ export default defineConfig({
     {
       name: 'webkit-iphone13',
       use: { ...devices['iPhone 13'] },
+    },
+    {
+      // A part of the suite only, counted apart (ADR 0072). The list is in alat/gerbang/config.json.
+      name: gate.report.smoke.project,
+      testMatch: gate.report.smoke.specs.map((file) => `**/${file}`),
+      use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
     },
   ],
   webServer: {

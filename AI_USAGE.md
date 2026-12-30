@@ -13,7 +13,7 @@ updated when a new tool or model is used; it is not a template.
 How it is used:
 
 - The agent works in small slices from a written plan. Every slice must pass
-  type checking, unit tests and browser tests (Chromium and WebKit) before it
+  type checking, unit tests and browser tests (Chromium and WebKit, with a smaller set in Firefox) before it
   is accepted.
 - The agent never opens the target product with an automated browser, never
   downloads its files, and never reads other people's Keep clones. See

@@ -3,9 +3,11 @@ import type { Page, TestInfo } from '@playwright/test';
 import { toolScreenshot } from '../../alat/gerbang/console.ts';
 import { expect } from '../../alat/gerbang/fixture.ts';
 
-/** Capture of OUR clone, never of the target: laporan/kita/<name>-<desktop|mobile>.png, named in latihan.json bukti.kita. */
+const VIEW: Record<string, string> = { 'webkit-iphone13': 'mobile', 'firefox-1440': 'firefox' };
+
+/** Capture of OUR clone, never of the target: laporan/kita/<name>-<desktop|mobile|firefox>.png; the first two are named in latihan.json bukti.kita. */
 export async function shot(page: Page, info: TestInfo, name: string) {
-  await toolScreenshot(page, `laporan/kita/${name}-${info.project.name.startsWith('webkit') ? 'mobile' : 'desktop'}.png`);
+  await toolScreenshot(page, `laporan/kita/${name}-${VIEW[info.project.name] ?? 'desktop'}.png`);
 }
 
 export async function ready(page: Page, path = '/') {

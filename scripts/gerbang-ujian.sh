@@ -10,7 +10,7 @@ echo "== unit"
 unit=$(node -p 'require("./alat/gerbang/config.json").report.unitJson')
 npx vitest run --reporter=dot --reporter=json --outputFile.json="$unit"
 echo "== build"; npx vite build
-echo "== browsers"; npx playwright install --with-deps chromium webkit
+echo "== browsers"; npx playwright install --with-deps chromium webkit firefox
 echo "== e2e"; CI=1 npx playwright test
 
 n=$(node -e 'const r=require("./test-results/e2e.json");let n=0;const w=s=>{for(const x of s.suites||[])w(x);for(const sp of s.specs||[])for(const t of sp.tests||[])n+=t.results.length?1:0};w(r);console.log(n)')

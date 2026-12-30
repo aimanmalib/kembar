@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildGateReport, mergeReports, parseCommits, summarizeE2e, siteChecks } from '../../alat/gerbang/report.ts';
+import { buildGateReport, mergeReports, parseCommits, summarizeE2e, summarizeRun, siteChecks } from '../../alat/gerbang/report.ts';
 import type { PwReport } from '../../alat/gerbang/report.ts';
 import { gate } from '../../alat/gerbang/settings.ts';
 
@@ -88,6 +88,29 @@ describe('summarizeE2e', () => {
     const s = summarizeE2e(retried, gate);
     expect(s.console.errors).toBe(0);
     expect(s.projects['chromium-1440']?.flaky).toBe(1);
+  });
+});
+
+describe('summarizeRun', () => {
+  const axe = { view: 'grid', serious: 1, critical: 0 };
+  const firefox = run(gate.report.smoke.project, 'expected', [ann(gate.annotations.console, { errors: 0, warnings: 4 }), ann(gate.annotations.axe, axe)]);
+  // The same test beside its Chromium run, and once more in a nested suite.
+  const three: PwReport = { suites: [...report.suites!, { specs: [{ title: 'clean view', tests: [run('chromium-1440', 'expected', []), firefox] }], suites: [{ specs: [{ title: 'deep', tests: [firefox] }] }] }] };
+
+  it('counts the smoke project apart and leaves the sum of the whole suite as it was', () => {
+    const { e2e, smoke } = summarizeRun(three, gate);
+    expect(Object.keys(e2e.projects)).toEqual(gate.report.projects);
+    expect([e2e.passed, e2e.total]).toEqual([4, 6]);
+    expect(e2e.axe.views).toBe(2);
+    expect(smoke.projects).toEqual({ [gate.report.smoke.project]: { passed: 2, failed: 0, flaky: 0, skipped: 0 } });
+    expect([smoke.passed, smoke.total, smoke.axe.views]).toEqual([2, 2, 2]);
+  });
+
+  it('still lets a problem in the smoke project fail C01 and C02', () => {
+    const base = { now: 'now', e2eSource: 'x.json', unit: null, commits: null, sizes: null, gate };
+    const [without, withIt] = [buildGateReport({ ...base, e2e: report }), buildGateReport({ ...base, e2e: three })];
+    expect(withIt.C01! - without.C01!).toBe(8);
+    expect(withIt.C02! - without.C02!).toBe(2);
   });
 });
 

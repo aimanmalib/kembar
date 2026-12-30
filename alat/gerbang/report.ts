@@ -112,6 +112,26 @@ function parse(description: string | undefined): Record<string, unknown> {
 
 const num = (value: unknown): number => (typeof value === 'number' && Number.isFinite(value) ? value : 0);
 
+/** The tests of some projects only. */
+function ofProjects(report: PwReport, keep: (project: string) => boolean): PwReport {
+  const pick = (suite: PwSuite): PwSuite => ({
+    ...suite,
+    ...(suite.specs && { specs: suite.specs.map((spec) => ({ ...spec, tests: spec.tests.filter((t) => keep(t.projectName)) })) }),
+    ...(suite.suites && { suites: suite.suites.map(pick) }),
+  });
+  return { suites: (report.suites ?? []).map(pick) };
+}
+
+/** The whole suite and the smoke set, apart: the smoke set repeats tests the suite already counts. */
+export function summarizeRun(report: PwReport, gate: GateConfig): { e2e: E2eSummary; smoke: E2eSummary } {
+  const { project } = gate.report.smoke;
+  const only = { ...gate, report: { ...gate.report, projects: [project] } };
+  return {
+    e2e: summarizeE2e(ofProjects(report, (name) => name !== project), gate),
+    smoke: summarizeE2e(ofProjects(report, (name) => name === project), only),
+  };
+}
+
 export function summarizeE2e(report: PwReport, gate: GateConfig): E2eSummary {
   const projects: Record<string, ProjectTally> = {};
   for (const name of gate.report.projects) projects[name] = { passed: 0, failed: 0, flaky: 0, skipped: 0 };
@@ -173,6 +193,8 @@ export interface GateReport {
   /** Unit tests; null when no Vitest report was found. */
   unit: UnitSummary | null;
   e2e: E2eSummary | null;
+  /** The third browser's part of the suite; not in the e2e totals, but its findings are in C01 and C02. */
+  smoke: E2eSummary | null;
   e2eSource: string | null;
   komit: CommitRange | null;
   /** C04: commit sizes in the measured window; null in a shallow clone or without git. */
@@ -201,14 +223,16 @@ export function buildGateReport(input: {
   sizes: CommitMeasure | null;
   gate: GateConfig;
 }): GateReport {
-  const e2e = input.e2e ? summarizeE2e(input.e2e, input.gate) : null;
+  const { e2e, smoke } = input.e2e ? summarizeRun(input.e2e, input.gate) : { e2e: null, smoke: null };
+  const runs = e2e && smoke ? [e2e, smoke] : null;
   return {
     versi: 1,
     dijana: input.now,
-    C01: e2e ? e2e.console.errors + e2e.console.warnings : null,
-    C02: e2e ? e2e.axe.serious + e2e.axe.critical : null,
+    C01: runs && runs.reduce((n, r) => n + r.console.errors + r.console.warnings, 0),
+    C02: runs && runs.reduce((n, r) => n + r.axe.serious + r.axe.critical, 0),
     unit: input.unit ? summarizeUnit(input.unit) : null,
     e2e,
+    smoke,
     e2eSource: e2e ? input.e2eSource : null,
     komit: input.commits,
     C04: input.sizes,

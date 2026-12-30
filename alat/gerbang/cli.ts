@@ -130,7 +130,7 @@ function main(args: string[]): number {
   if (updated === null) console.error(`laporan: parity table markers not found in ${relative(root, tablePath)}`);
   else if (between(page, rm.tableStart, rm.tableEnd) !== table) writeFileSync(tablePath, updated);
   console.log(
-    `laporan: C01=${gateReport.C01} C02=${gateReport.C02} C04=${gateReport.C04 ? `${gateReport.C04.small}/${gateReport.C04.measured}` : '-'} unit=${gateReport.unit?.passed ?? '-'} e2e=${gateReport.e2e?.passed ?? '-'}/${gateReport.e2e?.total ?? '-'} ` +
+    `laporan: C01=${gateReport.C01} C02=${gateReport.C02} C04=${gateReport.C04 ? `${gateReport.C04.small}/${gateReport.C04.measured}` : '-'} unit=${gateReport.unit?.passed ?? '-'} e2e=${gateReport.e2e?.passed ?? '-'}/${gateReport.e2e?.total ?? '-'} smoke=${gateReport.smoke?.passed ?? '-'}/${gateReport.smoke?.total ?? '-'} ` +
       `parity=${parity.percent ?? '-'}% (${parity.counted}/${parity.items} counted) -> ${relative(root, outDir) || '.'}`,
   );
   return 0;

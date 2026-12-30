@@ -5,7 +5,7 @@ shows it. `tests/alat/edgeCases.test.ts` fails when a test named here is
 renamed, moved or removed.
 
 Files under `e2e/` run in a real browser: Chromium at 1440 px, WebKit as
-iPhone 13, or both. A test that needs a mouse, a finger or one browser says so
+iPhone 13, or both. Some also run in Firefox ([ADR 0072](decisions/0072-a-smoke-set-in-firefox.md)). A test that needs a mouse, a finger or one browser says so
 in its own file. Files under `tests/` are unit tests. A `${…}` in a name is
 filled in by the test file, which runs that test once for each value.
 

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import type { CommitRules } from './commits.ts';
 
 export interface GateConfig {
-  console: { failTypes: string[]; pageErrors: boolean; violationPrefix: string; toolScreenshotNoise: string[] };
+  console: { failTypes: string[]; pageErrors: boolean; violationPrefix: string; toolScreenshotNoise: string[]; /** Messages of one browser about its own work, by browser name. */ browserNotices: Record<string, string[]> };
   axe: { failImpacts: string[]; tags: string[] };
   keyboard: { maxTabs: number };
   reducedMotion: { maxRunningMs: number };
@@ -18,7 +18,10 @@ export interface GateConfig {
     outDir: string;
     /** Where the results shown on /about are written. */
     siteJson: string;
+    /** The projects that run the whole suite; their sum is the number of browser tests the pages give. */
     projects: string[];
+    /** A third browser that runs only these spec files. Counted apart, so the sum above keeps its meaning (ADR 0072). */
+    smoke: { project: string; specs: string[] };
     /** Playwright testDir; prefixes test names as latihan.json writes them. */
     testDir: string;
     /** Our screenshots (bukti.kita names are relative to this). */

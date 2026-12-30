@@ -2,7 +2,7 @@
 
 <h1 align="center">Kembar</h1>
 
-<p align="center">Clone Hackathon rehearsal · clean-room study of Google Keep · not affiliated with Google<br><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a> <a href="https://github.com/aimanmalib/kembar/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kembar/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI: types, unit tests and Chromium browser tests"></a></p>
+<p align="center">Clone Hackathon rehearsal · clean-room study of Google Keep · not affiliated with Google<br><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a> <a href="https://github.com/aimanmalib/kembar/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kembar/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI: types, unit tests, browser tests in Chromium and a smaller set in Firefox"></a></p>
 
 <p align="center"><b>Google Keep's documented behaviour, rebuilt in a repository that started empty</b><br>
 <a href="https://kembar.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">Round 1 deck (PDF)</a> · <a href="docs/ROUND-1.md">Round 1 dossier</a> · <a href="#quick-start">Quick start</a> · <a href="#known-gaps-and-limitations">Limits</a><br>
@@ -10,7 +10,7 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href
 
 <p align="center">From the same maker: <a href="https://kekal.sasateguh.com">Kekal</a>, 1st in Malaysia and 7th of 551 at Dev3pack · <a href="https://kawal.sasateguh.com">Kawal</a>, Best Student Team at QIE Hackathon 3.0 · <a href="https://aimanmalib.github.io/terkini">Terkini</a>, Tavily track winner at Global AI Hackathon. <a href="docs/PROOF.md">Sources</a>.</p>
 
-<p align="center">599 unit tests and 469 browser tests pass. The browser tests run in Chromium and in WebKit as iPhone 13. <a href="https://kembar.sasateguh.com/about">Rerun the core checks in your own browser</a>.</p>
+<p align="center">599 unit tests and 469 browser tests pass. The browser tests run in Chromium and in WebKit as iPhone 13. A smaller set, for the steps below, also runs in Firefox. <a href="https://kembar.sasateguh.com/about">Rerun the core checks in your own browser</a>.</p>
 
 Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal for **Clone Hackathon** (haX.baby): 72 hours on the clock, then additions and repairs.
 
@@ -52,7 +52,7 @@ Kembar is a from-scratch rebuild of the Google Keep web app, made as a rehearsal
 | `laporan/` | Test and parity numbers, written by scripts |
 
 <!-- size:start (npm run saiz-repo) -->
-The app is 158 files in `src/`. Tests are 126 files. The tools are 106 files, kept apart in `alat/`.
+The app is 158 files in `src/`. Tests are 127 files. The tools are 106 files, kept apart in `alat/`.
 <!-- size:end -->
 
 Some folder names are Malay: `alat` is tools, `laporan` reports, `benih` seed, `sebelah` side by side, `tangkap` capture, `pariti` parity, `latihan` rehearsal. Each tool is described in [alat/README.md](alat/README.md).
@@ -80,7 +80,7 @@ It opens with the ten demo notes; Settings has Reset demo.
 
 ```sh
 npm run typecheck && npm test  # strict types + unit tests (Vitest)
-npm run test:e2e               # Chromium 1440 px + WebKit iPhone 13 (Playwright)
+npm run test:e2e               # Chromium 1440 px + WebKit iPhone 13, and a smaller set in Firefox (Playwright)
 ```
 
 The full gate, `scripts/gerbang-ujian.sh`, runs all of the above plus a

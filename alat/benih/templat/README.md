@@ -17,7 +17,7 @@ npm ci && npm run dev
 
 ```sh
 npm run typecheck && npm test  # strict types + unit tests (Vitest)
-npm run test:e2e               # Chromium 1440 px + WebKit iPhone 13 (Playwright)
+npm run test:e2e               # Chromium 1440 px + WebKit iPhone 13, and a smaller set in Firefox (Playwright)
 ```
 
 ## AI disclosure

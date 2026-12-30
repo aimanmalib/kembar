@@ -3,6 +3,7 @@
 //                              HIDUP_URL=… npm run hidup  another host on the list
 import { defineConfig } from '@playwright/test';
 import base from '../../playwright.config.ts';
+import { gate } from '../gerbang/settings.ts';
 import { siteUrl } from './address.ts';
 import settings from './config.json' with { type: 'json' };
 
@@ -20,5 +21,6 @@ export default defineConfig({
   expect: { timeout: settings.expectTimeoutMs },
   reporter: 'list',
   use: { ...base.use, baseURL: siteUrl(process.env.HIDUP_URL, settings) },
-  projects: base.projects,
+  // The smoke project has a list of its own, which would replace the one above.
+  projects: base.projects?.filter((p) => gate.report.projects.includes(p.name ?? '')),
 });

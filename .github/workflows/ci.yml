@@ -1,5 +1,6 @@
 # Runs on every push to main, or by hand. It reads the repository and nothing else: no secrets, no deployment.
 # The WebKit half of the browser tests runs in the heavier gate (scripts/gerbang-ujian.sh), before a change is accepted.
+# Firefox runs the part of the suite listed under `smoke` in alat/gerbang/config.json.
 name: CI
 on:
   push:
@@ -46,3 +47,19 @@ jobs:
       - run: npx vite build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --project=chromium-1440 --shard=${{ matrix.part }}/3
+  firefox:
+    name: Smoke tests in Firefox
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx vite build
+      - run: npx playwright install --with-deps firefox
+      - run: npx playwright test --project=firefox-1440

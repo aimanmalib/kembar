@@ -17,6 +17,11 @@ function isToolNoise(page: Page, text: string): boolean {
   return true;
 }
 
+/** A browser's remark on its own work, not on the page. Each is written out whole in config.json. */
+export function isBrowserNotice(browser: string | undefined, text: string): boolean {
+  return (gate.console.browserNotices[browser ?? ''] ?? []).some((notice) => new RegExp(notice).test(text));
+}
+
 /** Runs in the page: reports what the policy refused, which the browser's own message does not always say. */
 function reportViolations(prefix: string) {
   document.addEventListener('securitypolicyviolation', (e) => {
@@ -51,6 +56,7 @@ export class ConsoleLog {
       const type = msg.type();
       if (!gate.console.failTypes.includes(type)) return;
       if (isToolNoise(page, msg.text())) return;
+      if (isBrowserNotice(page.context().browser()?.browserType().name(), msg.text())) return;
       if (type === 'error') this.counts.errors += 1;
       else this.counts.warnings += 1;
       this.problems.push(`${type}: ${msg.text()}`);
